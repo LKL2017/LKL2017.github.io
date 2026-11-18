@@ -1,0 +1,53 @@
+import type { Container, Texture } from 'pixi.js';
+
+export type Quality = 'balanced' | 'economy';
+export interface Disposable { dispose(): void }
+export interface Viewport {
+  width: number;
+  height: number;
+  density: number;
+  mobile: boolean;
+  pixelBudget: number;
+  textureBudget?: number;
+}
+export interface ImageAsset extends Disposable { texture: Texture; pixels: number }
+export interface SceneContext {
+  viewport: Viewport;
+  seed: number;
+  loadImage: (url: string, signal: AbortSignal) => Promise<ImageAsset>;
+  createTexture: (data: Uint8Array, width: number, height: number) => ImageAsset;
+  /** Register a scene-owned GPU resource. Release is idempotent and guarded against late preparation. */
+  own: <T extends Disposable>(resource: T) => T;
+  invalidate: () => void;
+}
+export interface SceneFrame {
+  q: number;
+  ambientTime: number;
+  deltaSeconds: number;
+  seed: number;
+  viewport: Viewport;
+  quality: Quality;
+  interaction: { x: number; y: number };
+}
+export interface Scene {
+  readonly view: Container;
+  prepare(context: SceneContext, signal: AbortSignal): Promise<void>;
+  resize(viewport: Viewport): void;
+  sample(frame: SceneFrame): void;
+  render(): void;
+  reset(reason: 'seek' | 'reenter' | 'resize'): void;
+  dispose(): void;
+}
+export interface SceneDefinition {
+  id: string;
+  title: string;
+  description: string;
+  weight: number;
+  checkpoint: number;
+  seed: number;
+  poster: string;
+  playback?: 'ambient' | 'progress';
+  load: () => Promise<{ createScene: () => Scene }>;
+}
+export interface TransitionDefinition { from: string; to: string; weight: number; kind: 'crossfade' }
+export interface StoryManifest { scenes: readonly SceneDefinition[]; transitions: readonly TransitionDefinition[] }

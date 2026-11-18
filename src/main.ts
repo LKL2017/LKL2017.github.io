@@ -1,0 +1,367 @@
+import { gsap } from 'gsap';
+import { SceneManager } from './engine/scene-manager.ts';
+import { Renderer } from './engine/renderer.ts';
+import { FrameCadence } from './engine/frame-cadence.ts';
+import { measureViewport } from './engine/budget.ts';
+import type { Quality, SceneDefinition } from './engine/contracts.ts';
+import { StoryController } from './story/controller.ts';
+import { manifest } from './story/manifest.ts';
+import { clamp, compileTimeline, resourceWindow, sampleTimeline, sceneProgress } from './story/timeline.ts';
+
+const element = <T extends HTMLElement = HTMLElement>(id: string) => {
+  const value = document.getElementById(id);
+  if (!value) throw new Error('Missing element: ' + id);
+  return value as T;
+};
+const host = element('canvas-host');
+const stage = host.parentElement!;
+const rail = element('story');
+const status = element('load-status');
+const message = element('load-message');
+const retry = element<HTMLButtonElement>('retry');
+const ambientButton = element<HTMLButtonElement>('ambient-toggle');
+const soloPlay = element<HTMLButtonElement>('solo-play');
+const soloReplay = element<HTMLButtonElement>('solo-replay');
+const soloLink = element<HTMLAnchorElement>('solo-link');
+const storyLink = element<HTMLAnchorElement>('story-link');
+const segments = compileTimeline(manifest);
+const definitions: readonly SceneDefinition[] = manifest.scenes;
+const first = definitions[0]!;
+const compositionSurfaces = manifest.transitions.length ? 3 : 1;
+const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+const params = new URLSearchParams(location.search);
+const hasSceneHash = () => new URLSearchParams(location.hash.slice(1)).has('scene');
+const solo = params.get('mode') === 'solo';
+let reduced = media.matches;
+let paused = reduced;
+let quality: Quality = 'balanced';
+let progress = 0;
+let soloQ = 0.5;
+let selected = first;
+let renderer: Renderer | undefined;
+let controller: StoryController | undefined;
+let soloTween: gsap.core.Tween | undefined;
+let viewport = measureViewport(stage.clientWidth, stage.clientHeight, window.devicePixelRatio, quality, 0, compositionSurfaces);
+let dirty = true;
+let resizePending = false;
+let hidden = document.hidden;
+let ambientTime = 0;
+let frozenTime: number | undefined;
+let previousProgress = 0;
+let lastUi = '';
+let lastStatus = '';
+let failed = false;
+let disposed = false;
+let initializing: Promise<void> | undefined;
+const cadence = new FrameCadence();
+let warmupSeconds = 0;
+let slowSeconds = 0;
+let automaticQuality = true;
+const events = new AbortController();
+const manager = new SceneManager(definitions, viewport, () => { dirty = true; resizePending = true; }, (url, signal) => {
+  if (!renderer) return Promise.reject(new Error('Renderer is not ready'));
+  return renderer.loadImage(url, signal);
+}, {
+  createTexture: (data, w, h) => {
+    if (!renderer) throw new Error('Renderer is not ready');
+    return renderer.createTexture(data, w, h);
+  },
+});
+
+function routeScene(): SceneDefinition {
+  const id = solo
+    ? params.get('scene')
+    : new URLSearchParams(location.hash.slice(1)).get('scene');
+  return definitions.find((scene) => scene.id === id) ?? first;
+}
+selected = routeScene();
+soloQ = selected.checkpoint;
+if (hasSceneHash() || solo || reduced) progress = sceneProgress(segments, selected.id);
+
+function showStatus(text: string, canRetry = false): void {
+  const key = text + String(canRetry);
+  if (key === lastStatus) return;
+  lastStatus = key;
+  status.hidden = !text;
+  message.textContent = text;
+  retry.hidden = !canRetry;
+}
+
+function configurePresentation(): void {
+  const savedProgress = progress;
+  controller?.dispose();
+  controller = undefined;
+  document.body.dataset.presentation = failed ? 'fallback' : solo ? 'solo' : reduced ? 'reduced' : 'scroll';
+  rail.dataset.stageHeight = String(stage.clientHeight);
+  if (!solo && !reduced && !failed) {
+    controller = new StoryController(rail, stage, segments, (next) => {
+      progress = next;
+      dirty = true;
+    });
+    if (!location.hash || hasSceneHash()) controller.seek(savedProgress);
+  }
+  ambientButton.hidden = !renderer || failed;
+  soloPlay.hidden = !solo || failed || selected.playback === 'ambient';
+  soloReplay.hidden = !solo || failed;
+  storyLink.hidden = !solo;
+  soloLink.hidden = solo;
+}
+
+function updateUi(scene: SceneDefinition, transition: boolean): void {
+  const key = scene.id + String(transition);
+  if (lastUi === key) return;
+  lastUi = key;
+  selected = scene;
+  soloLink.href = '?mode=solo&scene=' + scene.id;
+  storyLink.href = import.meta.env.BASE_URL + '#scene=' + scene.id;
+}
+function soloLabel(label: string): void { soloPlay.setAttribute('aria-label', label); }
+function ambientLabel(): void {
+  ambientButton.setAttribute('aria-pressed', String(paused));
+  ambientButton.setAttribute('aria-label', paused ? '继续动态' : '暂停动态');
+}
+
+function seek(next: number): void {
+  soloTween?.kill();
+  soloTween = undefined;
+  soloLabel('播放本幕');
+  manager.reset('seek');
+  if (solo) {
+    soloQ = clamp(next);
+  } else {
+    progress = clamp(next);
+    controller?.seek(progress);
+  }
+  dirty = true;
+}
+
+function selectScene(scene: SceneDefinition): void {
+  if (solo) return;
+  selected = scene;
+  seek(sceneProgress(segments, scene.id));
+  updateUi(scene, false);
+}
+
+function followHistory(): void {
+  if (hasSceneHash()) selectScene(routeScene());
+  else if (!location.hash && !solo) seek(0);
+  // Ordinary content anchors, including the skip link, keep browser navigation.
+}
+window.addEventListener('hashchange', followHistory, { signal: events.signal });
+window.addEventListener('popstate', followHistory, { signal: events.signal });
+
+ambientButton.addEventListener('click', () => {
+  paused = !paused;
+  ambientLabel();
+  dirty = true;
+}, { signal: events.signal });
+ambientLabel();
+
+function playSolo(replay: boolean): void {
+  if (soloTween && !replay) {
+    soloTween.paused(!soloTween.paused());
+    soloLabel(soloTween.paused() ? '继续播放' : '暂停播放');
+    return;
+  }
+  soloTween?.kill();
+  if (replay || soloQ >= 0.999) soloQ = 0;
+  const playhead = { q: soloQ };
+  soloTween = gsap.to(playhead, {
+    q: 1, duration: Math.max(0.1, (1 - soloQ) * 8), ease: 'none',
+    onUpdate: () => { soloQ = playhead.q; dirty = true; },
+    onComplete: () => { soloTween = undefined; soloLabel('播放本幕'); },
+  });
+  soloLabel('暂停播放');
+}
+soloPlay.addEventListener('click', () => playSolo(false), { signal: events.signal });
+soloReplay.addEventListener('click', () => {
+  manager.reset('reenter');
+  if (selected.playback === 'ambient') {
+    ambientTime = 0;
+    frozenTime = undefined;
+    paused = false;
+    ambientLabel();
+    dirty = true;
+    return;
+  }
+  playSolo(true);
+}, { signal: events.signal });
+
+document.addEventListener('visibilitychange', () => {
+  hidden = document.hidden;
+  if (hidden) {
+    if (soloTween && !soloTween.paused()) {
+      soloTween.pause();
+      soloLabel('继续播放');
+    }
+  }
+  cadence.reset();
+  dirty = true;
+}, { signal: events.signal });
+
+media.addEventListener('change', () => {
+  reduced = media.matches;
+  paused = reduced;
+  soloTween?.kill();
+  soloTween = undefined;
+  soloLabel('播放本幕');
+  progress = sceneProgress(segments, selected.id);
+  ambientLabel();
+  configurePresentation();
+  if (controller) controller.seek(progress);
+  dirty = true;
+}, { signal: events.signal });
+
+const observer = new ResizeObserver(() => { resizePending = true; dirty = true; });
+observer.observe(stage);
+
+function failCanvas(error: unknown): void {
+  if (failed || disposed) return;
+  console.error('Canvas initialization/render failed:', error);
+  failed = true;
+  host.style.visibility = 'hidden';
+  document.body.dataset.engine = 'error';
+  configurePresentation();
+  showStatus('动态画面暂不可用。可使用重新载入按钮重试。', true);
+  const previous = renderer;
+  renderer = undefined;
+  manager.setWindow([]);
+  void previous?.dispose();
+}
+
+async function initialize(): Promise<void> {
+  if (initializing || disposed) return initializing;
+  initializing = (async () => {
+    failed = false;
+    showStatus('正在准备画面…');
+    try {
+      const next = await Renderer.create(host, viewport, failCanvas);
+      if (disposed) { await next.dispose(); return; }
+      renderer = next;
+      document.body.dataset.engine = 'ready';
+      configurePresentation();
+      if (controller && hasSceneHash()) controller.seek(progress);
+      dirty = true;
+    } catch (error) {
+      failCanvas(error);
+    } finally {
+      initializing = undefined;
+    }
+  })();
+  return initializing;
+}
+retry.addEventListener('click', () => {
+  if (failed) void initialize();
+  else if (manager.requiresReload()) location.reload();
+  else manager.retry();
+}, { signal: events.signal });
+
+function tick(_time: number, deltaMs: number): void {
+  if (hidden || disposed || failed) return;
+  if (resizePending) {
+    resizePending = false;
+    const next = measureViewport(stage.clientWidth, stage.clientHeight, window.devicePixelRatio, quality, (renderer?.stats().imagePixels ?? 0) + (renderer?.stats().generatedPixels ?? 0), compositionSurfaces);
+    if (next.width !== viewport.width || next.height !== viewport.height || next.density !== viewport.density) {
+      const resizeTrack = next.width !== viewport.width || Math.abs(next.height - viewport.height) > 180;
+      viewport = next;
+      renderer?.resize(viewport);
+      manager.resize(viewport);
+      const saved = progress;
+      controller?.refresh(saved, resizeTrack);
+    }
+  }
+  if (!renderer) return;
+  const dt = Math.min(Math.max(deltaMs / 1000, 0), 0.05);
+  if (!paused && frozenTime === undefined && automaticQuality && quality === 'balanced') {
+    warmupSeconds += dt;
+    if (warmupSeconds > 3) {
+      slowSeconds = deltaMs > 25 ? slowSeconds + dt : Math.max(0, slowSeconds - dt * .5);
+      if (slowSeconds > 1.5) {
+        quality = 'economy';
+        resizePending = true;
+        dirty = true;
+      }
+    }
+  }
+  if (!paused && frozenTime === undefined) ambientTime += dt;
+  const sample = sampleTimeline(segments, progress);
+  const layers = solo ? [{ id: selected.id, q: soloQ, opacity: 1 }] : sample.layers;
+  const scene = solo ? selected : sample.scene;
+  manager.setWindow(solo || reduced ? layers.map((layer) => layer.id) : resourceWindow(segments, sample));
+  updateUi(scene, !solo && sample.segment.kind === 'transition');
+  const unavailable = layers.some((layer) => !manager.get(layer.id));
+  if (unavailable) {
+    host.style.visibility = 'hidden';
+    const hasError = layers.some((layer) => manager.status(layer.id) === 'error');
+    showStatus(hasError ? '这幅画面暂未载入，可重试。' : '正在准备画面…', hasError);
+    dirty = true;
+    return;
+  }
+  if (!renderer) return;
+  host.style.visibility = 'visible';
+  showStatus('');
+  // One cadence for ambient and scroll updates. Explicit changes while paused
+  // still paint once; scroll callbacks cannot bypass the active frame budget.
+  const interval = quality === 'economy' ? 1 / 30 : 1 / 60;
+  if (paused || frozenTime !== undefined) {
+    if (!dirty) return;
+    cadence.due(performance.now(), interval * 1000, true);
+  } else if (!cadence.due(performance.now(), interval * 1000)) return;
+  if (progress < previousProgress || Math.abs(progress - previousProgress) > 0.12) manager.reset('seek');
+  previousProgress = progress;
+  renderer.request({
+    layers: layers.map((layer) => {
+      const definition = definitions.find((item) => item.id === layer.id)!;
+      return {
+        scene: manager.get(layer.id)!,
+        opacity: layer.opacity,
+        frame: {
+          q: layer.q, ambientTime: frozenTime ?? ambientTime, deltaSeconds: dt,
+          seed: definition.seed, viewport, quality, interaction: { x: 0, y: 0 },
+        },
+      };
+    }),
+  });
+  dirty = false;
+}
+gsap.ticker.add(tick);
+
+configurePresentation();
+updateUi(selected, false);
+void initialize();
+
+if (import.meta.env.DEV) {
+  void Promise.all([import('./ui/debug.ts'), import('./scenes/starfield/settings.ts')]).then(([{ installDebug }, { starfieldTuning }]) => {
+    installDebug({
+      starfield: starfieldTuning,
+      snapshot: () => ({
+        mode: solo ? 'solo' : reduced ? 'reduced' : 'story',
+        progress, q: solo ? soloQ : sampleTimeline(segments, progress).local,
+        ambientTime: frozenTime ?? ambientTime, paused, hidden, quality, viewport,
+        selected: selected.id, resources: manager.snapshot(), renderer: renderer?.stats(),
+        starfieldSettings: starfieldTuning.snapshot(), starfieldStatus: starfieldTuning.status(),
+      }),
+      seek,
+      freezeTime: (value) => { frozenTime = value; dirty = true; },
+      quality: (value) => { automaticQuality = false; quality = value; resizePending = true; dirty = true; },
+      fail: () => failCanvas(new Error('Development fault injection')),
+    }, events.signal);
+  });
+}
+
+async function dispose(): Promise<void> {
+  if (disposed) return;
+  disposed = true;
+  events.abort();
+  observer.disconnect();
+  controller?.dispose();
+  soloTween?.kill();
+  gsap.ticker.remove(tick);
+  manager.dispose();
+  await renderer?.dispose();
+}
+if (import.meta.hot) import.meta.hot.dispose(() => { void dispose(); });
+window.addEventListener('pagehide', (event) => {
+  // BFCache keeps the page alive; visibilitychange already freezes its clock.
+  if (!event.persisted) void dispose();
+}, { signal: events.signal });

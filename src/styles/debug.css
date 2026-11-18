@@ -1,0 +1,15 @@
+.debug-panel { position: fixed; right: 16px; top: 80px; z-index: 10; width: min(340px, calc(100vw - 32px)); max-height: calc(100svh - 100px); overflow: auto; padding: 18px; background: #0b141bf2; border: 1px solid #a7bfc466; color: #e6e8de; font: 12px/1.7 monospace; }
+.debug-panel summary { cursor: pointer; min-height: 30px; }
+.debug-panel label { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.debug-panel input[type="range"] { width: 100%; min-height: 32px; }
+.debug-panel output { display: block; white-space: pre-wrap; margin-top: 14px; overflow-wrap: anywhere; }
+.debug-panel button { width: auto; height: auto; min-height: 36px; border: 1px solid #a7bfc466; border-radius: 6px; margin: 10px 4px 0 0; font: inherit; padding: 6px 12px; }
+.debug-panel button:disabled { opacity: .45; cursor: default; }
+.starfield-tuning { min-width: 0; margin: 18px 0 0; padding: 12px; border: 1px solid #a7bfc444; }
+.starfield-tuning legend { padding: 0 6px; }
+.starfield-tuning p { margin: 4px 0 12px; }
+.starfield-tuning label { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; }
+.starfield-tuning input { grid-column: 1 / -1; accent-color: #b9d7ec; }
+.starfield-tuning .tuning-value { display: inline; margin: 0; white-space: nowrap; }
+.tuning-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.tuning-status { color: #bbd6df; }

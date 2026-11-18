@@ -1,0 +1,379 @@
+{
+  "date": "2026-11-18",
+  "capturedAt": "2026-11-18T11:27:05.871Z",
+  "browser": "157.0.8103.79",
+  "note": "Headless local browser; mobile is emulation. Screenshots use CSS pixels. Frame gaps do not measure GPU completion.",
+  "captures": [
+    {
+      "viewport": "desktop",
+      "pose": "entry",
+      "q": 0,
+      "t": 0,
+      "file": "desktop-middle.png",
+      "sha256": "8b17415915939011b49f663fde4a1171a7d61d4b698b45fc970462e985b2bd9d"
+    },
+    {
+      "viewport": "desktop",
+      "pose": "middle",
+      "q": 0.5,
+      "t": 0,
+      "file": "desktop-middle.png",
+      "sha256": "8b17415915939011b49f663fde4a1171a7d61d4b698b45fc970462e985b2bd9d"
+    },
+    {
+      "viewport": "desktop",
+      "pose": "exit",
+      "q": 1,
+      "t": 0,
+      "file": "desktop-middle.png",
+      "sha256": "8b17415915939011b49f663fde4a1171a7d61d4b698b45fc970462e985b2bd9d"
+    },
+    {
+      "viewport": "desktop",
+      "pose": "motion",
+      "q": 0.5,
+      "t": 6,
+      "file": "desktop-motion.png",
+      "sha256": "bfba1726c6c2b66c4ad818906da6a12d7f5106cb75a7b280e45e82a97e08f836"
+    },
+    {
+      "viewport": "mobile",
+      "pose": "entry",
+      "q": 0,
+      "t": 0,
+      "file": "mobile-middle.png",
+      "sha256": "ddebc404d7baaf3e9859bbd3dc9d17e788bcc262b26cd3df843062e6f6a62912"
+    },
+    {
+      "viewport": "mobile",
+      "pose": "middle",
+      "q": 0.5,
+      "t": 0,
+      "file": "mobile-middle.png",
+      "sha256": "ddebc404d7baaf3e9859bbd3dc9d17e788bcc262b26cd3df843062e6f6a62912"
+    },
+    {
+      "viewport": "mobile",
+      "pose": "exit",
+      "q": 1,
+      "t": 0,
+      "file": "mobile-middle.png",
+      "sha256": "ddebc404d7baaf3e9859bbd3dc9d17e788bcc262b26cd3df843062e6f6a62912"
+    },
+    {
+      "viewport": "mobile",
+      "pose": "motion",
+      "q": 0.5,
+      "t": 6,
+      "file": "mobile-motion.png",
+      "sha256": "d97e5c65beb4c65ff08a2dc9bdeabcad6c5db2dfc699e77c25fd76cdbf32fa26"
+    },
+    {
+      "viewport": "compact",
+      "pose": "entry",
+      "q": 0,
+      "t": 0,
+      "file": "compact-middle.png",
+      "sha256": "d400b228d01106346b2fb62dcbe95e3b248fa239125b7d5bb933eb34a31d2465"
+    },
+    {
+      "viewport": "compact",
+      "pose": "middle",
+      "q": 0.5,
+      "t": 0,
+      "file": "compact-middle.png",
+      "sha256": "d400b228d01106346b2fb62dcbe95e3b248fa239125b7d5bb933eb34a31d2465"
+    },
+    {
+      "viewport": "compact",
+      "pose": "exit",
+      "q": 1,
+      "t": 0,
+      "file": "compact-middle.png",
+      "sha256": "d400b228d01106346b2fb62dcbe95e3b248fa239125b7d5bb933eb34a31d2465"
+    },
+    {
+      "viewport": "compact",
+      "pose": "motion",
+      "q": 0.5,
+      "t": 6,
+      "file": "compact-motion.png",
+      "sha256": "2b9cb57ef20541240562275c59e4b89e39b6b753a38ca55bef7e6e4e1e7f12af"
+    }
+  ],
+  "devices": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1.5,
+      "mobile": false,
+      "simulation": true,
+      "seconds": 5,
+      "samples": 262,
+      "p50": 16.699999999999818,
+      "p95": 33.399999999999636,
+      "snapshot": {
+        "mode": "solo",
+        "progress": 0.5,
+        "q": 0.5,
+        "ambientTime": 5.156999999999994,
+        "paused": false,
+        "hidden": false,
+        "quality": "balanced",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "density": 1.5,
+          "mobile": false,
+          "pixelBudget": 12000000,
+          "textureBudget": 9024793
+        },
+        "selected": "starfield",
+        "resources": [
+          {
+            "id": "starfield",
+            "status": "ready"
+          }
+        ],
+        "renderer": {
+          "backend": "webgl",
+          "draws": 270,
+          "surfaces": 2,
+          "backingPixels": 2925216,
+          "imagePixels": 0,
+          "generatedPixels": 9216,
+          "pixelBudget": 12000000,
+          "lastDrawAt": 6902.199999809265,
+          "lastDrawMs": 0
+        },
+        "starfieldSettings": {
+          "rotationSpeed": 0.0028,
+          "inclinationDegrees": 52,
+          "nebulaSpeed": 0.01,
+          "nebulaIntensity": 0.85,
+          "twinkleSpeed": 1.3,
+          "twinkleFloor": 0.48,
+          "starBrightness": 1,
+          "galaxyScale": 1
+        },
+        "starfieldStatus": {
+          "state": "ready",
+          "message": "Galaxy · WebGL 实时星云",
+          "starCount": 28000,
+          "cloudSize": [
+            2160,
+            1350
+          ],
+          "starSize": [
+            96,
+            96
+          ],
+          "pixels": 9216
+        }
+      }
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "mobile": true,
+      "simulation": true,
+      "seconds": 5,
+      "samples": 301,
+      "p50": 16.699999999999818,
+      "p95": 16.799999999999727,
+      "snapshot": {
+        "mode": "solo",
+        "progress": 0.5,
+        "q": 0.5,
+        "ambientTime": 5.094000000000006,
+        "paused": false,
+        "hidden": false,
+        "quality": "balanced",
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "density": 1.5,
+          "mobile": true,
+          "pixelBudget": 4000000,
+          "textureBudget": 3244352
+        },
+        "selected": "starfield",
+        "resources": [
+          {
+            "id": "starfield",
+            "status": "ready"
+          }
+        ],
+        "renderer": {
+          "backend": "webgl",
+          "draws": 307,
+          "surfaces": 2,
+          "backingPixels": 749826,
+          "imagePixels": 0,
+          "generatedPixels": 9216,
+          "pixelBudget": 4000000,
+          "lastDrawAt": 5464.39999961853,
+          "lastDrawMs": 0.09999942779541016
+        },
+        "starfieldSettings": {
+          "rotationSpeed": 0.0028,
+          "inclinationDegrees": 52,
+          "nebulaSpeed": 0.01,
+          "nebulaIntensity": 0.85,
+          "twinkleSpeed": 1.3,
+          "twinkleFloor": 0.48,
+          "starBrightness": 1,
+          "galaxyScale": 1
+        },
+        "starfieldStatus": {
+          "state": "ready",
+          "message": "Galaxy · WebGL 实时星云",
+          "starCount": 15400,
+          "cloudSize": [
+            585,
+            1266
+          ],
+          "starSize": [
+            96,
+            96
+          ],
+          "pixels": 9216
+        }
+      }
+    },
+    {
+      "name": "compact",
+      "width": 618,
+      "height": 691,
+      "dpr": 1.5,
+      "mobile": false,
+      "simulation": true,
+      "seconds": 5,
+      "samples": 300,
+      "p50": 16.699999999999818,
+      "p95": 16.799999999999727,
+      "snapshot": {
+        "mode": "solo",
+        "progress": 0.5,
+        "q": 0.5,
+        "ambientTime": 5.066999999999998,
+        "paused": false,
+        "hidden": false,
+        "quality": "balanced",
+        "viewport": {
+          "width": 618,
+          "height": 691,
+          "density": 1.5,
+          "mobile": true,
+          "pixelBudget": 4000000,
+          "textureBudget": 3019655
+        },
+        "selected": "starfield",
+        "resources": [
+          {
+            "id": "starfield",
+            "status": "ready"
+          }
+        ],
+        "renderer": {
+          "backend": "webgl",
+          "draws": 306,
+          "surfaces": 2,
+          "backingPixels": 970515,
+          "imagePixels": 0,
+          "generatedPixels": 9216,
+          "pixelBudget": 4000000,
+          "lastDrawAt": 5494.699999809265,
+          "lastDrawMs": 0.19999980926513672
+        },
+        "starfieldSettings": {
+          "rotationSpeed": 0.0028,
+          "inclinationDegrees": 52,
+          "nebulaSpeed": 0.01,
+          "nebulaIntensity": 0.85,
+          "twinkleSpeed": 1.3,
+          "twinkleFloor": 0.48,
+          "starBrightness": 1,
+          "galaxyScale": 1
+        },
+        "starfieldStatus": {
+          "state": "ready",
+          "message": "Galaxy · WebGL 实时星云",
+          "starCount": 15400,
+          "cloudSize": [
+            927,
+            1037
+          ],
+          "starSize": [
+            96,
+            96
+          ],
+          "pixels": 9216
+        }
+      }
+    }
+  ],
+  "messages": [],
+  "reduced": {
+    "mode": "reduced",
+    "progress": 0.5,
+    "q": 0.5,
+    "ambientTime": 0,
+    "paused": true,
+    "hidden": false,
+    "quality": "balanced",
+    "viewport": {
+      "width": 1440,
+      "height": 900,
+      "density": 1,
+      "mobile": false,
+      "pixelBudget": 12000000,
+      "textureBudget": 10677685
+    },
+    "selected": "starfield",
+    "resources": [
+      {
+        "id": "starfield",
+        "status": "ready"
+      }
+    ],
+    "renderer": {
+      "backend": "webgl",
+      "draws": 1,
+      "surfaces": 2,
+      "backingPixels": 1305216,
+      "imagePixels": 0,
+      "generatedPixels": 9216,
+      "pixelBudget": 12000000,
+      "lastDrawAt": 134.19999980926514,
+      "lastDrawMs": 7.300000190734863
+    },
+    "starfieldSettings": {
+      "rotationSpeed": 0.0028,
+      "inclinationDegrees": 52,
+      "nebulaSpeed": 0.01,
+      "nebulaIntensity": 0.85,
+      "twinkleSpeed": 1.3,
+      "twinkleFloor": 0.48,
+      "starBrightness": 1,
+      "galaxyScale": 1
+    },
+    "starfieldStatus": {
+      "state": "ready",
+      "message": "Galaxy · WebGL 实时星云",
+      "starCount": 28000,
+      "cloudSize": [
+        1440,
+        900
+      ],
+      "starSize": [
+        96,
+        96
+      ],
+      "pixels": 9216
+    }
+  }
+}

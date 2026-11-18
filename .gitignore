@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-pages/
+test-results/
+playwright-report/
+.DS_Store
+.impeccable/
+*.log
+*.tsbuildinfo
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example

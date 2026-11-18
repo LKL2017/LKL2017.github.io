@@ -1,0 +1,29 @@
+{
+  "name": "interlude-canvas-study",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/unit/*.test.ts",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "test:pages": "npm run build -- --base=/phase-one/ --outDir=dist-pages && E2E_PRODUCTION=1 playwright test --grep @production",
+    "check": "npm run typecheck && npm test && vite build"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "pixi.js": "8.23.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.10.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

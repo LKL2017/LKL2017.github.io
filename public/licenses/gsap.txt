@@ -1,0 +1,8 @@
+GSAP 3.15.1
+Copyright (c) 2008-2026, GreenSock. All rights reserved.
+
+Standard no-charge license:
+https://gsap.com/standard-license
+
+This notice preserves the license declaration from the installed package.json,
+README.md and gsap-core.js. The npm package contains no separate LICENSE file.
