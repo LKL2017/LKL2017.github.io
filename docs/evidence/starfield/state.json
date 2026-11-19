@@ -1,104 +1,152 @@
 {
-  "date": "2026-11-18",
-  "capturedAt": "2026-11-18T11:27:05.871Z",
+  "date": "2026-11-19",
+  "capturedAt": "2026-11-19T12:26:44.335Z",
   "browser": "157.0.8103.79",
   "note": "Headless local browser; mobile is emulation. Screenshots use CSS pixels. Frame gaps do not measure GPU completion.",
   "captures": [
     {
       "viewport": "desktop",
+      "pose": "intro-start",
+      "q": 0.5,
+      "t": 0,
+      "file": "desktop-intro-start.png",
+      "sha256": "689b8def82335f7fb4cde1a3fbe401b4e399ec514725aa5fc9b5b028075b3366"
+    },
+    {
+      "viewport": "desktop",
+      "pose": "intro-middle",
+      "q": 0.5,
+      "t": 1.4,
+      "file": "desktop-intro-middle.png",
+      "sha256": "6c2006f8d95901476fa147a79a0f9d2a259d7dded8bb71a57ada99ac3186e433"
+    },
+    {
+      "viewport": "desktop",
       "pose": "entry",
       "q": 0,
-      "t": 0,
+      "t": 3,
       "file": "desktop-middle.png",
-      "sha256": "8b17415915939011b49f663fde4a1171a7d61d4b698b45fc970462e985b2bd9d"
+      "sha256": "c55c0be8463ec2d9b6e54faaff7be5651618b1f0e0e9069f212b06176f3f9aaf"
     },
     {
       "viewport": "desktop",
       "pose": "middle",
       "q": 0.5,
-      "t": 0,
+      "t": 3,
       "file": "desktop-middle.png",
-      "sha256": "8b17415915939011b49f663fde4a1171a7d61d4b698b45fc970462e985b2bd9d"
+      "sha256": "c55c0be8463ec2d9b6e54faaff7be5651618b1f0e0e9069f212b06176f3f9aaf"
     },
     {
       "viewport": "desktop",
       "pose": "exit",
       "q": 1,
-      "t": 0,
+      "t": 3,
       "file": "desktop-middle.png",
-      "sha256": "8b17415915939011b49f663fde4a1171a7d61d4b698b45fc970462e985b2bd9d"
+      "sha256": "c55c0be8463ec2d9b6e54faaff7be5651618b1f0e0e9069f212b06176f3f9aaf"
     },
     {
       "viewport": "desktop",
       "pose": "motion",
       "q": 0.5,
-      "t": 6,
+      "t": 9,
       "file": "desktop-motion.png",
-      "sha256": "bfba1726c6c2b66c4ad818906da6a12d7f5106cb75a7b280e45e82a97e08f836"
+      "sha256": "a078fc933784b35b77ee65336461a33d552e3976c19a8a9c1daf6fc1a868a25e"
+    },
+    {
+      "viewport": "mobile",
+      "pose": "intro-start",
+      "q": 0.5,
+      "t": 0,
+      "file": "mobile-intro-start.png",
+      "sha256": "07b108a25a300e9685deccd92d6b08bc3563e186afd11d730d41fbdc9c5f17e8"
+    },
+    {
+      "viewport": "mobile",
+      "pose": "intro-middle",
+      "q": 0.5,
+      "t": 1.4,
+      "file": "mobile-intro-middle.png",
+      "sha256": "5f3f364fb9d853c98b50ce4250d2991de612e680654d6091b16edd6867c37f66"
     },
     {
       "viewport": "mobile",
       "pose": "entry",
       "q": 0,
-      "t": 0,
+      "t": 3,
       "file": "mobile-middle.png",
-      "sha256": "ddebc404d7baaf3e9859bbd3dc9d17e788bcc262b26cd3df843062e6f6a62912"
+      "sha256": "01ca68a6a6aeee31608049b573fe747780beb375423f77c76f5d5ff9aea96d61"
     },
     {
       "viewport": "mobile",
       "pose": "middle",
       "q": 0.5,
-      "t": 0,
+      "t": 3,
       "file": "mobile-middle.png",
-      "sha256": "ddebc404d7baaf3e9859bbd3dc9d17e788bcc262b26cd3df843062e6f6a62912"
+      "sha256": "01ca68a6a6aeee31608049b573fe747780beb375423f77c76f5d5ff9aea96d61"
     },
     {
       "viewport": "mobile",
       "pose": "exit",
       "q": 1,
-      "t": 0,
+      "t": 3,
       "file": "mobile-middle.png",
-      "sha256": "ddebc404d7baaf3e9859bbd3dc9d17e788bcc262b26cd3df843062e6f6a62912"
+      "sha256": "01ca68a6a6aeee31608049b573fe747780beb375423f77c76f5d5ff9aea96d61"
     },
     {
       "viewport": "mobile",
       "pose": "motion",
       "q": 0.5,
-      "t": 6,
+      "t": 9,
       "file": "mobile-motion.png",
-      "sha256": "d97e5c65beb4c65ff08a2dc9bdeabcad6c5db2dfc699e77c25fd76cdbf32fa26"
+      "sha256": "e9a99c3fa66427154cb791500b935d56a880d3d9265b4f34ecac068cc4cca00d"
+    },
+    {
+      "viewport": "compact",
+      "pose": "intro-start",
+      "q": 0.5,
+      "t": 0,
+      "file": "compact-intro-start.png",
+      "sha256": "790159db10241f3c053d51613df86e944e15367828be157265556ec40e10ab87"
+    },
+    {
+      "viewport": "compact",
+      "pose": "intro-middle",
+      "q": 0.5,
+      "t": 1.4,
+      "file": "compact-intro-middle.png",
+      "sha256": "36fe01c568ccc5ec7e36939650c60bb5e471eae1c7c3779fd0ebb6046684c2ee"
     },
     {
       "viewport": "compact",
       "pose": "entry",
       "q": 0,
-      "t": 0,
+      "t": 3,
       "file": "compact-middle.png",
-      "sha256": "d400b228d01106346b2fb62dcbe95e3b248fa239125b7d5bb933eb34a31d2465"
+      "sha256": "5d8393ac6c899937658e824ee6d96d3af93890480dc22fc76850e6aea1055dd2"
     },
     {
       "viewport": "compact",
       "pose": "middle",
       "q": 0.5,
-      "t": 0,
+      "t": 3,
       "file": "compact-middle.png",
-      "sha256": "d400b228d01106346b2fb62dcbe95e3b248fa239125b7d5bb933eb34a31d2465"
+      "sha256": "5d8393ac6c899937658e824ee6d96d3af93890480dc22fc76850e6aea1055dd2"
     },
     {
       "viewport": "compact",
       "pose": "exit",
       "q": 1,
-      "t": 0,
+      "t": 3,
       "file": "compact-middle.png",
-      "sha256": "d400b228d01106346b2fb62dcbe95e3b248fa239125b7d5bb933eb34a31d2465"
+      "sha256": "5d8393ac6c899937658e824ee6d96d3af93890480dc22fc76850e6aea1055dd2"
     },
     {
       "viewport": "compact",
       "pose": "motion",
       "q": 0.5,
-      "t": 6,
+      "t": 9,
       "file": "compact-motion.png",
-      "sha256": "2b9cb57ef20541240562275c59e4b89e39b6b753a38ca55bef7e6e4e1e7f12af"
+      "sha256": "705deabe0b387747127b0166b70ae6fbd8118e2f600c8d91d91b272fcd708b17"
     }
   ],
   "devices": [
@@ -110,14 +158,14 @@
       "mobile": false,
       "simulation": true,
       "seconds": 5,
-      "samples": 262,
+      "samples": 300,
       "p50": 16.699999999999818,
-      "p95": 33.399999999999636,
+      "p95": 16.700000000000728,
       "snapshot": {
         "mode": "solo",
         "progress": 0.5,
         "q": 0.5,
-        "ambientTime": 5.156999999999994,
+        "ambientTime": 8.124000000000034,
         "paused": false,
         "hidden": false,
         "quality": "balanced",
@@ -138,38 +186,36 @@
         ],
         "renderer": {
           "backend": "webgl",
-          "draws": 270,
-          "surfaces": 2,
-          "backingPixels": 2925216,
+          "draws": 494,
+          "surfaces": 1,
+          "backingPixels": 2916000,
           "imagePixels": 0,
-          "generatedPixels": 9216,
+          "generatedPixels": 0,
           "pixelBudget": 12000000,
-          "lastDrawAt": 6902.199999809265,
-          "lastDrawMs": 0
+          "lastDrawAt": 8660.60000038147,
+          "lastDrawMs": 0.20000076293945312
         },
         "starfieldSettings": {
-          "rotationSpeed": 0.0028,
+          "flowSpeed": 0.005,
           "inclinationDegrees": 52,
-          "nebulaSpeed": 0.01,
-          "nebulaIntensity": 0.85,
           "twinkleSpeed": 1.3,
           "twinkleFloor": 0.48,
           "starBrightness": 1,
-          "galaxyScale": 1
+          "galaxyScale": 1,
+          "coreTint": "#84a9ff",
+          "coreTintAmount": 0.8,
+          "ribbonPalette": "blue-violet",
+          "ribbonWidth": 1,
+          "ribbonSpeed": 1
         },
         "starfieldStatus": {
           "state": "ready",
-          "message": "Galaxy · WebGL 实时星云",
+          "message": "Galaxy · 纯黑背景与向外星流",
           "starCount": 28000,
-          "cloudSize": [
+          "canvasSize": [
             2160,
             1350
-          ],
-          "starSize": [
-            96,
-            96
-          ],
-          "pixels": 9216
+          ]
         }
       }
     },
@@ -181,14 +227,14 @@
       "mobile": true,
       "simulation": true,
       "seconds": 5,
-      "samples": 301,
+      "samples": 300,
       "p50": 16.699999999999818,
-      "p95": 16.799999999999727,
+      "p95": 16.700000000000728,
       "snapshot": {
         "mode": "solo",
         "progress": 0.5,
         "q": 0.5,
-        "ambientTime": 5.094000000000006,
+        "ambientTime": 8.132000000000028,
         "paused": false,
         "hidden": false,
         "quality": "balanced",
@@ -209,38 +255,36 @@
         ],
         "renderer": {
           "backend": "webgl",
-          "draws": 307,
-          "surfaces": 2,
-          "backingPixels": 749826,
+          "draws": 495,
+          "surfaces": 1,
+          "backingPixels": 740610,
           "imagePixels": 0,
-          "generatedPixels": 9216,
+          "generatedPixels": 0,
           "pixelBudget": 4000000,
-          "lastDrawAt": 5464.39999961853,
-          "lastDrawMs": 0.09999942779541016
+          "lastDrawAt": 8629,
+          "lastDrawMs": 0.3000001907348633
         },
         "starfieldSettings": {
-          "rotationSpeed": 0.0028,
+          "flowSpeed": 0.005,
           "inclinationDegrees": 52,
-          "nebulaSpeed": 0.01,
-          "nebulaIntensity": 0.85,
           "twinkleSpeed": 1.3,
           "twinkleFloor": 0.48,
           "starBrightness": 1,
-          "galaxyScale": 1
+          "galaxyScale": 1,
+          "coreTint": "#84a9ff",
+          "coreTintAmount": 0.8,
+          "ribbonPalette": "blue-violet",
+          "ribbonWidth": 1,
+          "ribbonSpeed": 1
         },
         "starfieldStatus": {
           "state": "ready",
-          "message": "Galaxy · WebGL 实时星云",
+          "message": "Galaxy · 纯黑背景与向外星流",
           "starCount": 15400,
-          "cloudSize": [
+          "canvasSize": [
             585,
             1266
-          ],
-          "starSize": [
-            96,
-            96
-          ],
-          "pixels": 9216
+          ]
         }
       }
     },
@@ -254,12 +298,12 @@
       "seconds": 5,
       "samples": 300,
       "p50": 16.699999999999818,
-      "p95": 16.799999999999727,
+      "p95": 16.799999999999272,
       "snapshot": {
         "mode": "solo",
         "progress": 0.5,
         "q": 0.5,
-        "ambientTime": 5.066999999999998,
+        "ambientTime": 8.117000000000033,
         "paused": false,
         "hidden": false,
         "quality": "balanced",
@@ -280,38 +324,36 @@
         ],
         "renderer": {
           "backend": "webgl",
-          "draws": 306,
-          "surfaces": 2,
-          "backingPixels": 970515,
+          "draws": 494,
+          "surfaces": 1,
+          "backingPixels": 961299,
           "imagePixels": 0,
-          "generatedPixels": 9216,
+          "generatedPixels": 0,
           "pixelBudget": 4000000,
-          "lastDrawAt": 5494.699999809265,
-          "lastDrawMs": 0.19999980926513672
+          "lastDrawAt": 8564.20000076294,
+          "lastDrawMs": 0.10000038146972656
         },
         "starfieldSettings": {
-          "rotationSpeed": 0.0028,
+          "flowSpeed": 0.005,
           "inclinationDegrees": 52,
-          "nebulaSpeed": 0.01,
-          "nebulaIntensity": 0.85,
           "twinkleSpeed": 1.3,
           "twinkleFloor": 0.48,
           "starBrightness": 1,
-          "galaxyScale": 1
+          "galaxyScale": 1,
+          "coreTint": "#84a9ff",
+          "coreTintAmount": 0.8,
+          "ribbonPalette": "blue-violet",
+          "ribbonWidth": 1,
+          "ribbonSpeed": 1
         },
         "starfieldStatus": {
           "state": "ready",
-          "message": "Galaxy · WebGL 实时星云",
+          "message": "Galaxy · 纯黑背景与向外星流",
           "starCount": 15400,
-          "cloudSize": [
+          "canvasSize": [
             927,
             1037
-          ],
-          "starSize": [
-            96,
-            96
-          ],
-          "pixels": 9216
+          ]
         }
       }
     }
@@ -343,37 +385,94 @@
     "renderer": {
       "backend": "webgl",
       "draws": 1,
-      "surfaces": 2,
-      "backingPixels": 1305216,
+      "surfaces": 1,
+      "backingPixels": 1296000,
       "imagePixels": 0,
-      "generatedPixels": 9216,
+      "generatedPixels": 0,
       "pixelBudget": 12000000,
-      "lastDrawAt": 134.19999980926514,
-      "lastDrawMs": 7.300000190734863
+      "lastDrawAt": 139.89999961853027,
+      "lastDrawMs": 5.899999618530273
     },
     "starfieldSettings": {
-      "rotationSpeed": 0.0028,
+      "flowSpeed": 0.005,
       "inclinationDegrees": 52,
-      "nebulaSpeed": 0.01,
-      "nebulaIntensity": 0.85,
       "twinkleSpeed": 1.3,
       "twinkleFloor": 0.48,
       "starBrightness": 1,
-      "galaxyScale": 1
+      "galaxyScale": 1,
+      "coreTint": "#84a9ff",
+      "coreTintAmount": 0.8,
+      "ribbonPalette": "blue-violet",
+      "ribbonWidth": 1,
+      "ribbonSpeed": 1
     },
     "starfieldStatus": {
       "state": "ready",
-      "message": "Galaxy · WebGL 实时星云",
+      "message": "Galaxy · 纯黑背景与向外星流",
       "starCount": 28000,
-      "cloudSize": [
+      "canvasSize": [
         1440,
         900
-      ],
-      "starSize": [
-        96,
-        96
-      ],
-      "pixels": 9216
+      ]
     }
-  }
+  },
+  "palettes": [
+    {
+      "palette": "blue-violet",
+      "file": "palette-blue-violet.png",
+      "q": 0.5,
+      "t": 3,
+      "settings": {
+        "flowSpeed": 0.005,
+        "inclinationDegrees": 52,
+        "twinkleSpeed": 1.3,
+        "twinkleFloor": 0.48,
+        "starBrightness": 1,
+        "galaxyScale": 1,
+        "coreTint": "#84a9ff",
+        "coreTintAmount": 0.8,
+        "ribbonPalette": "blue-violet",
+        "ribbonWidth": 1,
+        "ribbonSpeed": 1
+      }
+    },
+    {
+      "palette": "green-flow",
+      "file": "palette-green-flow.png",
+      "q": 0.5,
+      "t": 3,
+      "settings": {
+        "flowSpeed": 0.005,
+        "inclinationDegrees": 52,
+        "twinkleSpeed": 1.3,
+        "twinkleFloor": 0.48,
+        "starBrightness": 1,
+        "galaxyScale": 1,
+        "coreTint": "#84a9ff",
+        "coreTintAmount": 0.8,
+        "ribbonPalette": "green-flow",
+        "ribbonWidth": 1,
+        "ribbonSpeed": 1
+      }
+    },
+    {
+      "palette": "rose-tide",
+      "file": "palette-rose-tide.png",
+      "q": 0.5,
+      "t": 3,
+      "settings": {
+        "flowSpeed": 0.005,
+        "inclinationDegrees": 52,
+        "twinkleSpeed": 1.3,
+        "twinkleFloor": 0.48,
+        "starBrightness": 1,
+        "galaxyScale": 1,
+        "coreTint": "#84a9ff",
+        "coreTintAmount": 0.8,
+        "ribbonPalette": "rose-tide",
+        "ribbonWidth": 1,
+        "ribbonSpeed": 1
+      }
+    }
+  ]
 }

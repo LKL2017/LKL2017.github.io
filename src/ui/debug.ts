@@ -21,7 +21,7 @@ export function installDebug(api: DebugApi, signal: AbortSignal): void {
   const tuning = api.starfield;
   if (tuning) {
     const fieldset = document.createElement('fieldset'); fieldset.className = 'starfield-tuning';
-    const legend = document.createElement('legend'); legend.textContent = 'Galaxy 与彩色星云'; fieldset.append(legend);
+    const legend = document.createElement('legend'); legend.textContent = 'Galaxy 星点与星流'; fieldset.append(legend);
     const cleanups: (() => void)[] = [];
     for (const control of tuning.controls) {
       const label = document.createElement('label'), caption = document.createElement('span'); caption.textContent = control.label;
@@ -35,7 +35,7 @@ export function installDebug(api: DebugApi, signal: AbortSignal): void {
     const reset = document.createElement('button'); reset.type = 'button'; reset.textContent = '恢复默认';
     reset.addEventListener('click', () => { tuning.reset(); read(); }, { signal }); fieldset.append(reset);
     const status = document.createElement('p'); status.className = 'tuning-status';
-    const syncStatus = () => { const s = tuning.status(); status.textContent = s.message + (s.cloudSize ? ` · 画面 ${s.cloudSize.join('×')}` : ''); };
+    const syncStatus = () => { const s = tuning.status(); status.textContent = s.message + (s.canvasSize ? ` · 画面 ${s.canvasSize.join('×')}` : ''); };
     cleanups.push(tuning.subscribeStatus(syncStatus)); syncStatus(); fieldset.append(status);
     panel.insertBefore(fieldset, output);
     signal.addEventListener('abort', () => { for (const cleanup of cleanups) cleanup(); }, { once: true });

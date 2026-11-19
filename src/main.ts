@@ -46,6 +46,7 @@ let dirty = true;
 let resizePending = false;
 let hidden = document.hidden;
 let ambientTime = 0;
+let hasPresented = false;
 let frozenTime: number | undefined;
 let previousProgress = 0;
 let lastUi = '';
@@ -174,18 +175,19 @@ function playSolo(replay: boolean): void {
   soloLabel('暂停播放');
 }
 soloPlay.addEventListener('click', () => playSolo(false), { signal: events.signal });
-soloReplay.addEventListener('click', () => {
+function replayScene(): void {
   manager.reset('reenter');
   if (selected.playback === 'ambient') {
     ambientTime = 0;
     frozenTime = undefined;
-    paused = false;
+    paused = reduced;
     ambientLabel();
     dirty = true;
     return;
   }
   playSolo(true);
-}, { signal: events.signal });
+}
+soloReplay.addEventListener('click', replayScene, { signal: events.signal });
 
 document.addEventListener('visibilitychange', () => {
   hidden = document.hidden;
@@ -283,7 +285,6 @@ function tick(_time: number, deltaMs: number): void {
       }
     }
   }
-  if (!paused && frozenTime === undefined) ambientTime += dt;
   const sample = sampleTimeline(segments, progress);
   const layers = solo ? [{ id: selected.id, q: soloQ, opacity: 1 }] : sample.layers;
   const scene = solo ? selected : sample.scene;
@@ -300,6 +301,8 @@ function tick(_time: number, deltaMs: number): void {
   if (!renderer) return;
   host.style.visibility = 'visible';
   showStatus('');
+  // Start the entrance with its first visible frame, after GPU resources are ready.
+  if (hasPresented && !paused && frozenTime === undefined) ambientTime += dt;
   // One cadence for ambient and scroll updates. Explicit changes while paused
   // still paint once; scroll callbacks cannot bypass the active frame budget.
   const interval = quality === 'economy' ? 1 / 30 : 1 / 60;
@@ -317,11 +320,12 @@ function tick(_time: number, deltaMs: number): void {
         opacity: layer.opacity,
         frame: {
           q: layer.q, ambientTime: frozenTime ?? ambientTime, deltaSeconds: dt,
-          seed: definition.seed, viewport, quality, interaction: { x: 0, y: 0 },
+          seed: definition.seed, viewport, quality, reducedMotion: reduced, interaction: { x: 0, y: 0 },
         },
       };
     }),
   });
+  hasPresented = true;
   dirty = false;
 }
 gsap.ticker.add(tick);
@@ -331,7 +335,9 @@ updateUi(selected, false);
 void initialize();
 
 if (import.meta.env.DEV) {
-  void Promise.all([import('./ui/debug.ts'), import('./scenes/starfield/settings.ts')]).then(([{ installDebug }, { starfieldTuning }]) => {
+  void Promise.all([import('./ui/debug.ts'), import('./scenes/starfield/settings.ts'), import('./ui/color-lab.ts'), import('./styles/color-lab.css')]).then(([{ installDebug }, { starfieldTuning }, { installColorLab }]) => {
+    if (events.signal.aborted) return;
+    installColorLab(starfieldTuning, events.signal, replayScene);
     installDebug({
       starfield: starfieldTuning,
       snapshot: () => ({

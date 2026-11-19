@@ -37,7 +37,7 @@ export class Renderer {
     try {
       await gpu.init({
         width: viewport.width, height: viewport.height, resolution: viewport.density,
-        autoDensity: true, background: '#020309', antialias: false,
+        autoDensity: true, background: '#000000', antialias: false,
         preferWebGLVersion: 2,
         // Also preserves a paused frame for exports and browser visual verification.
         preserveDrawingBuffer: true, clearBeforeRender: true,

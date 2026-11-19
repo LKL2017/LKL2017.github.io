@@ -14,15 +14,10 @@ async function signature(page: Page): Promise<number[]> {
   return page.locator('#canvas-host canvas').evaluate((canvas) => {
     const c = canvas as HTMLCanvasElement;
     const readback = document.createElement('canvas');
-    readback.width = c.width; readback.height = c.height;
-    const ctx = readback.getContext('2d')!; ctx.drawImage(c, 0, 0);
-    const pixels = ctx.getImageData(0, 0, c.width, c.height).data;
-    const result: number[] = [];
-    for (let y = 1; y < 10; y++) for (let x = 1; x < 14; x++) {
-      const i = (Math.floor(c.height * y / 10) * c.width + Math.floor(c.width * x / 14)) * 4;
-      result.push(pixels[i]!, pixels[i + 1]!, pixels[i + 2]!);
-    }
-    return result;
+    // Area samples retain small star cores that a sparse point grid can miss.
+    readback.width = 80; readback.height = 50;
+    const ctx = readback.getContext('2d')!; ctx.drawImage(c, 0, 0, 80, 50);
+    return [...ctx.getImageData(0, 0, 80, 50).data].filter((_, i) => i % 4 !== 3);
   });
 }
 const difference = (a: number[], b: number[]) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]!), 0) / a.length;
@@ -32,6 +27,7 @@ test('@production procedural artwork, no visible text, local WebGL and independe
   const missing: string[] = [];
   const requests: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
   page.on('response', (response) => { if (response.status() >= 400) missing.push(response.url()); });
   page.on('request', (request) => requests.push(request.url()));
   await page.addInitScript(() => {
@@ -48,10 +44,13 @@ test('@production procedural artwork, no visible text, local WebGL and independe
   await expect(page.locator('h1')).toHaveText('星空');
   await expect(page.locator('h1')).toHaveCSS('width', '1px');
   expect(await page.locator('.controls').innerText()).toBe('');
-  expect(await page.locator('img, .introduction, footer').count()).toBe(0);
+  expect(await page.locator('img, .introduction, main footer').count()).toBe(0);
   expect(new Set(await signature(page)).size).toBeGreaterThan(40);
   expect(requests.some((url) => /\.(webp|jpe?g|png)(?:$|\?)/.test(url))).toBe(false);
-  if (process.env.E2E_PRODUCTION) expect(await page.evaluate(() => '__STUDY__' in window)).toBe(false);
+  if (process.env.E2E_PRODUCTION) {
+    expect(await page.evaluate(() => '__STUDY__' in window)).toBe(false);
+    await expect(page.locator('#color-lab, #color-lab-toggle')).toHaveCount(0);
+  }
   await page.getByRole('link', { name: '独立观看', exact: true }).click();
   await ready(page);
   await expect(page.locator('body')).toHaveAttribute('data-presentation', 'solo');
@@ -87,7 +86,7 @@ test('ambient field evolves while scroll keeps its framing', async ({ page }) =>
   const stats = snapshot.renderer as { surfaces: number; backingPixels: number; pixelBudget: number; imagePixels: number; generatedPixels: number };
   expect(stats.surfaces).toBeLessThanOrEqual(12);
   expect(stats.imagePixels).toBe(0);
-  expect(stats.generatedPixels).toBe(96 * 96);
+  expect(stats.generatedPixels).toBe(0);
   expect(stats.backingPixels).toBeLessThanOrEqual(stats.pixelBudget);
   expect(snapshot.resources).toEqual([{ id: 'starfield', status: 'ready' }]);
   await page.mouse.move(1100, 400);

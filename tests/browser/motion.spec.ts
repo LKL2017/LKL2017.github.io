@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { STAR_VERTEX } from '../../src/scenes/starfield/shaders.ts';
 
 async function sample(page: Page, time: number, q = .5) {
   return page.evaluate(async ({ time, q }) => {
@@ -22,15 +23,16 @@ async function sample(page: Page, time: number, q = .5) {
 }
 const delta = (a: number[], b: number[]) => a.reduce((sum, value, i) => sum + (i % 4 === 3 ? 0 : Math.abs(value - b[i]!)), 0) / (80 * 50 * 3);
 
-test('slow disk motion evolves over thirty seconds and reproduces at fixed time', async ({ page }) => {
+test('outward star flow evolves over thirty seconds and reproduces at fixed time', async ({ page }) => {
   await page.goto('./');
   await page.waitForFunction(() => ((window.__STUDY__?.snapshot().renderer as { draws?: number } | undefined)?.draws ?? 0) > 2);
   await expect(page.locator('#canvas-host')).toHaveCSS('visibility', 'visible');
-  const start = await sample(page, 0);
-  const evolved = await sample(page, 30);
-  expect(delta(start, evolved)).toBeGreaterThan(2);
-  expect(delta(start, await sample(page, 0))).toBeLessThan(.1);
-  expect(delta(evolved, await sample(page, 30, 1))).toBeLessThan(.1);
+  const start = await sample(page, 3);
+  const evolved = await sample(page, 33);
+  // On a black sky, changing star pixels occupy a small fraction of the frame.
+  expect(delta(start, evolved)).toBeGreaterThan(.5);
+  expect(delta(start, await sample(page, 3))).toBeLessThan(.1);
+  expect(delta(evolved, await sample(page, 33, 1))).toBeLessThan(.1);
 });
 
 test('steady painting stays on GPU without Canvas 2D copies', async ({ page }) => {
@@ -75,16 +77,122 @@ test('initial backing size obeys the configured DPR on a retina display', async 
   await context.close();
 });
 
-test('clouds evolve locally with rotation disabled while the far background stays fixed', async ({ page }) => {
+test('the sky is black outside the warm nucleus with no animated cloud layer', async ({ page }) => {
   await page.goto('./');
   await page.waitForFunction(() => ((window.__STUDY__?.snapshot().renderer as { draws?: number } | undefined)?.draws ?? 0) > 2);
-  // Temporarily inset the disk so a far-background corner remains available
-  // for sampling even though the default composition now covers the viewport.
-  await page.evaluate(() => window.__STUDY__!.starfield!.update({ rotationSpeed: 0, starBrightness: 0, galaxyScale: .65 }));
+  await page.evaluate(() => window.__STUDY__!.starfield!.update({ starBrightness: 0 }));
   const initial = await sample(page, 0);
   const changed = await sample(page, 120);
-  expect(delta(initial, changed)).toBeGreaterThan(.1);
-  // This corner lies outside the inclined disk. Distant haze has no rotating or evolving coordinates.
-  expect(changed.slice(0, 4)).toEqual(initial.slice(0, 4));
-  expect(delta(initial, await sample(page, 0))).toBeLessThan(.1);
+  expect(delta(initial, changed)).toBeLessThan(.1);
+  const edgePixels: number[] = [];
+  for (let y = 0; y < 50; y++) for (let x = 0; x < 80; x++) {
+    if (x < 8 || x > 71 || y < 5 || y > 44) edgePixels.push(...initial.slice((y * 80 + x) * 4, (y * 80 + x) * 4 + 3));
+  }
+  expect(edgePixels.every(value => value === 0)).toBe(true);
+  expect(Math.max(...initial.filter((_, index) => index % 4 !== 3))).toBeGreaterThan(50);
+});
+
+test('actual GPU star paths move outward along fixed arms and hide their wrap', async ({ page }) => {
+  await page.goto('./');
+  const result = await page.evaluate((vertex) => {
+    // Capture the production vertex shader's positions and opacity, rather
+    // than asserting a CPU copy of the trajectory formulas.
+    const gl = document.createElement('canvas').getContext('webgl2')!;
+    const shaders: WebGLShader[] = [];
+    const compile = (type: number, source: string) => {
+      const shader = gl.createShader(type)!; shaders.push(shader);
+      gl.shaderSource(shader, source); gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader)!);
+      return shader;
+    };
+    const program = gl.createProgram()!;
+    const vao = gl.createVertexArray()!;
+    const feedback = gl.createTransformFeedback()!;
+    const buffer = gl.createBuffer()!;
+    try {
+      gl.attachShader(program, compile(gl.VERTEX_SHADER, vertex));
+      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, '#version 300 es\nprecision highp float;\nout vec4 color;\nvoid main(){color=vec4(1.0);}'));
+      gl.transformFeedbackVaryings(program, ['gl_Position', 'vColor', 'vCoreTint', 'vTintMask'], gl.INTERLEAVED_ATTRIBS);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program)!);
+      gl.useProgram(program); gl.bindVertexArray(vao);
+      gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, feedback);
+      gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, buffer);
+      gl.bufferData(gl.TRANSFORM_FEEDBACK_BUFFER, 12 * 4, gl.STREAM_READ);
+      gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER, 0, buffer);
+      const attribute = (name: string, value: number[]) => {
+        const location = gl.getAttribLocation(program, name);
+        if (location >= 0) gl.vertexAttrib4f(location, value[0] ?? 0, value[1] ?? 0, value[2] ?? 0, value[3] ?? 1);
+      };
+      const uniform = (name: string, value: number) => gl.uniform1f(gl.getUniformLocation(program, name), value);
+      const identity = [1,0,0, 0,1,0, 0,0,1];
+      for (const name of ['uProjectionMatrix', 'uWorldTransformMatrix', 'uTransformMatrix']) gl.uniformMatrix3fv(gl.getUniformLocation(program, name), false, identity);
+      gl.uniform2f(gl.getUniformLocation(program, 'uCenter'), 0, 0);
+      for (const name of ['uRadius', 'uFieldRadius', 'uAxisRatio', 'uTwinkleFloor', 'uBrightness', 'uFraction']) uniform(name, 1);
+      uniform('uRevealRadius',1.36); uniform('uRibbonWidth',1);
+      attribute('aPosition', [0,0]); attribute('aColor', [1,1,1,1]); attribute('aRank', [.5]);
+      attribute('aStar', [.25,0,0,-1]);
+      gl.enable(gl.RASTERIZER_DISCARD);
+      const at = (phase: number, population = 0) => {
+        uniform('uFlowPhase', phase); attribute('aPopulation', [population]);
+        gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, 0, 1); gl.endTransformFeedback();
+        const data = new Float32Array(12); gl.getBufferSubData(gl.TRANSFORM_FEEDBACK_BUFFER, 0, data);
+        return { x: data[0]!, y: data[1]!, alpha: data[7]!, color:[...data.slice(8,11)], mask:data[11]! };
+      };
+      const forward = [0,.02,.10,.35].map(phase => at(phase));
+      const opposite = at(0, 1);
+      const wrap = [.74999,.75,.75001].map(phase => at(phase));
+      at(20.5);
+      const rewound=at(0), bulge=[at(0,2),at(.35,2)], field=[at(0,3),at(.35,3)];
+      uniform('uRevealRadius',.2); const hidden = at(0);
+      uniform('uRevealRadius',1.36); const revealed = at(0);
+      uniform('uRibbonEnabled',1);
+      for (const [i,color] of [[1,0,0],[0,1,0],[0,0,1],[1,0,1]].entries()) gl.uniform3fv(gl.getUniformLocation(program,`uRibbonColor${i}`),color);
+      attribute('aStar',[.25,0,0,1]);
+      const packetStart=at(0);
+      uniform('uRibbonPhase',.1); const packetMoved=at(.1), colorPassing=at(0);
+      const spatial=[.15,.35,.55,.75].map(phase=>{ attribute('aStar',[phase,0,0,1]); return at(0); });
+      attribute('aStar',[.25,0,0,-1]); const dustMask=at(0).mask;
+      return { forward, opposite, wrap, rewound, bulge, field, hidden, revealed, packetStart, packetMoved, colorPassing, spatial, dustMask };
+    } finally {
+      gl.deleteBuffer(buffer); gl.deleteTransformFeedback(feedback); gl.deleteVertexArray(vao);
+      gl.deleteProgram(program); shaders.forEach(shader => gl.deleteShader(shader));
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    }
+  }, STAR_VERTEX);
+  const radii = result.forward.map(p => Math.hypot(p.x, p.y));
+  for (let i = 1; i < radii.length; i++) {
+    expect(radii[i]!).toBeGreaterThan(radii[i - 1]!);
+    const previous = result.forward[i - 1]!, next = result.forward[i]!;
+    const angularStep = Math.atan2(previous.x * next.y - previous.y * next.x, previous.x * next.x + previous.y * next.y);
+    // Logarithmic spirals maintain a fixed pitch while moving outward.
+    expect(angularStep / Math.log(radii[i]! / radii[i - 1]!)).toBeCloseTo(1 / .31, 3);
+  }
+  expect(result.opposite.x).toBeCloseTo(-result.forward[0]!.x, 5);
+  expect(result.opposite.y).toBeCloseTo(-result.forward[0]!.y, 5);
+  expect(result.wrap.every(p => p.alpha < .00001)).toBe(true);
+  expect(result.rewound).toEqual(result.forward[0]);
+  expect(result.bulge[0]).toEqual(result.bulge[1]);
+  expect(result.field[0]).toEqual(result.field[1]);
+  expect(result.hidden.alpha).toBe(0);
+  expect(result.revealed.alpha).toBeGreaterThan(.9);
+  expect(Math.hypot(result.packetMoved.x,result.packetMoved.y)).toBeGreaterThan(Math.hypot(result.packetStart.x,result.packetStart.y));
+  for(let i=0;i<3;i++) expect(result.packetMoved.color[i]!).toBeCloseTo(result.packetStart.color[i]!,5);
+  expect(result.colorPassing.color).not.toEqual(result.packetStart.color);
+  expect(new Set(result.spatial.map(p=>p.color.join(','))).size).toBe(4);
+  expect(result.packetStart.mask).toBe(1);
+  expect(result.dustMask).toBe(0);
+});
+
+test('changing flow speed holds the current pose and stopping freezes the stars', async ({ page }) => {
+  await page.goto('./');
+  await page.waitForFunction(() => ((window.__STUDY__?.snapshot().renderer as { draws?: number } | undefined)?.draws ?? 0) > 2);
+  await page.evaluate(() => window.__STUDY__!.starfield!.update({ twinkleSpeed: 0 }));
+  const before = await sample(page, 12);
+  await page.evaluate(() => window.__STUDY__!.starfield!.update({ flowSpeed: .012 }));
+  expect(delta(before, await sample(page, 12))).toBeLessThan(.1);
+  const after = await sample(page, 25);
+  expect(delta(before, after)).toBeGreaterThan(.2);
+  await page.evaluate(() => window.__STUDY__!.starfield!.update({ flowSpeed: 0 }));
+  expect(delta(after, await sample(page, 80))).toBeLessThan(.1);
 });

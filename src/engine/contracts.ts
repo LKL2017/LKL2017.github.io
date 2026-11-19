@@ -27,6 +27,7 @@ export interface SceneFrame {
   seed: number;
   viewport: Viewport;
   quality: Quality;
+  reducedMotion?: boolean;
   interaction: { x: number; y: number };
 }
 export interface Scene {

@@ -6,10 +6,10 @@ PixiJS 8.23.0（MIT）已在 npm 注册表核验并精确锁定。完整依赖�
 
 - PixiJS：MIT，包内 LICENSE 随构建保存在 public/licenses/pixi.txt。
 - GSAP：包内标准免费许可说明与官方链接保存在 public/licenses/gsap.txt。
-- GCanvas：固定参考提交 5c55f9dc56436243827f7f1974b29bf379ecf39b；package.json 声明作者 guinetik、许可 ISC。复用噪声辅助函数，来源、改动与 ISC 声明保存在 public/licenses/gcanvas.txt。上游未发现独立 LICENSE 文件，许可依据为该提交 package.json 的 ISC 字段。
+- GCanvas：固定参考提交 5c55f9dc56436243827f7f1974b29bf379ecf39b；package.json 声明作者 guinetik、许可 ISC。对数旋臂布局参考其实现；曾复用的噪声辅助函数已于 2026-11-19 随背景云团移除。来源、改动与 ISC 声明继续保存在 public/licenses/gcanvas.txt。上游未发现独立 LICENSE 文件，许可依据为该提交 package.json 的 ISC 字段。
 
-其余星系生成、固定 seed、颜色、平面投影、星点 shader、图标和降级背景由本项目实现。没有外部图像、字体、CDN 或运行时纹理请求；密度纹理在本地生成。噪声参考与设计分析见 [GCanvas 研究](references/gcanvas-galaxy-design-study.md)。
+其余星系生成、固定 seed、颜色、平面投影、星点 shader、图标和降级背景由本项目实现。没有外部图像、字体、CDN 或运行时纹理请求；当前不生成密度纹理。来源与采用范围见 [GCanvas 记录](references/gcanvas-galaxy-design-study.md)。
 
 主画布使用 WebGL；不支持或失去上下文时展示简化 CSS 出口，Canvas2D 不提供同效果的 GPU fallback。依赖源码没有额外补丁。
 
-WebGLRenderer 未启用 Pixi Application/ticker；场景合成、密度纹理与 GPU 资源使用同一个上下文。依赖及 shader 随 Vite 输出本地部署。当前检查结果见 [验证记录](validation.md)。
+WebGLRenderer 未启用 Pixi Application/ticker；场景合成与 GPU 资源使用同一个上下文。依赖及 shader 随 Vite 输出本地部署。当前检查结果见 [验证记录](validation.md)。

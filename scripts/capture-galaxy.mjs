@@ -31,19 +31,20 @@ try {
       await page.goto(new URL('?mode=solo&scene=starfield', base).href);
       await page.waitForFunction(() => window.__STUDY__?.snapshot().resources?.[0]?.status === 'ready');
       const hashes = [];
-      for (const [pose, q, t] of [['entry', 0, 0], ['middle', .5, 0], ['exit', 1, 0], ['motion', .5, 6]]) {
+      for (const [pose, q, t] of [['intro-start',.5,0],['intro-middle',.5,1.4],['entry', 0, 3], ['middle', .5, 3], ['exit', 1, 3], ['motion', .5, 9]]) {
         const before = await page.evaluate(() => window.__STUDY__.snapshot().renderer.draws);
         await page.evaluate(({ q, t }) => { window.__STUDY__.freezeTime(t); window.__STUDY__.seek(q); }, { q, t });
         await page.waitForFunction(count => window.__STUDY__.snapshot().renderer.draws > count, before);
         const png = await page.screenshot({ scale: 'css' });
         const sha256 = createHash('sha256').update(png).digest('hex');
-        const file = `${size.name}-${pose === 'motion' ? 'motion' : 'middle'}.png`;
-        if (pose === 'middle' || pose === 'motion') await fs.writeFile(new URL(file, directory), png);
-        if (pose !== 'motion') hashes.push(sha256);
+        const file = `${size.name}-${['intro-start','intro-middle','motion'].includes(pose) ? pose : 'middle'}.png`;
+        if (['intro-start','intro-middle','middle','motion'].includes(pose)) await fs.writeFile(new URL(file, directory), png);
+        if (['entry','middle','exit'].includes(pose)) hashes.push(sha256);
         evidence.captures.push({ viewport: size.name, pose, q, t, file, sha256 });
       }
       if (new Set(hashes).size !== 1) throw new Error(`${size.name}: framing changed between q=0/.5/1 at fixed t`);
       await page.evaluate(() => window.__STUDY__.freezeTime(undefined));
+      await page.waitForFunction(() => Number(window.__STUDY__.snapshot().ambientTime) > 3.1);
       const performance = await page.evaluate(async () => {
         const gaps = [], end = window.performance.now() + 5000;
         let last = 0, count = window.__STUDY__.snapshot().renderer.draws;
@@ -69,6 +70,24 @@ try {
     await page.screenshot({ path: new URL('reduced-motion.png', directory).pathname, scale: 'css' });
     evidence.reduced = await page.evaluate(() => window.__STUDY__.snapshot());
   } finally { await reduced.close(); }
+  const paletteContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 });
+  try {
+    const page = await paletteContext.newPage(); listen(page, 'palettes');
+    await page.goto(new URL('?mode=solo&scene=starfield&tint=1',base).href);
+    await page.waitForFunction(() => window.__STUDY__?.snapshot().resources?.[0]?.status === 'ready');
+    evidence.palettes=[];
+    for (const palette of ['blue-violet','green-flow','rose-tide']) {
+      const before=await page.evaluate(()=>window.__STUDY__.snapshot().renderer.draws);
+      await page.evaluate(palette=>{
+        window.__STUDY__.starfield.update({ribbonPalette:palette,coreTintAmount:.8,ribbonWidth:1,ribbonSpeed:1});
+        window.__STUDY__.freezeTime(3);window.__STUDY__.seek(.5);
+      },palette);
+      await page.waitForFunction(count=>window.__STUDY__.snapshot().renderer.draws>count,before);
+      const file=`palette-${palette}.png`;
+      await page.screenshot({path:new URL(file,directory).pathname,scale:'css'});
+      evidence.palettes.push({palette,file,q:.5,t:3,settings:await page.evaluate(()=>window.__STUDY__.starfield.snapshot())});
+    }
+  } finally { await paletteContext.close(); }
 } finally { await browser.close(); }
 await fs.writeFile(new URL('state.json', directory), JSON.stringify(evidence, null, 2) + '\n');
 console.log(JSON.stringify({ date: evidence.date, browser: evidence.browser, devices: evidence.devices.map(({ name, p95 }) => ({ name, p95 })), messageCount: evidence.messages.length }, null, 2));

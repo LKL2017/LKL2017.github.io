@@ -1,13 +1,15 @@
-Galaxy noise adaptation
+Galaxy layout inspiration and historical noise attribution
 
 Source: https://github.com/guinetik/gcanvas
 Commit: 5c55f9dc56436243827f7f1974b29bf379ecf39b
 Author: guinetik
 Upstream package.json declares license: ISC.
-Adapted file: src/webgl/shaders/nebula-shaders.js
-Local file: src/scenes/starfield/noise.ts
-Changes: reuse noise helpers, replace camera projection and renderer integration;
-local deterministic galaxy generation, coloring and fixed top-view composition.
+Referenced layout: demos/js/galaxy/galaxy.generator.js
+Local implementation: src/scenes/starfield/galaxy.ts
+Historical adaptation: src/webgl/shaders/nebula-shaders.js noise helpers;
+removed from the local implementation on 2026-11-19 with the cloud layer.
+Changes: local deterministic galaxy generation, coloring, fixed inclined
+composition and outward star flow.
 
 ISC License
 Copyright (c) guinetik
