@@ -1,51 +1,60 @@
 # 当前基线验证
 
-更新：2026-11-19。当前首幕采用 2.9 秒入场与蓝紫/青绿/紫粉三组亮芯流动彩带。黑底、银心、细星尘和绘制密度保持原策略；默认蓝紫预览，最终审美方向待确认。下列证据不代表真机、长期性能或发布已经通过。
+更新：2026-11-20。当前启用首幕、第二幕及 1→2 接续。首幕保留2.9秒入场、黑底/银心/密度与亮芯彩带；第二幕已实现错峰化蝶、空间振翅、自主掠飞与出屏补生。以下区分自动检查、实际画面和真机验证，不将浏览器模拟或短时采样视为最终视觉接受与长期性能保证。
 
 ## 自动检查
 
-文档清理与本地提交前，对当前 2.9 秒版本重新执行下列完整检查；三尺寸与 reduced motion 截图已按当前时长采集。内部 Markdown 链接与 `git diff --check` 均通过。
+提交前执行以下检查；结果对应当前两幕实现，故障注入产生的预期错误不属于正常观看错误。
 
-类型检查与构建、20 个 Node 行为测试、19 个浏览器测试和 2 个 Pages 子路径测试通过。浏览器使用本地 Chrome，手机为模拟。故障注入用例的预期日志不属于正常观看错误。
-
-| 命令 | 覆盖 |
+| 命令 | 结果与覆盖 |
 | --- | --- |
-| npm run check | 类型、入场速度连续性、reduced motion、进度/边界、资源生命周期、固定 seed 与构建 |
-| npm run test:e2e | 入场初/中/完成态、色段向外移动、三组配色、链接复现、暂停/重播/后台、触摸、DPR、错误恢复和基础转场 |
-| npm run test:pages | /phase-one/ 生产构建、独立入口、正式界面无实验面板、reduced motion 与无脚本出口 |
-| STUDY_URL=http://127.0.0.1:4173/ node scripts/capture-galaxy.mjs | 三尺寸入场/稳定态、三组配色、reduced motion 与稳定态各 5 秒采样 |
+| `npm run check` | 类型检查、28个Node行为测试、生产构建通过 |
+| `npm run test:e2e` | 26个本地Chrome浏览器测试通过 |
+| `npm run test:pages` | 3个`/phase-one/`生产子路径测试通过 |
+| 本地Markdown链接、证据文件及截图哈希检查 | 路径有效，当前第二幕21幅固定时间截图与state.json一致 |
+| `git diff --check` | 差异格式检查通过 |
 
-入场单元验证覆盖显现半径单调增加、2.9 秒结束、两侧速度导数连续并恢复 1×、固定时间倒退重建，以及 reduced motion 直接完成显现。浏览器验证 t=0/1.4/3.2 的内外区域像素变化、正反 q 定位不重播、重播重新归零与暂停保持姿态。
+行为测试覆盖时间线权重/边界、取消与资源释放、固定seed、首幕入场速度连续性、真实源星轨迹、出生间隔与1.6秒转化、局部曲线接点速度连续、停流后的自主飞行、尺寸、离场补位、resize以及倒退/大步定位。
 
-WebGL2 transform feedback 直接读取生产 STAR_VERTEX 的位置、透明度、目标颜色与染色掩码，确认：星点半径向外增加且保持对数螺旋 pitch；循环边界透明度趋零；入场前沿外的星点隐藏；色段在同一轨道不同位置取不同颜色；平均星流与色段同速前进时颜色保持连续，固定位置会经过新颜色；细星尘染色掩码为 0，核球和远景位置不变。
+浏览器检查覆盖首幕入场与调色、两幕入口/主态/出口、转场中点正反定位、独立入口、重播、手机横竖屏、原生触摸滚动、暂停/后台、reduced motion、模块/WebGL故障恢复和预算。首幕测试从manifest派生本幕范围，不将整站末尾误作首幕。生产检查覆盖两幕独立/故事链接、上一幕导航、资源子路径、无开发面板与无脚本出口。
 
-配色交互验证暂停时调色即重绘、三组方向实际像素不同、银心中心像素不变、色速变化不跳当前姿态、分享链接重播后可复现画布、单色切回默认方向后链接仍正确。手机模拟/reduced motion 检查键盘、非法色值、收起/恢复、面板无横向溢出，并确认点击重播仍保持减少动态的暂停偏好。没有修改 measureViewport、DPR 上限、粒子数量或稳定流速。
+WebGL2 transform feedback读取生产使用的MORPH_STAR_VERTEX，检查原轨迹向外推进、循环淡出、色场和染色掩码，以及源星隐藏权重.5/1、vec4中第二对权重和奇数条目边界；原始STAR_VERTEX仍用于首幕。固定t时，首幕与转场e=0像素一致；在相同activationTime/t/reveal/seed下正反定位可复现。
 
-## 视觉证据
+## 第二幕：当前画面与常速录像
 
-当前证据位于 [evidence/starfield](evidence/starfield/)，固定 seed=20261116，t 单位为秒。主体截图由 scripts/capture-galaxy.mjs 生成，面板交互截图由 tests/browser/color-lab.spec.ts 生成。
+证据位于 [butterfly-flight](evidence/butterfly-flight/)，由开发服务器上的 [采集脚本](../scripts/capture-butterfly-flight.mjs) 生成。银河seed=20261116，第二幕seed=20261120；首轮可观察起点为环境t=3秒。q为整站进度，区间来自manifest，完整输入、视口、DPR、源星身份/代次和姿态记录在 [state.json](evidence/butterfly-flight/state.json)。
 
-| 文件 | 视口 / 状态 |
+| 证据 | 状态 |
 | --- | --- |
-| [desktop-intro-start.png](evidence/starfield/desktop-intro-start.png) | 桌面 1440×900，q=.5/t=0，银心与远景 |
-| [desktop-intro-middle.png](evidence/starfield/desktop-intro-middle.png) | 桌面 q=.5/t=1.4，旋臂展开中 |
-| [desktop-middle.png](evidence/starfield/desktop-middle.png) | 桌面 q=.5/t=3，完整稳定态 |
-| [mobile-intro-middle.png](evidence/starfield/mobile-intro-middle.png) | 手机模拟 390×844，q=.5/t=1.4 |
-| [mobile-middle.png](evidence/starfield/mobile-middle.png) | 手机模拟 q=.5/t=3 |
-| [compact-middle.png](evidence/starfield/compact-middle.png) | 紧凑视口 618×691，q=.5/t=3 |
-| 各尺寸的 intro-start / intro-middle / motion.png | 入场 t=0/1.4，稳定运动 t=9 |
-| [reduced-motion.png](evidence/starfield/reduced-motion.png) | 默认冻结，完整星系，无入场展开 |
-| [palette-blue-violet.png](evidence/starfield/palette-blue-violet.png) | 蓝紫方向，桌面 t=3，80%/宽度 1×/色速 1× |
-| [palette-green-flow.png](evidence/starfield/palette-green-flow.png) | 同一姿态的青绿方向 |
-| [palette-rose-tide.png](evidence/starfield/palette-rose-tide.png) | 同一姿态的紫粉方向 |
-| [color-lab-desktop.png](evidence/starfield/color-lab-desktop.png) | 桌面面板与蓝紫预览 |
-| [color-lab-mobile.png](evidence/starfield/color-lab-mobile.png) | 手机面板，reduced motion，青绿预览 |
-| [state.json](evidence/starfield/state.json) | 视口、DPR、参数、q/t、哈希、资源像素与短时采样 |
+| [原星](evidence/butterfly-flight/desktop-sky.png) / [入幕](evidence/butterfly-flight/desktop-start.png) / [错峰](evidence/butterfly-flight/desktop-stagger.png) | 桌面1440×900，t=3/3/5；队列由实际呈现启动 |
+| [转场中点](evidence/butterfly-flight/desktop-transition.png) / [主态](evidence/butterfly-flight/desktop-main.png) / [游移](evidence/butterfly-flight/desktop-flight.png) / [出口](evidence/butterfly-flight/desktop-exit.png) | t=9/9/10.5/10.5，主镜头固定 |
+| [手机主态](evidence/butterfly-flight/mobile-main.png) / [手机错峰](evidence/butterfly-flight/mobile-stagger.png) / [横屏主态](evidence/butterfly-flight/landscape-main.png) | 390×844与844×390，浏览器模拟，DPR上限1.5 |
+| [reduced motion](evidence/butterfly-flight/reduced-motion.png) | 静态完整蝶形，默认暂停 |
+| [桌面录像](evidence/butterfly-flight/desktop-motion.mp4) / [手机录像](evidence/butterfly-flight/mobile-motion.mp4) | 各15秒、1×环境时间，实际PixiJS画布；原始WebM保存在同目录 |
+| [桌面联系帧](evidence/butterfly-flight/desktop-motion-frames.png) / [手机联系帧](evidence/butterfly-flight/mobile-motion-frames.png) | 从录像提取局部，检查翼根、转弯和身体相对星流游移，不代表实际主体尺度 |
 
-固定 t=3 时 q=0/.5/1 的 PNG 哈希一致，仅保存一份主图，入口/出口保留在 state.json；入场和稳定态分别取证，不再用 t=0 代表完整画面。截图按 CSS 像素输出，实际 backing size 在状态中。当前未创作第二幕，因此没有新增转场；原基础转场夹具仍通过。
+当前错峰间隔.70–1.10秒、另一臂偏移.35秒；化蝶沿用1.6秒。蝶身沿星流附近短弧游移/浮升，朝向随真实路径变化；桌面几何相对初版放大1.30×，手机1.25×。完整翼拍范围持续离屏.25秒后，等待.15–.45秒再化生新蝶；旧源星保持消耗，避免突然亮回。
 
-## 性能与未验证项
+常速全幅和局部联系帧已检查，能辨认蝶身相对星流的游移，翼根保持附着。当前采集未出现页面脚本错误或WebGL警告。参数打包前后使用`--confirm`比较21幅固定时间截图，SHA-256全部一致。采集脚本仅操作开发时间接口，没有给场景添加独立循环；MP4与联系帧使用FFmpeg从WebM导出。
 
-Chrome 157 headless 每尺寸稳定态 5 秒采样（先等待入场完成），三尺寸绘制间隔 p95 约 16.7–16.8ms，具体数字见 state.json。三尺寸绘制密度仍为 1.5，reduced motion 样本为 1；主画布低于桌面 12M / 手机 4M 像素预算。无新纹理、离屏缓冲、反馈缓冲或顶点数组，保留 28k 几何与原约 6.9 MB 顶点数据。新增入场及色段运算仅在既有 CPU 采样/vertex shader 中执行，亮芯颜色经 varying 送入原片元 shader；细星尘跳过色段插值。
+## 首幕：保留的视觉基线
 
-测量仅覆盖该设备和时段，不能保证稳定 60fps 或长期性能；CPU 提交耗时不等于 GPU 完成耗时，顶点 buffer 和驱动开销不包含在 backing pixels 中。iOS Safari/Android Chrome 真机、长期显存、电量仍待测。当前无新增外部素材缺口，也未发布；线上仍需真实子路径和独立链接验证。
+[首幕证据](evidence/starfield/) 保留2026-11-19的固定seed=20261116、2.9秒入场与三组配色基线；配色面板截图由当前浏览器测试刷新。首幕共享代码提取后仍使用原始星点shader与相同默认值。截图中的q是独立模式的本幕进度，不是当前整站百分比。
+
+| 证据 | 状态 |
+| --- | --- |
+| [入场开始](evidence/starfield/desktop-intro-start.png) / [入场中段](evidence/starfield/desktop-intro-middle.png) / [完整主态](evidence/starfield/desktop-middle.png) | 桌面1440×900，t=0/1.4/3 |
+| [手机中段](evidence/starfield/mobile-intro-middle.png) / [手机主态](evidence/starfield/mobile-middle.png) / [紧凑主态](evidence/starfield/compact-middle.png) | 手机390×844、紧凑618×691 |
+| [蓝紫](evidence/starfield/palette-blue-violet.png) / [青绿](evidence/starfield/palette-green-flow.png) / [紫粉](evidence/starfield/palette-rose-tide.png) | 桌面t=3，亮芯强度80%、宽度1×、色速1× |
+| [桌面面板](evidence/starfield/color-lab-desktop.png) / [手机面板](evidence/starfield/color-lab-mobile.png) | 开发配色入口与小屏交互 |
+| [reduced motion](evidence/starfield/reduced-motion.png) / [状态](evidence/starfield/state.json) | 默认冻结、完整星河；时间/视口/参数与采样记录 |
+
+固定t=3时首幕q=0/.5/1的哈希相同，入口/出口共用主图。生成入口为 [capture-galaxy.mjs](../scripts/capture-galaxy.mjs)，使用首幕独立模式。首幕参数和当前认可边界见 [首幕说明](starfield.md)。
+
+## 性能与交付边界
+
+本地Chrome157无头下，第二幕三尺寸各5秒成熟群体采样，绘制间隔p95约16.7ms。主表面均1个，backing pixels为桌面2,916,000、手机/横屏740,610，低于12M/4M预算；没有新图像、场景纹理或全屏处理。首幕既有三尺寸采样p95约16.7–16.8ms。第二幕源星权重最多占192个顶点uniform向量，循环按实际条数退出。
+
+绘制间隔不是GPU完成时间；像素统计不含几何与驱动显存，相邻两幕准备时会暂持两份银河几何和有界蝶形数组。当前均为本地浏览器或设备模拟，iOS Safari/Android Chrome真机、长期显存/电量及完整蝶形观感的最终接受仍待验证。
+
+本次文档整理合并了动作参考与当前实现说明，删除废弃方案、过期执行计划、旧轮次验证记录及其示意证据；没有修改运行时视觉、依赖或增加素材。当前无新增外部素材缺口，成果仅本地提交，未发布。下一步只按这两幕的观看反馈与真机结果微调，不自动展开第三幕。

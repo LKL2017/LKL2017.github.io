@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateGalaxy } from '../../src/scenes/starfield/galaxy.ts';
+import { generateGalaxy } from '../../src/visuals/galaxy/galaxy.ts';
 
 test('galaxy layout and flow phases reproduce independently of generation order', () => {
   const first = generateGalaxy(20261116, 1000);

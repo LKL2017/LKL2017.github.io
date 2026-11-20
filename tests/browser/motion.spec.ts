@@ -1,12 +1,13 @@
 import { test, expect, type Page } from '@playwright/test';
-import { STAR_VERTEX } from '../../src/scenes/starfield/shaders.ts';
+import { MORPH_STAR_VERTEX } from '../../src/visuals/galaxy/shaders.ts';
 
 async function sample(page: Page, time: number, q = .5) {
   return page.evaluate(async ({ time, q }) => {
     const api = window.__STUDY__!;
     const before = (api.snapshot().renderer as { draws: number }).draws;
     api.freezeTime(time);
-    api.seek(q);
+    const first = (api.snapshot().segments as { kind: string; id: string; start: number; end: number }[]).find(s => s.kind === 'scene' && s.id === 'starfield')!;
+    api.seek(first.start + q * (first.end - first.start) * .999999);
     await new Promise<void>((resolve) => {
       function wait() {
         if ((api.snapshot().renderer as { draws: number }).draws > before) resolve();
@@ -153,13 +154,25 @@ test('actual GPU star paths move outward along fixed arms and hide their wrap', 
       uniform('uRibbonPhase',.1); const packetMoved=at(.1), colorPassing=at(0);
       const spatial=[.15,.35,.55,.75].map(phase=>{ attribute('aStar',[phase,0,0,1]); return at(0); });
       attribute('aStar',[.25,0,0,-1]); const dustMask=at(0).mask;
-      return { forward, opposite, wrap, rewound, bulge, field, hidden, revealed, packetStart, packetMoved, colorPassing, spatial, dustMask };
+      const sources = new Float32Array(20); for (let i=0;i<10;i++) sources[i*2]=-1;
+      const sourceUniform=gl.getUniformLocation(program,'uMorphSources[0]');
+      gl.uniform1i(gl.getUniformLocation(program,'uMorphCount'),10);
+      gl.uniform4fv(sourceUniform,sources);const sourceVisible=at(0);
+      sources[0]=0;sources[1]=.5;gl.uniform4fv(sourceUniform,sources);const sourceHalf=at(0);
+      sources[1]=1;gl.uniform4fv(sourceUniform,sources);const sourceHidden=at(0);
+      sources[0]=1;gl.uniform4fv(sourceUniform,sources);const otherSource=at(0);
+      sources.fill(0); sources[0]=-1; sources[2]=0; sources[3]=1;
+      gl.uniform1i(gl.getUniformLocation(program,'uMorphCount'),2);
+      gl.uniform4fv(sourceUniform,sources);const secondPackedSource=at(0);
+      gl.uniform1i(gl.getUniformLocation(program,'uMorphCount'),1);const oddCount=at(0);
+      return { forward, opposite, wrap, rewound, bulge, field, hidden, revealed, packetStart, packetMoved, colorPassing, spatial, dustMask,
+        sourceVisible,sourceHalf,sourceHidden,otherSource,secondPackedSource,oddCount };
     } finally {
       gl.deleteBuffer(buffer); gl.deleteTransformFeedback(feedback); gl.deleteVertexArray(vao);
       gl.deleteProgram(program); shaders.forEach(shader => gl.deleteShader(shader));
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     }
-  }, STAR_VERTEX);
+  }, MORPH_STAR_VERTEX);
   const radii = result.forward.map(p => Math.hypot(p.x, p.y));
   for (let i = 1; i < radii.length; i++) {
     expect(radii[i]!).toBeGreaterThan(radii[i - 1]!);
@@ -182,6 +195,12 @@ test('actual GPU star paths move outward along fixed arms and hide their wrap', 
   expect(new Set(result.spatial.map(p=>p.color.join(','))).size).toBe(4);
   expect(result.packetStart.mask).toBe(1);
   expect(result.dustMask).toBe(0);
+  expect(result.sourceHalf.alpha).toBeCloseTo(result.sourceVisible.alpha*.5,6);
+  expect(result.sourceHidden.alpha).toBe(0);
+  expect(result.otherSource).toEqual(result.sourceVisible);
+  expect(result.sourceHidden.x).toBe(result.sourceVisible.x);
+  expect(result.secondPackedSource).toEqual(result.sourceHidden);
+  expect(result.oddCount).toEqual(result.sourceVisible);
 });
 
 test('changing flow speed holds the current pose and stopping freezes the stars', async ({ page }) => {

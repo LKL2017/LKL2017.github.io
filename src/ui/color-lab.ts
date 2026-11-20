@@ -1,5 +1,5 @@
-import { STARFIELD_DEFAULTS, type starfieldTuning, type StarfieldSettings } from '../scenes/starfield/settings.ts';
-import { RIBBON_PALETTES } from '../scenes/starfield/palettes.ts';
+import { STARFIELD_DEFAULTS, type starfieldTuning, type StarfieldSettings } from '../visuals/galaxy/settings.ts';
+import { RIBBON_PALETTES } from '../visuals/galaxy/palettes.ts';
 
 const colorKeys = ['coreTint', 'coreTintAmount', 'ribbonPalette', 'ribbonWidth', 'ribbonSpeed'] as const;
 const amounts = ['coreTintAmount', 'ribbonWidth', 'ribbonSpeed'] as const;

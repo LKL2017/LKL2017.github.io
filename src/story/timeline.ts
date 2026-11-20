@@ -1,9 +1,10 @@
 import type { StoryManifest, SceneDefinition } from '../engine/contracts.ts';
+import { starToButterflies } from '../transitions/star-to-butterflies.ts';
 
 type SceneSegment = { kind: 'scene'; scene: SceneDefinition; weight: number };
-type BlendSegment = { kind: 'transition'; from: SceneDefinition; to: SceneDefinition; weight: number };
+type BlendSegment = { kind: 'transition'; from: SceneDefinition; to: SceneDefinition; weight: number; effect: 'crossfade' | 'star-to-butterflies' };
 export type Segment = (SceneSegment | BlendSegment) & { start: number; end: number };
-export interface SceneSample { id: string; q: number; opacity: number }
+export interface SceneSample { id: string; q: number; opacity: number; reveal?: number }
 export interface StorySample {
   segment: Segment;
   local: number;
@@ -31,7 +32,7 @@ export function compileTimeline(manifest: StoryManifest): Segment[] {
     const next = manifest.scenes[index + 1];
     if (!next) return;
     const edge = manifest.transitions.find((item) => item.from === scene.id && item.to === next.id);
-    pending.push({ kind: 'transition', from: scene, to: next, weight: edge?.weight ?? 0.25 });
+    pending.push({ kind: 'transition', from: scene, to: next, weight: edge?.weight ?? 0.25, effect: edge?.kind ?? 'crossfade' });
   });
   const total = pending.reduce((sum, item) => sum + item.weight, 0);
   let offset = 0;
@@ -51,7 +52,8 @@ export function sampleTimeline(segments: readonly Segment[], progress: number): 
   }
   return {
     segment, local,
-    layers: [{ id: segment.from.id, q: 1, opacity: 1 }, { id: segment.to.id, q: 0, opacity: local }],
+    layers: segment.effect === 'star-to-butterflies' ? starToButterflies(segment.to.id, local)
+      : [{ id: segment.from.id, q: 1, opacity: 1 }, { id: segment.to.id, q: 0, opacity: local }],
     scene: local < 0.5 ? segment.from : segment.to,
   };
 }
@@ -61,6 +63,7 @@ export function sceneProgress(segments: readonly Segment[], id: string, q?: numb
   return segment.start + clamp(q ?? segment.scene.checkpoint) * (segment.end - segment.start);
 }
 export function resourceWindow(segments: readonly Segment[], sample: StorySample): string[] {
+  if (sample.segment.kind === 'transition') return [sample.segment.from.id, sample.segment.to.id];
   const ids = sample.layers.map((layer) => layer.id);
   if (ids.length === 2) return ids;
   const index = segments.indexOf(sample.segment);

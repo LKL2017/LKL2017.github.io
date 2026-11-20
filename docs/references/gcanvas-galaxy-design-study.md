@@ -4,7 +4,7 @@
 
 ## 保留的参考
 
-- 对数旋臂与横向散布、中央星群及盘面散星的组织方式，参考 [galaxy.generator.js](https://github.com/guinetik/gcanvas/blob/5c55f9dc56436243827f7f1974b29bf379ecf39b/demos/js/galaxy/galaxy.generator.js#L198-L317)。本地实现位于 src/scenes/starfield/galaxy.ts。
+- 对数旋臂与横向散布、中央星群及盘面散星的组织方式，参考 [galaxy.generator.js](https://github.com/guinetik/gcanvas/blob/5c55f9dc56436243827f7f1974b29bf379ecf39b/demos/js/galaxy/galaxy.generator.js#L198-L317)。本地实现位于 src/visuals/galaxy/galaxy.ts。
 - dust / star / bright 的多尺度颗粒与局部粉色区域思路，参考 [生成器](https://github.com/guinetik/gcanvas/blob/5c55f9dc56436243827f7f1974b29bf379ecf39b/demos/js/galaxy/galaxy.generator.js#L23-L104) 与 [区域取色](https://github.com/guinetik/gcanvas/blob/5c55f9dc56436243827f7f1974b29bf379ecf39b/demos/js/galaxy/galaxy.generator.js#L207-L252)。当前亮芯彩带和星点参数以本地源码为准。
 - 曾改编 [nebula-shaders.js](https://github.com/guinetik/gcanvas/blob/5c55f9dc56436243827f7f1974b29bf379ecf39b/src/webgl/shaders/nebula-shaders.js) 的噪声辅助函数；随背景云团移除，本地 noise.ts 已于 2026-11-19 删除。
 

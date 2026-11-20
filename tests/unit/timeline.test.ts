@@ -67,3 +67,18 @@ test('decoded images reserve room before the peak canvas allocation', () => {
     assert.ok(surfaces + imagePixels <= viewport.pixelBudget);
   }
 });
+
+test('shared galaxy transition samples only its incoming view and exposes reversible morph progress', () => {
+  const segments = compileTimeline({ scenes: [scene('sky', 2), scene('butterflies', 3)], transitions: [
+    { from: 'sky', to: 'butterflies', weight: 1, kind: 'star-to-butterflies' },
+  ] });
+  const edge = segments[1]!;
+  for (const e of [0, .5, .9, .5, 0]) {
+    const sampled = sampleTimeline(segments, edge.start + (edge.end - edge.start) * e);
+    assert.equal(sampled.layers.length, 1);
+    assert.equal(sampled.layers[0]!.id, 'butterflies');
+    assert.ok(Math.abs(sampled.layers[0]!.reveal! - e) < 1e-12);
+    assert.deepEqual(resourceWindow(segments, sampled), ['sky','butterflies']);
+  }
+  assert.equal(sampleTimeline(segments, edge.end).layers[0]!.reveal, undefined);
+});

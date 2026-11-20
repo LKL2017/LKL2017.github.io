@@ -1,6 +1,6 @@
 # 星空首幕：当前实现
 
-2026-11-19 用户已认可向外星流与黑底星点，当前提供 2.9 秒中心展开的入场和亮芯流动彩带，三组方向供用户比较；不调整绘制密度或创作新背景。场景 id 为 starfield；正式时间轴只启用此幕，后续幕与衔接尚未实现。
+2026-11-20。用户已认可向外星流与黑底星点，保留 2.9 秒中心展开入场和亮芯流动彩带，三组方向供用户比较；不调整绘制密度或创作新背景。场景 id 为 starfield；本轮把底景代码提取到共享目录以接续 [第二幕](butterfly.md)，原始星点 shader 与首幕视觉策略保留。
 
 ## 画面与交互
 
@@ -28,12 +28,13 @@
 
 | 文件 | 负责内容 |
 | --- | --- |
-| src/scenes/starfield/settings.ts | 当前默认值、范围和参数订阅，数值唯一来源 |
-| src/scenes/starfield/index.ts | 桌面/手机取景、GPU 资源与采样 |
-| src/scenes/starfield/galaxy.ts | 固定 seed、arm/bulge/field、星流初相/轨道与局部粉色分布 |
-| src/scenes/starfield/shaders.ts | 星点投影、清晰亮芯、银心与 GPU 星流/循环淡出 |
-| src/scenes/starfield/entrance.ts | GSAP 入场缓动与速度积分的无状态采样 |
-| src/scenes/starfield/palettes.ts | 三组限定色系的颜色与名称 |
+| src/visuals/galaxy/settings.ts | 当前默认值、范围和参数订阅，数值唯一来源 |
+| src/scenes/starfield/index.ts | 首幕入口，调用共享银河底景 |
+| src/visuals/galaxy/backdrop.ts | 桌面/手机取景、GPU 资源与采样 |
+| src/visuals/galaxy/galaxy.ts | 固定 seed、arm/bulge/field、星流初相/轨道与局部粉色分布 |
+| src/visuals/galaxy/shaders.ts | 星点投影、清晰亮芯、银心与 GPU 星流/循环淡出 |
+| src/visuals/galaxy/entrance.ts | GSAP 入场缓动与速度积分的无状态采样 |
+| src/visuals/galaxy/palettes.ts | 三组限定色系的颜色与名称 |
 | src/ui/color-lab.ts | 开发用配色面板、对照预览、链接复现与复制 |
 
 关键控制：inclinationDegrees 调节盘面倾斜（屏内旋转始终为 0）；galaxyScale 调节覆盖取景；flowSpeed 控制星点向外流速（默认 .005 周期/秒，0 为停止星流）；其余控制恒星亮度与闪烁。星云控制已移除，亮度可设为 0 以检查纯黑背景及银心。调速补偿相位，不跳变当前姿态。

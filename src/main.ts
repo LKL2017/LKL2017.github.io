@@ -24,10 +24,12 @@ const soloPlay = element<HTMLButtonElement>('solo-play');
 const soloReplay = element<HTMLButtonElement>('solo-replay');
 const soloLink = element<HTMLAnchorElement>('solo-link');
 const storyLink = element<HTMLAnchorElement>('story-link');
+const previousScene = element<HTMLAnchorElement>('previous-scene');
+const nextScene = element<HTMLAnchorElement>('next-scene');
 const segments = compileTimeline(manifest);
 const definitions: readonly SceneDefinition[] = manifest.scenes;
 const first = definitions[0]!;
-const compositionSurfaces = manifest.transitions.length ? 3 : 1;
+const compositionSurfaces = segments.some(segment => segment.kind === 'transition' && segment.effect === 'crossfade') ? 3 : 1;
 const media = window.matchMedia('(prefers-reduced-motion: reduce)');
 const params = new URLSearchParams(location.search);
 const hasSceneHash = () => new URLSearchParams(location.hash.slice(1)).has('scene');
@@ -47,6 +49,7 @@ let resizePending = false;
 let hidden = document.hidden;
 let ambientTime = 0;
 let hasPresented = false;
+const activationTimes = new Map<string, number>();
 let frozenTime: number | undefined;
 let previousProgress = 0;
 let lastUi = '';
@@ -115,6 +118,14 @@ function updateUi(scene: SceneDefinition, transition: boolean): void {
   selected = scene;
   soloLink.href = '?mode=solo&scene=' + scene.id;
   storyLink.href = import.meta.env.BASE_URL + '#scene=' + scene.id;
+  const index = definitions.findIndex(item => item.id === scene.id);
+  for (const [link, definition] of [[previousScene, definitions[index - 1]], [nextScene, definitions[index + 1]]] as const) {
+    link.hidden = !definition;
+    if (definition) link.href = solo ? '?mode=solo&scene=' + definition.id : '#scene=' + definition.id;
+  }
+  element('scene-description').textContent = scene.id === first.id
+    ? '程序生成的倾斜双旋臂星系，纯黑背景上旋臂从银心快速展开，随后清晰的渐变星点沿固定旋臂向外流动，暖色银心与远景稳定。向下滚动，几颗星辰逐渐生出蝶翼。'
+    : scene.description;
 }
 function soloLabel(label: string): void { soloPlay.setAttribute('aria-label', label); }
 function ambientLabel(): void {
@@ -179,6 +190,7 @@ function replayScene(): void {
   manager.reset('reenter');
   if (selected.playback === 'ambient') {
     ambientTime = 0;
+    activationTimes.clear();
     frozenTime = undefined;
     paused = reduced;
     ambientLabel();
@@ -315,11 +327,13 @@ function tick(_time: number, deltaMs: number): void {
   renderer.request({
     layers: layers.map((layer) => {
       const definition = definitions.find((item) => item.id === layer.id)!;
+      const time = frozenTime ?? ambientTime;
+      if (!activationTimes.has(layer.id) && (layer.reveal === undefined || layer.reveal > 0)) activationTimes.set(layer.id, time);
       return {
         scene: manager.get(layer.id)!,
         opacity: layer.opacity,
         frame: {
-          q: layer.q, ambientTime: frozenTime ?? ambientTime, deltaSeconds: dt,
+          q: layer.q, reveal: layer.reveal, activationTime: activationTimes.get(layer.id), ambientTime: time, deltaSeconds: dt,
           seed: definition.seed, viewport, quality, reducedMotion: reduced, interaction: { x: 0, y: 0 },
         },
       };
@@ -335,7 +349,7 @@ updateUi(selected, false);
 void initialize();
 
 if (import.meta.env.DEV) {
-  void Promise.all([import('./ui/debug.ts'), import('./scenes/starfield/settings.ts'), import('./ui/color-lab.ts'), import('./styles/color-lab.css')]).then(([{ installDebug }, { starfieldTuning }, { installColorLab }]) => {
+  void Promise.all([import('./ui/debug.ts'), import('./visuals/galaxy/settings.ts'), import('./ui/color-lab.ts'), import('./styles/color-lab.css')]).then(([{ installDebug }, { starfieldTuning }, { installColorLab }]) => {
     if (events.signal.aborted) return;
     installColorLab(starfieldTuning, events.signal, replayScene);
     installDebug({
@@ -344,7 +358,10 @@ if (import.meta.env.DEV) {
         mode: solo ? 'solo' : reduced ? 'reduced' : 'story',
         progress, q: solo ? soloQ : sampleTimeline(segments, progress).local,
         ambientTime: frozenTime ?? ambientTime, paused, hidden, quality, viewport,
+        activationTimes: Object.fromEntries(activationTimes),
         selected: selected.id, resources: manager.snapshot(), renderer: renderer?.stats(),
+        scenes: Object.fromEntries(manager.snapshot().filter(entry => entry.status === 'ready').map(entry => [entry.id, manager.get(entry.id)?.diagnostics?.() ?? {}])),
+        segments: segments.map(segment => ({ kind: segment.kind, start: segment.start, end: segment.end, id: segment.kind === 'scene' ? segment.scene.id : segment.to.id })),
         starfieldSettings: starfieldTuning.snapshot(), starfieldStatus: starfieldTuning.status(),
       }),
       seek,

@@ -160,3 +160,21 @@ void main() {
   color = mix(color, vCoreTint, uCoreTintAmount * vTintMask * core);
   finalColor = vec4(color*alpha,alpha);
 }`;
+
+/** Only the butterfly scene pays for source-star suppression. gl_VertexID preserves
+ * the existing geometry layout: each original star owns four indexed vertices. */
+// Each arm offers at most 192 eligible source stars. Retired sources can stay
+// consumed until their next cycle; only the populated prefix is visited. Pack
+// two ID/weight pairs per vec4 to stay below WebGL2's 256 vertex-vector floor.
+export const MAX_MORPH_SOURCES = 384;
+export const MORPH_STAR_VERTEX = STAR_VERTEX
+  .replace('uniform vec2 uCenter;', `uniform vec4 uMorphSources[${MAX_MORPH_SOURCES / 2}];\nuniform int uMorphCount;\nuniform vec2 uCenter;`)
+  .replace('vColor = vec4(color,aColor.a*twinkle*uBrightness*life);', `
+  float sourceHide = 0.0;
+  float starId = float(gl_VertexID / 4);
+  for (int i = 0; i < ${MAX_MORPH_SOURCES / 2}; i++) {
+    if (i * 2 >= uMorphCount) break;
+    if (abs(starId - uMorphSources[i].x) < .1) sourceHide = max(sourceHide, uMorphSources[i].y);
+    if (i * 2 + 1 < uMorphCount && abs(starId - uMorphSources[i].z) < .1) sourceHide = max(sourceHide, uMorphSources[i].w);
+  }
+  vColor = vec4(color,aColor.a*twinkle*uBrightness*life*(1.0-sourceHide));`);

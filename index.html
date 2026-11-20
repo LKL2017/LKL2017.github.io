@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
-    <meta name="description" content="固定斜俯视的程序星系，旋臂从银心展开，渐变星光沿旋臂向外流动。" />
+    <meta name="description" content="横向星河里，几颗星辰生出蝶翼，沿旋臂流向远方。一个关于星空与星尘蝶的个人艺术网站。" />
     <title>星空</title>
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%mark.svg" />
     <link rel="stylesheet" href="/src/styles/main.css" />
@@ -18,6 +18,8 @@
           <div class="quiet-sky" aria-hidden="true"></div>
           <div id="canvas-host" aria-hidden="true"></div>
           <nav class="controls" aria-label="画面播放控制">
+            <a id="previous-scene" href="#scene=starfield" hidden aria-label="上一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></a>
+            <a id="next-scene" href="#scene=stardust-butterfly" aria-label="下一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a>
             <button id="solo-play" type="button" hidden aria-label="播放本幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z" /></svg></button>
             <button id="solo-replay" type="button" hidden aria-label="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a7 7 0 1 1-1 7M6 3v5h5" /></svg></button>
             <button id="ambient-toggle" type="button" hidden aria-label="暂停动态" aria-pressed="false"><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg><svg class="resume-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z" /></svg></button>
@@ -30,7 +32,8 @@
           </div>
         </div>
       </section>
-      <noscript><p class="sr-only">星空需要 JavaScript 绘制。当前仅显示简化的静态暗色星点。</p></noscript>
+      <section class="sr-only" aria-label="几粒星辰的蝴蝶"><h2>几粒星辰的蝴蝶</h2><p>旋臂中少量星辰渐渐生出双翼。每条旋臂有四至五只蝴蝶，挥舞翅膀，随星流向外前进。它们离开画面时，新的星辰接续化蝶。</p></section>
+      <noscript><p class="sr-only">星空与星辰蝶需要 JavaScript 绘制。当前仅显示简化的静态暗色星点，可阅读两幕的文字说明。</p></noscript>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

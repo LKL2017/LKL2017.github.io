@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sampleEntrance, STARFIELD_ENTRANCE } from '../../src/scenes/starfield/entrance.ts';
+import { sampleEntrance, STARFIELD_ENTRANCE } from '../../src/visuals/galaxy/entrance.ts';
 
 test('entrance unfolds monotonically, settles at the original speed and rewinds exactly', () => {
   const first = sampleEntrance(0), end = sampleEntrance(STARFIELD_ENTRANCE.duration);

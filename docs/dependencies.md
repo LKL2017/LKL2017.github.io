@@ -10,6 +10,8 @@ PixiJS 8.23.0（MIT）已在 npm 注册表核验并精确锁定。完整依赖�
 
 其余星系生成、固定 seed、颜色、平面投影、星点 shader、图标和降级背景由本项目实现。没有外部图像、字体、CDN 或运行时纹理请求；当前不生成密度纹理。来源与采用范围见 [GCanvas 记录](references/gcanvas-galaxy-design-study.md)。
 
+2026-11-20 第二幕的蝶翼轮廓、有限网格、星尘及空间姿态均为本项目程序生成，无新增 npm 依赖或外部素材。飞行动作参考文献在 [第二幕动作参考](butterfly.md#化蝶与姿态规则) 中注明，仅借鉴动作结构，未转载论文图片或视频。开发证据目录中的截图/录像来自本地运行，不进入网站素材加载。
+
 主画布使用 WebGL；不支持或失去上下文时展示简化 CSS 出口，Canvas2D 不提供同效果的 GPU fallback。依赖源码没有额外补丁。
 
 WebGLRenderer 未启用 Pixi Application/ticker；场景合成与 GPU 资源使用同一个上下文。依赖及 shader 随 Vite 输出本地部署。当前检查结果见 [验证记录](validation.md)。

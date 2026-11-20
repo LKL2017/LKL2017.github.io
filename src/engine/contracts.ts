@@ -22,6 +22,10 @@ export interface SceneContext {
 }
 export interface SceneFrame {
   q: number;
+  /** Incoming shared-element transition; absent means the scene is fully revealed. */
+  reveal?: number;
+  /** First actual presentation time, retained across seeks and resource reloads. */
+  activationTime?: number;
   ambientTime: number;
   deltaSeconds: number;
   seed: number;
@@ -38,6 +42,7 @@ export interface Scene {
   render(): void;
   reset(reason: 'seek' | 'reenter' | 'resize'): void;
   dispose(): void;
+  diagnostics?(): Record<string, unknown>;
 }
 export interface SceneDefinition {
   id: string;
@@ -50,5 +55,5 @@ export interface SceneDefinition {
   playback?: 'ambient' | 'progress';
   load: () => Promise<{ createScene: () => Scene }>;
 }
-export interface TransitionDefinition { from: string; to: string; weight: number; kind: 'crossfade' }
+export interface TransitionDefinition { from: string; to: string; weight: number; kind: 'crossfade' | 'star-to-butterflies' }
 export interface StoryManifest { scenes: readonly SceneDefinition[]; transitions: readonly TransitionDefinition[] }

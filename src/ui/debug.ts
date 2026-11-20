@@ -1,5 +1,5 @@
 import type { Quality } from '../engine/contracts.ts';
-import type { starfieldTuning } from '../scenes/starfield/settings.ts';
+import type { starfieldTuning } from '../visuals/galaxy/settings.ts';
 export interface DebugApi {
   snapshot: () => Record<string, unknown>;
   seek: (progress: number) => void;

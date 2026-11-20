@@ -69,17 +69,22 @@ test('ambient field evolves while scroll keeps its framing', async ({ page }) =>
   await page.goto('./');
   await ready(page);
   await page.evaluate(() => window.__STUDY__!.freezeTime(0));
-  await seek(page, 0.5);
+  const middleProgress = await page.evaluate(() => {
+    const segments = window.__STUDY__!.snapshot().segments as { id: string; kind: string; start: number; end: number }[];
+    const first = segments.find(s => s.kind === 'scene' && s.id === 'starfield')!;
+    return (first.start + first.end) / 2;
+  });
+  await seek(page, middleProgress);
   const middle = await signature(page);
   await page.evaluate(() => window.__STUDY__!.freezeTime(18));
-  await seek(page, 0.5);
+  await seek(page, middleProgress);
   expect(difference(middle, await signature(page))).toBeGreaterThan(.2);
   await page.evaluate(() => window.__STUDY__!.freezeTime(0));
-  await seek(page, 0.5);
+  await seek(page, middleProgress);
   expect(difference(middle, await signature(page))).toBeLessThan(.5);
-  await seek(page, 1);
+  await seek(page, middleProgress * 1.98);
   expect(difference(middle, await signature(page))).toBeLessThan(.1);
-  await seek(page, 0.5);
+  await seek(page, middleProgress);
   expect(difference(middle, await signature(page))).toBeLessThan(2);
   await seek(page, 0);
   const snapshot = await page.evaluate(() => window.__STUDY__!.snapshot());
@@ -88,7 +93,7 @@ test('ambient field evolves while scroll keeps its framing', async ({ page }) =>
   expect(stats.imagePixels).toBe(0);
   expect(stats.generatedPixels).toBe(0);
   expect(stats.backingPixels).toBeLessThanOrEqual(stats.pixelBudget);
-  expect(snapshot.resources).toEqual([{ id: 'starfield', status: 'ready' }]);
+  expect(snapshot.resources).toEqual([{ id: 'starfield', status: 'ready' }, { id: 'stardust-butterfly', status: 'ready' }]);
   await page.mouse.move(1100, 400);
   await page.mouse.wheel(0, 500);
   await expect.poll(async () => Number((await page.evaluate(() => window.__STUDY__!.snapshot())).progress)).toBeGreaterThan(.05);
