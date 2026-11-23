@@ -33,7 +33,10 @@ async function image(page: Page) {
 test('shared galaxy handoff keeps its sky and reverses the local star-to-wing transition', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
   await page.goto('./'); await ready(page);
-  const edge = (await snapshot(page)).segments.find(s => s.kind === 'transition')!;
+  const { segments } = await snapshot(page);
+  const edge = segments.find(s => s.kind === 'transition' && s.id === 'stardust-butterfly')!;
+  const scene = segments.find(s => s.kind === 'scene' && s.id === 'stardust-butterfly')!;
+  const fullButterflies = (scene.start + scene.end) / 2;
   await pose(page, 9, edge.start - .00001); const original = await image(page);
   await pose(page, 9, edge.start); expect(await image(page)).toEqual(original);
   expect(await actors(page)).toEqual([]);
@@ -53,7 +56,7 @@ test('shared galaxy handoff keeps its sky and reverses the local star-to-wing tr
   expect(stages(await actors(page))).toEqual(stages(middleActors));
   const readyActor = middleActors.find(a => a.morph === 1)!;
   expect((await actors(page)).find(a => a.id === readyActor.id)?.flap).not.toBe(readyActor.flap);
-  await pose(page, 9, 1); expect((await actors(page)).every(a => a.morph > .99)).toBe(true);
+  await pose(page, 9, fullButterflies); expect((await actors(page)).every(a => a.morph > .99)).toBe(true);
   await pose(page, 9, midpoint);
   expect(await image(page)).toEqual(middle);
   expect(await actors(page)).toEqual(middleActors);
@@ -63,7 +66,7 @@ test('shared galaxy handoff keeps its sky and reverses the local star-to-wing tr
   expect(stats.surfaces).toBe(1); expect(stats.backingPixels).toBeLessThanOrEqual(stats.pixelBudget);
   await page.evaluate(() => window.__STUDY__!.starfield!.update({ starBrightness: 0 }));
   await pose(page, 9, edge.start - .00001); const nucleusOnly = await image(page);
-  await pose(page, 9, 1); expect(await image(page)).toEqual(nucleusOnly);
+  await pose(page, 9, fullButterflies); expect(await image(page)).toEqual(nucleusOnly);
   expect(errors).toEqual([]);
 });
 

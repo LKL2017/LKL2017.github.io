@@ -1,10 +1,10 @@
-import type { StoryManifest, SceneDefinition } from '../engine/contracts.ts';
+import type { StoryManifest, SceneDefinition, TransitionDefinition } from '../engine/contracts.ts';
 import { starToButterflies } from '../transitions/star-to-butterflies.ts';
 
 type SceneSegment = { kind: 'scene'; scene: SceneDefinition; weight: number };
-type BlendSegment = { kind: 'transition'; from: SceneDefinition; to: SceneDefinition; weight: number; effect: 'crossfade' | 'star-to-butterflies' };
+type BlendSegment = { kind: 'transition'; from: SceneDefinition; to: SceneDefinition; weight: number; effect: TransitionDefinition['kind'] };
 export type Segment = (SceneSegment | BlendSegment) & { start: number; end: number };
-export interface SceneSample { id: string; q: number; opacity: number; reveal?: number }
+export interface SceneSample { id: string; q: number; opacity: number; reveal?: number; departure?: number }
 export interface StorySample {
   segment: Segment;
   local: number;
@@ -50,12 +50,23 @@ export function sampleTimeline(segments: readonly Segment[], progress: number): 
   if (segment.kind === 'scene') {
     return { segment, local, layers: [{ id: segment.scene.id, q: local, opacity: 1 }], scene: segment.scene };
   }
-  return {
-    segment, local,
-    layers: segment.effect === 'star-to-butterflies' ? starToButterflies(segment.to.id, local)
-      : [{ id: segment.from.id, q: 1, opacity: 1 }, { id: segment.to.id, q: 0, opacity: local }],
-    scene: local < 0.5 ? segment.from : segment.to,
-  };
+  const { from, to, effect } = segment;
+  let layers: SceneSample[];
+  switch (effect) {
+    case 'star-to-butterflies':
+      layers = starToButterflies(to.id, local);
+      break;
+    case 'butterfly-departure':
+      layers = [{ id: from.id, q: 1, opacity: 1, departure: local }];
+      break;
+    case 'solar-eclipse':
+      layers = [{ id: to.id, q: 0, opacity: 1, reveal: local }];
+      break;
+    case 'crossfade':
+      layers = [{ id: from.id, q: 1, opacity: 1 }, { id: to.id, q: 0, opacity: local }];
+      break;
+  }
+  return { segment, local, layers, scene: local < .5 ? from : to };
 }
 export function sceneProgress(segments: readonly Segment[], id: string, q?: number): number {
   const segment = segments.find((item) => item.kind === 'scene' && item.scene.id === id);

@@ -1,17 +1,33 @@
 # 验证记录
 
-更新于 2026-11-23。故事首页从冷色星点开始，原生滚动推进星核、旋臂和化蝶。独立观看使用计时入场与化蝶。
+更新于 2026-11-23。故事首页从冷色星点开始，原生滚动贯穿星系成形、化蝶、噬星、钻石环和星伞。各幕可独立观看。
 
 ## 当前自动检查
 
 | 命令 | 结果 |
 | --- | --- |
 | `npm run check` | 类型检查、28 个 Node 测试、生产构建通过 |
-| `npm run test:e2e` | 28 个 Chrome 浏览器测试通过 |
-| `npm run test:pages` | 3 个 `/phase-one/` 生产子路径测试通过 |
+| `npm run test:e2e` | 33 个 Chrome 浏览器测试通过 |
+| `npm run test:pages` | 4 个 `/phase-one/` 生产子路径测试通过 |
 | `git diff --check` | 通过 |
 
 自动检查覆盖时间轴与资源生命周期、首幕加载接管、米字星芒与箭头重绘、原生滚轮与模拟触摸、化蝶正反定位、独立观看与补生、暂停和后台、减少动态效果、故障恢复与 Pages 深链接。
+
+## 离场节奏与日全食修订
+
+Chrome 157.0.8103.80，桌面 1440×900、竖屏模拟 390×844，DPR 1.5，平衡画质。银河、蝴蝶、噬星、星雨的种子分别为 `20261116`、`20261120`、`20261123` 和 `20261124`。截帧环境时间为 6.4 秒，依次取样 2→3 的 .56、第三幕的 .43、3→4 的 .50、.738、.85，以及第四幕的 .88。 [桌面截帧](evidence/eclipse-and-umbrella/revision-desktop.png) · [竖屏模拟截帧](evidence/eclipse-and-umbrella/revision-mobile.png)
+
+从 2→3 的 2.5% 处分别滚动 750 CSS 像素和模拟约 750 CSS 像素的快速触摸划动。旧版落点的可见蝶数为 0 和 0，调整后为 4 和 1。桌面单次滚轮从 2.5% 直接到达 54.3%，仍可从落点继续观看尾流离场。
+
+固定噬星进度拍摄 6.4 秒与 7.22 秒，星尘沿圆缘的位置和亮度持续变化。全食 38% 与 64% 在同一环境时间得到相同画面，时间变化时日冕发生变化。另检查了减少动态偏好下的静止画面、反向定位和独立播放。两段接续均使用一个绘制表面，手机真机观感待测。 [日食和太阳视觉依据](references/eclipse-sun-rendering-study.md)
+
+## 第三、第四幕早期画面
+
+初版取样按画面顺序为 2→3 的 .26，第三幕的 .43，3→4 的 0、.38、.60，以及第四幕的 .16、.46、.88。 [桌面截帧](evidence/eclipse-and-umbrella/desktop.png) · [竖屏截帧](evidence/eclipse-and-umbrella/mobile.png) · [竖屏撑伞原图](evidence/eclipse-and-umbrella/mobile-shelter.png)
+
+第三幕暗核改为正圆后，在同一 Chrome、视口、DPR、画质和种子下重采第三幕 .43，另核对竖屏减少动态姿态 .47。暗核和亮弧均按圆形绘制，星尘临近时向圆缘收拢。`npm run check` 和 `npm run test:e2e -- tests/browser/eclipse.spec.ts` 通过。 [正圆暗核截帧](evidence/eclipse-and-umbrella/circular-nucleus.png)
+
+自动检查确认星流离场和第三幕入口的星核图像一致，反向定位可复现出画和钻石环帧。手机视口依次出现单点亮环、局部日面、完整太阳、开伞与星雨分流。独立入口会自动推进、暂停和重播，减少动态时保持完整撑伞关键帧。真机观感仍待验证。 [分镜](storyboard.md#3-噬星的幻灭--star-devouring--已实现) · [参考图像](references/star-devouring-sun-umbrella.md)
 
 ## 米字星芒与 S 形引导
 

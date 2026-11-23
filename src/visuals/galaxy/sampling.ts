@@ -30,3 +30,20 @@ export function sampleArmStar(star: GalaxyStar, flowPhase: number): ArmPosition 
 export function projectArm(point: Pick<ArmPosition, 'x' | 'y'>, projection: GalaxyProjection) {
   return { x: projection.centerX + point.x * projection.radius, y: projection.centerY + point.y * projection.axisRatio * projection.radius };
 }
+
+export function departureTravel(progress: number, projection: GalaxyProjection): [number, number] {
+  if (progress === 0) return [0, 0];
+  const margin = 88;
+  const extentX = Math.max(projection.centerX, projection.width - projection.centerX) + margin;
+  const extentY = (Math.max(projection.centerY, projection.height - projection.centerY) + margin) / projection.axisRatio;
+  const outside = Math.hypot(extentX, extentY) / projection.radius;
+  const travel = ((outside - GALAXY_STRUCTURE.armStart) / GALAXY_FLOW.radialSpan) ** (1 / GALAXY_FLOW.radialPower);
+  // Give the visible tail more scroll distance before the outer tips clear both edges.
+  const release = Math.max(0, Math.min(1, (progress - .50) / .35));
+  const exitProgress = progress * (.55 + .45 * release * release * (3 - 2 * release));
+  const advance = (delay: number) => {
+    const p = Math.max(0, Math.min(1, (exitProgress - delay) / (.85 - delay)));
+    return travel * p * p * (3 - 2 * p);
+  };
+  return [advance(0), advance(.05)];
+}

@@ -1,10 +1,10 @@
 # 技术方案
 
-更新于 2026-11-23。当前架构为 **TypeScript + Vite + PixiJS v8 / WebGL + GSAP / ScrollTrigger + 语义 DOM**。固定冷色星点先呈现，故事模式由原生滚动推进星核、旋臂和化蝶。独立观看使用计时入场与化蝶。 [共享星河接续](butterfly.md) · [实施计划](implementation-plan.md)
+更新于 2026-11-23。当前架构为 **TypeScript + Vite + PixiJS v8 / WebGL + GSAP / ScrollTrigger + 语义 DOM**。固定冷色星点先呈现，故事模式由原生滚动推进星核、旋臂和化蝶。后续滚动接续蝶群出画、噬星、钻石环与星伞。各幕有独立入口。 [共享星河接续](butterfly.md) · [实施计划](implementation-plan.md)
 
 ## 范围
 
-六幕顺序逐幕实现；当前启用 starfield 与 stardust-butterfly。两幕保留固定斜俯视的 Galaxy、纯黑背景和清晰星点，第二幕只将少量原星辰化为随旋臂流动的蝶；没有拖拽镜头、缩放手势或可见文案。其余四幕不在本轮范围。静态文件面向 GitHub Pages，运行依赖打包本地化，尚未发布。
+当前启用 starfield、stardust-butterfly、star-devouring 和 sun-umbrella。前两幕共用固定斜俯视的 Galaxy。第三幕保留原星核位置，第四幕接续远景星和琥珀余星。第五、六幕仍在设计阶段。静态文件面向 GitHub Pages，运行依赖打包本地化，尚未发布。
 
 ## 渲染与调度
 
@@ -18,13 +18,13 @@ GSAP ticker → 统一环境时间 t → Scene.sample / render → Pixi WebGLRen
 
 - Renderer 在初始化前显式注册 mesh/graphics 绘制模块，避免生产分块把注册延迟到场景载入后导致黑屏。Renderer 是唯一 WebGLRenderer，负责主 Canvas、RenderTexture、纹理、DPR、resize、context lost 与清理。不创建 Pixi Application / ticker；仅由现有 GSAP 帧驱动提交。
 - LatestFrame 保留最多一个进行中的提交与一个待替换帧；渲染错误进入可恢复出口。
-- Scene 的 view 为 Pixi Container；sample 消费 q/t/seed/viewport/quality/reducedMotion、可选 reveal 和首次呈现时间 activationTime，render 更新当前状态。reveal 是相邻边传入的局部共享元素进度；场景不读取全局滚动、不创建 Canvas、RAF 或 ScrollTrigger。
+- Scene 的 view 为 Pixi Container。sample 接收局部进度 `q`、环境时间、种子、视口、画质和减少动态偏好。入场转场使用 `reveal`，旋臂离场使用 `departure`，`activationTime` 记录首次实际呈现时间。场景从这些参数采样，主调度统一读滚动和提交画面。
 - SceneManager 管理最多两幕、异步取消、重试及资源作用域。GPU 资源以 acquire 顺序注册，释放时逆序清理消费者与纹理；dispose 幂等，取消后的注册立即释放并拒绝。
-- Shader 仅限明确用途的银心与批量星点，不实现通用引擎、物理或粒子框架。使用 WebGL 后端；未增加 WebGPU/WGSL 路径。
+- GLSL shader 用于银心、批量星点、日冕和太阳光球。星尘、星伞和星雨沿有限轨迹采样，由 Pixi Graphics 绘制。运行目标为 WebGL。
 
 ## 时间与可逆性
 
-`q` 表达叙事姿态，`t` 表达停留时的环境运动。ScrollTrigger 将原生滚动直接映射到局部进度。`q` 控制中央星点亮度、星核尺度与色温、旋臂展开，`reveal` 控制错峰化蝶。`t` 推进星核呼吸、微闪、星流和已成形蝶的飞行。内联 CSS 提供首屏固定星点的错峰亮度和光晕，以及逐点绘制的滚动引导，沿用现有暂停控制。减少动态效果模式用同一滚动轨道切换星尘、星核、完整旋臂与完整蝶形，默认暂停环境运动。
+`q` 表达叙事姿态，`t` 表达停留时的环境运动。ScrollTrigger 将原生滚动直接映射到局部进度。各段按进度采样星核成形、化蝶、离场、噬星淡出、日食和开伞。`t` 推进振翅、星尘卷入、日冕、光球纹理和星雨等环境运动。内联 CSS 控制首屏星点闪烁和滚动引导，也沿用暂停控制。减少动态效果模式在同一轨道切换静态关键帧，默认暂停环境运动。
 
 每幕固定 seed；首幕使用局部 PRNG，生成结果不受访问顺序、视口和其他幕影响。流动星点使用固定对数旋臂和倾斜投影，无整体旋转相位。星流按 `fract(initialPhase + flowPhase × speedFactor)` 采样，半径单调增加，角度沿对数螺旋推进，横向散布随半径自然展开；循环边界先淡出再淡入。中央与背景星位置固定。调速补偿流动/色场/闪烁的相位，重播清零偏移并回到 t=0；固定 t/seed 可复现。
 
@@ -32,7 +32,7 @@ GSAP ticker → 统一环境时间 t → Scene.sample / render → Pixi WebGLRen
 
 顺序、权重、checkpoint、加载入口和相邻边仅在 manifest 中配置。编译“场景 → 转场 → 场景”各段，起终点由累计权重/总权重计算；左闭右开，最后段包含终点。导航、滚动长度、调试定位从同一配置派生。
 
-只加载当前幕和至多一个相邻幕；快速跳转取消无关准备，旧异步结果不得覆盖当前目标。相邻幕通过公共契约及转场模块协作，不互相导入内部实现。当前共享银河底景提取到 src/visuals/galaxy/，两个场景入口均依赖该组件。
+只加载当前幕和至多一个相邻幕；快速跳转取消无关准备，旧异步结果不得覆盖当前目标。相邻幕通过公共契约及转场采样协作。四幕共用 src/visuals/galaxy/ 中的程序底景，第三幕只分配核球和远景的星点，第四幕只分配远景。
 
 ## 合成与公共契约
 
@@ -42,7 +42,7 @@ Scene.prepare(context, signal)、resize、sample、render、reset、dispose 生�
 
 上段适用于 crossfade。star-to-butterflies 边从开始就只采样/绘制第二幕，传入 reveal=e，由它绘制同一星河和局部星辰转化；首幕仅维持准备以支持反向滚动。固定 t 时 e=0 与原首幕像素一致，不经过双银河叠加。当前 manifest 没有 crossfade，因此主画布只预留/使用一个表面；未来启用 crossfade 时仍恢复三表面预算。
 
-两幕使用共同 Galaxy seed=20261116，蝴蝶错峰、飞行路径与局部尘点使用第二幕 seed=20261120。CPU 的轨迹采样复用相同半径、pitch、lane、初相及速度因子，源星通过 gl_VertexID/4 与当前及已消耗源星隐藏权重交接（容量384，两对ID/权重打包为一个vec4，共192向量，实际条数驱动循环）。原首幕仍使用未添加源星循环的 STAR_VERTEX；只有第二幕使用扩展的 MORPH_STAR_VERTEX。
+四幕共享银河种子 `20261116` 来接续远景星。蝴蝶错峰、飞行路径与局部尘点使用第二幕种子 `20261120`。CPU 的轨迹采样复用相同半径、pitch、lane、初相及速度因子。源星通过 `gl_VertexID / 4` 与当前及已消耗源星的隐藏权重交接。容量为 384，两对 ID 和权重打包为一个 vec4，共 192 个向量，循环按实际条数推进。第二幕使用含源星处理的 `MORPH_STAR_VERTEX`。
 
 相同 GL program 可被多个 Shader 实例缓存复用，单幕清理时只销毁自己的 Shader 实例，程序最终由 Renderer 释放全局资源。避免退出首幕时销毁仍被第二幕核球使用的程序。
 
@@ -56,9 +56,17 @@ Scene.prepare(context, signal)、resize、sample、render、reset、dispose 生�
 - 银心为独立的简单全屏 pass，以三重径向衰减形成暖白核心、淡金核球和琥珀外晕，周围底色为黑。投影比盘面更饱满，中心星点连续；无噪声、黑孔、圆环、raymarch 或反馈缓冲。正式页面仅保留图标控制；开发调参按需显示。
 - 桌面和手机分别设定取景尺度与中心，保留倾斜旋臂的识别度；屏内旋转固定为 0，所有尺寸的椭圆长轴均水平，默认半径按倾斜盘面反算视口最远角，再预留外围淡出余量，采用铺满取景并允许外围旋臂出画。远景星使用独立铺开尺度。使用统一盘面投影而非整幅 Canvas 压扁。
 
+## 第三、第四幕实现
+
+- 2→3 由第二幕单独绘制。GPU 星点和 CPU 蝶群共用原旋臂相位增量。向外位移加在循环相位之后，增量自身不循环，内侧因此逐步清空。两臂错开推进，转场权重为 1.4，前半段的相位推进放缓。最后相位由视口和翼展余量计算，85% 时尾流完整出画。第三幕入口逐像素接续原星核与远景。
+- 第三幕按局部进度收缩和压暗核球，叠加正圆暗核、单侧金弧和三缕星尘。停滚时粒子由环境时间推进，在圆缘外加速、拉细，淡出后才重新从外侧进入。滚动控制吸入范围和整体消隐。手机使用 216 个星尘样本，桌面使用 290 个，短迹直接从路径采样。留白之后由共享太阳组件绘制琥珀余星。
+- 3→4 单独绘制第四幕。转场权重为 .90。共享太阳组件在固定位置复现余星和钻石亮点，30–65% 固定全食姿态，环境时间推进日冕的局部明暗和流纹。月缘的同一个距离函数用于光球和日冕遮挡，在相切阶段形成分离的透光点。光球在球面坐标采样颗粒，用中心至边缘的渐暗和纹理衰减表现体积。shader 裁在边长约短边 44% 的四边形内。 [日食和太阳视觉依据](references/eclipse-sun-rendering-study.md)
+- 伞和雨使用两组 Pixi Graphics 星点。星雨按固定种子采样，每条路径从空中下落，接触伞面后沿弧滑到伞尖。桌面与手机分别使用 116 和 58 条雨轨迹。雨和纹理由环境时间推进，影、伞幅和分流强度由故事局部进度决定。模型不含反馈缓冲。
+- 两段新接续都在同一个主绘制表面完成。独立入口在同一播放时钟下自动推进，第三幕入场约 4.8 秒，第四幕约 6.5 秒。暂停冻结入场与环境，重播归零，减少动态偏好直接显示静态姿态。
+
 ## 性能预算
 
-初始目标：桌面 60fps，手机稳定 30fps 起步；是否达标以实际设备测量为准。DPR 上限 1.5，节能档 1。主画布与所有纹理的像素预算桌面 12M、手机 4M；普通 crossfade 存在时预留三张全尺寸表面，当前共享银河边只使用一张。单份星河 GPU 几何约 6.9 MB 的数组数据单独说明；相邻两幕准备时暂持两份，第二幕另有有界的小型翼面与星点数组。它们不包含在 backing pixels 中；浏览器与驱动还有额外开销，像素预算不是总显存保证。
+初始目标为桌面 60fps、手机稳定 30fps，以实际设备测量为准。DPR 上限 1.5，节能档 1。主画布与纹理的像素预算为桌面 12M、手机 4M。当前三段转场使用一个绘制表面，普通 crossfade 会预留三张全尺寸表面。每份完整星河的几何数组约 6.9 MB，首幕和第二幕相邻时各持一份。第三幕只分配核球和远景，第四幕只分配远景。几何、翼面以及浏览器与驱动开销另计。
 
 首幕无全屏纹理缓存池与噪声采样，重点控制星点过绘制与动态频率。节能档沿用原 DPR 和可见星点比例策略，避免频繁重建；沿用 measureViewport 与自动画质逻辑。绘制密度仍由用户另行决定。
 
@@ -70,6 +78,6 @@ Scene.prepare(context, signal)、resize、sample、render、reset、dispose 生�
 
 语义内容由 HTML 提供，Canvas 对辅助技术隐藏。触摸使用原生页面滚动，不由相机截获。JavaScript 关闭、WebGL 不可用或资源失败时保留 CSS 简化星点和屏幕阅读器说明；模块错误刷新当前 URL，准备错误局部重试。context lost 释放旧场景和 renderer，用户可重新载入。
 
-入口保留首页、#scene=starfield、#scene=stardust-butterfly 及对应 ?mode=solo&scene=…；不使用需服务端 fallback 的 history 路径。图标式上一幕/下一幕和语义说明从 manifest 内容派生，reduced motion 中也能定位另一幕。素材路径使用 Vite / BASE_URL；构建检查 Pages 子路径。发布工作流仍需明确授权，当前未上线。
+入口为首页、四个幕名对应的 #scene=… 及 ?mode=solo&scene=…。图标式上一幕/下一幕和语义说明从 manifest 内容派生，reduced motion 中也能定位另一幕。素材路径使用 Vite / BASE_URL；构建检查 Pages 子路径。发布工作流仍需明确授权，当前未上线。
 
 官方依据：[Pixi 渲染器](https://pixijs.com/8.x/guides/components/renderers)、[Mesh](https://pixijs.com/8.x/guides/components/scene-objects/mesh)、[shader](https://pixijs.com/8.x/guides/components/filters)。来源分析见 [GCanvas 来源](references/gcanvas-galaxy-design-study.md)，当前首幕见 [首幕基线](starfield.md)，验证与限制见 [验证记录](validation.md)。

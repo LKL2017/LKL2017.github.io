@@ -5,7 +5,7 @@
 ## 观看入口
 
 - 故事：`/#scene=stardust-butterfly`，或从首幕原生向下滚动。
-- 独立：`/?mode=solo&scene=stardust-butterfly`；右下角支持暂停、重播、回到故事和上一幕。
+- 独立入口为 `/?mode=solo&scene=stardust-butterfly`。右下角支持暂停、重播、回到故事和切换相邻幕。
 - 开发定位：加 `&debug=1`，或通过 `window.__STUDY__` 固定环境时间与读取两臂个体状态。生产构建不暴露此接口。
 - 开发微光对照用 `/?mode=solo&scene=stardust-butterfly&butterfly=glow`，故事入口用 `/?butterfly=glow#scene=stardust-butterfly`。常规入口使用分层提亮。
 
@@ -35,13 +35,15 @@
 
 ## 接续与资源
 
-manifest 中先是 `starfield`（权重 1.25），再是 `star-to-butterflies`（1.65），最后是群蝶观察段（.65）。滚动与导航定位由这些区间派生。
+从首幕到第三幕依次经过 `starfield`（权重 1.25）、化蝶转场（1.65）、群蝶观察段（.65）和蝶群离场转场（1.4）。滚动与导航定位从 manifest 的区间派生。 [运行配置](../src/story/manifest.ts)
 
 `src/transitions/star-to-butterflies.ts` 在转场中把公共 `reveal` 进度交给第二幕，由它单独绘制同一银河与局部形变；源幕保持准备状态以便倒退。没有重复绘制银河或新增两张全屏 RenderTexture，当前故事全程一个主画布/表面。原基础交叉淡化仍保留给未来其他类型的边。
 
+进入 2→3 转场时，第二幕继续绘制同一银河。蝶群仍振翅，横向游移逐渐收回，并与旋臂尾流共用向外的相位增量。离场前半段放缓，两臂错开。到转场 85% 时，尾流与翼尖均已越过画框，随后进入噬星。 [快速滚动采样](validation.md#离场节奏与日全食修订)
+
 第二幕的原星隐藏使用 `gl_VertexID / 4` 与当前及已消耗源星的 ID/权重 uniform；容量上限384（两臂候选池各192），两个ID/权重打包为一个vec4，容量占192个顶点uniform向量，shader只遍历实际条目，通常10余个，不上传大面积遮罩或新增全屏 shader。蝴蝶使用 40 个小型标准翼面 Mesh（每个 34 顶点）和一个有界的星点 Mesh。星点容量为默认档 1570 个、微光档 1600 个。
 
-预备相邻两幕时会各持一份星河几何，渲染仍只有一幕；离开后按管理器作用域释放。几何数组预算与屏幕像素预算分别看待，不能把 `surfaces=1` 当作总显存测量。相同 shader 的缓存程序由 Renderer 最终释放，单幕退出只销毁自己的 Shader 实例，避免破坏另一幕正在复用的程序。
+第二幕与首幕相邻时各持一份完整星河几何，与第三幕相邻时，第三幕只持有核球和远景星点。幕间接续均绘制一幕，离开后释放场景资源。相同 shader 的缓存程序由 Renderer 最终释放，场景退出时释放自己的 Shader 实例。
 
 ## 暂停、手机与重建
 
@@ -64,6 +66,7 @@ manifest 中先是 `starfield`（权重 1.25），再是 `star-to-butterflies`�
 | src/visuals/galaxy/appearance.ts | 转化时来源星辰的亮芯颜色与闪烁 |
 | src/scenes/stardust-butterfly/stream.ts | 两臂名额、可重建的出生/离场与补生 |
 | src/scenes/stardust-butterfly/flight.ts | 本幕有限的平滑掠飞轨迹、投影与速度姿态 |
+| src/scenes/stardust-butterfly/departure.ts | 蝶群沿旋臂尾流向外迁移 |
 | src/scenes/stardust-butterfly/motion.ts | 时间错峰、尺寸、固定随机采样 |
 | src/scenes/stardust-butterfly/pose.ts | 翼形、首次展翼、空间振翅与身体姿态 |
 | src/scenes/stardust-butterfly/art.ts | 有界翼面和星尘绘制 |

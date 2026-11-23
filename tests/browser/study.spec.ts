@@ -5,8 +5,12 @@ const ready = async (page: Page) => {
   await expect(page.locator('#canvas-host')).toHaveCSS('visibility', 'visible');
 };
 async function seek(page: Page, progress: number) {
-  const previous = await page.evaluate(() => (window.__STUDY__!.snapshot().renderer as { draws: number }).draws);
-  await page.evaluate((q) => window.__STUDY__!.seek(q), progress);
+  const previous = await page.evaluate((q) => {
+    const api = window.__STUDY__!;
+    const before = (api.snapshot().renderer as { draws: number }).draws;
+    api.seek(q);
+    return before;
+  }, progress);
   await expect.poll(async () => Number((await page.evaluate(() => window.__STUDY__!.snapshot())).progress)).toBeCloseTo(progress, 2);
   await expect.poll(async () => ((await page.evaluate(() => window.__STUDY__!.snapshot())).renderer as { draws: number }).draws).toBeGreaterThan(previous);
 }
@@ -81,7 +85,7 @@ test('the starfield holds its scroll progress while its lighting and stars evolv
   expect(difference(middle, await signature(page))).toBeGreaterThan(.2);
   await page.evaluate(() => window.__STUDY__!.freezeTime(0));
   await seek(page, middleProgress);
-  expect(difference(middle, await signature(page))).toBeLessThan(.5);
+  await expect.poll(async () => difference(middle, await signature(page))).toBeLessThan(.5);
   await seek(page, middleProgress * 1.98);
   expect(difference(middle, await signature(page))).toBeGreaterThan(.2);
   await seek(page, middleProgress);

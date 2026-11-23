@@ -26,6 +26,8 @@ export interface SceneFrame {
   scrollDriven?: boolean;
   /** Incoming shared-element transition; absent means the scene is fully revealed. */
   reveal?: number;
+  /** Progress of the outgoing galaxy and butterfly current. */
+  departure?: number;
   /** First actual presentation time, retained across seeks and resource reloads. */
   activationTime?: number;
   ambientTime: number;
@@ -55,7 +57,14 @@ export interface SceneDefinition {
   seed: number;
   poster: string;
   playback?: 'ambient' | 'progress';
+  /** Autoplay duration for a scene sampled by the shared, pausable ambient clock. */
+  soloDuration?: number;
   load: () => Promise<{ createScene: () => Scene }>;
 }
-export interface TransitionDefinition { from: string; to: string; weight: number; kind: 'crossfade' | 'star-to-butterflies' }
+export interface TransitionDefinition {
+  from: string;
+  to: string;
+  weight: number;
+  kind: 'crossfade' | 'star-to-butterflies' | 'butterfly-departure' | 'solar-eclipse';
+}
 export interface StoryManifest { scenes: readonly SceneDefinition[]; transitions: readonly TransitionDefinition[] }

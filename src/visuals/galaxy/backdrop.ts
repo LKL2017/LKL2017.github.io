@@ -5,17 +5,19 @@ import { MAX_MORPH_SOURCES, MORPH_STAR_VERTEX, NUCLEUS_FRAGMENT, NUCLEUS_VERTEX,
 import { reportStarfieldStatus, starfieldTuning } from './settings.ts';
 import { sampleCoreOpening, sampleEntrance, sampleScrollEntrance, storyStarfieldProgress } from './entrance.ts';
 import { RIBBON_PALETTES } from './palettes.ts';
-import { GALAXY_SEED, galaxyProjection, type GalaxyProjection } from './sampling.ts';
+import { GALAXY_SEED, departureTravel, galaxyProjection, type GalaxyProjection } from './sampling.ts';
 import type { StarfieldSettings } from './settings.ts';
 
 export interface GalaxyFrame {
   points: readonly GalaxyStar[]; projection: GalaxyProjection; settings: Readonly<StarfieldSettings>;
   flowPhase: number; ribbonPhase: number; twinkleTime: number; revealRadius: number;
   flowAt: (time: number) => number; clockKey: string;
+  armTravel: [number, number];
 }
 export interface GalaxyBackdrop extends Scene {
   state(): GalaxyFrame;
   suppressSources(sources: readonly { id: number; amount: number }[]): void;
+  setCore(gain: number, scale: number, stars: number): void;
 }
 // Selected sources stay within reach during a long hold. Other stars keep flowing.
 function sourceDrift(time: number) {
@@ -23,7 +25,7 @@ function sourceDrift(time: number) {
   return 3 * elapsed / (9 + elapsed);
 }
 
-export function createGalaxyBackdrop(morph = false): GalaxyBackdrop {
+export function createGalaxyBackdrop(morph = false, populationMode: 'all' | 'center' | 'field' = 'all'): GalaxyBackdrop {
   const view = new Container({ eventMode: 'none' });
   let viewport: Viewport;
   let frame: SceneFrame | undefined;
@@ -36,6 +38,8 @@ export function createGalaxyBackdrop(morph = false): GalaxyBackdrop {
   let flowOffset = 0, sourceFlowOffset = 0, ribbonOffset = 0, twinkleOffset = 0;
   let points: GalaxyStar[] = [];
   let sampled: GalaxyFrame;
+  let coreGain = 1, coreScale = 1, bulgeGain = 1;
+  const armTravel = new Float32Array(2);
   const sources = new Float32Array(MAX_MORPH_SOURCES * 2);
   const sourceUniforms = new UniformGroup({ uMorphSources: { value: sources, type: 'vec4<f32>', size: MAX_MORPH_SOURCES / 2 },
     uMorphCount: { value: 0, type: 'i32' } });
@@ -62,6 +66,7 @@ export function createGalaxyBackdrop(morph = false): GalaxyBackdrop {
     uFieldRadius: { value: 1, type: 'f32' },
     uRadius: { value: 1, type: 'f32' }, uFlowPhase: { value: 0, type: 'f32' },
     uSourceFlowPhase: { value: 0, type: 'f32' },
+    uArmTravel: { value: armTravel, type: 'vec2<f32>' }, uBulgeGain: { value: 1, type: 'f32' },
     uRevealRadius: { value: 0, type: 'f32' }, uFrontGain: { value: 0, type: 'f32' },
     uRibbonPhase: { value: 0, type: 'f32' }, uRibbonWidth: { value: 1, type: 'f32' }, uRibbonEnabled: { value: 1, type: 'f32' },
     uTwinkleTime: { value: 0, type: 'f32' }, uTwinkleFloor: { value: .48, type: 'f32' },
@@ -89,7 +94,7 @@ export function createGalaxyBackdrop(morph = false): GalaxyBackdrop {
     view.boundsArea = bounds;
     if (nucleus) nucleus.boundsArea = bounds;
     if (stars) stars.boundsArea = bounds;
-    if (nucleus) reportStarfieldStatus({ state: 'ready', message: 'Galaxy · 纯黑背景与向外星流', starCount: next.mobile ? 15400 : 28000,
+    if (populationMode === 'all' && nucleus) reportStarfieldStatus({ state: 'ready', message: 'Galaxy · 纯黑背景与向外星流', starCount: next.mobile ? 15400 : 28000,
       canvasSize: [Math.round(next.width * next.density), Math.round(next.height * next.density)] });
   }
   function ownGpu(geometry: Geometry, shader: Shader) {
@@ -105,17 +110,20 @@ export function createGalaxyBackdrop(morph = false): GalaxyBackdrop {
       settings = starfieldTuning.snapshot();
       updateColors();
       points = generateGalaxy(GALAXY_SEED);
-      const nucleusGeometry = new MeshGeometry({ positions: new Float32Array([0,0, 1,0, 1,1, 0,1]), uvs: new Float32Array([0,0, 1,0, 1,1, 0,1]), indices: new Uint32Array([0,1,2,0,2,3]) });
-      const nucleusShader = Shader.from({ gl: { vertex: NUCLEUS_VERTEX, fragment: NUCLEUS_FRAGMENT }, resources: { nucleusUniforms } });
-      ownGpu(nucleusGeometry, nucleusShader);
-      nucleus = new Mesh({ geometry: nucleusGeometry, shader: nucleusShader });
-      view.addChild(nucleus);
+      if (populationMode !== 'all') points = points.filter(point => point.population === 'field' || (populationMode === 'center' && point.population === 'bulge'));
+      if (populationMode !== 'field') {
+        const nucleusGeometry = new MeshGeometry({ positions: new Float32Array([0,0, 1,0, 1,1, 0,1]), uvs: new Float32Array([0,0, 1,0, 1,1, 0,1]), indices: new Uint32Array([0,1,2,0,2,3]) });
+        const nucleusShader = Shader.from({ gl: { vertex: NUCLEUS_VERTEX, fragment: NUCLEUS_FRAGMENT }, resources: { nucleusUniforms } });
+        ownGpu(nucleusGeometry, nucleusShader);
+        nucleus = new Mesh({ geometry: nucleusGeometry, shader: nucleusShader });
+        view.addChild(nucleus);
+      }
 
       const count = points.length;
       const corners = new Float32Array(count * 8), uvs = new Float32Array(count * 8);
       const properties = new Float32Array(count * 16), colors = new Float32Array(count * 16), ranks = new Float32Array(count * 4), populations = new Float32Array(count * 4);
       const indices = new Uint32Array(count * 6);
-      const sourceIds = new Set(butterflySourcePools(points).flat().map(source => source.id));
+      const sourceIds = new Set(populationMode === 'all' ? butterflySourcePools(points).flat().map(source => source.id) : []);
       points.forEach((star, i) => {
         corners.set([-1,-1, 1,-1, 1,1, -1,1], i * 8);
         uvs.set([0,0, 1,0, 1,1, 0,1], i * 8);
@@ -164,19 +172,25 @@ export function createGalaxyBackdrop(morph = false): GalaxyBackdrop {
       const offset = sourceFlowOffset;
       const flowAt = (time: number) => sourceTimeAt(time) * flowSpeed + offset;
       const flowPhase = normal * flowSpeed + flowOffset;
+      const departure = frame.reducedMotion ? Number((frame.departure ?? 0) >= .5) : frame.departure ?? 0;
+      const travel = departureTravel(departure, projection);
+      armTravel.set(travel);
       sampled = { points, projection, settings, flowPhase,
         flowAt, clockKey: `${flowSpeed}:${offset}:${Boolean(frame.reducedMotion)}`,
         ribbonPhase: normal * flowSpeed * ribbonSpeed + ribbonOffset,
-        twinkleTime: frame.ambientTime * settings.twinkleSpeed + twinkleOffset, revealRadius: entrance.radius };
+        twinkleTime: frame.ambientTime * settings.twinkleSpeed + twinkleOffset,
+        revealRadius: entrance.radius + Math.max(...travel) * 1.2, armTravel: travel };
       const breath = frame.scrollDriven && !frame.reducedMotion ? 1 + .047 * Math.sin(frame.ambientTime * 1.35) : 1;
+      if (nucleus) nucleus.visible = coreGain > .0001;
       Object.assign(nucleusUniforms.uniforms, {
         uResolution: new Float32Array([width, height]), uCenter: center, uRadius: radius,
-        uAxisRatio: axisRatio, uNucleusGain: core.nucleusGain * breath, uNucleusScale: core.nucleusScale, uNucleusWarmth: core.warmth,
+        uAxisRatio: axisRatio, uNucleusGain: coreGain * core.nucleusGain * breath,
+        uNucleusScale: coreScale * core.nucleusScale, uNucleusWarmth: core.warmth,
       });
       Object.assign(starUniforms.uniforms, {
         uCenter: center, uRadius: radius, uAxisRatio: axisRatio, uViewAngle: viewAngle, uFlowPhase: flowPhase,
         uSourceFlowPhase: flowAt(frame.ambientTime),
-        uRevealRadius: entrance.radius, uFrontGain: entrance.frontGain,
+        uRevealRadius: entrance.radius, uFrontGain: entrance.frontGain, uBulgeGain: bulgeGain,
         uRibbonPhase: sampled.ribbonPhase,
         uRibbonWidth: settings.ribbonWidth, uRibbonEnabled: settings.ribbonPalette === 'solid' ? 0 : 1,
         uFieldRadius: Math.hypot(width, height) * .5,
@@ -187,6 +201,7 @@ export function createGalaxyBackdrop(morph = false): GalaxyBackdrop {
       });
     },
     state() { return sampled; },
+    setCore(gain, scale, stars) { coreGain = gain; coreScale = scale; bulgeGain = stars; },
     diagnostics() { return sampled ? { revealRadius: sampled.revealRadius, flowPhase: sampled.flowPhase } : {}; },
     suppressSources(next) {
       const unique = new Map<number, number>();

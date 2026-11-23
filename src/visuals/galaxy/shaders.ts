@@ -73,6 +73,8 @@ uniform float uRadius;
 uniform float uFieldRadius;
 uniform float uFlowPhase;
 uniform float uSourceFlowPhase;
+uniform vec2 uArmTravel;
+uniform float uBulgeGain;
 uniform float uRevealRadius;
 uniform float uFrontGain;
 uniform float uRibbonPhase;
@@ -103,12 +105,14 @@ void main() {
   bool flowing = aPopulation < 1.5;
   vec2 world = vec2(cos(aStar.y),sin(aStar.y)) * aStar.x;
   vec3 color = aColor.rgb;
-  float life = 1.0;
+  float life = field || flowing ? 1.0 : uBulgeGain;
   float tintMask = 0.0;
   vCoreTint = uCoreTint;
   if (flowing) {
     float flow = aStar.x < 0.0 ? uSourceFlowPhase : uFlowPhase;
-    float phase = fract(abs(aStar.x) + flow * (.85 + aRank * .30));
+    float basePhase = fract(abs(aStar.x) + flow * (.85 + aRank * .30));
+    float travel = aPopulation < .5 ? uArmTravel.x : uArmTravel.y;
+    float phase = basePhase + travel;
     float radius = ${GALAXY_STRUCTURE.armStart} + pow(phase, ${GALAXY_FLOW.radialPower}) * ${GALAXY_FLOW.radialSpan};
     float angle = log(radius / ${GALAXY_STRUCTURE.armStart}) / ${GALAXY_STRUCTURE.pitch}
       + aPopulation * 3.14159265359 + ${GALAXY_STRUCTURE.armPhase};
@@ -118,10 +122,12 @@ void main() {
     // Core-born gold joins the cool arm palette as it leaves the nucleus.
     float bornWarm = step(.95, aColor.r) * (1.0 - step(.60, aColor.b));
     color = mix(color, vec3(.66,.78,1.0), bornWarm * smoothstep(.14,.28,radius));
-    life = smoothstep(0.0, ${GALAXY_FLOW.fadeIn}, phase)
-      * (1.0 - smoothstep(${GALAXY_FLOW.fadeOut}, 1.0, phase));
-    float reveal = 1.0 - smoothstep(uRevealRadius - .035, uRevealRadius + .035, radius);
-    float front = exp(-pow((radius - uRevealRadius) / .035, 2.0)) * uFrontGain;
+    life = smoothstep(0.0, ${GALAXY_FLOW.fadeIn}, basePhase)
+      * (1.0 - smoothstep(${GALAXY_FLOW.fadeOut}, 1.0, basePhase));
+    float revealDistance = travel > 0.0
+      ? ${GALAXY_STRUCTURE.armStart} + pow(basePhase, ${GALAXY_FLOW.radialPower}) * ${GALAXY_FLOW.radialSpan} : radius;
+    float reveal = 1.0 - smoothstep(uRevealRadius - .035, uRevealRadius + .035, revealDistance);
+    float front = exp(-pow((revealDistance - uRevealRadius) / .035, 2.0)) * uFrontGain;
     life *= reveal * (1.0 + front);
     tintMask = aStar.w < 0.0 ? 0.0 : smoothstep(.16, .28, radius);
     if (uRibbonEnabled > .5 && tintMask > 0.0) {

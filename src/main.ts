@@ -83,7 +83,7 @@ function routeScene(): SceneDefinition {
   return definitions.find((scene) => scene.id === id) ?? first;
 }
 selected = routeScene();
-soloQ = selected.checkpoint;
+soloQ = solo && selected.soloDuration ? Number(reduced) : selected.checkpoint;
 if (hasSceneHash() || solo) progress = sceneProgress(segments, selected.id);
 
 function showStatus(text: string, canRetry = false): void {
@@ -220,6 +220,7 @@ soloPlay.addEventListener('click', () => playSolo(false), { signal: events.signa
 function replayScene(): void {
   manager.reset('reenter');
   if (selected.playback === 'ambient') {
+    if (selected.soloDuration) soloQ = Number(reduced);
     ambientTime = 0;
     activationTimes.clear();
     frozenTime = undefined;
@@ -248,6 +249,7 @@ document.addEventListener('visibilitychange', () => {
 media.addEventListener('change', () => {
   reduced = media.matches;
   paused = reduced;
+  if (solo && selected.soloDuration && reduced) soloQ = 1;
   soloTween?.kill();
   soloTween = undefined;
   soloLabel('播放本幕');
@@ -331,6 +333,9 @@ function tick(_time: number, deltaMs: number): void {
     }
   }
   const sample = sampleTimeline(segments, progress);
+  if (solo && selected.soloDuration && manager.get(selected.id) && hasPresented && !paused && frozenTime === undefined) {
+    soloQ = Math.min(1, soloQ + dt / selected.soloDuration);
+  }
   const layers = solo ? [{ id: selected.id, q: soloQ, opacity: 1 }] : sample.layers;
   const scene = solo ? selected : sample.scene;
   manager.setWindow(solo ? layers.map((layer) => layer.id) : resourceWindow(segments, sample));
@@ -365,7 +370,8 @@ function tick(_time: number, deltaMs: number): void {
         scene: manager.get(layer.id)!,
         opacity: layer.opacity,
         frame: {
-          q: layer.q, reveal: layer.reveal, scrollDriven: !solo, activationTime: activationTimes.get(layer.id), ambientTime: time, deltaSeconds: dt,
+          q: layer.q, reveal: layer.reveal, departure: layer.departure, scrollDriven: !solo,
+          activationTime: activationTimes.get(layer.id), ambientTime: time, deltaSeconds: dt,
           seed: definition.seed, viewport, quality, reducedMotion: reduced, interaction: { x: 0, y: 0 },
         },
       };
