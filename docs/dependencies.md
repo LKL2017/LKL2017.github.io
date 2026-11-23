@@ -12,7 +12,7 @@ PixiJS 8.23.0（MIT）已在 npm 注册表核验并精确锁定。完整依赖�
 
 2026-11-20 第二幕的蝶翼轮廓、有限网格、星尘及空间姿态均为本项目程序生成，无新增 npm 依赖或外部素材。飞行动作参考文献在 [第二幕动作参考](butterfly.md#化蝶与姿态规则) 中注明，仅借鉴动作结构，未转载论文图片或视频。开发证据目录中的截图/录像来自本地运行，不进入网站素材加载。
 
-第三、第四幕沿用相同依赖。星尘、月缘地形、日冕、光球、星伞和星雨均由代码生成。NASA、NSO 等资料用于视觉研究，参考链接保存在仓库文档。 [图像参考与署名](references/star-devouring-sun-umbrella.md) · [日食和光球资料](references/eclipse-sun-rendering-study.md)
+第三、第四幕沿用相同依赖。星尘、月缘地形、日冕、点线太阳、十四尖星体、星伞和星雨均由代码生成。NASA 与 NSO 资料用于日食视觉研究，摩拉维亚大学资料用于确定星体基形。 [图像参考与署名](references/star-devouring-sun-umbrella.md) · [日食和光球资料](references/eclipse-sun-rendering-study.md) · [摩拉维亚星几何参考](https://news.moravian.edu/2024/12/18/history-moravian-star/)
 
 主画布使用 WebGL；不支持或失去上下文时展示简化 CSS 出口，Canvas2D 不提供同效果的 GPU fallback。依赖源码没有额外补丁。
 

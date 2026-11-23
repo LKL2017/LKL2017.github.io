@@ -2,7 +2,7 @@
 
 面向 GitHub Pages 的六幕个人艺术网站。首幕「星空」从冷色星点的呼吸和米字星芒开始。停留时，星点描出 S 形向下箭头。下滚点亮星核并逐步展开横向双旋臂。
 
-继续下滚，同一片银河中的星点逐只化蝶。最后一段星流带蝶出画后，星尘卷入正圆暗核，留下一颗琥珀星。余星短暂形成钻石环亮点，随后进入日全食。阳光从月缘逐步重新露出，星伞张开，把星雨引向太阳两侧。第五、第六幕仍在分镜阶段。
+继续下滚，同一片银河中的星点逐只化蝶。最后一段星流带蝶出画后，星尘卷入正圆暗核，留下一颗琥珀星。余星接入钻石环与日全食，月缘复光后露出点线太阳。太阳原位收成一颗缓慢自转的十四尖摩拉维亚星，星伞随后张开，把星雨引向星体两侧。第五、第六幕仍在分镜阶段。
 
 技术栈：TypeScript、Vite、PixiJS v8 / WebGL、GSAP / ScrollTrigger。运行依赖和素材均本地部署，无照片、视频或 CDN 背景。
 
@@ -19,12 +19,12 @@ npm run dev
 
 - 故事首页使用 `/`，从冷色星点开场。
 - 故事定位使用 `/#scene=幕名`，可选 `starfield`、`stardust-butterfly`、`star-devouring` 和 `sun-umbrella`。
-- 独立观看使用 `/?mode=solo&scene=幕名`。例如 `/?mode=solo&scene=sun-umbrella` 会从钻石环前的琥珀余光自动起播。
+- 独立观看使用 `/?mode=solo&scene=幕名`。第四幕入口 `/?mode=solo&scene=sun-umbrella` 从琥珀余星起播，约 9.2 秒后进入星伞下的持续自转与轻雨。
 - 开发调参：`/?mode=solo&scene=starfield&debug=1`。调试模块不进入正式构建。
 - 旋臂配色实验：`/?mode=solo&scene=starfield&tint=1`，也可点击开发页面右下角调色盘图标；选择三组动态色带或单色对照，调节强度/色段宽度/颜色流速，重播入场并复制链接；默认蓝紫预览，星尘保留原色。
 - 蝶翼微光的开发对照使用 `/?mode=solo&scene=stardust-butterfly&butterfly=glow`。
 
-右下角提供暂停动态、独立观看和幕间跳转。独立模式自动入场，支持重播和返回，第二幕另有出屏补生。故事进度由原生滚动控制，停留时仍可观看振翅、星尘卷入、日冕起伏和星雨。减少动态效果模式默认呈现静态分镜。HTML/CSS 星点在加载期间先呈现，JavaScript 或 WebGL 不可用时也可保留画面与可访问说明。
+右下角提供暂停动态、独立观看和幕间跳转。独立模式自动入场，支持重播和返回，第二幕另有出屏补生。故事进度由原生滚动控制，画面在任意连续 200 毫秒内最多累计推进或回退 0.2 个舞台屏高。停留时仍可观看振翅、星尘卷入、日冕起伏、星体自转和星雨。减少动态效果模式默认呈现静态分镜。HTML/CSS 星点在加载期间先呈现，JavaScript 或 WebGL 不可用时也可保留画面与可访问说明。
 
 ## 工作入口
 
@@ -52,11 +52,11 @@ npm run test:pages
 
 `test:pages` 在 dist-pages 中构建并检查 `/phase-one/` 子路径；正常构建使用 dist。
 
-浏览器取样涵盖首屏、化蝶、快速离场、噬星、全食复光和星伞。 [验证记录](docs/validation.md)
+浏览器取样涵盖首屏、化蝶、快速离场、噬星、全食复光、星体成形与星伞。 [验证记录](docs/validation.md)
 
 ## 目录
 
-- src/story：manifest、进度映射与原生滚动。
+- src/story：manifest、进度映射与画面滚动限额。
 - src/engine：单一 WebGLRenderer、资源窗口、合成和帧预算。
 - src/scenes/starfield：首幕入口。
 - src/scenes/stardust-butterfly：第二幕生命周期、飞行、翼部姿态与绘制。

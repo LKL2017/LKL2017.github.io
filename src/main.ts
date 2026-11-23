@@ -122,17 +122,17 @@ function updateOpeningCue() {
 }
 
 function configurePresentation(): void {
-  const savedProgress = progress;
-  controller?.dispose();
-  controller = undefined;
   document.body.dataset.presentation = failed ? 'fallback' : solo ? 'solo' : reduced ? 'reduced' : 'scroll';
   rail.dataset.stageHeight = String(stage.clientHeight);
-  if (!solo && !failed) {
+  if (solo || failed) {
+    controller?.dispose();
+    controller = undefined;
+  } else if (!controller) {
     controller = new StoryController(rail, stage, segments, (next) => {
       progress = next;
       dirty = true;
     });
-    if (!location.hash || hasSceneHash()) controller.seek(savedProgress);
+    if (!location.hash || hasSceneHash()) controller.seek(progress);
   }
   ambientButton.hidden = !renderer || failed;
   soloPlay.hidden = !solo || failed || selected.playback === 'ambient';
@@ -255,7 +255,6 @@ media.addEventListener('change', () => {
   soloLabel('播放本幕');
   ambientLabel();
   configurePresentation();
-  if (controller) controller.seek(progress);
   dirty = true;
 }, { signal: events.signal });
 
@@ -289,7 +288,6 @@ async function initialize(): Promise<void> {
       renderer = next;
       document.body.dataset.engine = 'ready';
       configurePresentation();
-      if (controller && hasSceneHash()) controller.seek(progress);
       dirty = true;
     } catch (error) {
       failCanvas(error);
@@ -315,8 +313,7 @@ function tick(_time: number, deltaMs: number): void {
       viewport = next;
       renderer?.resize(viewport);
       manager.resize(viewport);
-      const saved = progress;
-      controller?.refresh(saved, resizeTrack);
+      controller?.refresh(resizeTrack);
     }
   }
   if (!renderer) return;
@@ -332,6 +329,9 @@ function tick(_time: number, deltaMs: number): void {
       }
     }
   }
+  const now = performance.now();
+  const frameDue = cadence.due(now, quality === 'economy' ? 1000 / 30 : 1000 / 60);
+  if (frameDue || reduced) controller?.advance(now, reduced);
   const sample = sampleTimeline(segments, progress);
   if (solo && selected.soloDuration && manager.get(selected.id) && hasPresented && !paused && frozenTime === undefined) {
     soloQ = Math.min(1, soloQ + dt / selected.soloDuration);
@@ -354,11 +354,9 @@ function tick(_time: number, deltaMs: number): void {
   if (hasPresented && !paused && frozenTime === undefined) ambientTime += dt;
   // One cadence for ambient and scroll updates. Explicit changes while paused
   // still paint once; scroll callbacks cannot bypass the active frame budget.
-  const interval = quality === 'economy' ? 1 / 30 : 1 / 60;
   if (paused || frozenTime !== undefined) {
     if (!dirty) return;
-    cadence.due(performance.now(), interval * 1000, true);
-  } else if (!cadence.due(performance.now(), interval * 1000)) return;
+  } else if (!frameDue) return;
   if (progress < previousProgress || Math.abs(progress - previousProgress) > 0.12) manager.reset('seek');
   previousProgress = progress;
   renderer.request({

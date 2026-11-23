@@ -37,18 +37,18 @@ export const manifest: StoryManifest = {
   }, {
     id: 'sun-umbrella',
     title: '给太阳撑一把雨伞',
-    description: '钻石环淡入全食，日冕在月缘外微动。日面重新露出后，星点展开成伞，银蓝星雨沿两侧落下。',
-    weight: 1.30,
+    description: '钻石环淡入全食。日面重新露出，点线太阳化作缓缓自转的摩拉维亚星。星伞随后张开，银蓝星雨沿两侧落下。',
+    weight: 2.05,
     checkpoint: .88,
     seed: 20261124,
     poster: '',
     playback: 'ambient',
-    soloDuration: 6.5,
+    soloDuration: 9.2,
     load: () => import('../scenes/sun-umbrella/index.ts'),
   }],
   transitions: [
     { from: 'starfield', to: 'stardust-butterfly', weight: 1.65, kind: 'star-to-butterflies' },
     { from: 'stardust-butterfly', to: 'star-devouring', weight: 1.4, kind: 'butterfly-departure' },
-    { from: 'star-devouring', to: 'sun-umbrella', weight: .90, kind: 'solar-eclipse' },
+    { from: 'star-devouring', to: 'sun-umbrella', weight: 1.18, kind: 'solar-eclipse' },
   ],
 };

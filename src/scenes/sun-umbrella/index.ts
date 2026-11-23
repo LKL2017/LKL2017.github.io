@@ -1,10 +1,15 @@
 import { Container } from 'pixi.js';
 import type { Scene, SceneFrame } from '../../engine/contracts.ts';
+import { clamp } from '../../story/timeline.ts';
 import { createGalaxyBackdrop } from '../../visuals/galaxy/backdrop.ts';
 import { createSolarLight, sampleEclipse, solarLayout } from '../../visuals/solar/eclipse.ts';
+import { createSolarNetwork } from './solar-network.ts';
+import { createMoravianStar, sampleMoravianStar } from './moravian-star.ts';
 import { createUmbrella } from './umbrella.ts';
 
-const SOLO_ECLIPSE_END = .46;
+const SOLO_ECLIPSE_END = .33;
+const SHELTER_START = .63;
+const SHELTER_END = .95;
 
 export function createScene(): Scene {
   const view = new Container({ eventMode: 'none' });
@@ -12,6 +17,8 @@ export function createScene(): Scene {
   view.addChild(sky.view);
   let frame: SceneFrame | undefined;
   let glow: ReturnType<typeof createSolarLight>;
+  let network: ReturnType<typeof createSolarNetwork>;
+  const moravian = createMoravianStar();
   let umbrella: ReturnType<typeof createUmbrella>;
   let diagnostics: Record<string, unknown> = {};
   return {
@@ -19,9 +26,10 @@ export function createScene(): Scene {
     async prepare(context, signal) {
       await sky.prepare(context, signal);
       signal.throwIfAborted();
-      glow = createSolarLight(context);
+      glow = createSolarLight(context, 3.12);
+      network = createSolarNetwork(context);
       umbrella = createUmbrella(context.seed);
-      view.addChild(glow.view, umbrella.rainView, umbrella.view);
+      view.addChild(glow.view, network.view, moravian.view, umbrella.rainView, umbrella.view);
     },
     resize(viewport) { sky.resize(viewport); },
     sample(next) { frame = next; },
@@ -30,17 +38,25 @@ export function createScene(): Scene {
       const { viewport, ambientTime, reducedMotion, scrollDriven, q, reveal } = frame;
       const time = reducedMotion ? 0 : ambientTime;
       let eclipse = scrollDriven ? reveal ?? 1 : Math.min(1, q / SOLO_ECLIPSE_END);
-      let shelter = scrollDriven ? q : Math.max(0, (q - SOLO_ECLIPSE_END) / (1 - SOLO_ECLIPSE_END));
+      let chapter = scrollDriven ? q : clamp((q - SOLO_ECLIPSE_END) / (1 - SOLO_ECLIPSE_END));
       if (reducedMotion) {
         eclipse = eclipse < .2 ? 0 : eclipse < .72 ? .39 : 1;
-        shelter = scrollDriven ? Number(shelter >= .48) : 1;
+        chapter = !scrollDriven || chapter >= .76 ? 1 : chapter >= .31 ? .60 : 0;
       }
-      sky.sample({ ...frame, scrollDriven: true, q: 1 });
+      sky.sample({ ...frame, ambientTime: time, scrollDriven: true, q: 1 });
       sky.render();
       const layout = solarLayout(viewport);
       const pose = sampleEclipse(eclipse);
-      glow.update(layout, pose, time);
-      diagnostics = { ...pose, eclipse, ...umbrella.update(layout, shelter, time, viewport), sun: layout };
+      // Carry the same reveal across the boundary between the eclipse and the first rain.
+      const presentation = reducedMotion ? Number(eclipse === 1)
+        : Math.min(1, (Math.max(0, eclipse - .90) + chapter) / .26);
+      const star = sampleMoravianStar(chapter);
+      const shelter = clamp((chapter - SHELTER_START) / (SHELTER_END - SHELTER_START));
+      glow.update(layout, pose, time, presentation, star.body, star.ignition);
+      network.update({ ...layout, radius: layout.radius * (1 - .38 * star.body) },
+        pose.uncover, time, presentation, 1 - star.body);
+      const starTop = moravian.update(layout, star, time);
+      diagnostics = { ...pose, eclipse, presentation, star, starTop, ...umbrella.update(layout, shelter, time, viewport), sun: layout };
     },
     reset(reason) { sky.reset(reason); },
     dispose() { sky.dispose(); view.destroy({ children: true }); frame = undefined; },

@@ -10,10 +10,11 @@ function umbrellaShape(sun: ReturnType<typeof solarLayout>, open: number) {
   const span = sun.radius * 1.46;
   return {
     x: sun.x - sun.radius * .09,
-    y: sun.y - sun.radius * (2.52 + open * .08),
+    y: sun.y - sun.radius * (2.67 + open * .08),
     half: span * (.16 + .84 * open),
     depth: span * (.74 - .16 * open),
     stem: sun.radius * 1.14,
+    handle: Math.max(8, sun.radius * .228),
   };
 }
 type Umbrella = ReturnType<typeof umbrellaShape>;
@@ -54,7 +55,7 @@ export function createUmbrella(seed: number) {
   }));
 
   function drawCanopy(umbrella: Umbrella, light: number, mobile: boolean) {
-    const { x, y, half, stem } = umbrella;
+    const { x, y, half, stem, handle } = umbrella;
     view.clear();
     if (light < .006) return;
     const outline = mobile ? 36 : 64;
@@ -74,7 +75,6 @@ export function createUmbrella(seed: number) {
           point.size * .72, point.color, light * point.shine * .62);
       }
     }
-    const handle = Math.max(8, stem * .20);
     for (let i = 0; i <= 15; i++) {
       const p = i / 15;
       star(view, x, y + stem * p, .76, 0xbcccfa, light * .74);
@@ -144,7 +144,7 @@ export function createUmbrella(seed: number) {
       const reach = 1.14 * easedRange(q, .02, .35);
       const diverted = drawRain(umbrella, light, reach, canopyLight, time, viewport);
       drawCanopy(umbrella, canopyLight, viewport.mobile);
-      return { open, canopyLight, rain: light, diverted };
+      return { open, canopyLight, rain: light, diverted, handleBottom: umbrella.y + umbrella.stem + umbrella.handle };
     },
   };
 }

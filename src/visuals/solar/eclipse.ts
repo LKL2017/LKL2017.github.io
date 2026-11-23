@@ -2,50 +2,64 @@ import { Mesh, MeshGeometry, Shader, UniformGroup } from 'pixi.js';
 import type { SceneContext, Viewport } from '../../engine/contracts.ts';
 
 const diamondAngle = -.78;
-const extent = 2.45;
+export const lunarGeometry = `
+const vec3 valleyAngles = vec3(-.26, -.065, .17);
+
+vec2 moonCenter(float uncover) {
+  return vec2(-2.24, .28) * uncover;
+}
+
+float lunarEdge(vec2 p) {
+  float a = atan(p.y, p.x + .000001);
+  float relief = .0015 * sin(a * 17. + .4) + .001 * cos(a * 29. - .8);
+  vec3 valley = (vec3(a) - valleyAngles) * vec3(45., 56., 47.);
+  float valleys = dot(exp(-valley * valley), vec3(.015, .024, .018));
+  return length(p) - (1.031 + relief - valleys);
+}
+
+vec2 onSolarRim(float angle) {
+  return vec2(cos(angle), sin(angle));
+}`;
 const vertex = `#version 300 es
 precision highp float;
 in vec2 aPosition;
 out vec2 vPoint;
+flat out vec3 vBeads;
+uniform float uUncover;
 uniform mat3 uProjectionMatrix;
 uniform mat3 uWorldTransformMatrix;
 uniform mat3 uTransformMatrix;
+${lunarGeometry}
+
+float beadAperture(float angle, vec2 moon) {
+  float gap = lunarEdge(onSolarRim(angle) * .998 - moon);
+  return smoothstep(0., .008, gap);
+}
+
 void main() {
   vPoint = aPosition;
+  vec2 moon = moonCenter(uUncover);
+  float fade = 1. - smoothstep(.014, .050, uUncover);
+  vBeads = fade * vec3(beadAperture(valleyAngles.x, moon),
+    beadAperture(valleyAngles.y, moon), beadAperture(valleyAngles.z, moon));
   gl_Position = vec4((uProjectionMatrix * uWorldTransformMatrix * uTransformMatrix * vec3(aPosition, 1.)).xy, 0., 1.);
 }`;
 
 const fragment = `#version 300 es
 precision highp float;
 in vec2 vPoint;
+flat in vec3 vBeads;
 out vec4 finalColor;
 uniform float uEmber;
 uniform float uDiamondLight;
 uniform float uCorona;
 uniform float uUncover;
+uniform float uPresentation;
+uniform float uStellarMix;
+uniform float uStellarIgnition;
 uniform float uTime;
 uniform vec2 uDiamond;
-
-vec2 hash2(vec2 p) {
-  vec3 q = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973));
-  q += dot(q, q.yzx + 33.33);
-  return fract((q.xx + q.yz) * q.zy);
-}
-
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  vec2 w = f * f * (3. - 2. * f);
-  return mix(mix(hash2(i).x, hash2(i + vec2(1., 0.)).x, w.x),
-    mix(hash2(i + vec2(0., 1.)).x, hash2(i + 1.).x, w.x), w.y);
-}
-
-float lunarEdge(vec2 p) {
-  float a = atan(p.y, p.x + .000001);
-  float relief = .004 * sin(a * 17. + .4) + .003 * cos(a * 29. - .8);
-  vec3 valley = (vec3(a) - vec3(-.29, -.10, .13)) * vec3(24., 36., 25.);
-  float valleys = dot(exp(-valley * valley), vec3(.022, .023, .020));
-  return length(p) - (1.031 + relief - valleys);
-}
+${lunarGeometry}
 
 vec3 coronaLight(vec2 direction, float distance, float aa) {
   float angle = atan(direction.y, direction.x + .000001);
@@ -61,44 +75,41 @@ vec3 coronaLight(vec2 direction, float distance, float aa) {
   float sway = .72 * sin(angle * 4. + uTime * 1.25) * smoothstep(.03, .38, dr);
   float threads = pow(.5 + .5 * sin(curve * 54. + 2.6 * sin(curve * 11.) + dr * 8. + sway), 2.7);
   float detail = .56 + .44 * threads;
-  float inner = .31 * exp(-dr * 17.) * (.56 + .44 * detail);
-  float streamer = .46 * reach * detail * exp(-dr * (6.8 - 3.6 * reach));
+  float inner = .40 * exp(-dr * 13.) * (.56 + .44 * detail);
+  float streamer = .55 * reach * detail * exp(-dr * (5.7 - 3.0 * reach));
   float fringe = (.25 + .75 * pow(.5 + .5 * cos(angle * 7. + .5), 3.))
     * .17 * exp(-abs(distance - .030) * 86.);
-  float taper = 1. - smoothstep(.70, 1.35, dr);
-  return smoothstep(-aa, .034, distance) * taper *
-    (vec3(.91, .95, 1.) * (inner + streamer) + vec3(1., .72, .52) * fringe);
+  float veil = .19 * exp(-dr * 2.1);
+  float taper = 1. - smoothstep(1.00, 1.92, dr);
+  return smoothstep(-aa, .040, distance) * taper *
+    (vec3(.89, .93, 1.) * (inner + streamer + veil) + vec3(1., .72, .52) * fringe);
 }
 
-float granulation(vec2 p, float footprint) {
-  vec2 cell = floor(p), local = fract(p);
-  float nearest = 4., second = 4.;
-  for (int y = -1; y <= 1; y++) {
-    for (int x = -1; x <= 1; x++) {
-      vec2 neighbor = vec2(float(x), float(y));
-      vec2 offset = hash2(cell + neighbor);
-      vec2 center = .16 + offset * .68 + .075 * sin(uTime * vec2(.62, .47) + offset * 6.283);
-      vec2 delta = neighbor + center - local;
-      float dist = dot(delta, delta);
-      second = min(second, max(dist, nearest));
-      nearest = min(nearest, dist);
-    }
-  }
-  float grain = smoothstep(.002, .28 + footprint * .12, second - nearest);
-  return mix(grain, .58, smoothstep(.31, .95, footprint));
+float beadScatter(vec2 p, float angle) {
+  vec2 offset = p - onSolarRim(angle);
+  float d2 = dot(offset, offset);
+  return .88 * exp(-d2 * 6100.) + .35 * exp(-d2 * 240.) + .15 * exp(-d2 * 38.);
 }
 
-vec3 photosphere(vec2 p, float mu, float footprint) {
-  vec2 sphere = vec2(atan(p.x, max(mu, .0001)), asin(clamp(p.y, -.999, .999)));
-  vec2 cells = sphere * vec2(18., 20.);
-  vec2 warp = vec2(noise(cells * .63 + 7.2), noise(cells * .56 - 14.1)) * .86;
-  float grain = granulation(cells + warp, footprint);
-  float large = noise(sphere * 5.2 + vec2(.5, 1.));
-  float fine = noise(cells * 1.85);
-  float texture = .76 + mix(.09, .18, fine) * grain + .16 * large + .055 * fine;
-  float limb = .38 + .62 * pow(mu, .72);
-  vec3 tint = mix(vec3(1., .57, .29), vec3(1., .936, .76), pow(mu, .63));
-  return tint * limb * texture;
+vec3 photosphereScatter(vec2 direction, float dr, vec2 moon, float reveal, float crest, float settled) {
+  float gap = uUncover >= .98 ? .18 : lunarEdge(direction - moon);
+  float aperture = smoothstep(.002, .10, gap);
+  float softAperture = mix(aperture, smoothstep(-.036, .13, gap), smoothstep(.045, .22, uUncover));
+  float outside = max(dr, 0.);
+  float inside = max(-dr, 0.);
+  float spill = .72 * smoothstep(.35, .92, uUncover) * smoothstep(.08, .54, outside);
+  float farAperture = mix(softAperture, 1., spill);
+  float breath = .035 * settled * sin(uTime * .82);
+  float spread = 1. + .23 * reveal + .22 * crest + breath;
+  float angle = atan(direction.y, direction.x + .000001);
+  float facets = .44 + .56 * pow(.5 + .5 * sin(angle * 55. + 2.4 * cos(angle * 9.)), 5.);
+  float rim = mix(.26, .19 * facets, smoothstep(.04, .43, uUncover)) * exp(-abs(dr) * 58.);
+  float nearHalo = (.18 + .11 * crest) * exp(-outside * 7.4 / spread - inside * 28.);
+  float arcLift = .09 * (1. - smoothstep(.18, .74, uUncover));
+  float farHalo = (.25 + arcLift + .085 * reveal + .13 * crest) * exp(-outside * 2.45 / spread - inside * 30.);
+  float taper = 1. - smoothstep(1.06, 2.10, outside);
+  return taper * (vec3(1., .86, .65) * aperture * (rim + nearHalo)
+    + vec3(1., .67, .36) * farAperture * farHalo);
 }
 
 void main() {
@@ -121,31 +132,46 @@ void main() {
     return;
   }
 
-  vec2 moon = vec2(-2.24, .28) * uUncover;
+  vec2 moon = moonCenter(uUncover);
+  vec2 direction = p / max(r, .001);
   float lunarDistance = lunarEdge(p - moon);
-  float facing = mix(smoothstep(-aa, aa, lunarDistance), 1., smoothstep(.86, 1., uUncover));
+  float facing = smoothstep(-aa, aa, lunarDistance);
   float pastContact = step(.0001, uUncover);
-  float silhouette = smoothstep(0., .25, max(uCorona, uDiamondLight)) * (1. - smoothstep(.42, .76, uUncover));
-  float moonCover = (1. - facing) * silhouette * (1. - smoothstep(1.62, 2.12, r));
+  float silhouette = max(smoothstep(0., .25, max(uCorona, uDiamondLight)), pastContact)
+    * (1. - smoothstep(.84, 1., uUncover));
+  float moonCover = (1. - facing) * silhouette * (1. - smoothstep(1.62, 2.25, r));
+  float reveal = smoothstep(0., .62, uPresentation);
+  float settled = smoothstep(.62, 1., uPresentation);
+  float crest = reveal * (1. - settled);
   if (uCorona > .001 && dr > -.06) {
-    light += uCorona * facing * coronaLight(p / max(r, .001), dr, aa);
+    light += uCorona * facing * coronaLight(direction, dr, aa);
   }
   if (pastContact > .5 && dr < aa) {
-    float mu = sqrt(max(0., 1. - r*r));
-    float footprint = aa * 21. / max(mu, .15);
-    if (facing > .001) light += photosphere(p, mu, footprint) * disk * facing;
-    // Illuminate just the tiny gaps between the backlit lunar valleys at contact.
-    float touch = (1. - smoothstep(.011, .062, uUncover)) * smoothstep(.001, .009, uUncover);
-    float bead = exp(-abs(dr) * 83. - abs(lunarDistance) * 63.);
-    light += vec3(1., .83, .61) * bead * touch * disk * facing * .96;
+    float depth = sqrt(max(0., 1. - r * r));
+    vec2 fromCore = p - vec2(.22, -.18);
+    float core = exp(-dot(fromCore, fromCore) * 3.8);
+    float body = .023 + depth * (.050 + core * (.11 + .06 * crest));
+    light += vec3(1., .45, .14) * body * disk * facing;
   }
-  if (dr > -.01) {
-    float haze = .145 * exp(-max(dr, 0.) * 17.) * smoothstep(.11, .83, uUncover);
-    light += vec3(1., .56, .24) * haze * facing;
+  if (uUncover > .004 && dr > -.40) {
+    light += photosphereScatter(direction, dr, moon, reveal, crest, settled);
+    if (uUncover < .050) {
+      float beads = dot(vBeads, vec3(beadScatter(p, valleyAngles.x),
+        beadScatter(p, valleyAngles.y), beadScatter(p, valleyAngles.z)));
+      light += vec3(1., .93, .79) * beads;
+    }
+  }
+  if (uStellarMix > 0.) {
+    float spread = 1. + .14 * uStellarIgnition;
+    float breathing = .96 + .04 * cos(uTime * 1.04);
+    float aura = (.16 * exp(-r*r * 1.42) + .38 * exp(-r*r * .53 / spread))
+      * (1. - smoothstep(2.05, 3.10, r));
+    vec3 starLight = vec3(1., .59, .25) * aura * (breathing + .30 * uStellarIgnition);
+    light = mix(light, starLight, uStellarMix);
   }
   vec3 color = min(light, vec3(1.));
   float surfaceCover = disk * facing * pastContact;
-  float cover = max(moonCover, surfaceCover);
+  float cover = max(moonCover, surfaceCover * (1. - uStellarMix));
   finalColor = vec4(color, max(cover, max(max(color.r, color.g), color.b)));
 }`;
 
@@ -166,20 +192,26 @@ export interface EclipsePose {
 }
 
 export function sampleEclipse(q: number): EclipsePose {
+  // One continuous path through grazing contact and into full clearance.
+  const t = Math.max(0, Math.min(1, (q - .64) / .36));
+  const uncover = t ** 4 * (5 - 4 * t);
   return {
     ember: 1 - easedRange(q, .10, .30),
     diamond: easedRange(q, .04, .14) * (1 - easedRange(q, .17, .30)),
-    corona: easedRange(q, .06, .30) * (1 - easedRange(q, .68, .98)),
-    uncover: .017 * easedRange(q, .65, .765) + .983 * easedRange(q, .756, 1),
+    corona: easedRange(q, .06, .30) * (1 - easedRange(uncover, .018, .62)),
+    uncover,
   };
 }
 
-export function createSolarLight(context: SceneContext) {
+export function createSolarLight(context: SceneContext, extent = 2.45) {
   const uniforms = new UniformGroup({
     uEmber: { value: 0, type: 'f32' },
     uDiamondLight: { value: 0, type: 'f32' },
     uCorona: { value: 0, type: 'f32' },
     uUncover: { value: 0, type: 'f32' },
+    uPresentation: { value: 0, type: 'f32' },
+    uStellarMix: { value: 0, type: 'f32' },
+    uStellarIgnition: { value: 0, type: 'f32' },
     uTime: { value: 0, type: 'f32' },
     uDiamond: { value: new Float32Array([Math.cos(diamondAngle), Math.sin(diamondAngle)]), type: 'vec2<f32>' },
   });
@@ -193,12 +225,13 @@ export function createSolarLight(context: SceneContext) {
   const view = new Mesh({ geometry, shader, eventMode: 'none' });
   return {
     view,
-    update(layout: ReturnType<typeof solarLayout>, pose: EclipsePose, time: number) {
+    update(layout: ReturnType<typeof solarLayout>, pose: EclipsePose, time: number, presentation = 0, stellarMix = 0, stellarIgnition = 0) {
       view.visible = pose.ember > .0001 || pose.diamond > .0001 || pose.corona > .0001 || pose.uncover > .0001;
       view.position.set(layout.x, layout.y);
       view.scale.set(layout.radius);
       Object.assign(uniforms.uniforms, {
-        uEmber: pose.ember, uDiamondLight: pose.diamond, uCorona: pose.corona, uUncover: pose.uncover, uTime: time,
+        uEmber: pose.ember, uDiamondLight: pose.diamond, uCorona: pose.corona, uUncover: pose.uncover,
+        uPresentation: presentation, uStellarMix: stellarMix, uStellarIgnition: stellarIgnition, uTime: time,
       });
     },
   };

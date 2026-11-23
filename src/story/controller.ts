@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Segment } from './timeline.ts';
 import { clamp } from './timeline.ts';
+import { ScrollProgress, SCROLL_WINDOW_HEIGHTS } from './scroll-progress.ts';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -13,6 +14,10 @@ export class StoryController {
   private changed: (progress: number) => void;
   private rail: HTMLElement;
   private stage: HTMLElement;
+  private target = 0;
+  private progress = 0;
+  private seekScroll: number | undefined;
+  private throttle = new ScrollProgress();
 
   constructor(
     rail: HTMLElement,
@@ -31,26 +36,49 @@ export class StoryController {
       trigger: rail,
       start: 'top top',
       end: () => '+=' + Math.max(1, rail.offsetHeight - stage.offsetHeight),
-      onUpdate: (self) => changed(self.progress),
+      onUpdate: (self) => {
+        if (window.scrollY === this.seekScroll) return;
+        this.seekScroll = undefined;
+        this.target = self.progress;
+      },
     });
     this.trigger.refresh();
+    this.target = this.trigger.progress;
+  }
+
+  advance(now: number, reducedMotion: boolean): void {
+    if (reducedMotion) this.throttle.reset(this.target);
+    const next = reducedMotion ? this.target : this.throttle.advance(this.target, now, SCROLL_WINDOW_HEIGHTS / this.scrollUnits);
+    if (next === this.progress) return;
+    this.progress = next;
+    this.changed(next);
   }
 
   seek(progress: number): void {
     const p = clamp(progress);
-    window.scrollTo({ top: this.trigger.start + p * (this.trigger.end - this.trigger.start), behavior: 'instant' });
-    ScrollTrigger.update();
+    this.setNativePosition(p);
+    this.progress = p;
+    this.throttle.reset(p);
     this.changed(p);
   }
 
-  refresh(progress: number, resizeTrack: boolean): void {
+  refresh(resizeTrack: boolean): void {
+    const target = this.target;
     if (resizeTrack) {
       this.travel = this.stage.clientHeight * this.scrollUnits;
       this.rail.style.setProperty('--travel', Math.round(this.travel) + 'px');
     }
     this.rail.dataset.stageHeight = String(this.stage.clientHeight);
     this.trigger.refresh();
-    this.seek(progress);
+    if (resizeTrack) this.setNativePosition(target);
+  }
+
+  private setNativePosition(progress: number): void {
+    window.scrollTo({ top: this.trigger.start + progress * (this.trigger.end - this.trigger.start), behavior: 'instant' });
+    // Browsers may round the native position. Keep the requested timeline position until the page moves again.
+    this.seekScroll = window.scrollY;
+    ScrollTrigger.update();
+    this.target = progress;
   }
 
   dispose(): void {
