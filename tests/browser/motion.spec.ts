@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { MORPH_STAR_VERTEX } from '../../src/visuals/galaxy/shaders.ts';
 
-async function sample(page: Page, time: number, q = .5) {
+async function sample(page: Page, time: number, q = .9) {
   return page.evaluate(async ({ time, q }) => {
     const api = window.__STUDY__!;
     const before = (api.snapshot().renderer as { draws: number }).draws;
@@ -82,12 +82,15 @@ test('the sky is black outside the warm nucleus with no animated cloud layer', a
   await page.goto('./');
   await page.waitForFunction(() => ((window.__STUDY__?.snapshot().renderer as { draws?: number } | undefined)?.draws ?? 0) > 2);
   await page.evaluate(() => window.__STUDY__!.starfield!.update({ starBrightness: 0 }));
-  const initial = await sample(page, 0);
-  const changed = await sample(page, 120);
-  expect(delta(initial, changed)).toBeLessThan(.1);
+  const initial = await sample(page, 0, .3);
+  const changed = await sample(page, 1, .3);
+  expect(delta(initial, changed)).toBeGreaterThan(0);
   const edgePixels: number[] = [];
   for (let y = 0; y < 50; y++) for (let x = 0; x < 80; x++) {
-    if (x < 8 || x > 71 || y < 5 || y > 44) edgePixels.push(...initial.slice((y * 80 + x) * 4, (y * 80 + x) * 4 + 3));
+      if (x < 8 || x > 71 || y < 5 || y > 44) {
+        const i = (y * 80 + x) * 4;
+        edgePixels.push(...initial.slice(i, i + 3), ...changed.slice(i, i + 3));
+      }
   }
   expect(edgePixels.every(value => value === 0)).toBe(true);
   expect(Math.max(...initial.filter((_, index) => index % 4 !== 3))).toBeGreaterThan(50);
@@ -129,7 +132,7 @@ test('actual GPU star paths move outward along fixed arms and hide their wrap', 
       const identity = [1,0,0, 0,1,0, 0,0,1];
       for (const name of ['uProjectionMatrix', 'uWorldTransformMatrix', 'uTransformMatrix']) gl.uniformMatrix3fv(gl.getUniformLocation(program, name), false, identity);
       gl.uniform2f(gl.getUniformLocation(program, 'uCenter'), 0, 0);
-      for (const name of ['uRadius', 'uFieldRadius', 'uAxisRatio', 'uTwinkleFloor', 'uBrightness', 'uFraction']) uniform(name, 1);
+      for (const name of ['uRadius', 'uFieldRadius', 'uAxisRatio', 'uTwinkleFloor', 'uBrightness', 'uNucleusWarmth', 'uFraction']) uniform(name, 1);
       uniform('uRevealRadius',1.36); uniform('uRibbonWidth',1);
       attribute('aPosition', [0,0]); attribute('aColor', [1,1,1,1]); attribute('aRank', [.5]);
       attribute('aStar', [.25,0,0,-1]);
@@ -204,7 +207,7 @@ test('actual GPU star paths move outward along fixed arms and hide their wrap', 
 });
 
 test('changing flow speed holds the current pose and stopping freezes the stars', async ({ page }) => {
-  await page.goto('./');
+  await page.goto('?mode=solo&scene=starfield');
   await page.waitForFunction(() => ((window.__STUDY__?.snapshot().renderer as { draws?: number } | undefined)?.draws ?? 0) > 2);
   await page.evaluate(() => window.__STUDY__!.starfield!.update({ twinkleSpeed: 0 }));
   const before = await sample(page, 12);

@@ -1,4 +1,4 @@
-import { GALAXY_FLOW, GALAXY_STRUCTURE } from './galaxy.ts';
+import { GALAXY_FLOW, GALAXY_STRUCTURE, MORPH_SOURCES_PER_ARM } from './galaxy.ts';
 
 const matrices = `
 uniform mat3 uProjectionMatrix;
@@ -36,15 +36,20 @@ uniform vec2 uResolution;
 uniform vec2 uCenter;
 uniform float uRadius;
 uniform float uAxisRatio;
+uniform float uNucleusGain;
+uniform float uNucleusScale;
+uniform float uNucleusWarmth;
 void main() {
-  vec2 screen = (vUV * uResolution - uCenter) / uRadius;
+  vec2 screen = (vUV * uResolution - uCenter) / (uRadius * uNucleusScale);
   // The only diffuse light belongs to the stellar bulge, over a black sky.
   vec2 bulgePos = vec2(screen.x, screen.y / mix(uAxisRatio, 1.0, .55));
   float bulgeR2 = dot(bulgePos, bulgePos);
   vec3 nucleus = vec3(.85,.49,.22) * exp(-bulgeR2 * 32.0) * .12
     + vec3(1.0,.75,.45) * exp(-bulgeR2 * 130.0) * .48
     + vec3(1.0,.94,.79) * exp(-bulgeR2 * 1400.0) * .66;
-  finalColor = vec4(vec3(1.0) - exp(-nucleus * 1.25), 1.0);
+  vec3 cold = nucleus.r * vec3(.78, .88, 1.0);
+  nucleus = mix(cold, nucleus, uNucleusWarmth);
+  finalColor = vec4(vec3(1.0) - exp(-nucleus * 1.25 * uNucleusGain), 1.0);
 }`;
 export const STAR_VERTEX = `#version 300 es
 precision highp float;
@@ -55,6 +60,7 @@ in vec4 aColor;
 in float aRank;
 // Arm 0/1, bulge 2, distant field 3. Existing attribute slots are reused:
 // arms store initial flow phase/lane in aStar.xy; static stars store radius/angle.
+// Negative arm phases mark stars eligible for the bounded butterfly-source drift.
 in float aPopulation;
 out vec2 vUV;
 out vec4 vColor;
@@ -66,6 +72,7 @@ uniform vec2 uCenter;
 uniform float uRadius;
 uniform float uFieldRadius;
 uniform float uFlowPhase;
+uniform float uSourceFlowPhase;
 uniform float uRevealRadius;
 uniform float uFrontGain;
 uniform float uRibbonPhase;
@@ -79,6 +86,7 @@ uniform vec3 uRibbonColor3;
 uniform float uTwinkleTime;
 uniform float uTwinkleFloor;
 uniform float uBrightness;
+uniform float uNucleusWarmth;
 uniform float uFraction;
 ${diskProjection}
 ${matrices}
@@ -99,7 +107,8 @@ void main() {
   float tintMask = 0.0;
   vCoreTint = uCoreTint;
   if (flowing) {
-    float phase = fract(aStar.x + uFlowPhase * (.85 + aRank * .30));
+    float flow = aStar.x < 0.0 ? uSourceFlowPhase : uFlowPhase;
+    float phase = fract(abs(aStar.x) + flow * (.85 + aRank * .30));
     float radius = ${GALAXY_STRUCTURE.armStart} + pow(phase, ${GALAXY_FLOW.radialPower}) * ${GALAXY_FLOW.radialSpan};
     float angle = log(radius / ${GALAXY_STRUCTURE.armStart}) / ${GALAXY_STRUCTURE.pitch}
       + aPopulation * 3.14159265359 + ${GALAXY_STRUCTURE.armPhase};
@@ -127,6 +136,7 @@ void main() {
   gl_Position = vec4(screen.xy,0.0,1.0);
   float pulse = mix(uTwinkleFloor,1.0,.5+.5*sin(uTwinkleTime*(1.0+aStar.w*.1)+aStar.w));
   float twinkle = aStar.w < 0.0 ? 1.0 : pulse;
+  if (uNucleusWarmth < 1.0) color = mix(max(color.r, color.b) * vec3(.72, .84, 1.0), color, uNucleusWarmth);
   vColor = vec4(color,aColor.a*twinkle*uBrightness*life);
   vUV = aUV;
   vPointRadius = aStar.z;
@@ -166,7 +176,7 @@ void main() {
 // Each arm offers at most 192 eligible source stars. Retired sources can stay
 // consumed until their next cycle; only the populated prefix is visited. Pack
 // two ID/weight pairs per vec4 to stay below WebGL2's 256 vertex-vector floor.
-export const MAX_MORPH_SOURCES = 384;
+export const MAX_MORPH_SOURCES = 2 * MORPH_SOURCES_PER_ARM;
 export const MORPH_STAR_VERTEX = STAR_VERTEX
   .replace('uniform vec2 uCenter;', `uniform vec4 uMorphSources[${MAX_MORPH_SOURCES / 2}];\nuniform int uMorphCount;\nuniform vec2 uCenter;`)
   .replace('vColor = vec4(color,aColor.a*twinkle*uBrightness*life);', `

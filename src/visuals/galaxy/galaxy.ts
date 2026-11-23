@@ -3,6 +3,16 @@
 export const GALAXY_STRUCTURE = { armStart: .065, pitch: .31, armPhase: .72 } as const;
 export const GALAXY_FLOW = { radialSpan: 1.12, radialPower: .82, fadeIn: .025, fadeOut: .93 } as const;
 export interface GalaxyStar { population: 'arm' | 'bulge' | 'field'; hii: boolean; x: number; y: number; radius: number; angle: number; flowPhase: number; arm: number; lane: number; size: number; phase: number; color: [number, number, number]; alpha: number; dust: boolean; rank: number }
+export const MORPH_SOURCES_PER_ARM = 192;
+export function butterflySourcePools(points: readonly GalaxyStar[]) {
+  const pools: { id: number; star: GalaxyStar }[][] = [[], []];
+  points.forEach((star, id) => {
+    if (star.population !== 'arm' || star.dust || star.rank >= .32 || Math.abs(star.lane) >= .9) return;
+    const pool = pools[star.arm]!;
+    if (pool.length < MORPH_SOURCES_PER_ARM) pool.push({ id, star });
+  });
+  return pools;
+}
 export function seededRandom(seed: number): () => number {
   let state = seed | 0;
   return () => {

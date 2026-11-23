@@ -5,6 +5,7 @@ import { BIRTH_SECONDS, butterflySize, motionRandom, smooth } from './motion.ts'
 export interface FlightLife { star: GalaxyStar; arm: number; slot: number; generation: number; born: number }
 export interface FlightInput {
   time: number; flowAt: (time: number) => number; seed: number; reveal: number; mobile: boolean; reduced: boolean;
+  birthProgress?: number;
 }
 export interface FlightLocation {
   x: number; y: number; sourceX: number; sourceY: number; worldX: number; worldY: number;
@@ -25,12 +26,14 @@ export function flightLocation(life: FlightLife, input: FlightInput, projection:
   const before = armPosition(life.arm, life.star.lane, Math.max(.0001, point.phase - .001));
   const after = armPosition(life.arm, life.star.lane, Math.min(.9999, point.phase + .001));
   const heading = Math.atan2(after.y - before.y, after.x - before.x), c = Math.cos(heading), s = Math.sin(heading);
-  const age = Math.max(0, input.time - life.born), birth = smooth(age / BIRTH_SECONDS), morph = Math.min(smooth(input.reveal), birth);
+  const age = Math.max(0, input.time - (input.birthProgress === undefined ? life.born : 0));
+  const birth = smooth(input.birthProgress ?? age / BIRTH_SECONDS), morph = Math.min(smooth(input.reveal), birth);
   const size = butterflySize(life.star, point.radius, projection, input.mobile), width = size * 2;
   const seed = input.seed + life.arm * 4099 + life.slot * 173 + life.generation * 7919;
   const period = 2.25 + motionRandom(seed, 157) * .70;
   const coordinate = age / period + motionRandom(seed, 151) * 7;
-  const freedom = input.reduced ? 0 : smooth((morph - .60) / .40);
+  const freedom = input.reduced ? 0 : input.birthProgress === undefined
+    ? smooth((morph - .60) / .40) : smooth((input.birthProgress - .92) / .08);
   const normal = (spline(seed, coordinate, 0) * 2 - 1) * .65 * width * freedom;
   const tangent = (spline(seed, coordinate, 1) * 2 - 1) * .22 * width * freedom;
   const height = (.05 + spline(seed, coordinate, 2) * .10) * width * freedom;

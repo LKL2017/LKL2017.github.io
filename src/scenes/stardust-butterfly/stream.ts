@@ -1,7 +1,7 @@
-import type { GalaxyStar } from '../../visuals/galaxy/galaxy.ts';
+import { butterflySourcePools, type GalaxyStar } from '../../visuals/galaxy/galaxy.ts';
 import { armPosition, fract, projectArm, sampleArmStar, type GalaxyProjection } from '../../visuals/galaxy/sampling.ts';
 import { flightLocation, flightSample, type FlightInput } from './flight.ts';
-import { birthOffsets, motionRandom } from './motion.ts';
+import { BIRTH_SECONDS, birthOffsets, clamp01, motionRandom } from './motion.ts';
 import { flightPose, projectWing, wingBoundary } from './pose.ts';
 
 export { BIRTH_SECONDS, BUTTERFLIES_PER_ARM, butterflySize, clamp01, smooth } from './motion.ts';
@@ -16,7 +16,6 @@ export interface ButterflyActor extends ButterflyLife {
   size: number; height: number; segment: number; waiting: boolean;
 }
 export interface ButterflyInput extends FlightInput { activationTime: number; clockKey: string }
-interface Candidate { id: number; star: GalaxyStar }
 const rate = (star: GalaxyStar) => .85 + star.rank * .30;
 const contours = [false, true].flatMap(hind => [-1, 1].flatMap(side =>
   Array.from({ length: 13 }, (_, i) => { const p = wingBoundary(hind, i / 12); return { x: p[0] * side, y: p[1], side, hind }; })));
@@ -24,19 +23,19 @@ const contours = [false, true].flatMap(hind => [-1, 1].flatMap(side =>
 /** Ten bounded actors. Births and departures are sampled from absolute scene
  * time, so stopping the star current does not stop their own flight. */
 export class ButterflyStream {
-  private pools: Candidate[][];
+  private pools: ReturnType<typeof butterflySourcePools>;
   private current: ButterflyLife[] = [];
   private history: ButterflyLife[][] = [];
   private projection: GalaxyProjection;
   private input?: ButterflyInput;
   private epoch = NaN;
   private horizon = -Infinity;
+  private scrollDuration = 0;
 
   constructor(points: readonly GalaxyStar[], projection: GalaxyProjection, privateSeed = 20261120) {
     this.projection = projection;
     this.seed = privateSeed;
-    this.pools = [0, 1].map(arm => points.flatMap((star, id) =>
-      star.population === 'arm' && star.arm === arm && !star.dust && star.rank < .32 && Math.abs(star.lane) < .9 ? [{ id, star }] : []).slice(0, 192));
+    this.pools = butterflySourcePools(points);
   }
   private seed: number;
   private inside(x: number, y: number, margin: number) {
@@ -87,7 +86,7 @@ export class ButterflyStream {
     }
     return Infinity;
   }
-  private choose(arm: number, slot: number, created: number, born: number, generation: number, target = .205): ButterflyLife {
+  private choose(arm: number, slot: number, created: number, born: number, generation: number, target = .205, followDeparture = true): ButterflyLife {
     const flow = this.input!.flowAt(born);
     const used = new Set(this.current.filter(item => item.slot !== slot && item.arm === arm).map(item => item.id));
     // An already transformed star stays consumed until its own ordinary cycle
@@ -111,21 +110,37 @@ export class ButterflyStream {
     for (const candidate of options) {
       const life: ButterflyLife = { arm, slot, generation, id: candidate.id, star: candidate.star, created, born, until: Infinity,
         bornPhase: candidate.phase, bornFlow: flow, cycle: Math.floor(candidate.star.flowPhase + flow * rate(candidate.star)) };
+      if (!followDeparture) return life;
       life.until = this.exitTime(life);
       if (life.until - born >= 2.8) return life;
     }
     throw new Error('No visible source star for butterfly arm ' + arm);
   }
-  private initialize(input: ButterflyInput) {
+  private initialize(input: ButterflyInput, followDeparture = true) {
     this.input = input; this.epoch = input.activationTime;
     this.current = []; this.history = []; this.horizon = -Infinity;
     for (let arm = 0; arm < 2; arm++) {
       const offsets = birthOffsets(this.seed, arm);
       for (let slot = 0; slot < 5; slot++) {
-        const life = this.choose(arm, slot, this.epoch, this.epoch + offsets[slot]!, 0, .20 + slot * .115);
+        const life = this.choose(arm, slot, this.epoch, this.epoch + offsets[slot]!, 0, .20 + slot * .115, followDeparture);
         this.current.push(life); this.history.push([life]);
       }
     }
+  }
+  sampleScroll(input: FlightInput): ButterflyActor[] {
+    const progress = input.reduced ? Number(input.reveal >= .5) : input.reveal;
+    if (progress <= 0) return [];
+    if (this.scrollDuration === 0) {
+      const initialFlow = input.flowAt(0);
+      this.initialize({ ...input, flowAt: () => initialFlow, activationTime: 0, clockKey: '' }, false);
+      this.scrollDuration = Math.max(...this.current.map(life => life.born)) + BIRTH_SECONDS;
+    }
+    const position = progress * this.scrollDuration;
+    return this.current.map(life => {
+      const birthProgress = clamp01((position - life.born) / BIRTH_SECONDS);
+      const at = flightSample(life, { ...input, reveal: 1, birthProgress }, this.projection);
+      return { ...life, ...at, curvature: 1 / Math.max(.25, at.radius), waiting: position < life.born };
+    });
   }
   private extend(time: number) {
     if (time <= this.horizon) return;

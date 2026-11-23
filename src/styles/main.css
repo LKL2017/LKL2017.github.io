@@ -14,13 +14,11 @@ body { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 #story { position: relative; }
 .stage { position: relative; height: 100svh; overflow: hidden; isolation: isolate; }
-body[data-presentation="scroll"] #story { height: calc(100svh + var(--travel)); }
-body[data-presentation="scroll"] .stage { position: sticky; top: 0; }
-#canvas-host, #canvas-host canvas, .quiet-sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+body:is([data-presentation="scroll"], [data-presentation="reduced"]) #story { height: calc(100svh + var(--travel)); }
+body:is([data-presentation="scroll"], [data-presentation="reduced"]) .stage { position: sticky; top: 0; }
+#canvas-host, #canvas-host canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #canvas-host { pointer-events: none; }
 #canvas-host canvas { display: block; }
-.quiet-sky { background: #000; }
-.quiet-sky::after { content: ""; position: absolute; left: 45%; top: 38%; width: 2px; height: 2px; border-radius: 50%; background: #cadcff; box-shadow: 80px 60px 1px #d7e7ff, -90px 80px #8294b6, 170px -90px #c6d6ed, -160px -80px #a8c9ff, 30px 180px #8f9db6, -30px -160px #d9dcdf; }
 .controls { position: absolute; right: max(20px, env(safe-area-inset-right)); bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px)); display: flex; gap: 4px; }
 button, .controls a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 12px; color: #d7e7ffb3; background: #04071038; border: 0; border-radius: 50%; cursor: pointer; touch-action: manipulation; }
 button:hover, .controls a:hover { color: #f3f6ff; background: #14223b9e; }

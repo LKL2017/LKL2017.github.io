@@ -8,15 +8,143 @@
     <title>星空</title>
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%mark.svg" />
     <link rel="stylesheet" href="/src/styles/main.css" />
+    <style>
+      .quiet-sky { position: absolute; inset: 0; pointer-events: none; opacity: var(--dust-opacity, 1); }
+      .quiet-sky[hidden] { display: none; }
+      .opening-dust {
+        position: absolute; left: 50%; top: 51%; width: min(84vw, 500px); height: clamp(165px, 21vw, 250px);
+        transform: translate(-50%, -50%);
+      }
+      .opening-dust i {
+        position: absolute; left: var(--x); top: var(--y); width: var(--size, 2px); height: var(--size, 2px);
+        transform: translate(-50%, -50%); border-radius: 50%; color: #a0bde9; background: currentColor; opacity: .66;
+      }
+      .opening-dust i:nth-child(3n) { --size: 1.2px; color: #7897ca; }
+      .opening-dust i:nth-child(4n), .opening-dust .opening-highlight, .opening-dust .opening-seed { --size: 2.5px; color: #e6efff; }
+      .opening-dust .opening-highlight::before, .opening-dust .opening-seed::before {
+        content: ''; position: absolute; inset: -8px; border-radius: 50%;
+        background: radial-gradient(circle, #c9e2ff 0%, #92c2ff60 20%, #6ca5f82a 45%, transparent 72%);
+        opacity: 0;
+      }
+      .opening-dust .opening-highlight::after {
+        content: ''; position: absolute; inset: -8px; background: #e6efff; opacity: 0;
+        clip-path: polygon(50% 0%, 54% 41%, 80% 20%, 59% 46%, 94% 50%, 59% 54%, 80% 80%, 54% 59%, 50% 100%, 46% 59%, 20% 80%, 41% 54%, 6% 50%, 41% 46%, 20% 20%, 46% 41%);
+      }
+      .opening-dust .opening-seed { opacity: calc(.56 + .44 * var(--seed-light, 0)); }
+      .opening-dust .opening-seed::before { opacity: var(--seed-light, 0); }
+      .opening-cue {
+        position: absolute; left: 50%; bottom: calc(max(26px, env(safe-area-inset-bottom)) + 46px);
+        width: 60px; height: 112px; transform: translateX(-50%); opacity: 0;
+      }
+      .quiet-sky:is([data-cue="initial"], [data-cue="return"]) .opening-cue { opacity: 1; }
+      .opening-cue i {
+        position: absolute; left: var(--x); top: var(--y); width: var(--size, 2px); height: var(--size, 2px);
+        border-radius: 50%; background: #afc9ec; opacity: var(--rest, .68);
+      }
+      .opening-cue i:nth-child(3n) { --size: 1.5px; --rest: .47; }
+      .opening-cue i:first-child, .opening-cue .opening-cue-tip { --size: 2.8px; background: #dbeaff; }
+      @media (max-width: 700px) { .opening-dust { top: 48%; } }
+      @media (prefers-reduced-motion: no-preference) {
+        .opening-dust i { animation: star-breath var(--half-period, 3.5s) ease-in-out var(--offset, -2.4s) infinite alternate; }
+        .opening-dust i:nth-child(2n) { --half-period: 4.1s; --offset: -4.5s; }
+        .opening-dust i:nth-child(3n) { --half-period: 3.1s; --offset: -1.2s; }
+        .opening-dust i:nth-child(5n) { --half-period: 4.4s; --offset: -6.1s; }
+        .opening-dust .opening-highlight { animation: star-highlight 8.8s ease-in-out var(--highlight-offset) infinite; }
+        .opening-dust .opening-highlight::before { animation: star-bloom 8.8s ease-in-out var(--highlight-offset) infinite; }
+        .opening-dust .opening-highlight::after { animation: star-rays 8.8s ease-in-out var(--highlight-offset) infinite; }
+        .opening-dust .opening-seed { animation: none; }
+        .opening-cue { transition: opacity 280ms ease; }
+        .opening-cue i { opacity: 0; }
+        .quiet-sky[data-cue] .opening-cue i {
+          animation: cue-star-draw 6.4s ease-out calc(var(--cue-delay, 2.5s) + var(--step) * 36ms) infinite both;
+        }
+        .quiet-sky[data-cue="away"] .opening-cue i,
+        .quiet-sky[data-paused] i { animation-play-state: paused; }
+        .quiet-sky[data-paused] .opening-highlight::before,
+        .quiet-sky[data-paused] .opening-highlight::after { animation-play-state: paused; }
+      }
+      @keyframes star-breath {
+        from { opacity: .32; }
+        to { opacity: .87; }
+      }
+      @keyframes star-highlight {
+        0%, 23%, 100% { opacity: .64; }
+        12% { opacity: 1; }
+      }
+      /* The 21% bloom window fits inside each 2.2s slot of the shared cycle. */
+      @keyframes star-bloom {
+        0%, 3%, 24%, 100% { opacity: 0; transform: scale(.64); }
+        12% { opacity: .85; transform: scale(1); }
+      }
+      @keyframes star-rays {
+        0%, 9.5%, 15.5%, 100% { opacity: 0; transform: scale(.64); }
+        12% { opacity: .94; transform: scale(1); }
+      }
+      @keyframes cue-star-draw {
+        0%, 77%, 100% { opacity: 0; }
+        3% { opacity: .94; }
+        8%, 65% { opacity: var(--rest, .68); }
+      }
+    </style>
   </head>
   <body>
     <main>
       <h1 class="sr-only">星空</h1>
-      <p id="scene-description" class="sr-only">程序生成的倾斜双旋臂星系，纯黑背景上旋臂从银心快速展开，随后清晰的渐变星点沿固定旋臂向外流动，暖色银心与远景稳定。右下角可暂停动态或独立观看。</p>
+      <p id="scene-description" class="sr-only">程序生成的倾斜双旋臂星系。冷色星尘随滚动凝成星核，旋臂逐步向外展开。右下角可暂停动态或独立观看。</p>
       <section id="story" aria-label="星空" aria-describedby="scene-description">
         <div class="stage">
-          <div class="quiet-sky" aria-hidden="true"></div>
-          <div id="canvas-host" aria-hidden="true"></div>
+          <div id="canvas-host" aria-hidden="true" style="visibility: hidden"></div>
+          <div id="opening-sky" class="quiet-sky" aria-hidden="true">
+            <div class="opening-dust">
+              <i style="--x: 7%; --y: 70%"></i><i style="--x: 12%; --y: 47%"></i>
+              <i style="--x: 15%; --y: 67%"></i><i class="opening-highlight" style="--x: 20%; --y: 58%; --highlight-offset: -.3s"></i>
+              <i style="--x: 21%; --y: 82%"></i><i style="--x: 26%; --y: 51%"></i>
+              <i style="--x: 28%; --y: 72%"></i><i style="--x: 30%; --y: 41%"></i>
+              <i style="--x: 33%; --y: 62%"></i><i style="--x: 35%; --y: 54%"></i>
+              <i class="opening-highlight" style="--x: 38%; --y: 77%; --highlight-offset: -4.7s"></i><i style="--x: 38%; --y: 33%"></i>
+              <i style="--x: 39%; --y: 67%"></i><i style="--x: 41%; --y: 45%"></i>
+              <i style="--x: 45%; --y: 60%"></i><i style="--x: 46%; --y: 39%"></i>
+              <i style="--x: 48%; --y: 74%"></i><i style="--x: 49%; --y: 30%"></i>
+              <i style="--x: 52%; --y: 65%"></i><i style="--x: 54%; --y: 54%"></i>
+              <i style="--x: 55%; --y: 25%"></i><i style="--x: 56%; --y: 39%"></i>
+              <i style="--x: 59%; --y: 48%"></i><i style="--x: 61%; --y: 61%"></i>
+              <i class="opening-highlight" style="--x: 62%; --y: 31%; --highlight-offset: -2.5s"></i><i style="--x: 66%; --y: 43%"></i>
+              <i style="--x: 67%; --y: 24%"></i><i style="--x: 70%; --y: 50%"></i>
+              <i style="--x: 73%; --y: 35%"></i><i style="--x: 76%; --y: 19%"></i>
+              <i class="opening-highlight" style="--x: 81%; --y: 39%; --highlight-offset: -6.9s"></i><i style="--x: 84%; --y: 27%"></i>
+              <i style="--x: 91%; --y: 18%"></i><i style="--x: 92%; --y: 43%"></i>
+              <i class="opening-seed" style="--x: 50%; --y: 50%"></i>
+            </div>
+            <div id="opening-cue" class="opening-cue">
+              <i style="--x: 13px; --y: 3px; --step: 0"></i>
+              <i style="--x: 20px; --y: 5px; --step: 1"></i>
+              <i style="--x: 27px; --y: 8px; --step: 2"></i>
+              <i style="--x: 34px; --y: 12px; --step: 3"></i>
+              <i style="--x: 40px; --y: 17px; --step: 4"></i>
+              <i style="--x: 44px; --y: 24px; --step: 5"></i>
+              <i style="--x: 45px; --y: 31px; --step: 6"></i>
+              <i style="--x: 42px; --y: 38px; --step: 7"></i>
+              <i style="--x: 37px; --y: 44px; --step: 8"></i>
+              <i style="--x: 30px; --y: 48px; --step: 9"></i>
+              <i style="--x: 24px; --y: 53px; --step: 10"></i>
+              <i style="--x: 19px; --y: 59px; --step: 11"></i>
+              <i style="--x: 16px; --y: 66px; --step: 12"></i>
+              <i style="--x: 16px; --y: 73px; --step: 13"></i>
+              <i style="--x: 18px; --y: 80px; --step: 14"></i>
+              <i style="--x: 22px; --y: 87px; --step: 15"></i>
+              <i style="--x: 26px; --y: 94px; --step: 16"></i>
+              <i style="--x: 30px; --y: 101px; --step: 17"></i>
+              <i class="opening-cue-tip" style="--x: 33px; --y: 108px; --step: 18"></i>
+              <i style="--x: 27px; --y: 105px; --step: 19"></i>
+              <i style="--x: 20px; --y: 102px; --step: 20"></i>
+              <i style="--x: 14px; --y: 97px; --step: 21"></i>
+              <i style="--x: 9px; --y: 92px; --step: 22"></i>
+              <i style="--x: 37px; --y: 102px; --step: 19"></i>
+              <i style="--x: 40px; --y: 95px; --step: 20"></i>
+              <i style="--x: 42px; --y: 88px; --step: 21"></i>
+              <i style="--x: 43px; --y: 81px; --step: 22"></i>
+            </div>
+          </div>
           <nav class="controls" aria-label="画面播放控制">
             <a id="previous-scene" href="#scene=starfield" hidden aria-label="上一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></a>
             <a id="next-scene" href="#scene=stardust-butterfly" aria-label="下一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a>
@@ -33,7 +161,7 @@
         </div>
       </section>
       <section class="sr-only" aria-label="几粒星辰的蝴蝶"><h2>几粒星辰的蝴蝶</h2><p>旋臂中少量星辰渐渐生出双翼。每条旋臂有四至五只蝴蝶，挥舞翅膀，随星流向外前进。它们离开画面时，新的星辰接续化蝶。</p></section>
-      <noscript><p class="sr-only">星空与星辰蝶需要 JavaScript 绘制。当前仅显示简化的静态暗色星点，可阅读两幕的文字说明。</p></noscript>
+      <noscript><p class="sr-only">完整星空与星辰蝶需要 JavaScript 绘制。当前显示开场星尘，可阅读两幕的文字说明。</p></noscript>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

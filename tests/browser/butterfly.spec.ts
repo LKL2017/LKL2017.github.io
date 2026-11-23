@@ -36,17 +36,25 @@ test('shared galaxy handoff keeps its sky and reverses the local star-to-wing tr
   const edge = (await snapshot(page)).segments.find(s => s.kind === 'transition')!;
   await pose(page, 9, edge.start - .00001); const original = await image(page);
   await pose(page, 9, edge.start); expect(await image(page)).toEqual(original);
-  // Activation begins only on presentation, never during adjacent preloading.
-  await pose(page, 3, (edge.start + edge.end) / 2);
-  expect((await actors(page)).every(a => a.morph === 0)).toBe(true);
+  expect(await actors(page)).toEqual([]);
+  const midpoint = (edge.start + edge.end) / 2;
+  await pose(page, 3, midpoint);
+  const earlyActors = await actors(page);
+  expect(earlyActors.some(a => a.morph > .1 && a.morph < .95)).toBe(true);
   await pose(page, 9, edge.start - .00001); const laterSky = await image(page);
   expect(laterSky).toEqual(original);
-  await pose(page, 9, (edge.start + edge.end) / 2);
+  await pose(page, 9, midpoint);
   const middle = await image(page), middleActors = await actors(page);
   expect(middle).not.toEqual(original);
   expect(middleActors.some(a => a.morph > .1 && a.morph < .95)).toBe(true);
-  await pose(page, 9, 1); expect((await actors(page)).some(a => a.morph > .99)).toBe(true);
-  await pose(page, 9, (edge.start + edge.end) / 2);
+  const stages = (list: Actor[]) => list.map(({ id, morph, generation }) => ({ id, morph, generation }));
+  expect(stages(middleActors)).toEqual(stages(earlyActors));
+  await pose(page, 300, midpoint);
+  expect(stages(await actors(page))).toEqual(stages(middleActors));
+  const readyActor = middleActors.find(a => a.morph === 1)!;
+  expect((await actors(page)).find(a => a.id === readyActor.id)?.flap).not.toBe(readyActor.flap);
+  await pose(page, 9, 1); expect((await actors(page)).every(a => a.morph > .99)).toBe(true);
+  await pose(page, 9, midpoint);
   expect(await image(page)).toEqual(middle);
   expect(await actors(page)).toEqual(middleActors);
   await pose(page, 9, edge.start - .00001); expect(await image(page)).toEqual(original);
@@ -93,12 +101,18 @@ test('butterflies keep their own flight when the star current is stopped', async
   await pose(page, 9);
   await page.evaluate(() => window.__STUDY__!.starfield!.update({ flowSpeed: 0 }));
   await pose(page, 9); const before = await actors(page);
-  await pose(page, 10.5); const after = await actors(page);
-  for (const actor of before) {
-    const next = after.find(a => a.id === actor.id)!;
-    expect(next.sourceX).toBeCloseTo(actor.sourceX, 8); expect(next.sourceY).toBeCloseTo(actor.sourceY, 8);
+  let maxTravel = 0;
+  // A butterfly can loop back near its starting point, so sample along the flight.
+  for (const time of [9.4, 9.8, 10.5]) {
+    await pose(page, time);
+    const after = await actors(page);
+    for (const actor of before) {
+      const next = after.find(a => a.id === actor.id)!;
+      expect(next.sourceX).toBeCloseTo(actor.sourceX, 8); expect(next.sourceY).toBeCloseTo(actor.sourceY, 8);
+      maxTravel = Math.max(maxTravel, Math.hypot(next.x - actor.x, next.y - actor.y));
+    }
   }
-  expect(after.some((a,i) => Math.hypot(a.x-before[i]!.x,a.y-before[i]!.y)>5)).toBe(true);
+  expect(maxTravel).toBeGreaterThan(5);
 });
 
 test('mobile direct entry, orientation and environment controls retain a bounded live scene', async ({ browser, baseURL }) => {
@@ -134,11 +148,10 @@ test('reduced-motion butterflies remain static and can navigate between scenes w
     const before = await image(page); await page.waitForTimeout(120); expect(await image(page)).toEqual(before);
     await page.getByRole('link', { name: '上一幕', exact: true }).click(); await ready(page);
     await expect(page).toHaveURL(/#scene=starfield/);
-    await expect.poll(() => page.evaluate(() => (window.__STUDY__!.snapshot().resources as { id: string }[]).map(item => item.id))).toEqual(['starfield']);
+    await expect.poll(async () => (await image(page)).some((value, i) => value !== before[i])).toBe(true);
     await page.getByRole('link', { name: '下一幕', exact: true }).click(); await ready(page);
-    await expect.poll(async () => (await snapshot(page)).scenes['stardust-butterfly']?.byArm).toEqual([5,5]);
-    expect(await image(page)).toEqual(before);
-    await expect(page.locator('#scene-description')).toContainText('四至五只');
+    await expect.poll(async () => (await image(page)).every((value, i) => value === before[i])).toBe(true);
+    await expect(page.locator('#scene-description')).toContainText('错峰生出双翼');
   } finally { await context.close(); }
 });
 
@@ -148,7 +161,7 @@ test('@production butterfly solo and story deep links work under the deployed ba
   await page.goto('?mode=solo&scene=stardust-butterfly');
   await expect(page.locator('#canvas-host')).toHaveCSS('visibility', 'visible');
   await expect(page.locator('#solo-play')).toBeHidden();
-  await expect(page.locator('#scene-description')).toContainText('四至五只');
+  await expect(page.locator('#scene-description')).toContainText('错峰生出双翼');
   await page.getByRole('link', { name: '回到故事', exact: true }).click();
   await expect(page).toHaveURL(/#scene=stardust-butterfly/);
   await expect(page.locator('#canvas-host')).toHaveCSS('visibility', 'visible');

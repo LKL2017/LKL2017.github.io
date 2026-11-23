@@ -22,6 +22,8 @@ export interface SceneContext {
 }
 export interface SceneFrame {
   q: number;
+  /** In the story, q and reveal come from native scroll position. */
+  scrollDriven?: boolean;
   /** Incoming shared-element transition; absent means the scene is fully revealed. */
   reveal?: number;
   /** First actual presentation time, retained across seeks and resource reloads. */

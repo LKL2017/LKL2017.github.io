@@ -92,7 +92,7 @@ export function createButterflyArt(context: SceneContext) {
   let poses: FlightPose[] = [];
   return {
     view,
-    update(actors: readonly ButterflyActor[], sky: GalaxyFrame, time: number, mobile: boolean, reduced: boolean) {
+    update(actors: readonly ButterflyActor[], sky: GalaxyFrame, time: number, mobile: boolean, reduced: boolean, scrollDriven = false) {
       poses = [];
       colors.fill(0); groups.forEach(group => { group.visible = false; });
       const projection = sky.projection;
@@ -103,7 +103,7 @@ export function createButterflyArt(context: SceneContext) {
         const morph = actor.morph;
         const wingAlpha = smooth((morph - .28) / .60);
         const bodyAlpha = smooth((morph - .10) / .42);
-        const pose = flightPose(actor, time, morph, projection, mobile, reduced); poses.push(pose);
+        const pose = flightPose(actor, time, morph, projection, mobile, reduced, scrollDriven); poses.push(pose);
         const appearance = starAppearance(actor.star, actor.phase, actor.radius, sky);
         const color = appearance.color.map(v => .38 + v * .62);
         const sourceAlpha = appearance.alpha;
@@ -111,7 +111,8 @@ export function createButterflyArt(context: SceneContext) {
         const wingLight = wingAlpha * visibility * sky.settings.starBrightness;
         hidden.push({ id: actor.id, amount: bodyAlpha * visibility });
         const body = projectWing(0, 0, 0, false, pose, projection);
-        const bx = actor.x, by = actor.y + (reduced ? 0 : Math.sin(pose.phase - .8) * .45 * wingAlpha);
+        const idle = scrollDriven ? smooth((morph - .98) / .02) : wingAlpha;
+        const bx = actor.x, by = actor.y + (reduced ? 0 : Math.sin(pose.phase - .8) * .45 * idle);
         const group = groups[i]!; group.position.set(bx, by); group.visible = wingAlpha > .001 && visibility > .001;
         const packed = color.reduce((n, v, c) => n + (Math.round(v * 255) << (16 - c * 8)), 0);
         wings[i]!.forEach(wing => {

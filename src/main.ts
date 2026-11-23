@@ -7,6 +7,7 @@ import type { Quality, SceneDefinition } from './engine/contracts.ts';
 import { StoryController } from './story/controller.ts';
 import { manifest } from './story/manifest.ts';
 import { clamp, compileTimeline, resourceWindow, sampleTimeline, sceneProgress } from './story/timeline.ts';
+import { sampleCoreOpening, storyStarfieldProgress } from './visuals/galaxy/entrance.ts';
 
 const element = <T extends HTMLElement = HTMLElement>(id: string) => {
   const value = document.getElementById(id);
@@ -14,6 +15,8 @@ const element = <T extends HTMLElement = HTMLElement>(id: string) => {
   return value as T;
 };
 const host = element('canvas-host');
+const openingSky = element('opening-sky');
+const openingCue = element('opening-cue');
 const stage = host.parentElement!;
 const rail = element('story');
 const status = element('load-status');
@@ -54,6 +57,7 @@ let frozenTime: number | undefined;
 let previousProgress = 0;
 let lastUi = '';
 let lastStatus = '';
+let lastOpening: number | undefined;
 let failed = false;
 let disposed = false;
 let initializing: Promise<void> | undefined;
@@ -80,7 +84,7 @@ function routeScene(): SceneDefinition {
 }
 selected = routeScene();
 soloQ = selected.checkpoint;
-if (hasSceneHash() || solo || reduced) progress = sceneProgress(segments, selected.id);
+if (hasSceneHash() || solo) progress = sceneProgress(segments, selected.id);
 
 function showStatus(text: string, canRetry = false): void {
   const key = text + String(canRetry);
@@ -91,13 +95,39 @@ function showStatus(text: string, canRetry = false): void {
   retry.hidden = !canRetry;
 }
 
+function drawOpening(q: number) {
+  if (q === lastOpening) return;
+  lastOpening = q;
+  const { dustOpacity, seedLight } = sampleCoreOpening(q);
+  openingSky.style.setProperty('--dust-opacity', String(dustOpacity));
+  openingSky.style.setProperty('--seed-light', String(seedLight));
+  openingSky.hidden = dustOpacity === 0;
+}
+
+function updateOpeningCue() {
+  if (solo) return;
+  const previous = openingSky.dataset.cue;
+  if (progress > 0) {
+    if (previous !== 'away') openingSky.dataset.cue = 'away';
+    return;
+  }
+  if (previous === 'initial' || previous === 'return') return;
+  openingSky.dataset.cue = previous === 'away' ? 'return' : 'initial';
+  if (previous !== 'away') return;
+  openingCue.style.setProperty('--cue-delay', '350ms');
+  // Restart the dots from the tail after the returning stars are visible.
+  for (const animation of openingCue.getAnimations({ subtree: true })) {
+    if (animation instanceof CSSAnimation) animation.currentTime = 0;
+  }
+}
+
 function configurePresentation(): void {
   const savedProgress = progress;
   controller?.dispose();
   controller = undefined;
   document.body.dataset.presentation = failed ? 'fallback' : solo ? 'solo' : reduced ? 'reduced' : 'scroll';
   rail.dataset.stageHeight = String(stage.clientHeight);
-  if (!solo && !reduced && !failed) {
+  if (!solo && !failed) {
     controller = new StoryController(rail, stage, segments, (next) => {
       progress = next;
       dirty = true;
@@ -124,13 +154,14 @@ function updateUi(scene: SceneDefinition, transition: boolean): void {
     if (definition) link.href = solo ? '?mode=solo&scene=' + definition.id : '#scene=' + definition.id;
   }
   element('scene-description').textContent = scene.id === first.id
-    ? '程序生成的倾斜双旋臂星系，纯黑背景上旋臂从银心快速展开，随后清晰的渐变星点沿固定旋臂向外流动，暖色银心与远景稳定。向下滚动，几颗星辰逐渐生出蝶翼。'
+    ? '程序生成的倾斜双旋臂星系。冷色星尘随滚动凝成星核，旋臂随后向外展开，几颗星辰生出蝶翼。'
     : scene.description;
 }
 function soloLabel(label: string): void { soloPlay.setAttribute('aria-label', label); }
 function ambientLabel(): void {
   ambientButton.setAttribute('aria-pressed', String(paused));
   ambientButton.setAttribute('aria-label', paused ? '继续动态' : '暂停动态');
+  openingSky.toggleAttribute('data-paused', paused || hidden);
 }
 
 function seek(next: number): void {
@@ -203,6 +234,7 @@ soloReplay.addEventListener('click', replayScene, { signal: events.signal });
 
 document.addEventListener('visibilitychange', () => {
   hidden = document.hidden;
+  openingSky.toggleAttribute('data-paused', paused || hidden);
   if (hidden) {
     if (soloTween && !soloTween.paused()) {
       soloTween.pause();
@@ -219,7 +251,6 @@ media.addEventListener('change', () => {
   soloTween?.kill();
   soloTween = undefined;
   soloLabel('播放本幕');
-  progress = sceneProgress(segments, selected.id);
   ambientLabel();
   configurePresentation();
   if (controller) controller.seek(progress);
@@ -234,6 +265,8 @@ function failCanvas(error: unknown): void {
   console.error('Canvas initialization/render failed:', error);
   failed = true;
   host.style.visibility = 'hidden';
+  drawOpening(0);
+  openingSky.removeAttribute('data-cue');
   document.body.dataset.engine = 'error';
   configurePresentation();
   showStatus('动态画面暂不可用。可使用重新载入按钮重试。', true);
@@ -247,7 +280,7 @@ async function initialize(): Promise<void> {
   if (initializing || disposed) return initializing;
   initializing = (async () => {
     failed = false;
-    showStatus('正在准备画面…');
+    showStatus('');
     try {
       const next = await Renderer.create(host, viewport, failCanvas);
       if (disposed) { await next.dispose(); return; }
@@ -300,20 +333,19 @@ function tick(_time: number, deltaMs: number): void {
   const sample = sampleTimeline(segments, progress);
   const layers = solo ? [{ id: selected.id, q: soloQ, opacity: 1 }] : sample.layers;
   const scene = solo ? selected : sample.scene;
-  manager.setWindow(solo || reduced ? layers.map((layer) => layer.id) : resourceWindow(segments, sample));
+  manager.setWindow(solo ? layers.map((layer) => layer.id) : resourceWindow(segments, sample));
   updateUi(scene, !solo && sample.segment.kind === 'transition');
   const unavailable = layers.some((layer) => !manager.get(layer.id));
   if (unavailable) {
     host.style.visibility = 'hidden';
+    drawOpening(0);
     const hasError = layers.some((layer) => manager.status(layer.id) === 'error');
-    showStatus(hasError ? '这幅画面暂未载入，可重试。' : '正在准备画面…', hasError);
+    showStatus(hasError ? '这幅画面暂未载入，可重试。' : '', hasError);
     dirty = true;
     return;
   }
   if (!renderer) return;
-  host.style.visibility = 'visible';
-  showStatus('');
-  // Start the entrance with its first visible frame, after GPU resources are ready.
+  // Start the ambient clock with the first visible frame.
   if (hasPresented && !paused && frozenTime === undefined) ambientTime += dt;
   // One cadence for ambient and scroll updates. Explicit changes while paused
   // still paint once; scroll callbacks cannot bypass the active frame budget.
@@ -328,17 +360,24 @@ function tick(_time: number, deltaMs: number): void {
     layers: layers.map((layer) => {
       const definition = definitions.find((item) => item.id === layer.id)!;
       const time = frozenTime ?? ambientTime;
-      if (!activationTimes.has(layer.id) && (layer.reveal === undefined || layer.reveal > 0)) activationTimes.set(layer.id, time);
+      if (solo && !activationTimes.has(layer.id)) activationTimes.set(layer.id, time);
       return {
         scene: manager.get(layer.id)!,
         opacity: layer.opacity,
         frame: {
-          q: layer.q, reveal: layer.reveal, activationTime: activationTimes.get(layer.id), ambientTime: time, deltaSeconds: dt,
+          q: layer.q, reveal: layer.reveal, scrollDriven: !solo, activationTime: activationTimes.get(layer.id), ambientTime: time, deltaSeconds: dt,
           seed: definition.seed, viewport, quality, reducedMotion: reduced, interaction: { x: 0, y: 0 },
         },
       };
     }),
   });
+  if (renderer.draws > 0) {
+    const localOpening = !solo && sample.segment.kind === 'scene' && scene.id === first.id ? sample.local : 1;
+    drawOpening(storyStarfieldProgress(localOpening, reduced));
+    updateOpeningCue();
+    host.style.visibility = 'visible';
+    showStatus('');
+  }
   hasPresented = true;
   dirty = false;
 }

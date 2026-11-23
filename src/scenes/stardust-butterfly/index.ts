@@ -34,13 +34,15 @@ export function createScene(): Scene {
       const time = frame.ambientTime, reduced = frame.reducedMotion ?? false;
       const reveal = frame.reveal ?? 1;
       activationTime = frame.activationTime;
-      if (!stream) stream = new ButterflyStream(sky.points, sky.projection, seed);
+      if (!stream || (frame.scrollDriven && key !== projectionKey)) stream = new ButterflyStream(sky.points, sky.projection, seed);
       else if (key !== projectionKey) stream.resize(sky.projection, time);
       projectionKey = key;
-      actors = activationTime === undefined ? [] : stream.sample({ time, activationTime: reduced ? activationTime - 8 : Math.max(2.9, activationTime),
-        flowAt: sky.flowAt, clockKey: sky.clockKey, seed, reveal, mobile: frame.viewport.mobile, reduced });
-      const hidden = art.update(actors, sky, time, frame.viewport.mobile, reduced);
-      galaxy.suppressSources([...hidden, ...stream.retiredSources(time).map(source => ({ ...source, amount: smooth(reveal) }))]);
+      const input = { time, flowAt: sky.flowAt, seed, reveal, mobile: frame.viewport.mobile, reduced };
+      actors = frame.scrollDriven ? stream.sampleScroll(input) : activationTime === undefined ? [] : stream.sample({
+        ...input, activationTime: reduced ? activationTime - 8 : Math.max(2.9, activationTime), clockKey: sky.clockKey,
+      });
+      const hidden = art.update(actors, sky, time, frame.viewport.mobile, reduced, frame.scrollDriven);
+      galaxy.suppressSources(frame.scrollDriven ? hidden : [...hidden, ...stream.retiredSources(time).map(source => ({ ...source, amount: smooth(reveal) }))]);
     },
     reset(reason) {
       galaxy.reset(reason);
@@ -48,7 +50,7 @@ export function createScene(): Scene {
     },
     diagnostics() {
       const poses = art?.poses() ?? [];
-      return { activationTime, byArm: [actors.filter(a => a.arm === 0).length, actors.filter(a => a.arm === 1).length],
+      return { ...galaxy.diagnostics?.(), activationTime, byArm: [actors.filter(a => a.arm === 0).length, actors.filter(a => a.arm === 1).length],
         visibleByArm: [0, 1].map(arm => actors.filter(a => a.arm === arm && a.morph > .28).length),
         actors: actors.map((a, i) => ({ arm: a.arm, slot: a.slot, id: a.id, generation: a.generation,
           x: a.x, y: a.y, sourceX: a.sourceX, sourceY: a.sourceY, phase: a.phase, born: a.born, until: a.until,

@@ -45,7 +45,7 @@ test('@production procedural artwork, no visible text, local WebGL and independe
   await expect(page.locator('h1')).toHaveCSS('width', '1px');
   expect(await page.locator('.controls').innerText()).toBe('');
   expect(await page.locator('img, .introduction, main footer').count()).toBe(0);
-  expect(new Set(await signature(page)).size).toBeGreaterThan(40);
+  await expect(page.locator('#opening-sky')).toBeVisible();
   expect(requests.some((url) => /\.(webp|jpe?g|png)(?:$|\?)/.test(url))).toBe(false);
   if (process.env.E2E_PRODUCTION) {
     expect(await page.evaluate(() => '__STUDY__' in window)).toBe(false);
@@ -65,7 +65,7 @@ test('@production procedural artwork, no visible text, local WebGL and independe
   expect(requests.filter((url) => /^https?:/.test(url) && !url.startsWith('http://127.0.0.1'))).toEqual([]);
   expect(await page.evaluate(() => (window as unknown as { __contexts: string[] }).__contexts.some((kind) => kind === 'webgl2'))).toBe(true);
 });
-test('ambient field evolves while scroll keeps its framing', async ({ page }) => {
+test('the starfield holds its scroll progress while its lighting and stars evolve', async ({ page }) => {
   await page.goto('./');
   await ready(page);
   await page.evaluate(() => window.__STUDY__!.freezeTime(0));
@@ -83,10 +83,16 @@ test('ambient field evolves while scroll keeps its framing', async ({ page }) =>
   await seek(page, middleProgress);
   expect(difference(middle, await signature(page))).toBeLessThan(.5);
   await seek(page, middleProgress * 1.98);
-  expect(difference(middle, await signature(page))).toBeLessThan(.1);
+  expect(difference(middle, await signature(page))).toBeGreaterThan(.2);
   await seek(page, middleProgress);
   expect(difference(middle, await signature(page))).toBeLessThan(2);
   await seek(page, 0);
+  const opening = await signature(page);
+  await page.evaluate(() => window.__STUDY__!.freezeTime(18));
+  await seek(page, 0);
+  expect(opening.every(value => value === 0)).toBe(true);
+  expect(await signature(page)).toEqual(opening);
+  await expect(page.locator('#opening-sky')).toBeVisible();
   const snapshot = await page.evaluate(() => window.__STUDY__!.snapshot());
   const stats = snapshot.renderer as { surfaces: number; backingPixels: number; pixelBudget: number; imagePixels: number; generatedPixels: number };
   expect(stats.surfaces).toBeLessThanOrEqual(12);
@@ -95,8 +101,17 @@ test('ambient field evolves while scroll keeps its framing', async ({ page }) =>
   expect(stats.backingPixels).toBeLessThanOrEqual(stats.pixelBudget);
   expect(snapshot.resources).toEqual([{ id: 'starfield', status: 'ready' }, { id: 'stardust-butterfly', status: 'ready' }]);
   await page.mouse.move(1100, 400);
-  await page.mouse.wheel(0, 500);
-  await expect.poll(async () => Number((await page.evaluate(() => window.__STUDY__!.snapshot())).progress)).toBeGreaterThan(.05);
+  const seedLight = () => page.locator('#opening-sky').evaluate(element => Number(element.style.getPropertyValue('--seed-light')));
+  const seedPosition = () => page.locator('.opening-seed').evaluate(star => {
+    const { x, y, width, height } = star.getBoundingClientRect();
+    return { x, y, width, height };
+  });
+  const initialPosition = await seedPosition();
+  await page.mouse.wheel(0, 45);
+  await expect.poll(seedLight).toBeGreaterThan(.15);
+  expect(await seedPosition()).toEqual(initialPosition);
+  await page.mouse.wheel(0, -45);
+  await expect.poll(seedLight).toBe(0);
 });
 test('autonomous solo animation, replay, environment pause and hidden clock', async ({ page }) => {
   await page.goto('?mode=solo&scene=starfield');
@@ -104,7 +119,7 @@ test('autonomous solo animation, replay, environment pause and hidden clock', as
   await expect(page.locator('#solo-play')).toBeHidden();
   const initialTime = Number((await page.evaluate(() => window.__STUDY__!.snapshot())).ambientTime);
   await expect.poll(async () => Number((await page.evaluate(() => window.__STUDY__!.snapshot())).ambientTime)).toBeGreaterThan(initialTime + .1);
-  expect(Number((await page.evaluate(() => window.__STUDY__!.snapshot())).q)).toBeCloseTo(.5);
+  expect(Number((await page.evaluate(() => window.__STUDY__!.snapshot())).q)).toBeCloseTo(.84);
   await page.getByRole('button', { name: '重播', exact: true }).click();
   expect(Number((await page.evaluate(() => window.__STUDY__!.snapshot())).ambientTime)).toBeLessThan(.2);
   await page.getByRole('button', { name: '暂停动态', exact: true }).click();
@@ -150,7 +165,7 @@ test('@production reduced motion pauses the artwork and no JavaScript keeps acce
   await page.goto(baseURL!);
   await ready(page);
   await expect(page.locator('body')).toHaveAttribute('data-presentation', 'reduced');
-  expect((await page.locator('#story').boundingBox())!.height).toBeLessThanOrEqual(905);
+  expect((await page.locator('#story').boundingBox())!.height).toBeGreaterThan(905);
   await expect(page.locator('#ambient-toggle')).toHaveAttribute('aria-label', '继续动态');
   await context.close();
   const staticContext = await browser.newContext({ javaScriptEnabled: false });
@@ -179,7 +194,7 @@ test('canvas failure releases generated buffers and can recreate the artwork', a
   await expect(page.locator('body')).toHaveAttribute('data-presentation', 'fallback');
   await page.getByRole('button', { name: '重新载入' }).click();
   await ready(page);
-  expect(new Set(await signature(page)).size).toBeGreaterThan(40);
+  await expect(page.locator('#opening-sky')).toBeVisible();
   await expect(page.locator('#canvas-host canvas')).toHaveCount(1);
 });
 test('initial WebGL failure can recover', async ({ page }) => {
