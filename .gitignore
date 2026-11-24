@@ -3,6 +3,7 @@ dist/
 dist-pages/
 test-results/
 playwright-report/
+/docs/evidence/
 .DS_Store
 .impeccable/
 *.log

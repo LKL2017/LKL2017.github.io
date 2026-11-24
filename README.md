@@ -37,12 +37,12 @@ npm run dev
 | [分镜](docs/storyboard.md) | 六幕构图、相邻转场与独立观看 |
 | [首幕说明](docs/starfield.md) | 已接受构图、运动及参数入口 |
 | [第二幕说明](docs/butterfly.md) | 错峰化蝶、自主飞行、动作参考和补生 |
-| [验证记录](docs/validation.md) | 当前检查与截图、实测边界 |
+| [验证指南](docs/validation.md) | 检查命令、分镜验收点与真机验证范围 |
 | [依赖与许可](docs/dependencies.md) | 第三方代码来源与声明 |
 
 [PRODUCT.md](PRODUCT.md) 记录产品边界，[DESIGN.md](DESIGN.md) 记录当前视觉规则。默认每次只实现一个阶段或一幕及相邻衔接，具体约束见 [AGENTS.md](AGENTS.md)。
 
-## 检查与截图
+## 检查
 
 ```sh
 npm run check
@@ -54,7 +54,7 @@ npm run test:pages
 
 `test:pages` 在 dist-pages 中构建并检查 `/phase-one/` 子路径；正常构建使用 dist。
 
-浏览器取样涵盖六幕，包括深海退场、全黑、星空渐显和小鹿仰望。 [验证记录](docs/validation.md)
+浏览器检查涵盖六幕，包括深海退场、全黑、星空渐显和小鹿仰望。 [验证指南](docs/validation.md)
 
 ## 目录
 

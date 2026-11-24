@@ -79,7 +79,6 @@ test('core palettes repaint a paused frame, keep the nucleus and reproduce from 
   await rendered(page, () => page.getByRole('button', { name: '原版亮芯', exact: true }).click());
   const uncolored = await colors(page); expect(uncolored.center).toEqual(baseline.center);
   await page.getByRole('button', { name: '恢复默认', exact: true }).click();
-  await page.screenshot({ path: 'docs/evidence/starfield/color-lab-desktop.png', scale: 'css' });
 });
 
 test('mobile reduced motion starts complete and supports controls, invalid colors and collapse', async ({ browser, baseURL }) => {
@@ -102,7 +101,6 @@ test('mobile reduced motion starts complete and supports controls, invalid color
     await page.getByRole('button', { name: '青绿流光', exact: true }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     expect((await panel.boundingBox())!.height).toBeLessThanOrEqual(844 * .56 + 1);
-    await page.screenshot({ path: 'docs/evidence/starfield/color-lab-mobile.png', scale: 'css' });
     await slider.focus(); await slider.press('Escape'); await expect(panel).toBeHidden();
     await expect(page.getByRole('button', { name: '配色调试', exact: true })).toBeFocused();
     await page.getByRole('button', { name: '配色调试', exact: true }).click();

@@ -28,7 +28,7 @@ web
 
 ## Evidence on Hand
 
-个人署名、简介、社交链接、线上仓库地址与域名待提供。 [实施状态](docs/implementation-plan.md) · [验证与截图](docs/validation.md)
+个人署名、简介、社交链接、线上仓库地址与域名待提供。 [实施状态](docs/implementation-plan.md) · [验证指南](docs/validation.md)
 
 ## Accessibility & Inclusion
 

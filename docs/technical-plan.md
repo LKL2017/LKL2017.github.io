@@ -60,7 +60,7 @@ Scene.prepare(context, signal)、resize、sample、render、reset、dispose 生�
 
 - 2→3 由第二幕单独绘制。GPU 星点和 CPU 蝶群共用原旋臂相位增量。向外位移加在循环相位之后，增量自身不循环，内侧因此逐步清空。两臂错开推进，转场权重为 1.4，前半段的相位推进放缓。最后相位由视口和翼展余量计算，85% 时尾流完整出画。第三幕入口逐像素接续原星核与远景。
 - 第三幕按局部进度收缩和压暗核球，叠加正圆暗核、单侧金弧和三缕星尘。停滚时粒子由环境时间推进，在圆缘外加速、拉细，淡出后才重新从外侧进入。滚动控制吸入范围和整体消隐。手机使用 216 个星尘样本，桌面使用 290 个，短迹直接从路径采样。留白之后由共享太阳组件绘制琥珀余星。
-- 3→4 单独绘制第四幕。转场权重为 1.18，30–64% 固定全食姿态。共享太阳组件绘制余星、入场钻石亮点、日冕和暖色辉光。第四幕另用一个 Pixi Mesh 绘制固定种子的 172 个球面采样点和近邻边，顶点着色器按环境时间旋转球面，片元着色器按球面深度分配亮度。月缘的同一距离函数用于遮挡点线、确定贝利珠和日弧散射。展示进度从转场末段延续至第四幕约 16%，使暖白光扫过球面，外晕扩张后回落，再随星尖成形淡出。减少动态效果直接取稳定亮度和固定朝向。辉光 shader 使用边长约短边 56% 的局部四边形，两个 Mesh 共用一个绘制表面。 [日食和太阳视觉依据](references/eclipse-sun-rendering-study.md)
+- 3→4 单独绘制第四幕。转场权重为 1.18，30–64% 固定全食姿态。共享太阳组件绘制余星、入场钻石亮点、日冕和暖色辉光。第四幕另用一个 Pixi Mesh 绘制固定种子的 172 个球面采样点和近邻边，顶点着色器按环境时间旋转球面，片元着色器按球面深度分配亮度。月缘的同一距离函数用于遮挡点线、确定贝利珠和日弧散射。展示进度从转场末段延续至第四幕约 16%，使暖白光扫过球面，外晕扩张后回落，再随星尖成形淡出。减少动态效果直接取稳定亮度和固定朝向。辉光 shader 使用边长约短边 56% 的局部四边形，两个 Mesh 共用一个绘制表面。 [日食和太阳视觉依据](dependencies.md#视觉参考)
 - 第四幕权重为 2.05。球体、日面外晕与十四尖星体共用 16–36% 的冷却进度，外晕在约 39% 退尽。预生成基体的 24 个顶点及 14 个尖端，六个主尖和八个辅尖分别按局部进度延伸。按朝向筛选并按深度排序后，以一个 Pixi Mesh 绘制切面和轮廓散光。片元着色器按中心距离、切面方向和棱线距离计算内发光，环境时间驱动光流、自转与尖端局部提亮。轮廓光只绘制正背面相接的短条，每侧宽度约为太阳半径的 11% 加 1 CSS 像素。全部光效直接绘入主表面，减少动态模式采样固定时间。 [摩拉维亚星结构参考](https://news.moravian.edu/2024/12/18/history-moravian-star/)
 - 伞和雨共用两组 Pixi Graphics。故事局部进度为抬柄、两侧伞幅和回弹分别采样。伞冠、单层下缘和加长的弯柄共用二维旋转。固定种子的星点沿曲线展开，姿态固定时复用几何。雨滴以屏幕横坐标求倾斜伞冠上的接触点，沿同一曲线滑到伞尖并向外滴落。桌面与手机分别使用 116 和 58 条固定种子轨迹，环境时间推进雨滴。
 - 两段接续都在同一个主绘制表面完成。独立入口在同一播放时钟下自动推进，第三幕入场约 4.8 秒，第四幕约 9.2 秒。暂停冻结入场与环境，重播归零，减少动态偏好直接显示静态姿态。
@@ -88,4 +88,4 @@ Scene.prepare(context, signal)、resize、sample、render、reset、dispose 生�
 
 入口为首页、六个幕名对应的 #scene=… 及 ?mode=solo&scene=…。图标式上一幕/下一幕、场景区域的可访问名称和语义说明从 manifest 内容派生，减少动态效果模式中也能定位另一幕。素材路径使用 Vite / BASE_URL，构建检查 Pages 子路径。
 
-官方依据：[Pixi 渲染器](https://pixijs.com/8.x/guides/components/renderers)、[Mesh](https://pixijs.com/8.x/guides/components/scene-objects/mesh)、[shader](https://pixijs.com/8.x/guides/components/filters)。来源分析见 [GCanvas 来源](references/gcanvas-galaxy-design-study.md)，当前首幕见 [首幕基线](starfield.md)，验证与限制见 [验证记录](validation.md)。
+官方依据：[Pixi 渲染器](https://pixijs.com/8.x/guides/components/renderers)、[Mesh](https://pixijs.com/8.x/guides/components/scene-objects/mesh)、[shader](https://pixijs.com/8.x/guides/components/filters)。来源分析见 [GCanvas 来源](dependencies.md)，当前首幕见 [首幕基线](starfield.md)，验证与限制见 [验证指南](validation.md)。
