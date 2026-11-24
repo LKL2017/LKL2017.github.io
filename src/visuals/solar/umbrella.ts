@@ -1,18 +1,18 @@
 import { Graphics } from 'pixi.js';
 import type { Viewport } from '../../engine/contracts.ts';
-import { seededRandom } from '../../visuals/galaxy/galaxy.ts';
-import { easedRange, type solarLayout } from '../../visuals/solar/eclipse.ts';
+import { seededRandom } from '../galaxy/galaxy.ts';
+import { easedRange, type solarLayout } from './eclipse.ts';
 
 const starColors = [0xa6c8ff, 0xc2d5ff, 0xe6efff, 0x98abf6] as const;
 const tilt = 7 * Math.PI / 180;
 const cosTilt = Math.cos(tilt);
 const sinTilt = Math.sin(tilt);
 
-function umbrellaShape(sun: ReturnType<typeof solarLayout>, q: number, mobile: boolean) {
+function umbrellaShape(sun: ReturnType<typeof solarLayout>, q: number, mobile: boolean, closing: number) {
   const radius = sun.radius;
-  const lift = easedRange(q, .10, .32);
-  const rightOpen = easedRange(q, .21, .62);
-  const leftOpen = easedRange(q, .32, .70);
+  const lift = easedRange(q, .10, .32) * (1 - easedRange(closing, .62, 1));
+  const rightOpen = easedRange(q, .21, .62) * (1 - easedRange(closing, 0, .68));
+  const leftOpen = easedRange(q, .32, .70) * (1 - easedRange(closing, .10, .76));
   const open = (rightOpen + leftOpen) * .5;
   const flex = easedRange(q, .61, .68) * (1 - easedRange(q, .68, .82));
   const span = radius * (mobile ? 1.54 : 1.49);
@@ -25,6 +25,8 @@ function umbrellaShape(sun: ReturnType<typeof solarLayout>, q: number, mobile: b
     stem: radius * (.60 + .63 * lift),
     hook: radius * .14 * lift,
     lift, leftOpen, rightOpen, open, flex, radius,
+    foldLight: .82 * easedRange(closing, 0, .43),
+    handleFade: 1 - easedRange(closing, .58, 1),
   };
 }
 type Umbrella = ReturnType<typeof umbrellaShape>;
@@ -65,10 +67,10 @@ function star(view: Graphics, x: number, y: number, radius: number, color: numbe
   if (alpha > .006) view.circle(x, y, radius).fill({ color, alpha });
 }
 
-export function createUmbrella(seed: number) {
+export function createUmbrella() {
   const view = new Graphics({ eventMode: 'none', blendMode: 'add' });
   const rainView = new Graphics({ eventMode: 'none', blendMode: 'add' });
-  const random = seededRandom(seed);
+  const random = seededRandom(20261124);
   const drops = Array.from({ length: 116 }, () => ({
     lane: random() * 2 - 1, rate: .40 + random() * .32, phase: random(),
     opacity: .33 + random() * .62, size: .64 + random() * .65, hue: random(),
@@ -86,7 +88,8 @@ export function createUmbrella(seed: number) {
     if (lastLight === light && (light === 0 || (
       lastCanopy?.x === shape.x && lastCanopy.y === shape.y && lastCanopy.radius === shape.radius
       && lastCanopy.rightOpen === shape.rightOpen && lastCanopy.leftOpen === shape.leftOpen
-      && lastCanopy.flex === shape.flex && lastMobile === mobile
+      && lastCanopy.flex === shape.flex && lastCanopy.lift === shape.lift
+      && lastCanopy.foldLight === shape.foldLight && lastMobile === mobile
     ))) return;
     lastCanopy = shape;
     lastLight = light;
@@ -100,7 +103,7 @@ export function createUmbrella(seed: number) {
         const point = lights[(i + offset) % lights.length]!;
         const u = (i + point.offset) / count * 2 - 1;
         const side = u < 0 ? shape.leftOpen : shape.rightOpen;
-        const revealed = easedRange(side, .04 + .18 * (1 - point.shine), .61);
+        const revealed = Math.max(shape.foldLight, easedRange(side, .04 + .18 * (1 - point.shine), .61));
         const position = curve(shape, u);
         star(view, position.x, position.y,
           point.size * size * pointScale, point.color, light * strength * point.shine * revealed);
@@ -120,7 +123,7 @@ export function createUmbrella(seed: number) {
       const position = rotate(shape, shape.hook * (1 - Math.cos(angle)),
         Math.min(distance, shape.stem) + shape.hook * Math.sin(angle));
       star(view, position.x, position.y, point.size * .89 * pointScale, point.color,
-        handleLight * point.shine * (.86 - .20 * p));
+        shape.handleFade * handleLight * point.shine * (.86 - .20 * p));
     }
 
     for (const edge of [-1, 1]) {
@@ -132,7 +135,7 @@ export function createUmbrella(seed: number) {
     star(view, shape.x, shape.y, 1.48 * pointScale, 0xe5efff, light * .84);
   }
 
-  function drawRain(shape: Umbrella, light: number, reach: number, time: number, viewport: Viewport) {
+  function drawRain(shape: Umbrella, light: number, reach: number, time: number, viewport: Viewport, draining: number) {
     rainView.clear();
     let diverted = 0;
     let dripping = 0;
@@ -145,7 +148,8 @@ export function createUmbrella(seed: number) {
       const drop = drops[i]!;
       const cycle = drop.phase + time * drop.rate;
       const p = cycle - Math.floor(cycle);
-      const opacity = light * drop.opacity * easedRange(p, 0, .045)
+      const rainFront = easedRange(p, draining * 1.2, draining * 1.2 + .045 + draining * .08);
+      const opacity = light * drop.opacity * rainFront
         * (1 - easedRange(p, .91, 1)) * (1 - easedRange(p, reach - .14, reach));
       const y = p * (viewport.height + 40) - 20;
       const laneX = shape.x + drop.lane * spread;
@@ -185,17 +189,24 @@ export function createUmbrella(seed: number) {
           drop.hue > .68 ? 0xb9c9fa : 0x9fc6ff, opacity * impact * (1 - tail * .25));
       }
     }
+    const lastDrop = easedRange(draining, .39, .58) * (1 - easedRange(draining, .83, 1));
+    if (lastDrop > .006) {
+      const fall = Math.max(0, (draining - .44) / .56);
+      star(rainView, rightTip.x + fall * shape.radius * .13,
+        rightTip.y + fall ** 2 * shape.radius * .77, 1, 0xb9dcff, lastDrop * .71);
+      dripping++;
+    }
     return { diverted, dripping };
   }
 
   return {
     view, rainView,
-    update(sun: ReturnType<typeof solarLayout>, q: number, time: number, viewport: Viewport) {
-      const rain = easedRange(q, .02, .37);
-      const canopyLight = easedRange(q, .10, .31);
-      const shape = umbrellaShape(sun, q, viewport.mobile);
+    update(sun: ReturnType<typeof solarLayout>, q: number, time: number, viewport: Viewport, draining = 0, closing = 0) {
+      const rain = easedRange(q, .02, .37) * (1 - draining);
+      const canopyLight = easedRange(q, .10, .31) * (1 - easedRange(closing, .58, 1));
+      const shape = umbrellaShape(sun, q, viewport.mobile, closing);
       const reach = 1.14 * easedRange(q, .02, .35);
-      const runoff = drawRain(shape, rain, reach, time, viewport);
+      const runoff = drawRain(shape, rain, reach, time, viewport, draining);
       drawCanopy(shape, canopyLight, viewport.mobile);
       return {
         ...runoff, open: shape.open, canopyLight, rain,

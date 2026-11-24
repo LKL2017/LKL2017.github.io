@@ -146,6 +146,7 @@ function updateUi(scene: SceneDefinition, transition: boolean): void {
   if (lastUi === key) return;
   lastUi = key;
   selected = scene;
+  rail.setAttribute('aria-label', scene.title);
   soloLink.href = '?mode=solo&scene=' + scene.id;
   storyLink.href = import.meta.env.BASE_URL + '#scene=' + scene.id;
   const index = definitions.findIndex(item => item.id === scene.id);

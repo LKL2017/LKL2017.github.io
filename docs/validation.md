@@ -1,17 +1,35 @@
 # 验证记录
 
-更新于 2026-11-24。故事首页从冷色星点开始，原生滚动贯穿星系成形、化蝶、噬星、日食复光、摩拉维亚星成形和平面星伞分雨。各幕可独立观看。
+更新于 2026-11-24。故事首页从冷色星点开始，原生滚动贯穿六幕，星伞分雨后接续停雨、收伞、深海与小鹿看星辰。各幕可独立观看。
 
 ## 当前自动检查
 
 | 命令 | 结果 |
 | --- | --- |
 | `npm run check` | 类型检查、30 个 Node 测试、生产构建通过 |
-| `npm run test:e2e -- --retries=1` | 36 个 Chrome 浏览器测试首次运行通过 |
-| `npm run test:pages` | 4 个 `/phase-one/` 生产子路径测试通过 |
+| `npm run test:e2e -- --retries=1` | 最终运行的 39 个 Chrome 浏览器测试全部通过 |
+| `npm run test:pages` | 5 个 `/phase-one/` 生产子路径测试通过 |
 | `git diff --check` | 通过 |
 
 自动检查覆盖时间轴与资源生命周期、原生滚轮与模拟触摸、双向滚动限额、日食复光、星体变形及开伞间距。也检查首幕加载接管、米字星芒与箭头重绘、独立观看与补生、暂停和后台、减少动态效果、故障恢复及 Pages 深链接。
+
+## 第五幕柔和照明
+
+Chrome 158.0.8127.37，种子 `20261125`，平衡画质。1440×900 桌面与 390×844 手机触控模拟均在第五幕 .42、4 秒、DPR 1.5 截帧。固定滚动位置，将环境时间从 3.25 秒起以 24 fps 采样 6 秒。检查到两片斜光缓慢横移、扩散，深层散光随时间变化。另检查 5→6 的 .36，水色从上向下淡去。`npm run check`、3 项深海浏览器测试和 5 项 Pages 子路径测试通过，覆盖固定进度下的光照变化、反向定位、入口与出口接点及减少动态效果。 [动态样片](evidence/deep-sea/soft-light-motion.mp4) · [桌面](evidence/deep-sea/soft-light-desktop.png) · [手机模拟](evidence/deep-sea/soft-light-mobile.png)
+
+## 第五幕星点鲸群的早期验证
+
+Chrome 158.0.8127.37，种子 `20261125`，平衡画质。桌面 1440×900、手机触控模拟 390×844 的截帧均采样第五幕 .42、环境时间 4 秒、DPR 1.5。动态样片固定在同一滚动位置，1280×800、DPR 1，环境时间从 3.25 秒开始逐帧采样，24 fps，共 144 帧。检查到上层波纹和斜光随时间移动、下半部光斑扫过，以及鲸尾与鱼群在弯道中的姿态变化。 [动态样片](evidence/deep-sea/star-outline-motion.mp4) · [桌面](evidence/deep-sea/star-outline-desktop.png) · [手机模拟](evidence/deep-sea/star-outline-mobile.png)
+
+浏览器测试在同一滚动位置改变环境时间，抽样比较画面下部避开鲸和摩拉星的区域，验证水光随时间发生可见变化。入口和出口接点仍可在固定时间下复现，减少动态效果显示稳定构图。真机帧率和暗部辨识度待测。
+
+## 第五、第六幕及两段接续
+
+Chrome 158.0.8127.37，桌面 1440×900、手机触控模拟 390×844，DPR 1.5，平衡画质，环境时间固定为 4 秒。第五、第六幕种子分别为 `20261125`、`20261126`。4→5 的 .14 和 .43 检查余滴、合伞，第五幕 .42 检查整屏水层、鲸与三群鱼。 [余滴](evidence/deep-sea/desktop-drain.png) · [合伞](evidence/deep-sea/desktop-fold.png) · [桌面深海](evidence/deep-sea/desktop-sea.png) · [手机深海](evidence/deep-sea/mobile-sea.png)
+
+5→6 的 .36 和 .82 检查水线退落与摩拉星上升，第六幕 .64 检查小鹿仰望。桌面和手机均检查了终帧构图。手机为浏览器模拟，真机暗部辨识度、长停留帧率和电量待实测。 [水线](evidence/deep-sea/desktop-tide.png) · [升星](evidence/deep-sea/desktop-rise.png) · [桌面终帧](evidence/deep-sea/desktop-deer.png) · [手机终帧](evidence/deep-sea/mobile-deer.png)
+
+固定时间对比 4→5 起点与第四幕尾部，以及 5→6 的 .559 与 .561，交接前后像素一致。第五幕原位停留时将环境时间从 4 秒调到 7 秒，鲸移动且尾叶姿态改变。跳到终幕再反向定位回第五幕，固定时间下复现原帧。新幕的 Pages 深链接、独立入口、减少动态效果和一张主绘制表面通过自动检查。全景、鲸、鱼、草坡和鹿为原创程序绘制。 [分镜](storyboard.md) · [早期终帧概念图](references/deer-stargazing-keyframe.png)
 
 ## 微倾的平面星伞
 

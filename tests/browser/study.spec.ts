@@ -149,7 +149,11 @@ test('mobile touch scroll, narrow layout, orientation and generated-buffer budge
   const settledSurfaces = ((await page.evaluate(() => window.__STUDY__!.snapshot())).renderer as { surfaces: number }).surfaces;
   const session = await context.newCDPSession(page);
   await session.send('Input.synthesizeScrollGesture', { x: 250, y: 600, yDistance: -450, speed: 900, gestureSourceType: 'touch' });
-  await expect.poll(async () => Number((await page.evaluate(() => window.__STUDY__!.snapshot())).progress)).toBeGreaterThan(.05);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(250);
+  await expect.poll(() => page.evaluate(() => {
+    const travel = document.querySelector('#story')!.clientHeight - document.querySelector('.stage')!.clientHeight;
+    return Math.abs(Number(window.__STUDY__!.snapshot().progress) - window.scrollY / travel);
+  })).toBeLessThan(.001);
   for (const size of [{ width: 360, height: 780 }, { width: 844, height: 390 }]) {
     const before = Number((await page.evaluate(() => window.__STUDY__!.snapshot())).progress);
     await page.setViewportSize(size);

@@ -26,7 +26,7 @@ export interface SceneFrame {
   scrollDriven?: boolean;
   /** Incoming shared-element transition; absent means the scene is fully revealed. */
   reveal?: number;
-  /** Progress of the outgoing galaxy and butterfly current. */
+  /** Progress of an outgoing scene that draws during a shared-element transition. */
   departure?: number;
   /** First actual presentation time, retained across seeks and resource reloads. */
   activationTime?: number;
@@ -65,6 +65,6 @@ export interface TransitionDefinition {
   from: string;
   to: string;
   weight: number;
-  kind: 'crossfade' | 'star-to-butterflies' | 'butterfly-departure' | 'solar-eclipse';
+  kind: 'crossfade' | 'star-to-butterflies' | 'butterfly-departure' | 'solar-eclipse' | 'rain-to-sea' | 'sea-to-night';
 }
 export interface StoryManifest { scenes: readonly SceneDefinition[]; transitions: readonly TransitionDefinition[] }

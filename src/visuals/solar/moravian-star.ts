@@ -1,6 +1,6 @@
 import { Buffer, BufferUsage, Geometry, Mesh, Shader, UniformGroup } from 'pixi.js';
 import type { SceneContext } from '../../engine/contracts.ts';
-import { easedRange, type solarLayout } from '../../visuals/solar/eclipse.ts';
+import { easedRange, type solarLayout } from './eclipse.ts';
 import { fragment, vertex } from './moravian-light.ts';
 
 type Point = [number, number, number];
@@ -140,6 +140,7 @@ export function sampleMoravianStar(q: number): MoravianPose {
 }
 
 const vertexFloats = 10;
+export const formedMoravianStar = sampleMoravianStar(1);
 const maxVertices = (shape.edges.length + shape.faces.length) * 6;
 const barycentric: Point[] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
 

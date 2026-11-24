@@ -4,8 +4,8 @@ import { clamp } from '../../story/timeline.ts';
 import { createGalaxyBackdrop } from '../../visuals/galaxy/backdrop.ts';
 import { createSolarLight, sampleEclipse, solarLayout } from '../../visuals/solar/eclipse.ts';
 import { createSolarNetwork } from './solar-network.ts';
-import { createMoravianStar, sampleMoravianStar } from './moravian-star.ts';
-import { createUmbrella } from './umbrella.ts';
+import { createMoravianStar, sampleMoravianStar } from '../../visuals/solar/moravian-star.ts';
+import { createUmbrella } from '../../visuals/solar/umbrella.ts';
 
 const SOLO_ECLIPSE_END = .33;
 const SHELTER_START = .63;
@@ -29,7 +29,7 @@ export function createScene(): Scene {
       glow = createSolarLight(context, 3.12);
       network = createSolarNetwork(context);
       moravian = createMoravianStar(context);
-      umbrella = createUmbrella(context.seed);
+      umbrella = createUmbrella();
       view.addChild(glow.view, network.view, moravian.view, umbrella.rainView, umbrella.view);
     },
     resize(viewport) { sky.resize(viewport); },

@@ -60,8 +60,17 @@ export function sampleTimeline(segments: readonly Segment[], progress: number): 
       layers = [{ id: from.id, q: 1, opacity: 1, departure: local }];
       break;
     case 'solar-eclipse':
+    case 'rain-to-sea':
       layers = [{ id: to.id, q: 0, opacity: 1, reveal: local }];
       break;
+    case 'sea-to-night': {
+      // Both views draw the same undisturbed star and field at the handoff.
+      const shore = .56;
+      layers = local < shore
+        ? [{ id: from.id, q: 1, opacity: 1, departure: local / shore }]
+        : [{ id: to.id, q: 0, opacity: 1, reveal: (local - shore) / (1 - shore) }];
+      break;
+    }
     case 'crossfade':
       layers = [{ id: from.id, q: 1, opacity: 1 }, { id: to.id, q: 0, opacity: local }];
       break;
