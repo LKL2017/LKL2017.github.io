@@ -1,5 +1,7 @@
-import { Graphics } from 'pixi.js';
+import { Buffer, BufferUsage, Geometry, Mesh, Shader, UniformGroup } from 'pixi.js';
+import type { SceneContext } from '../../engine/contracts.ts';
 import { easedRange, type solarLayout } from '../../visuals/solar/eclipse.ts';
+import { fragment, vertex } from './moravian-light.ts';
 
 type Point = [number, number, number];
 type Face = { vertices: number[]; peak?: number };
@@ -52,11 +54,66 @@ function makeStarGeometry() {
       faces.push({ vertices: [point, rim[(index + 1) % rim.length]!, core.length + peak], peak });
     });
   }
-  return { core, peaks, faces };
+  const edges = new Map<number, { start: number; end: number; front: number; back: number }>();
+  for (const [faceIndex, { vertices }] of faces.entries()) {
+    for (const [index, start] of vertices.entries()) {
+      const end = vertices[(index + 1) % vertices.length]!;
+      const key = Math.min(start, end) * (core.length + peaks.length) + Math.max(start, end);
+      const edge = edges.get(key);
+      if (edge) edge.back = faceIndex;
+      else edges.set(key, { start, end, front: faceIndex, back: faceIndex });
+    }
+  }
+  return { core, peaks, faces, edges: [...edges.values()] };
 }
 
 const shape = makeStarGeometry();
 const lightDirection = unit([-.52, -.72, .82]);
+const FLASH_CYCLE = 5.37;
+const FLASH_DURATION = .4;
+const flashes = [
+  { start: 0, x: .8, y: -.6, preferLong: true },
+  { start: 1.10, x: -.8, y: .6, preferLong: true },
+  { start: 2.55, x: -.8, y: -.6, preferLong: true },
+  { start: 3.77, x: .8, y: .6, preferLong: false },
+];
+
+function orientationAt(time: number) {
+  const yaw = .65 + time * .205;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const pitch = .27, cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const roll = .21, cr = Math.cos(roll), sr = Math.sin(roll);
+  return ([x, y, z]: Point): Point => {
+    const horizontal = cy * x + sy * z;
+    const depth = cy * z - sy * x;
+    const vertical = cp * y - sp * depth;
+    return [cr * horizontal - sr * vertical, sr * horizontal + cr * vertical, sp * y + cp * depth];
+  };
+}
+
+function sampleFlash(time: number, strength: number) {
+  const phase = time % FLASH_CYCLE;
+  const flash = flashes.find(({ start }) => phase >= start && phase < start + FLASH_DURATION);
+  if (!flash || strength === 0) return;
+
+  const elapsed = phase - flash.start;
+  const peakTime = time - elapsed + .16;
+  const orient = orientationAt(peakTime);
+  let index = -1;
+  let best = -Infinity;
+  // Choose at the brightest moment so the flash stays on the same physical tip.
+  for (const [candidate, { normal, long }] of shape.peaks.entries()) {
+    const [x, y, z] = orient(normal);
+    if (z < .13 || Math.hypot(x, y) < .64) continue;
+    const score = x * flash.x + y * flash.y + z * .2 + (long === flash.preferLong ? 2 : 0);
+    if (score > best) {
+      index = candidate;
+      best = score;
+    }
+  }
+  const intensity = strength * easedRange(elapsed, 0, .10) * (1 - easedRange(elapsed, .16, FLASH_DURATION));
+  return { index, intensity };
+}
 
 export interface MoravianPose {
   body: number;
@@ -64,6 +121,9 @@ export interface MoravianPose {
   shortTips: number;
   ignition: number;
   lightTravel: number;
+  solarLight: number;
+  cooling: number;
+  flashStrength: number;
 }
 
 export function sampleMoravianStar(q: number): MoravianPose {
@@ -73,30 +133,69 @@ export function sampleMoravianStar(q: number): MoravianPose {
     shortTips: easedRange(q, .29, .435),
     ignition: easedRange(q, .36, .465) * (1 - easedRange(q, .465, .585)),
     lightTravel: easedRange(q, .37, .521),
+    solarLight: 1 - easedRange(q, .16, .39),
+    cooling: easedRange(q, .16, .36),
+    flashStrength: easedRange(q, .575, .60),
   };
 }
 
-export function createMoravianStar() {
-  const view = new Graphics({ eventMode: 'none' });
+const vertexFloats = 10;
+const maxVertices = (shape.edges.length + shape.faces.length) * 6;
+const barycentric: Point[] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+
+export function createMoravianStar(context: SceneContext) {
+  const vertices = new Float32Array(maxVertices * vertexFloats);
+  const buffer = new Buffer({ data: vertices, usage: BufferUsage.VERTEX | BufferUsage.COPY_DST });
+  const stride = vertexFloats * Float32Array.BYTES_PER_ELEMENT;
+  const geometry = new Geometry({
+    attributes: {
+      aPosition: { buffer, format: 'float32x3', stride, offset: 0 },
+      aBarycentric: { buffer, format: 'float32x3', stride, offset: 12 },
+      aSurface: { buffer, format: 'float32x4', stride, offset: 24 },
+    },
+    indexBuffer: Uint16Array.from({ length: maxVertices }, (_, index) => index),
+  });
+  const uniforms = new UniformGroup({
+    uCooling: { value: 0, type: 'f32' },
+    uOpacity: { value: 0, type: 'f32' },
+    uTime: { value: 0, type: 'f32' },
+    uIgnition: { value: 0, type: 'f32' },
+    uTravel: { value: 0, type: 'f32' },
+  });
+  const shader = Shader.from({ gl: { vertex, fragment }, resources: { uniforms } });
+  context.own({ dispose() { geometry.destroy(true); shader.destroy(); } });
+  const view = new Mesh({ geometry, shader, eventMode: 'none' });
+  let cursor = 0;
+
+  function write(point: Point, edge: Point, facing: number, side: number, rise: number, glow: number) {
+    vertices.set(point, cursor);
+    vertices.set(edge, cursor + 3);
+    vertices[cursor + 6] = facing;
+    vertices[cursor + 7] = side;
+    vertices[cursor + 8] = rise;
+    vertices[cursor + 9] = glow;
+    cursor += vertexFloats;
+  }
+
+  function shadeTriangle(corners: Point[], indices: Point, hiddenDiagonal: number, isTip: boolean,
+    facing: number, side: number, glow: number) {
+    for (const [index, cornerIndex] of indices.entries()) {
+      const edge = [...barycentric[index]!] as Point;
+      // The diagonal used to split each quadrilateral is inside a single face.
+      if (hiddenDiagonal >= 0) edge[hiddenDiagonal] = 1;
+      write(corners[cornerIndex]!, edge, facing, side, isTip && cornerIndex === 2 ? 1 : 0, glow);
+    }
+  }
+
   return {
     view,
-    update(layout: ReturnType<typeof solarLayout>, pose: MoravianPose, time: number) {
-      view.clear();
+    update(layout: ReturnType<typeof solarLayout>, pose: MoravianPose, time: number, reducedMotion = false) {
       view.visible = pose.body > .001;
-      if (!view.visible) return;
+      if (!view.visible) return {};
       view.position.set(layout.x, layout.y);
+      view.scale.set(layout.radius);
 
-      const yaw = .65 + time * .205;
-      const cy = Math.cos(yaw), sy = Math.sin(yaw);
-      const pitch = .27, cp = Math.cos(pitch), sp = Math.sin(pitch);
-      const roll = .21, cr = Math.cos(roll), sr = Math.sin(roll);
-      function orient([x, y, z]: Point): Point {
-        const horizontal = cy * x + sy * z;
-        const depth = cy * z - sy * x;
-        const vertical = cp * y - sp * depth;
-        return [cr * horizontal - sr * vertical, sr * horizontal + cr * vertical, sp * y + cp * depth];
-      }
-
+      const orient = orientationAt(time);
       const bodyScale = 1 + .42 * (1 - pose.body);
       const points = shape.core.map(point => orient(multiply(point, bodyScale)));
       for (const { normal, base, long } of shape.peaks) {
@@ -105,52 +204,64 @@ export function createMoravianStar() {
         const height = base * bodyScale * (1 - growth) + radius * growth;
         points.push(orient(multiply(normal, height)));
       }
-      const visible = shape.faces.map(face => {
+      const faces = shape.faces.map(face => {
         const corners = face.vertices.map(index => points[index]!);
         const [a, b, c] = [corners[0]!, corners[1]!, corners[2]!];
         const normal = unit(cross(subtract(b, a), subtract(c, a)));
         const depth = corners.reduce((sum, point) => sum + point[2], 0) / corners.length;
         return { corners, normal, depth, peak: face.peak };
-      }).filter(face => face.normal[2] > 0).sort((a, b) => a.depth - b.depth);
+      });
 
       const scale = layout.radius;
-      const shimmer = .95 + .05 * Math.cos(time * 1.04);
       const opacity = easedRange(pose.body, 0, .69);
+      const flash = reducedMotion ? undefined : sampleFlash(time, pose.flashStrength);
+      const flashPoint = flash && flash.index >= 0 ? points[shape.core.length + flash.index] : undefined;
+      const flashAmount = flashPoint && flash ? flash.intensity * easedRange(flashPoint[2], .05, .25) : 0;
+      cursor = 0;
+      // Draw the short outward spill first so front faces hide contours behind them.
+      for (const { start, end, front, back } of shape.edges) {
+        const facing = faces[front]!.normal[2] > 0;
+        if (facing === (faces[back]!.normal[2] > 0)) continue;
+        const innerStart = points[facing ? start : end]!;
+        const innerEnd = points[facing ? end : start]!;
+        const [dx, dy] = subtract(innerEnd, innerStart);
+        const length = Math.hypot(dx, dy);
+        if (length < .001) continue;
+        const width = .113 + 1 / scale;
+        const offsetX = dy * width / length;
+        const offsetY = -dx * width / length;
+        const outerStart: Point = [innerStart[0] + offsetX, innerStart[1] + offsetY, innerStart[2]];
+        const outerEnd: Point = [innerEnd[0] + offsetX, innerEnd[1] + offsetY, innerEnd[2]];
+        const strength = -.32 - .12 * pose.ignition;
+        write(innerStart, [0, 0, 0], 0, 0, 0, strength);
+        write(innerEnd, [0, 1, 0], 0, 0, 0, strength);
+        write(outerEnd, [1, 1, 0], 0, 0, 0, strength);
+        write(innerStart, [0, 0, 0], 0, 0, 0, strength);
+        write(outerEnd, [1, 1, 0], 0, 0, 0, strength);
+        write(outerStart, [1, 0, 0], 0, 0, 0, strength);
+      }
+
+      const visible = faces.filter(face => face.normal[2] > 0).sort((a, b) => a.depth - b.depth);
       for (const { corners, normal, peak } of visible) {
-        const mainTip = peak !== undefined && shape.peaks[peak]!.long;
-        const extension = peak === undefined ? 0 : mainTip ? pose.longTips : pose.shortTips;
-        const light = Math.max(0, dot(normal, lightDirection));
-        const luminance = .16 + .56 * light + .18 * pose.ignition;
-        const tint = (Math.round(255 * luminance) << 16)
-          | (Math.round((137 + 54 * light) * luminance) << 8)
-          | Math.round((44 + 82 * light) * luminance);
-        const polygon = corners.flatMap(([x, y]) => [x * scale, y * scale]);
-        view.poly(polygon).fill({ color: tint, alpha: opacity * (.78 + .19 * light) });
-        view.stroke({ color: 0xffcf85, width: .72, alpha: opacity * shimmer * (
-          .08 + .17 * light + extension * (.12 + .15 * pose.ignition)
-        ) });
-        if (peak !== undefined && extension > .35 && pose.ignition > .01) {
-          const [start, , tip] = corners;
-          const travel = easedRange(pose.lightTravel, mainTip ? 0 : .13, 1);
-          const tail = Math.max(0, travel - .32);
-          const dx = tip![0] - start![0], dy = tip![1] - start![1];
-          view.moveTo((start![0] + dx * tail) * scale, (start![1] + dy * tail) * scale)
-            .lineTo((start![0] + dx * travel) * scale, (start![1] + dy * travel) * scale)
-            .stroke({ color: 0xffdc9e, width: .9, alpha: pose.ignition * (.2 + .36 * light) });
-        }
+        const side = .5 + .5 * dot(normal, lightDirection);
+        const isTip = peak !== undefined;
+        const glow = flash && peak === flash.index ? flashAmount : 0;
+        const quad = corners.length === 4;
+        shadeTriangle(corners, [0, 1, 2], quad ? 1 : -1, isTip, normal[2], side, glow);
+        if (quad) shadeTriangle(corners, [0, 2, 3], 2, false, normal[2], side, 0);
       }
-      for (const [index, peak] of shape.peaks.entries()) {
-        const [x, y, z] = points[shape.core.length + index]!;
-        const extension = peak.long ? pose.longTips : pose.shortTips;
-        const alpha = opacity * easedRange(extension, .34, 1) * easedRange(z, .06, .7)
-          * shimmer * ((peak.long ? .53 : .32) + .34 * pose.ignition);
-        if (alpha > .007) {
-          const radius = peak.long ? 1.05 : .74;
-          view.circle(x * scale, y * scale, radius * 2.4).fill({ color: 0xff982d, alpha: alpha * .14 });
-          view.circle(x * scale, y * scale, radius).fill({ color: 0xffe4b0, alpha });
-        }
-      }
-      return layout.y + Math.min(...points.map(point => point[1])) * layout.radius;
+      geometry.indexCount = cursor / vertexFloats;
+      buffer.update(cursor * Float32Array.BYTES_PER_ELEMENT);
+      Object.assign(uniforms.uniforms, {
+        uCooling: pose.cooling, uOpacity: opacity, uTime: time,
+        uIgnition: pose.ignition, uTravel: .28 + pose.lightTravel * .74,
+      });
+
+      const top = layout.y + Math.min(...points.map(point => point[1])) * scale;
+      if (!flash || !flashPoint || flashAmount <= .01) return { top };
+      return { top, flare: {
+        index: flash.index, x: layout.x + flashPoint[0] * scale, y: layout.y + flashPoint[1] * scale, intensity: flashAmount,
+      } };
     },
   };
 }

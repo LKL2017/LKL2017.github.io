@@ -11,8 +11,12 @@ interface Snapshot {
   scenes: Record<string, {
     armTravel?: number[]; visibleInFrame?: number; dimming?: number; ember?: number;
     diamond?: number; corona?: number; uncover?: number; open?: number; diverted?: number; rain?: number;
-    star?: { body: number; longTips: number; shortTips: number; ignition: number };
+    star?: { body: number; longTips: number; shortTips: number; ignition: number; cooling: number };
+    sun?: { x: number; y: number; radius: number };
+    flare?: { index: number; x: number; y: number; intensity: number };
     starTop?: number; handleBottom?: number;
+    handleLift?: number; leftOpen?: number; rightOpen?: number; rimFlex?: number; dripping?: number;
+    tipHeightDifference?: number;
   }>;
   resources: { id: string }[];
 }
@@ -161,6 +165,7 @@ test('the eclipse reveals the sun, the Moravian star forms, and the umbrella ope
   expect(forming.body).toBeGreaterThan(0);
   expect(forming.longTips).toBeGreaterThan(0);
   expect(forming.shortTips).toBe(0);
+  expect(forming.cooling).toBeGreaterThan(.5);
   const intermediate = await image(page);
   await seek(page, umbrella, .465);
   expect(await sun()).toMatchObject({ open: 0, rain: 0, star: { body: 1, longTips: 1, shortTips: 1, ignition: 1 } });
@@ -168,12 +173,35 @@ test('the eclipse reveals the sun, the Moravian star forms, and the umbrella ope
   const star = await image(page);
   await seek(page, umbrella, .60, 8.1);
   expect(await image(page)).not.toBe(star);
-  expect(await sun()).toMatchObject({ open: 0, rain: 0, star: { body: 1, longTips: 1, shortTips: 1, ignition: 0 } });
+  expect(await sun()).toMatchObject({ open: 0, rain: 0, star: { body: 1, longTips: 1, shortTips: 1, ignition: 0, cooling: 1 } });
+  await seek(page, umbrella, .69);
+  expect(await sun()).toMatchObject({ open: 0, leftOpen: 0, rightOpen: 0 });
+  expect((await sun()).handleLift).toBeGreaterThan(.2);
+  await seek(page, umbrella, .76, 9.3);
+  const openingFrame = await image(page);
+  const unfolding = await sun();
+  expect(unfolding.rightOpen! - unfolding.leftOpen!).toBeGreaterThan(.25);
+  await seek(page, umbrella, .848);
+  expect((await sun()).rimFlex).toBeGreaterThan(.9);
   await seek(page, umbrella, .88);
   const covered = await sun();
   expect(covered).toMatchObject({ uncover: 1, open: 1, star: { longTips: 1, shortTips: 1 } });
   expect(covered.diverted).toBeGreaterThan(0);
   expect(covered.starTop! - covered.handleBottom!).toBeGreaterThan(5);
+  await seek(page, umbrella, .96, 9.3);
+  expect(await sun()).toMatchObject({ open: 1, leftOpen: 1, rightOpen: 1, rimFlex: 0 });
+  expect((await sun()).tipHeightDifference).toBeGreaterThan(10);
+  const settledFrame = await image(page);
+  await seek(page, umbrella, .96, 9.52);
+  expect(await image(page)).not.toBe(settledFrame);
+  let drips = 0;
+  for (let step = 0; step < 20 && drips === 0; step++) {
+    await seek(page, umbrella, .96, 9 + step * .07);
+    drips = (await sun()).dripping!;
+  }
+  expect(drips).toBeGreaterThan(0);
+  await seek(page, umbrella, .76, 9.3);
+  expect(await image(page)).toBe(openingFrame);
   await seek(page, umbrella, .74, 15.1);
   const opening = await sun();
   expect(opening.open).toBeGreaterThan(0);
@@ -191,8 +219,9 @@ test('the eclipse reveals the sun, the Moravian star forms, and the umbrella ope
   await seek(page, umbrella, .52);
   expect(await sun()).toMatchObject({ open: 0, star: { longTips: 1, shortTips: 1, ignition: 0 } });
   const stillStar = await image(page);
-  await seek(page, umbrella, .52, 8.1);
+  await seek(page, umbrella, .52, 6.63);
   expect(await image(page)).toBe(stillStar);
+  expect((await sun()).flare).toBeUndefined();
 });
 
 test('independent sun playback pauses and replays, and reduced motion opens on a stable shelter', async ({ page }) => {
@@ -217,39 +246,96 @@ test('independent sun playback pauses and replays, and reduced motion opens on a
   expect((await snapshot(page)).paused).toBe(true);
 });
 
-test('the solar halo spreads from the exposed arc and stays bright after the reveal crest', async ({ page }) => {
+test('the solar halo spreads from the exposed arc and cools during contraction', async ({ page }) => {
   await page.goto('./#scene=star-devouring');
   await ready(page);
   const { segments } = await snapshot(page);
   const edge = byId(segments, 'transition', 'sun-umbrella');
   const umbrella = byId(segments, 'scene', 'sun-umbrella');
-  const sampleHalo = () => page.locator('#canvas-host canvas').evaluate((canvas: HTMLCanvasElement) => {
+  const sampleLight = () => page.locator('#canvas-host canvas').evaluate((canvas: HTMLCanvasElement) => {
     const { x, y, radius } = (window.__STUDY__!.snapshot().scenes as {
       'sun-umbrella': { sun: { x: number; y: number; radius: number } };
     })['sun-umbrella'].sun;
     const scale = canvas.width / canvas.clientWidth;
     const pixel = new OffscreenCanvas(1, 1).getContext('2d')!;
-    return [-1, 1].map(side => {
+    return [-1.75, -.2, 0, .2, 1.75].map(offset => {
       pixel.clearRect(0, 0, 1, 1);
-      pixel.drawImage(canvas, Math.round((x + side * 1.75 * radius) * scale), Math.round(y * scale), 1, 1, 0, 0, 1, 1);
-      return pixel.getImageData(0, 0, 1, 1).data[0]!;
+      pixel.drawImage(canvas, Math.round((x + offset * radius) * scale), Math.round(y * scale), 1, 1, 0, 0, 1, 1);
+      const [red, , blue] = pixel.getImageData(0, 0, 1, 1).data;
+      return { red: red!, blue: blue! };
     });
   });
   await seek(page, edge, .78);
-  const [shadow, exposed] = await sampleHalo();
-  expect(exposed!).toBeGreaterThan(shadow! + 12);
+  const arc = await sampleLight();
+  expect(arc[4]!.red).toBeGreaterThan(arc[0]!.red + 12);
 
   await seek(page, umbrella, .0612);
-  const crest = await sampleHalo();
+  const crest = await sampleLight();
   const crestFrame = await image(page);
-  await seek(page, umbrella, .88);
-  const settled = await sampleHalo();
-  for (const side of [0, 1]) {
-    expect(settled[side]!).toBeGreaterThan(18);
-    expect(crest[side]!).toBeGreaterThan(settled[side]! + 8);
+  await seek(page, umbrella, .15);
+  const solar = await sampleLight();
+  await seek(page, umbrella, .205);
+  const contracting = (await snapshot(page)).scenes['sun-umbrella']!.star!;
+  expect(contracting).toMatchObject({ longTips: 0, shortTips: 0 });
+  expect(contracting.body).toBeGreaterThan(0);
+  expect(contracting.cooling).toBeGreaterThan(0);
+  await seek(page, umbrella, .30);
+  const cooled = await sampleLight();
+  expect(solar[1]!.red).toBeGreaterThan(solar[1]!.blue + 12);
+  expect(cooled[1]!.blue).toBeGreaterThan(cooled[1]!.red + 30);
+  expect(cooled[3]!.blue).toBeGreaterThan(cooled[3]!.red + 30);
+  await seek(page, umbrella, .44);
+  const formed = await sampleLight();
+  await seek(page, umbrella, .61);
+  const blue = await sampleLight();
+  for (const side of [0, 4]) {
+    expect(solar[side]!.red).toBeGreaterThan(18);
+    expect(crest[side]!.red).toBeGreaterThan(solar[side]!.red);
+    expect(formed[side]!.blue).toBeLessThan(16);
+    expect(blue[side]!.red).toBeLessThan(16);
+    expect(blue[side]!.blue).toBeLessThan(16);
   }
+  expect(blue[2]!.blue).toBeGreaterThan(210);
+  expect(blue[2]!.blue).toBeGreaterThan(blue[2]!.red + 60);
+  expect(blue[3]!.blue).toBeGreaterThan(120);
+  await seek(page, umbrella, .30);
+  expect(await sampleLight()).toEqual(cooled);
   await seek(page, umbrella, .0612);
   expect(await image(page)).toBe(crestFrame);
+});
+
+test('light flows across the blue star and gives successive tips a localized accent', async ({ page }) => {
+  await page.goto('./#scene=sun-umbrella');
+  await ready(page);
+  const segment = byId((await snapshot(page)).segments, 'scene', 'sun-umbrella');
+  const flare = async () => (await snapshot(page)).scenes['sun-umbrella']!.flare;
+  await seek(page, segment, .61, 6.4);
+  expect(await flare()).toBeUndefined();
+  const interlude = await image(page);
+  await seek(page, segment, .61, 6.63);
+  const first = (await flare())!;
+  const sun = (await snapshot(page)).scenes['sun-umbrella']!.sun!;
+  expect(first.intensity).toBeGreaterThan(.8);
+  const peak = await page.locator('#canvas-host canvas').evaluate((canvas: HTMLCanvasElement, { first, sun }) => {
+    const scale = canvas.width / canvas.clientWidth;
+    const x = (first.x + (sun.x - first.x) * .05) * scale;
+    const y = (first.y + (sun.y - first.y) * .05) * scale;
+    const pixel = new OffscreenCanvas(5, 5).getContext('2d')!;
+    pixel.drawImage(canvas, Math.round(x) - 2, Math.round(y) - 2, 5, 5, 0, 0, 5, 5);
+    const pixels = Array.from(pixel.getImageData(0, 0, 5, 5).data);
+    return Math.max(...pixels.filter((_, index) => index % 4 === 2));
+  }, { first, sun });
+  expect(peak).toBeGreaterThan(190);
+  const firstFrame = await image(page);
+  expect(firstFrame).not.toBe(interlude);
+  await seek(page, segment, .61, 8.08);
+  const later = (await flare())!;
+  expect(later.intensity).toBeGreaterThan(.8);
+  expect(later.index).not.toBe(first.index);
+  await seek(page, segment, .96, 9.30);
+  expect((await flare())!.intensity).toBeGreaterThan(.8);
+  await seek(page, segment, .61, 6.63);
+  expect(await image(page)).toBe(firstFrame);
 });
 
 test('@production eclipse and independent shelter load under the deployed base path', async ({ page }) => {

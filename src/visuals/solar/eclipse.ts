@@ -55,8 +55,8 @@ uniform float uDiamondLight;
 uniform float uCorona;
 uniform float uUncover;
 uniform float uPresentation;
-uniform float uStellarMix;
-uniform float uStellarIgnition;
+uniform float uOpacity;
+uniform float uCooling;
 uniform float uTime;
 uniform vec2 uDiamond;
 ${lunarGeometry}
@@ -128,7 +128,7 @@ void main() {
   }
   if (uCorona < .001 && uUncover < .0001) {
     vec3 color = min(light, vec3(1.));
-    finalColor = vec4(color, max(max(color.r, color.g), color.b));
+    finalColor = vec4(color, max(max(color.r, color.g), color.b)) * uOpacity;
     return;
   }
 
@@ -161,18 +161,10 @@ void main() {
       light += vec3(1., .93, .79) * beads;
     }
   }
-  if (uStellarMix > 0.) {
-    float spread = 1. + .14 * uStellarIgnition;
-    float breathing = .96 + .04 * cos(uTime * 1.04);
-    float aura = (.16 * exp(-r*r * 1.42) + .38 * exp(-r*r * .53 / spread))
-      * (1. - smoothstep(2.05, 3.10, r));
-    vec3 starLight = vec3(1., .59, .25) * aura * (breathing + .30 * uStellarIgnition);
-    light = mix(light, starLight, uStellarMix);
-  }
-  vec3 color = min(light, vec3(1.));
+  vec3 color = min(mix(light, vec3(.27, .49, .95) * light.r, uCooling), vec3(1.));
   float surfaceCover = disk * facing * pastContact;
-  float cover = max(moonCover, surfaceCover * (1. - uStellarMix));
-  finalColor = vec4(color, max(cover, max(max(color.r, color.g), color.b)));
+  float cover = max(moonCover, surfaceCover);
+  finalColor = vec4(color, max(cover, max(max(color.r, color.g), color.b))) * uOpacity;
 }`;
 
 export function easedRange(value: number, start: number, end: number) {
@@ -210,8 +202,8 @@ export function createSolarLight(context: SceneContext, extent = 2.45) {
     uCorona: { value: 0, type: 'f32' },
     uUncover: { value: 0, type: 'f32' },
     uPresentation: { value: 0, type: 'f32' },
-    uStellarMix: { value: 0, type: 'f32' },
-    uStellarIgnition: { value: 0, type: 'f32' },
+    uOpacity: { value: 1, type: 'f32' },
+    uCooling: { value: 0, type: 'f32' },
     uTime: { value: 0, type: 'f32' },
     uDiamond: { value: new Float32Array([Math.cos(diamondAngle), Math.sin(diamondAngle)]), type: 'vec2<f32>' },
   });
@@ -225,13 +217,14 @@ export function createSolarLight(context: SceneContext, extent = 2.45) {
   const view = new Mesh({ geometry, shader, eventMode: 'none' });
   return {
     view,
-    update(layout: ReturnType<typeof solarLayout>, pose: EclipsePose, time: number, presentation = 0, stellarMix = 0, stellarIgnition = 0) {
-      view.visible = pose.ember > .0001 || pose.diamond > .0001 || pose.corona > .0001 || pose.uncover > .0001;
+    update(layout: ReturnType<typeof solarLayout>, pose: EclipsePose, time: number, presentation = 0, opacity = 1, cooling = 0) {
+      view.visible = opacity > 0
+        && (pose.ember > .0001 || pose.diamond > .0001 || pose.corona > .0001 || pose.uncover > .0001);
       view.position.set(layout.x, layout.y);
       view.scale.set(layout.radius);
       Object.assign(uniforms.uniforms, {
         uEmber: pose.ember, uDiamondLight: pose.diamond, uCorona: pose.corona, uUncover: pose.uncover,
-        uPresentation: presentation, uStellarMix: stellarMix, uStellarIgnition: stellarIgnition, uTime: time,
+        uPresentation: presentation, uOpacity: opacity, uCooling: cooling, uTime: time,
       });
     },
   };

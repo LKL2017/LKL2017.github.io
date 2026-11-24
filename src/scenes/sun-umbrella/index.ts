@@ -18,7 +18,7 @@ export function createScene(): Scene {
   let frame: SceneFrame | undefined;
   let glow: ReturnType<typeof createSolarLight>;
   let network: ReturnType<typeof createSolarNetwork>;
-  const moravian = createMoravianStar();
+  let moravian: ReturnType<typeof createMoravianStar>;
   let umbrella: ReturnType<typeof createUmbrella>;
   let diagnostics: Record<string, unknown> = {};
   return {
@@ -28,6 +28,7 @@ export function createScene(): Scene {
       signal.throwIfAborted();
       glow = createSolarLight(context, 3.12);
       network = createSolarNetwork(context);
+      moravian = createMoravianStar(context);
       umbrella = createUmbrella(context.seed);
       view.addChild(glow.view, network.view, moravian.view, umbrella.rainView, umbrella.view);
     },
@@ -52,11 +53,11 @@ export function createScene(): Scene {
         : Math.min(1, (Math.max(0, eclipse - .90) + chapter) / .26);
       const star = sampleMoravianStar(chapter);
       const shelter = clamp((chapter - SHELTER_START) / (SHELTER_END - SHELTER_START));
-      glow.update(layout, pose, time, presentation, star.body, star.ignition);
-      network.update({ ...layout, radius: layout.radius * (1 - .38 * star.body) },
-        pose.uncover, time, presentation, 1 - star.body);
-      const starTop = moravian.update(layout, star, time);
-      diagnostics = { ...pose, eclipse, presentation, star, starTop, ...umbrella.update(layout, shelter, time, viewport), sun: layout };
+      const shrinkingSun = { ...layout, radius: layout.radius * (1 - .38 * star.body) };
+      glow.update(shrinkingSun, pose, time, presentation, star.solarLight, star.cooling);
+      network.update(shrinkingSun, pose.uncover, time, presentation, 1 - star.body, star.cooling);
+      const { top: starTop, flare } = moravian.update(layout, star, time, reducedMotion);
+      diagnostics = { ...pose, eclipse, presentation, star, starTop, flare, ...umbrella.update(layout, shelter, time, viewport), sun: layout };
     },
     reset(reason) { sky.reset(reason); },
     dispose() { sky.dispose(); view.destroy({ children: true }); frame = undefined; },

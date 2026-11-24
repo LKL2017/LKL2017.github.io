@@ -61,6 +61,7 @@ uniform float uPresentation;
 uniform float uPixel;
 uniform float uTime;
 uniform float uVisibility;
+uniform float uCooling;
 ${lunarGeometry}
 
 void main() {
@@ -86,7 +87,9 @@ void main() {
     : (core * .45 + glow * .08) * (.51 + .49 * vStyle.y) * (1. + .90 * sweep);
   float fade = smoothstep(.012, .053, uUncover);
   vec3 gold = mix(vec3(1., .49, .16), vec3(1., .82, .51), front * (.51 + .45 * vStyle.y));
-  vec3 color = isStar ? mix(gold, vec3(1., .95, .79), core * front * vStyle.y) : gold;
+  vec3 warm = isStar ? mix(gold, vec3(1., .95, .79), core * front * vStyle.y) : gold;
+  vec3 blue = mix(vec3(.19, .37, .94), vec3(.72, .88, 1.), front * (.34 + .54 * vStyle.y));
+  vec3 color = mix(warm, blue, uCooling);
   float alpha = aperture * ink * depth * fade * energy * uVisibility;
   finalColor = vec4(color * alpha, alpha);
 }`;
@@ -149,18 +152,21 @@ export function createSolarNetwork(context: SceneContext) {
     uPixel: { value: 1, type: 'f32' },
     uTime: { value: 0, type: 'f32' },
     uVisibility: { value: 1, type: 'f32' },
+    uCooling: { value: 0, type: 'f32' },
   });
   const shader = Shader.from({ gl: { vertex, fragment }, resources: { uniforms } });
   context.own({ dispose() { geometry.destroy(true); shader.destroy(); } });
   const view = new Mesh({ geometry, shader, blendMode: 'add', eventMode: 'none' });
   return {
     view,
-    update(layout: ReturnType<typeof solarLayout>, uncover: number, time: number, presentation: number, visibility: number) {
+    update(layout: ReturnType<typeof solarLayout>, uncover: number, time: number, presentation: number, visibility: number,
+      cooling: number) {
       view.visible = uncover > .012 && visibility > .001;
       view.position.set(layout.x, layout.y);
       view.scale.set(layout.radius);
       Object.assign(uniforms.uniforms, {
         uUncover: uncover, uPresentation: presentation, uPixel: 1 / layout.radius, uTime: time, uVisibility: visibility,
+        uCooling: cooling,
       });
     },
   };
