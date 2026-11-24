@@ -37,6 +37,27 @@ float lightNoise(vec2 position) {
   return mix(mix(corners.x, corners.y, blend.x), mix(corners.z, corners.w, blend.x), blend.y);
 }
 
+vec3 surfaceLight(vec2 p, float shimmer, float time) {
+  float sourceX = .53 + .034 * sin(.26 * time);
+  float sourceDistance = p.x - sourceX;
+  float entryGlow = softLight(sourceDistance + .032 * shimmer, 0., .22) * exp(-15. * p.y);
+
+  // A broad opening feeds rays that separate and widen as they travel down.
+  float spread = 1. + 1.65 * p.y;
+  float fanX = (sourceDistance + .049 * shimmer + .08 * p.y) / spread;
+  float left = softLight(fanX, -.147 + .008 * sin(.44 * time), .032);
+  float center = softLight(fanX, -.052 + .006 * sin(.52 * time + 1.8), .021);
+  float right = softLight(fanX, .020 + .008 * sin(.38 * time + .6), .030);
+  float outer = softLight(fanX, .137 + .005 * sin(.43 * time + 3.1), .023);
+  float rays = left * (.45 + .06 * sin(.63 * time + .8))
+    + center * (.63 + .07 * sin(.51 * time + 2.))
+    + right * (.49 + .06 * sin(.57 * time + 3.))
+    + outer * (.29 + .04 * sin(.47 * time));
+  float attenuation = exp(-3.3 * p.y) / spread;
+  vec3 light = vec3(.048, .135, .170) * entryGlow + vec3(.026, .244, .317) * rays * attenuation;
+  return light * (1. - smoothstep(.33, .70, p.y));
+}
+
 void main() {
   vec2 p = vPosition;
   float t = uTime;
@@ -63,10 +84,14 @@ void main() {
 
   // Light filtering down from the surface separates the cyan shallows from the blue depths.
   vec3 ambient = mix(vec3(.009, .035, .100), vec3(.027, .244, .372), scatter);
-  vec3 transmitted = vec3(.017, .24, .31) * shafts * (.12 + .88 * scatter);
+  float diffuse = (.12 + .88 * scatter) * mix(.72, 1., smoothstep(0., .36, p.y));
+  vec3 transmitted = vec3(.017, .24, .31) * shafts * diffuse;
   // The same shafts spread into diffuse light lower in the water column.
   float deepLight = softLight(p.y, .68, .37) * (.20 + .80 * shafts);
   transmitted += vec3(.013, .040, .089) * deepLight;
+  if (p.y < .70) {
+    transmitted += surfaceLight(p, shimmer, t);
+  }
 
   vec3 color = ambient + transmitted * (1. + .32 * shimmer);
   color *= mix(1., .68, uDepth * smoothstep(.08, .96, p.y));
