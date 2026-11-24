@@ -10,6 +10,7 @@ export interface StorySample {
   local: number;
   layers: SceneSample[];
   scene: SceneDefinition;
+  blackout?: boolean;
 }
 export const clamp = (value: number) => Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
 
@@ -64,12 +65,13 @@ export function sampleTimeline(segments: readonly Segment[], progress: number): 
       layers = [{ id: to.id, q: 0, opacity: 1, reveal: local }];
       break;
     case 'sea-to-night': {
-      // Both views draw the same undisturbed star and field at the handoff.
-      const shore = .56;
-      layers = local < shore
-        ? [{ id: from.id, q: 1, opacity: 1, departure: local / shore }]
-        : [{ id: to.id, q: 0, opacity: 1, reveal: (local - shore) / (1 - shore) }];
-      break;
+      const seaEnd = .47;
+      const nightStart = .58;
+      layers = local < .5
+        ? [{ id: from.id, q: 1, opacity: 1, departure: clamp(local / seaEnd) }]
+        : [{ id: to.id, q: 0, opacity: 1, reveal: clamp((local - nightStart) / (1 - nightStart)) }];
+      return { segment, local, layers, scene: local < .5 ? from : to,
+        blackout: local >= seaEnd && local <= nightStart };
     }
     case 'crossfade':
       layers = [{ id: from.id, q: 1, opacity: 1 }, { id: to.id, q: 0, opacity: local }];

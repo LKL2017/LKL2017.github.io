@@ -13,17 +13,27 @@
 
 自动检查覆盖时间轴与资源生命周期、原生滚轮与模拟触摸、双向滚动限额、日食复光、星体变形及开伞间距。也检查首幕加载接管、米字星芒与箭头重绘、独立观看与补生、暂停和后台、减少动态效果、故障恢复及 Pages 深链接。
 
-## 第五幕柔和照明
+## 深海退场与草坡星空
+
+Chrome 158.0.8127.37，平衡画质，实际 DPR 1.5。桌面 1440×900，手机触控模拟 390×844。第五幕种子 `20261125`，第六幕种子 `20261126`。环境时间 4 秒检查第五幕 .42 的青蓝顶光和深蓝水层、转场 .33 的退水和摩拉星下沉、.53 的全黑、.76 的星空和第六幕 .64 的草坡与小鹿。减少动态效果的手机截图采样静态终帧。 [桌面深海](evidence/sea-to-night/desktop-sea.png) · [退潮](evidence/sea-to-night/desktop-drain.png) · [黑场](evidence/sea-to-night/desktop-black.png) · [星空](evidence/sea-to-night/desktop-stars.png) · [桌面终帧](evidence/sea-to-night/desktop-deer.png) · [手机深海](evidence/sea-to-night/mobile-sea.png) · [手机终帧](evidence/sea-to-night/mobile-deer.png) · [减少动态效果](evidence/sea-to-night/reduced-deer.png)
+
+浏览器断言验证转场 .48 和 .55 的画布像素全黑，摩拉星在 .48 的可见度为零。桌面和手机触控模拟的 .53 截图逐像素确认全黑。黑场保留键盘聚焦时的可见控制。固定在 .76，把环境时间从 4 秒改为 7 秒，星点在草坡出现前独立变化。终幕反向定位到星空、黑场和深海后，固定时间复现原帧。桌面滚轮正反各跨越一遍退潮、黑场和星空，两个方向均按顺序采样。桌面与手机只使用一个绘制表面。`npm run check`、39 个浏览器测试和 5 个 Pages 子路径测试通过。手机真机观感与性能待测。
+
+## 第五、第六幕历史验证
+
+以下记录保留早期版本的截帧和验收结果。当前 5→6 转场见上方的深海退场与草坡星空。
+
+### 第五幕柔和照明
 
 Chrome 158.0.8127.37，种子 `20261125`，平衡画质。1440×900 桌面与 390×844 手机触控模拟均在第五幕 .42、4 秒、DPR 1.5 截帧。固定滚动位置，将环境时间从 3.25 秒起以 24 fps 采样 6 秒。检查到两片斜光缓慢横移、扩散，深层散光随时间变化。另检查 5→6 的 .36，水色从上向下淡去。`npm run check`、3 项深海浏览器测试和 5 项 Pages 子路径测试通过，覆盖固定进度下的光照变化、反向定位、入口与出口接点及减少动态效果。 [动态样片](evidence/deep-sea/soft-light-motion.mp4) · [桌面](evidence/deep-sea/soft-light-desktop.png) · [手机模拟](evidence/deep-sea/soft-light-mobile.png)
 
-## 第五幕星点鲸群的早期验证
+### 第五幕星点鲸群
 
 Chrome 158.0.8127.37，种子 `20261125`，平衡画质。桌面 1440×900、手机触控模拟 390×844 的截帧均采样第五幕 .42、环境时间 4 秒、DPR 1.5。动态样片固定在同一滚动位置，1280×800、DPR 1，环境时间从 3.25 秒开始逐帧采样，24 fps，共 144 帧。检查到上层波纹和斜光随时间移动、下半部光斑扫过，以及鲸尾与鱼群在弯道中的姿态变化。 [动态样片](evidence/deep-sea/star-outline-motion.mp4) · [桌面](evidence/deep-sea/star-outline-desktop.png) · [手机模拟](evidence/deep-sea/star-outline-mobile.png)
 
 浏览器测试在同一滚动位置改变环境时间，抽样比较画面下部避开鲸和摩拉星的区域，验证水光随时间发生可见变化。入口和出口接点仍可在固定时间下复现，减少动态效果显示稳定构图。真机帧率和暗部辨识度待测。
 
-## 第五、第六幕及两段接续
+### 第五、第六幕初版接续
 
 Chrome 158.0.8127.37，桌面 1440×900、手机触控模拟 390×844，DPR 1.5，平衡画质，环境时间固定为 4 秒。第五、第六幕种子分别为 `20261125`、`20261126`。4→5 的 .14 和 .43 检查余滴、合伞，第五幕 .42 检查整屏水层、鲸与三群鱼。 [余滴](evidence/deep-sea/desktop-drain.png) · [合伞](evidence/deep-sea/desktop-fold.png) · [桌面深海](evidence/deep-sea/desktop-sea.png) · [手机深海](evidence/deep-sea/mobile-sea.png)
 

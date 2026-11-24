@@ -48,7 +48,7 @@ export const manifest: StoryManifest = {
   }, {
     id: 'deep-sea-of-time',
     title: '时间的深海',
-    description: '星雨停下，伞面收起。摩拉维亚星在原处自转，一头鲸和三群小鱼穿过暗青色水层。',
+    description: '星雨停下，伞面收起。摩拉维亚星在原处自转，一头鲸和三群小鱼穿过由浅蓝沉入深蓝的水层。',
     weight: 1.55,
     checkpoint: .42,
     seed: 20261125,
@@ -58,7 +58,7 @@ export const manifest: StoryManifest = {
   }, {
     id: 'deer-stargazing',
     title: '如小鹿一样看星辰',
-    description: '水色退去，摩拉维亚星升入夜空。一只小鹿站在草坡上，望着它缓缓升远。',
+    description: '海退入黑暗，满天星点陆续亮起。一只小鹿立在草坡上，抬头望向闪烁的夜空。',
     weight: 1,
     checkpoint: .65,
     seed: 20261126,

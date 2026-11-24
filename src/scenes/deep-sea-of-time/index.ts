@@ -55,10 +55,12 @@ export function createScene(): Scene {
       const waterAmount = easedRange(entry, .52, .92);
       const animals = easedRange(entry, .64, 1);
       const depth = .25 + .64 * easedRange(reducedMotion ? .42 : q, .05, .93);
-      const retreat = easedRange(exit, .12, 1);
+      const retreat = easedRange(exit, .10, .94);
+      const starRetreat = easedRange(exit, .13, .87);
+      const starVisibility = 1 - starRetreat;
       const layout = solarLayout(viewport);
 
-      sky.view.visible = waterAmount < 1 || retreat > 0;
+      sky.view.visible = waterAmount < 1;
       if (sky.view.visible) {
         sky.sample({ ...frame, ambientTime: time, scrollDriven: true, q: 1, departure: undefined });
         sky.render();
@@ -81,13 +83,15 @@ export function createScene(): Scene {
           const light = .24 + .15 * Math.sin(mote.phase + time * .62);
           const inWater = easedRange(y, retreat * 1.2 - .1, retreat * 1.2 + .1);
           const alpha = moteAlpha * edge * light * inWater;
-          if (alpha > .005) motes.circle(x * viewport.width, y * viewport.height, mote.r).fill({ color: 0x7cabb4, alpha });
+          if (alpha > .005) motes.circle(x * viewport.width, y * viewport.height, mote.r).fill({ color: 0x8fc4e2, alpha });
         }
       }
-      const { top } = star.update(layout, formedMoravianStar, time, reducedMotion);
+      const starLayout = { ...layout, y: layout.y + viewport.height * .047 * starRetreat,
+        radius: layout.radius * (1 - .22 * starRetreat) };
+      const { top } = star.update(starLayout, formedMoravianStar, time, reducedMotion, starVisibility);
       const shelter = umbrella.update(layout, 1, time, viewport, draining, closing);
       diagnostics = { water: waterAmount, depth, retreat, whale: whalePose, animals, draining, closing,
-        ...shelter, star: { ...layout, time, top } };
+        ...shelter, star: { ...starLayout, time, top }, starVisibility };
     },
     reset(reason) { sky.reset(reason); },
     dispose() {

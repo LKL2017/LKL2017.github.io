@@ -342,6 +342,7 @@ function tick(_time: number, deltaMs: number): void {
   manager.setWindow(solo ? layers.map((layer) => layer.id) : resourceWindow(segments, sample));
   updateUi(scene, !solo && sample.segment.kind === 'transition');
   const unavailable = layers.some((layer) => !manager.get(layer.id));
+  stage.toggleAttribute('data-blackout', Boolean(sample.blackout && !solo && !reduced && !unavailable));
   if (unavailable) {
     host.style.visibility = 'hidden';
     drawOpening(0);

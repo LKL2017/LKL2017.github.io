@@ -8,9 +8,12 @@ interface Pose {
   canopyLight: number;
   water: number;
   retreat: number;
+  starVisibility: number;
   whale: { x: number; visibility: number; fluke: number };
   look: number;
-  rise: number;
+  stars: number;
+  land: number;
+  silhouette: number;
 }
 
 interface Snapshot {
@@ -53,7 +56,19 @@ async function deepWaterPixels(page: Page) {
   });
 }
 
-test('rain drains before the umbrella closes and the whale swims around the same star', async ({ page }) => {
+async function isBlackFrame(page: Page) {
+  return page.locator('#canvas-host canvas').evaluate((canvas: HTMLCanvasElement) => {
+    const copy = document.createElement('canvas');
+    copy.width = canvas.width;
+    copy.height = canvas.height;
+    const context = copy.getContext('2d')!;
+    context.drawImage(canvas, 0, 0);
+    const pixels = context.getImageData(0, 0, copy.width, copy.height).data;
+    return !pixels.some((value, index) => value !== (index % 4 === 3 ? 255 : 0));
+  });
+}
+
+test('rain drains before the umbrella closes and the deep sea gives way to black, then stars and meadow', async ({ page }) => {
   await page.goto('./#scene=sun-umbrella');
   await ready(page);
   await page.evaluate(() => window.__STUDY__!.quality('balanced'));
@@ -91,17 +106,45 @@ test('rain drains before the umbrella closes and the whale swims around the same
   await seek(page, 'transition', deer, .33);
   const tide = (await snapshot(page)).scenes[sea]!;
   expect(tide.retreat).toBeGreaterThan(.4);
-  expect(tide.star).toEqual(originalStar);
-  await seek(page, 'transition', deer, .559);
-  const seaHandoff = await frameHash(page);
-  await seek(page, 'transition', deer, .561);
-  expect(await frameHash(page)).toBe(seaHandoff);
+  expect(tide.star.y).toBeGreaterThan(originalStar.y);
+  expect(tide.starVisibility).toBeGreaterThan(0);
+  expect(tide.starVisibility).toBeLessThan(.5);
+  await seek(page, 'transition', deer, .48);
+  expect((await snapshot(page)).scenes[sea]!.starVisibility).toBe(0);
+  expect(await isBlackFrame(page)).toBe(true);
+  const controls = page.getByRole('navigation', { name: '画面播放控制' });
+  await expect(controls).toHaveCSS('opacity', '0');
+  const next = page.getByRole('link', { name: /下一幕/ });
+  await next.focus();
+  await expect(controls).toHaveCSS('opacity', '1');
+  await next.blur();
+  await seek(page, 'transition', deer, .55);
+  expect(await isBlackFrame(page)).toBe(true);
+  await seek(page, 'transition', deer, .76);
+  const night = (await snapshot(page)).scenes[deer]!;
+  expect(night.stars).toBeGreaterThan(.7);
+  expect(night.land).toBe(0);
+  expect(night.silhouette).toBe(0);
+  expect(await isBlackFrame(page)).toBe(false);
+  await expect(controls).toHaveCSS('opacity', '1');
+  const stars = await frameHash(page);
+  await seek(page, 'transition', deer, .76, 7);
+  expect(await frameHash(page)).not.toBe(stars);
+
+  await seek(page, 'transition', deer, .86);
+  const meadow = (await snapshot(page)).scenes[deer]!;
+  expect(meadow.stars).toBe(1);
+  expect(meadow.land).toBeGreaterThan(0);
+  expect(meadow.silhouette).toBe(0);
   await seek(page, 'scene', deer, .64);
   const last = (await snapshot(page)).scenes[deer]!;
   expect(last.look).toBe(1);
-  expect(last.star.x).toBeGreaterThan(originalStar.x);
-  expect(last.star.y).toBeLessThan(originalStar.y);
-  expect(last.star.radius).toBeLessThan(originalStar.radius / 3);
+  expect(last.land).toBe(1);
+  expect(last.silhouette).toBe(1);
+  await seek(page, 'transition', deer, .76);
+  expect(await frameHash(page)).toBe(stars);
+  await seek(page, 'transition', deer, .48);
+  expect(await isBlackFrame(page)).toBe(true);
   await seek(page, 'scene', sea, .42);
   expect(await frameHash(page)).toBe(image);
   expect((await snapshot(page)).renderer.surfaces).toBe(1);
@@ -120,7 +163,10 @@ test('mobile reduced motion presents still underwater and stargazing composition
   await ready(page);
   await expect(page).toHaveURL(/#scene=deer-stargazing/);
   await expect.poll(async () => (await snapshot(page)).scenes[deer]?.look).toBe(1);
-  expect((await snapshot(page)).scenes[deer]!.star.x).toBeCloseTo(273);
+  expect((await snapshot(page)).scenes[deer]!.silhouette).toBe(1);
+  const night = await frameHash(page);
+  await seek(page, 'scene', deer, .64, 4);
+  expect(await frameHash(page)).toBe(night);
 });
 
 test('@production underwater and stargazing both load directly under the Pages base', async ({ page }) => {

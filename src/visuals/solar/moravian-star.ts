@@ -190,8 +190,8 @@ export function createMoravianStar(context: SceneContext) {
 
   return {
     view,
-    update(layout: ReturnType<typeof solarLayout>, pose: MoravianPose, time: number, reducedMotion = false) {
-      view.visible = pose.body > .001;
+    update(layout: ReturnType<typeof solarLayout>, pose: MoravianPose, time: number, reducedMotion = false, visibility = 1) {
+      view.visible = pose.body > .001 && visibility > 0;
       if (!view.visible) return {};
       view.position.set(layout.x, layout.y);
       view.scale.set(layout.radius);
@@ -214,7 +214,7 @@ export function createMoravianStar(context: SceneContext) {
       });
 
       const scale = layout.radius;
-      const opacity = easedRange(pose.body, 0, .69);
+      const opacity = easedRange(pose.body, 0, .69) * visibility;
       const flash = reducedMotion ? undefined : sampleFlash(time, pose.flashStrength);
       const flashPoint = flash && flash.index >= 0 ? points[shape.core.length + flash.index] : undefined;
       const flashAmount = flashPoint && flash ? flash.intensity * easedRange(flashPoint[2], .05, .25) : 0;

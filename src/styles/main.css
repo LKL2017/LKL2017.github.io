@@ -20,6 +20,7 @@ body:is([data-presentation="scroll"], [data-presentation="reduced"]) .stage { po
 #canvas-host { pointer-events: none; }
 #canvas-host canvas { display: block; }
 .controls { position: absolute; right: max(20px, env(safe-area-inset-right)); bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px)); display: flex; gap: 4px; }
+body[data-presentation="scroll"] .stage[data-blackout] .controls:not(:focus-within):not(:hover) { opacity: 0; }
 button, .controls a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 12px; color: #d7e7ffb3; background: #04071038; border: 0; border-radius: 50%; cursor: pointer; touch-action: manipulation; }
 button:hover, .controls a:hover { color: #f3f6ff; background: #14223b9e; }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }

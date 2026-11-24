@@ -29,7 +29,7 @@ float softLight(float position, float center, float spread) {
 void main() {
   vec2 p = vPosition;
   float t = uTime;
-  float scatter = exp(-(p.y + uDepth * .08) * 2.1);
+  float scatter = exp(-(p.y + uDepth * .09) * 3.4);
 
   // Broad shafts drift and spread as they reach deeper water.
   float spread = .10 + p.y * .13;
@@ -42,11 +42,18 @@ void main() {
   float deepLight = softLight(p.x, .43 + .27 * sin(t * .36 - .6), .28)
     * softLight(p.y, .67 + .11 * sin(t * .29 + 1.3), .36);
 
-  vec3 color = mix(vec3(.006, .018, .039), vec3(.014, .095, .127), scatter);
-  color += vec3(.015, .18, .205) * shafts * (.20 + .80 * scatter);
-  color += vec3(.013, .064, .086) * deepLight;
-  color *= mix(1., .83, uDepth * smoothstep(.08, .9, p.y));
-  float tide = p.y - mix(-.25, 1.24, uRetreat) + .024 * (p.x - .5);
+  // Light filtering down from the surface separates the cyan shallows from the blue depths.
+  vec3 color = mix(vec3(.009, .035, .100), vec3(.027, .244, .372), scatter);
+  color += vec3(.017, .24, .31) * shafts * (.12 + .88 * scatter);
+  color += vec3(.013, .040, .089) * deepLight;
+  color *= mix(1., .68, uDepth * smoothstep(.08, .96, p.y));
+
+  // The shallow light ripples flatten towards the top and dissolve with depth.
+  float wave = p.y * 87. + 1.45 * sin(p.x * 9.5 + t * .56) + .6 * sin(p.x * 23. - t * .41);
+  float ripple = smoothstep(.18, .96, sin(wave - t * .62));
+  color += vec3(.029, .119, .137) * ripple * exp(-p.y * 17.) * (.30 + shafts);
+
+  float tide = p.y - mix(-.25, 1.24, uRetreat) + .022 * sin(p.x * 6. + t * .4);
   float leftInWater = smoothstep(-.19, .13, tide);
   float opacity = uWater * leftInWater;
   finalColor = vec4(color * opacity, opacity);
