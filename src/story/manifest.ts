@@ -64,6 +64,7 @@ export const manifest: StoryManifest = {
     seed: 20261126,
     poster: '',
     playback: 'ambient',
+    soloDuration: 4.8,
     load: () => import('../scenes/deer-stargazing/index.ts'),
   }],
   transitions: [

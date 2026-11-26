@@ -1,6 +1,7 @@
 // Register scene render pipes before constructing the renderer; lazy scenes load later.
 import 'pixi.js/mesh';
 import 'pixi.js/graphics';
+import 'pixi.js/filters';
 import { BufferImageSource, Container, RenderTexture, Sprite, Texture, ImageSource, WebGLRenderer } from 'pixi.js';
 import type { ImageAsset, Scene, SceneFrame, Viewport } from './contracts.ts';
 import { LatestFrame } from './frame-driver.ts';
