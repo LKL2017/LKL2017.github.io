@@ -70,12 +70,12 @@ npm run test:pages
 
 ## GitHub Pages
 
-当前未发布，也未配置远程仓库。发布工作流仅由 workflow_dispatch 手动触发，不随 push 自动上线。
+用户主页由 `LKL2017/LKL2017.github.io` 托管。GitHub Pages 的发布来源为 GitHub Actions，推送 `main` 会构建并部署到 [公开主页](https://lkl2017.github.io/)。
 
-正式发布前设置 Pages 来源为 GitHub Actions，并指定 base_path：用户站点/自定义域名用 `/`，项目站点用 `/实际仓库名/`。不根据本地目录名推断线上路径。
+主页的资源基路径为 `/`。手动运行发布工作流时，可用 `base_path` 为项目站点指定 `/实际仓库名/`。
 
 ```sh
-PAGES_BASE_PATH=/实际仓库名/ npm run build
+npm run build
 npm run preview
 ```
 
