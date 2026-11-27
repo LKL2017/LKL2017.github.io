@@ -217,7 +217,7 @@ test('mobile reduced motion presents still underwater and stargazing composition
   expect((await snapshot(page)).scenes[deer]!.meteor).toBe(0);
 });
 
-test('@production underwater and stargazing both load directly under the Pages base', async ({ page }) => {
+test('local underwater and stargazing previews both load directly', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });

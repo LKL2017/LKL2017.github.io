@@ -90,6 +90,6 @@ Scene.prepare(context, signal)、resize、sample、render、reset、dispose 生�
 
 语义内容由 HTML 提供，Canvas 对辅助技术隐藏。故事模式使用单屏舞台，触摸上下滑切幕。JavaScript 关闭或 WebGL 不可用时保留 CSS 简化星点，分幕说明使用原生滚动阅读。模块错误可刷新当前 URL，准备错误可局部重试。context lost 释放旧场景和 renderer，用户可重新载入。
 
-入口为首页、九幕故事定位 `#scene=…` 和独立观看 `#solo=…`。图标式上一幕和下一幕、场景区域的可访问名称和语义说明从 manifest 内容派生，减少动态效果模式中也能定位另一幕。Vite 按部署路径重写构建资源的 URL，分幕链接使用同一文档的片段。调试样式、面板、状态接口及查询参数仅在通过 `VITE_STUDY_TOOLS=1` 显式启动 Vite 开发服务时启用。
+公开入口为首页。进度保留于当前页面，切幕不写入浏览器历史，旧查询参数和地址片段在启动时清理。区域的可访问名称与说明从 manifest 内容派生，减少动态效果模式直接切换定格。Vite 按部署路径重写构建资源的 URL。通过 `VITE_STUDY_TOOLS=1` 启动 Vite 开发服务可启用播放控件、`#scene=…` 定位、`#solo=…` 独立预览、调试面板和状态接口。
 
 官方依据：[Pixi 渲染器](https://pixijs.com/8.x/guides/components/renderers)、[Mesh](https://pixijs.com/8.x/guides/components/scene-objects/mesh)、[shader](https://pixijs.com/8.x/guides/components/filters)。来源分析见 [GCanvas 来源](dependencies.md)，当前首幕见 [首幕基线](starfield.md)，验证与限制见 [验证指南](validation.md)。

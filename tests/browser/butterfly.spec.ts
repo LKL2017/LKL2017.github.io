@@ -159,7 +159,7 @@ test('reduced-motion butterflies remain static and can navigate between scenes w
   } finally { await context.close(); }
 });
 
-test('@production butterfly solo and story deep links work under the deployed base path', async ({ page }) => {
+test('local butterfly preview supports solo and story deep links', async ({ page }) => {
   const errors: string[] = [], missing: string[] = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('response', r => { if (r.status() >= 400) missing.push(r.url()); });
   await page.goto('#solo=stardust-butterfly');

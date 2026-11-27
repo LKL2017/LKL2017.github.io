@@ -26,7 +26,7 @@ async function signature(page: Page): Promise<number[]> {
 }
 const difference = (a: number[], b: number[]) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]!), 0) / a.length;
 
-test('@production procedural artwork, no visible text, local WebGL and independent viewing', async ({ page }) => {
+test('procedural artwork, no visible text, local WebGL and independent preview', async ({ page }) => {
   const errors: string[] = [];
   const missing: string[] = [];
   const requests: string[] = [];
@@ -51,30 +51,16 @@ test('@production procedural artwork, no visible text, local WebGL and independe
   expect(await page.locator('img, .introduction, main footer').count()).toBe(0);
   await expect(page.locator('#opening-sky')).toBeVisible();
   expect(requests.some((url) => /\.(webp|jpe?g|png)(?:$|\?)/.test(url))).toBe(false);
-  if (process.env.E2E_PRODUCTION) {
-    expect(await page.evaluate(() => '__STUDY__' in window)).toBe(false);
-    await expect(page.locator('.debug-panel, #color-lab, #color-lab-toggle')).toHaveCount(0);
-  }
   await page.getByRole('link', { name: '独立观看', exact: true }).click();
   await ready(page);
   await expect(page.locator('body')).toHaveAttribute('data-presentation', 'solo');
   await expect(page).toHaveURL(/#solo=starfield$/);
-  if (process.env.E2E_PRODUCTION) expect(new URL(page.url()).search).toBe('');
   await page.getByRole('link', { name: '回到故事' }).click();
   await ready(page);
   await expect(page).toHaveURL(/#scene=starfield/);
   await page.goBack();
   await ready(page);
   await expect(page.locator('body')).toHaveAttribute('data-presentation', 'solo');
-  if (process.env.E2E_PRODUCTION) {
-    await page.goto('./?mode=solo&scene=stardust-butterfly&debug=1&tint=1&coreTint=%23ff0000&butterfly=glow');
-    await ready(page);
-    await expect(page.locator('body')).toHaveAttribute('data-presentation', 'step');
-    await expect(page.locator('#story')).toHaveAttribute('aria-label', '星空');
-    await expect(page.locator('.debug-panel, #color-lab, #color-lab-toggle')).toHaveCount(0);
-    expect(await page.evaluate(() => '__STUDY__' in window)).toBe(false);
-    expect(requests.some(url => /\/assets\/(debug|color-lab)-/.test(url))).toBe(false);
-  }
   expect(errors).toEqual([]);
   expect(missing).toEqual([]);
   expect(requests.filter((url) => /^https?:/.test(url) && !url.startsWith('http://127.0.0.1'))).toEqual([]);
@@ -209,22 +195,14 @@ test('keyboard and chapter links share the step lock, while history and debug se
   await expect.poll(() => page.evaluate(() => window.__STUDY__!.snapshot().progress)).toBe(last);
   await expect(page.locator('#next-scene')).toBeHidden();
 });
-test('@production reduced motion pauses the artwork and no JavaScript keeps accessible context', async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ reducedMotion: 'reduce' });
-  const page = await context.newPage();
-  await page.goto(baseURL!);
-  await ready(page);
-  await expect(page.locator('body')).toHaveAttribute('data-presentation', 'step');
-  await expect(page.locator('#ambient-toggle')).toHaveAttribute('aria-label', '继续动态');
-  await page.keyboard.press('PageDown');
-  expect(new URL(page.url()).hash).toBe('#scene=galaxy');
-  await context.close();
+test('@production no JavaScript keeps accessible context and hides playback controls', async ({ browser, baseURL }) => {
   const staticContext = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await staticContext.newPage();
   await staticPage.goto(baseURL!);
   await expect(staticPage.locator('#scene-description')).toContainText('程序生成');
   await expect(staticPage.locator('canvas')).toHaveCount(0);
-  await expect(staticPage.locator('.quiet-sky')).toBeVisible();
+  await expect(staticPage.locator('#opening-sky')).toBeVisible();
+  await expect(staticPage.locator('.controls')).toBeHidden();
   await staticPage.getByRole('heading', { name: '如小鹿一样看星辰' }).scrollIntoViewIfNeeded();
   await expect(staticPage.getByRole('heading', { name: '如小鹿一样看星辰' })).toBeInViewport();
   expect(await staticPage.locator('img').count()).toBe(0);

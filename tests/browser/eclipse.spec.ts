@@ -343,7 +343,7 @@ test('light flows across the blue star and gives successive tips a localized acc
   expect(await image(page)).toBe(firstFrame);
 });
 
-test('@production eclipse and independent shelter load under the deployed base path', async ({ page }) => {
+test('local eclipse and independent shelter previews load directly', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });

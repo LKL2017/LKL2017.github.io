@@ -25,16 +25,19 @@ export class StepController {
   private segments: readonly Segment[];
   private motion: MediaQueryList;
   private changed: (progress: number) => void;
+  private settled?: (scene: string) => void;
 
   constructor(
     stage: HTMLElement,
     segments: readonly Segment[],
     motion: MediaQueryList,
     changed: (progress: number) => void,
+    settled?: (scene: string) => void,
   ) {
     this.segments = segments;
     this.motion = motion;
     this.changed = changed;
+    this.settled = settled;
     this.ids = segments.flatMap(segment => segment.kind === 'scene' ? [segment.scene.id] : []);
     this.totalWeight = segments.reduce((sum, segment) => sum + segment.weight, 0);
     const { signal } = this.events;
@@ -99,8 +102,7 @@ export class StepController {
       this.state.progress = end;
       this.changed(end);
       this.gate.release(performance.now());
-      const hash = '#scene=' + encodeURIComponent(to);
-      if (location.hash !== hash) history.replaceState(history.state, '', hash);
+      this.settled?.(to);
     };
     if (this.motion.matches) {
       complete();

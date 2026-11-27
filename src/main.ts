@@ -19,6 +19,8 @@ const openingSky = element('opening-sky');
 const openingCue = element('opening-cue');
 const stage = host.parentElement!;
 const rail = element('story');
+const sceneDescription = element('scene-description');
+const storyKeys = element('story-keys');
 const status = element('load-status');
 const message = element('load-message');
 const retry = element<HTMLButtonElement>('retry');
@@ -29,12 +31,19 @@ const soloLink = element<HTMLAnchorElement>('solo-link');
 const storyLink = element<HTMLAnchorElement>('story-link');
 const previousScene = element<HTMLAnchorElement>('previous-scene');
 const nextScene = element<HTMLAnchorElement>('next-scene');
+const studyTools = import.meta.env.DEV && import.meta.env.VITE_STUDY_TOOLS === '1';
+const studyControls = element('study-controls');
+if (!studyTools) {
+  studyControls.remove();
+  const cleanUrl = location.origin + location.pathname;
+  if (location.href !== cleanUrl) history.replaceState(null, '', cleanUrl);
+}
 const segments = compileTimeline(manifest);
 const definitions: readonly SceneDefinition[] = manifest.scenes;
 const first = definitions[0]!;
 const compositionSurfaces = segments.some(segment => segment.kind === 'transition' && segment.effect === 'crossfade') ? 3 : 1;
 const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-const initialRoute = readRoute();
+const initialRoute = studyTools ? readRoute() : undefined;
 let solo = initialRoute?.solo ?? false;
 let reduced = media.matches;
 let paused = reduced;
@@ -82,6 +91,11 @@ function readRoute(): { solo: boolean; scene: SceneDefinition } | undefined {
   return { solo: standalone !== null, scene: definitions.find(scene => scene.id === id) ?? first };
 }
 
+function recordStudyScene(id: string): void {
+  const hash = '#scene=' + encodeURIComponent(id);
+  if (location.hash !== hash) history.replaceState(history.state, '', hash);
+}
+
 function soloStart(scene: SceneDefinition): number {
   if (scene === first) return STARFIELD_UNFOLD_END;
   return scene.soloDuration ? Number(reduced) : scene.checkpoint;
@@ -125,21 +139,28 @@ function updateOpeningCue() {
 function configurePresentation(): void {
   document.body.dataset.presentation = failed ? 'fallback' : solo ? 'solo' : renderer ? 'step' : 'loading';
   if (solo || failed || !renderer) {
-    if (controller?.transition) progress = sceneProgress(segments, readRoute()?.scene.id ?? first.id);
+    if (controller?.transition) {
+      const route = studyTools ? readRoute() : undefined;
+      progress = sceneProgress(segments, route?.scene.id ?? controller.transition[0]);
+    }
     controller?.dispose();
     controller = undefined;
   } else if (!controller) {
     controller = new StepController(stage, segments, media, (next) => {
       progress = next;
       dirty = true;
-    });
+    }, studyTools ? recordStudyScene : undefined);
     controller.seek(progress);
   }
-  ambientButton.hidden = !renderer || failed;
-  soloPlay.hidden = !solo || failed || selected.playback === 'ambient';
-  soloReplay.hidden = !solo || failed;
-  storyLink.hidden = !solo;
-  soloLink.hidden = solo;
+  storyKeys.hidden = !controller;
+  rail.setAttribute('aria-describedby', controller ? 'scene-description story-keys' : 'scene-description');
+  if (studyTools) {
+    ambientButton.hidden = !renderer || failed;
+    soloPlay.hidden = !solo || failed || selected.playback === 'ambient';
+    soloReplay.hidden = !solo || failed;
+    storyLink.hidden = !solo;
+    soloLink.hidden = solo;
+  }
 }
 
 function updateUi(scene: SceneDefinition, transition: boolean): void {
@@ -148,14 +169,16 @@ function updateUi(scene: SceneDefinition, transition: boolean): void {
   lastUi = key;
   selected = scene;
   rail.setAttribute('aria-label', scene.title);
-  soloLink.href = '#solo=' + scene.id;
-  storyLink.href = '#scene=' + scene.id;
-  const index = definitions.findIndex(item => item.id === scene.id);
-  for (const [link, definition] of [[previousScene, definitions[index - 1]], [nextScene, definitions[index + 1]]] as const) {
-    link.hidden = !definition;
-    if (definition) link.href = (solo ? '#solo=' : '#scene=') + definition.id;
+  if (studyTools) {
+    soloLink.href = '#solo=' + scene.id;
+    storyLink.href = '#scene=' + scene.id;
+    const index = definitions.findIndex(item => item.id === scene.id);
+    for (const [link, definition] of [[previousScene, definitions[index - 1]], [nextScene, definitions[index + 1]]] as const) {
+      link.hidden = !definition;
+      if (definition) link.href = (solo ? '#solo=' : '#scene=') + definition.id;
+    }
   }
-  element('scene-description').textContent = scene.id === first.id
+  sceneDescription.textContent = scene.id === first.id
     ? '静谧的冷色星点。切向下一幕时，星尘凝成暖色星核，双旋臂向外展开。'
     : scene.description;
 }
@@ -193,7 +216,6 @@ function selectScene(scene: SceneDefinition): void {
 }
 
 function followHistory(): void {
-  // Ordinary content anchors, including the skip link, keep browser navigation.
   const route = readRoute();
   if (!route) return;
   if (!solo && !route.solo) {
@@ -216,21 +238,29 @@ function followHistory(): void {
   updateUi(route.scene, false);
   configurePresentation();
 }
-window.addEventListener('hashchange', followHistory, { signal: events.signal });
-window.addEventListener('popstate', followHistory, { signal: events.signal });
-
-for (const [link, direction] of [[previousScene, -1], [nextScene, 1]] as const) {
-  link.addEventListener('click', (event) => {
-    if (!controller || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    controller.step(direction);
-  }, { signal: events.signal });
+if (studyTools) {
+  window.addEventListener('hashchange', followHistory, { signal: events.signal });
+  window.addEventListener('popstate', followHistory, { signal: events.signal });
+  for (const [link, direction] of [[previousScene, -1], [nextScene, 1]] as const) {
+    link.addEventListener('click', (event) => {
+      if (!controller || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      controller.step(direction);
+    }, { signal: events.signal });
+  }
+  ambientButton.addEventListener('click', toggleAmbient, { signal: events.signal });
 }
 
-ambientButton.addEventListener('click', () => {
+function toggleAmbient(): void {
   paused = !paused;
   ambientLabel();
   dirty = true;
+}
+window.addEventListener('keydown', (event) => {
+  if (!controller || event.defaultPrevented || event.repeat || event.code !== 'KeyP' ||
+      !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  toggleAmbient();
 }, { signal: events.signal });
 ambientLabel();
 
@@ -250,7 +280,6 @@ function playSolo(replay: boolean): void {
   });
   soloLabel('暂停播放');
 }
-soloPlay.addEventListener('click', () => playSolo(false), { signal: events.signal });
 function replayScene(): void {
   manager.reset('reenter');
   if (selected.playback === 'ambient') {
@@ -265,7 +294,10 @@ function replayScene(): void {
   }
   playSolo(true);
 }
-soloReplay.addEventListener('click', replayScene, { signal: events.signal });
+if (studyTools) {
+  soloPlay.addEventListener('click', () => playSolo(false), { signal: events.signal });
+  soloReplay.addEventListener('click', replayScene, { signal: events.signal });
+}
 
 document.addEventListener('visibilitychange', () => {
   hidden = document.hidden;
@@ -428,7 +460,8 @@ configurePresentation();
 updateUi(selected, false);
 void initialize();
 
-if (import.meta.env.DEV && import.meta.env.VITE_STUDY_TOOLS === '1') {
+if (studyTools) {
+  studyControls.hidden = false;
   void Promise.all([
     import('./ui/debug.ts'), import('./visuals/galaxy/settings.ts'), import('./ui/color-lab.ts'),
     import('./styles/debug.css'), import('./styles/color-lab.css'),
