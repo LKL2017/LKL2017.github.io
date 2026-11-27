@@ -71,7 +71,7 @@ test('shared galaxy handoff keeps its sky and reverses the local star-to-wing tr
 });
 
 test('independent butterfly flight and outward migration keep five slots per arm and renew only a departing star', async ({ page }) => {
-  await page.goto('?mode=solo&scene=stardust-butterfly'); await ready(page);
+  await page.goto('#solo=stardust-butterfly'); await ready(page);
   await pose(page, 7); const initial = await actors(page);
   expect((await snapshot(page)).scenes['stardust-butterfly']!.byArm).toEqual([5,5]);
   await pose(page, 7.07); const next = await actors(page);
@@ -100,7 +100,7 @@ test('independent butterfly flight and outward migration keep five slots per arm
 });
 
 test('butterflies keep their own flight when the star current is stopped', async ({ page }) => {
-  await page.goto('?mode=solo&scene=stardust-butterfly'); await ready(page);
+  await page.goto('#solo=stardust-butterfly'); await ready(page);
   await pose(page, 9);
   await page.evaluate(() => window.__STUDY__!.starfield!.update({ flowSpeed: 0 }));
   await pose(page, 9); const before = await actors(page);
@@ -122,7 +122,7 @@ test('mobile direct entry, orientation and environment controls retain a bounded
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   try {
     const page = await context.newPage(), errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
-    await page.goto(new URL('?mode=solo&scene=stardust-butterfly', baseURL).href); await ready(page);
+    await page.goto(new URL('#solo=stardust-butterfly', baseURL).href); await ready(page);
     await pose(page, 7); const original = await actors(page);
     await page.setViewportSize({ width: 430, height: 844 });
     await expect.poll(() => page.evaluate(() => (window.__STUDY__!.snapshot().viewport as { width: number }).width)).toBe(430);
@@ -162,7 +162,7 @@ test('reduced-motion butterflies remain static and can navigate between scenes w
 test('@production butterfly solo and story deep links work under the deployed base path', async ({ page }) => {
   const errors: string[] = [], missing: string[] = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('response', r => { if (r.status() >= 400) missing.push(r.url()); });
-  await page.goto('?mode=solo&scene=stardust-butterfly');
+  await page.goto('#solo=stardust-butterfly');
   await expect(page.locator('#canvas-host')).toHaveCSS('visibility', 'visible');
   await expect(page.locator('#solo-play')).toBeHidden();
   await expect(page.locator('#scene-description')).toContainText('错峰生出双翼');
@@ -178,7 +178,7 @@ test('@production butterfly solo and story deep links work under the deployed ba
 test('a failed butterfly module has a recovery path for the same independent entry', async ({ page }) => {
   const path = '**/src/scenes/stardust-butterfly/index.ts*';
   await page.route(path, route => route.abort());
-  await page.goto('?mode=solo&scene=stardust-butterfly');
+  await page.goto('#solo=stardust-butterfly');
   await expect(page.locator('#retry')).toBeVisible();
   await expect(page.locator('#load-message')).toContainText('暂未载入');
   await page.unroute(path);

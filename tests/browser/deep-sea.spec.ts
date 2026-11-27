@@ -177,7 +177,7 @@ test('rain drains before the umbrella closes and the blue star rises from the se
 });
 
 test('stargazing plays without scrolling and the pause and replay controls govern its entrance', async ({ page }) => {
-  await page.goto('?mode=solo&scene=' + deer);
+  await page.goto('#solo=' + deer);
   await ready(page);
   await expect.poll(async () => (await snapshot(page)).scenes[deer]?.stars).toBeGreaterThan(.25);
   const pause = page.getByRole('button', { name: '暂停动态' });
@@ -211,7 +211,7 @@ test('mobile reduced motion presents still underwater and stargazing composition
   const night = await frameHash(page);
   await seek(page, 'scene', deer, .64, 4);
   expect(await frameHash(page)).toBe(night);
-  await page.goto('?mode=solo&scene=' + deer);
+  await page.goto('#solo=' + deer);
   await ready(page);
   expect((await snapshot(page)).scenes[deer]!.look).toBe(1);
   expect((await snapshot(page)).scenes[deer]!.meteor).toBe(0);
@@ -225,7 +225,7 @@ test('@production underwater and stargazing both load directly under the Pages b
     await page.goto('./#scene=' + id);
     await ready(page);
     await expect(page.getByRole('region', { name: title, exact: true })).toBeVisible();
-    await page.goto('?mode=solo&scene=' + id);
+    await page.goto('#solo=' + id);
     await ready(page);
     await expect(page.getByRole('region', { name: title, exact: true })).toBeVisible();
     await expect(page.locator('body')).toHaveAttribute('data-presentation', 'solo');

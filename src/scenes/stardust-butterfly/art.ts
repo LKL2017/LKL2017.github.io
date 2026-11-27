@@ -48,7 +48,8 @@ const CORE_POINTS_PER_ACTOR = 136 + 21;
 /** A bounded star-point mesh and forty tiny standard Pixi wing meshes.
  * No image assets, feedback, independent clock, or runtime path tessellation. */
 export function createButterflyArt(context: SceneContext) {
-  const previewGlow = import.meta.env.DEV && new URLSearchParams(location.search).get('butterfly') === 'glow';
+  const previewGlow = import.meta.env.DEV && import.meta.env.VITE_STUDY_TOOLS === '1'
+    && new URLSearchParams(location.search).get('butterfly') === 'glow';
   const pointsPerActor = CORE_POINTS_PER_ACTOR + (previewGlow ? 3 : 0);
   const totalPoints = pointsPerActor * 10;
   const view = new Container({ eventMode: 'none' });

@@ -27,7 +27,7 @@ async function colors(page: Page) {
 }
 
 test('core palettes repaint a paused frame, keep the nucleus and reproduce from a shared link', async ({ page, context }) => {
-  await page.goto('?mode=solo&scene=starfield&tint=1');
+  await page.goto('?tint=1#solo=starfield');
   await expect(page.getByRole('complementary', { name: '旋臂配色调试' })).toBeVisible();
   await page.waitForFunction(() => ((window.__STUDY__?.snapshot().renderer as { draws?: number } | undefined)?.draws ?? 0) > 2);
   await page.getByRole('button', { name: '暂停动态', exact: true }).click();
@@ -85,7 +85,7 @@ test('mobile reduced motion starts complete and supports controls, invalid color
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
   try {
     const page = await context.newPage();
-    await page.goto(new URL('?mode=solo&scene=starfield&tint=1', baseURL!).href);
+    await page.goto(new URL('?tint=1#solo=starfield', baseURL!).href);
     const panel = page.getByRole('complementary', { name: '旋臂配色调试' });
     await expect(panel).toBeVisible();
     await page.waitForFunction(() => ((window.__STUDY__?.snapshot().renderer as { draws?: number } | undefined)?.draws ?? 0) > 0);

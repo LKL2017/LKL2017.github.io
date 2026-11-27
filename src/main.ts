@@ -34,15 +34,14 @@ const definitions: readonly SceneDefinition[] = manifest.scenes;
 const first = definitions[0]!;
 const compositionSurfaces = segments.some(segment => segment.kind === 'transition' && segment.effect === 'crossfade') ? 3 : 1;
 const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-const params = new URLSearchParams(location.search);
-const hasSceneHash = () => new URLSearchParams(location.hash.slice(1)).has('scene');
-const solo = params.get('mode') === 'solo';
+const initialRoute = readRoute();
+let solo = initialRoute?.solo ?? false;
 let reduced = media.matches;
 let paused = reduced;
 let quality: Quality = 'balanced';
-let progress = 0;
-let soloQ = 0.5;
-let selected = first;
+let selected = initialRoute?.scene ?? first;
+let progress = sceneProgress(segments, selected.id);
+let soloQ = soloStart(selected);
 let renderer: Renderer | undefined;
 let controller: StepController | undefined;
 let soloTween: gsap.core.Tween | undefined;
@@ -75,15 +74,18 @@ const manager = new SceneManager(definitions, viewport, () => { dirty = true; re
   },
 });
 
-function routeScene(): SceneDefinition {
-  const id = solo
-    ? params.get('scene')
-    : new URLSearchParams(location.hash.slice(1)).get('scene');
-  return definitions.find((scene) => scene.id === id) ?? first;
+function readRoute(): { solo: boolean; scene: SceneDefinition } | undefined {
+  const fragment = new URLSearchParams(location.hash.slice(1));
+  const standalone = fragment.get('solo');
+  const id = standalone ?? fragment.get('scene');
+  if (id === null && location.hash) return undefined;
+  return { solo: standalone !== null, scene: definitions.find(scene => scene.id === id) ?? first };
 }
-selected = routeScene();
-soloQ = selected === first ? STARFIELD_UNFOLD_END : selected.soloDuration ? Number(reduced) : selected.checkpoint;
-if (hasSceneHash() || solo) progress = sceneProgress(segments, selected.id);
+
+function soloStart(scene: SceneDefinition): number {
+  if (scene === first) return STARFIELD_UNFOLD_END;
+  return scene.soloDuration ? Number(reduced) : scene.checkpoint;
+}
 
 function showStatus(text: string, canRetry = false): void {
   const key = text + String(canRetry);
@@ -123,7 +125,7 @@ function updateOpeningCue() {
 function configurePresentation(): void {
   document.body.dataset.presentation = failed ? 'fallback' : solo ? 'solo' : renderer ? 'step' : 'loading';
   if (solo || failed || !renderer) {
-    if (controller?.transition) progress = sceneProgress(segments, routeScene().id);
+    if (controller?.transition) progress = sceneProgress(segments, readRoute()?.scene.id ?? first.id);
     controller?.dispose();
     controller = undefined;
   } else if (!controller) {
@@ -141,17 +143,17 @@ function configurePresentation(): void {
 }
 
 function updateUi(scene: SceneDefinition, transition: boolean): void {
-  const key = scene.id + String(transition);
+  const key = scene.id + String(transition) + String(solo);
   if (lastUi === key) return;
   lastUi = key;
   selected = scene;
   rail.setAttribute('aria-label', scene.title);
-  soloLink.href = '?mode=solo&scene=' + scene.id;
-  storyLink.href = import.meta.env.BASE_URL + '#scene=' + scene.id;
+  soloLink.href = '#solo=' + scene.id;
+  storyLink.href = '#scene=' + scene.id;
   const index = definitions.findIndex(item => item.id === scene.id);
   for (const [link, definition] of [[previousScene, definitions[index - 1]], [nextScene, definitions[index + 1]]] as const) {
     link.hidden = !definition;
-    if (definition) link.href = solo ? '?mode=solo&scene=' + definition.id : '#scene=' + definition.id;
+    if (definition) link.href = (solo ? '#solo=' : '#scene=') + definition.id;
   }
   element('scene-description').textContent = scene.id === first.id
     ? '静谧的冷色星点。切向下一幕时，星尘凝成暖色星核，双旋臂向外展开。'
@@ -191,9 +193,28 @@ function selectScene(scene: SceneDefinition): void {
 }
 
 function followHistory(): void {
-  if (hasSceneHash()) selectScene(routeScene());
-  else if (!location.hash) selectScene(first);
   // Ordinary content anchors, including the skip link, keep browser navigation.
+  const route = readRoute();
+  if (!route) return;
+  if (!solo && !route.solo) {
+    selectScene(route.scene);
+    return;
+  }
+  if (solo === route.solo && selected === route.scene) return;
+
+  controller?.dispose();
+  controller = undefined;
+  solo = route.solo;
+  seek(solo ? soloStart(route.scene) : sceneProgress(segments, route.scene.id));
+  ambientTime = 0;
+  activationTimes.clear();
+  frozenTime = undefined;
+  paused = reduced;
+  hasPresented = false;
+  host.style.visibility = 'hidden';
+  ambientLabel();
+  updateUi(route.scene, false);
+  configurePresentation();
 }
 window.addEventListener('hashchange', followHistory, { signal: events.signal });
 window.addEventListener('popstate', followHistory, { signal: events.signal });
@@ -407,8 +428,11 @@ configurePresentation();
 updateUi(selected, false);
 void initialize();
 
-if (import.meta.env.DEV) {
-  void Promise.all([import('./ui/debug.ts'), import('./visuals/galaxy/settings.ts'), import('./ui/color-lab.ts'), import('./styles/color-lab.css')]).then(([{ installDebug }, { starfieldTuning }, { installColorLab }]) => {
+if (import.meta.env.DEV && import.meta.env.VITE_STUDY_TOOLS === '1') {
+  void Promise.all([
+    import('./ui/debug.ts'), import('./visuals/galaxy/settings.ts'), import('./ui/color-lab.ts'),
+    import('./styles/debug.css'), import('./styles/color-lab.css'),
+  ]).then(([{ installDebug }, { starfieldTuning }, { installColorLab }]) => {
     if (events.signal.aborted) return;
     installColorLab(starfieldTuning, events.signal, replayScene);
     installDebug({

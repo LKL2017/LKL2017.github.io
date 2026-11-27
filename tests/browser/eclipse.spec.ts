@@ -230,7 +230,7 @@ test('the eclipse reveals the sun, the Moravian star forms, and the umbrella ope
 });
 
 test('independent sun playback pauses and replays, and reduced motion opens on a stable shelter', async ({ page }) => {
-  await page.goto('?mode=solo&scene=sun-umbrella');
+  await page.goto('#solo=sun-umbrella');
   await ready(page);
   const q = async () => (await snapshot(page)).q;
   await expect.poll(q).toBeGreaterThan(.07);
@@ -353,7 +353,7 @@ test('@production eclipse and independent shelter load under the deployed base p
     await expect(page.locator('#story')).toHaveAttribute('aria-label', title);
     await page.getByRole('link', { name: '独立观看', exact: true }).click();
     await ready(page);
-    await expect(page).toHaveURL(url => url.searchParams.get('mode') === 'solo' && url.searchParams.get('scene') === id);
+    await expect(page).toHaveURL(url => url.hash === '#solo=' + id);
   }
   await page.goto('./#scene=sun');
   await ready(page);
@@ -362,7 +362,7 @@ test('@production eclipse and independent shelter load under the deployed base p
   await ready(page);
   await expect(page.locator('#scene-description')).toContainText('星伞');
   await page.getByRole('link', { name: '独立观看', exact: true }).click();
-  await expect(page).toHaveURL(/\?mode=solo&scene=sun-umbrella/);
+  await expect(page).toHaveURL(/#solo=sun-umbrella$/);
   await ready(page);
   await expect(page.getByRole('button', { name: '重播', exact: true })).toBeVisible();
   await expect(page.locator('#canvas-host canvas')).toHaveCount(1);

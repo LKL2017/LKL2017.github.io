@@ -24,7 +24,7 @@ export default defineConfig({
       ? 'npm run preview -- --outDir=dist-pages --base=/phase-one/ --host 127.0.0.1 --port 4174 --strictPort'
       : 'npm run dev -- --host 127.0.0.1 --port 4173 --strictPort',
     url: 'http://127.0.0.1:' + port + basePath,
-    reuseExistingServer: !process.env.CI && !production,
+    env: production ? {} : { VITE_STUDY_TOOLS: '1' },
     timeout: 30_000,
   },
 });

@@ -25,7 +25,7 @@ async function pose(page: Page, time: number, q = .5) {
 }
 
 test('entrance grows from its center, reaches the edge, rewinds and replays without scrolling', async ({ page }) => {
-  await page.goto('?mode=solo&scene=starfield');
+  await page.goto('#solo=starfield');
   await page.waitForFunction(() => ((window.__STUDY__?.snapshot().renderer as { draws?:number }|undefined)?.draws??0)>1);
   await page.evaluate(() => window.__STUDY__!.starfield!.update({twinkleSpeed:0}));
   const start=await pose(page,0), middle=await pose(page,1.4), full=await pose(page,3.2);

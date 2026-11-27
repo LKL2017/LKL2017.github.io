@@ -21,10 +21,8 @@ npm run dev
 
 - 故事首页使用 `/`，从冷色星点开场。
 - 故事定位使用 `/#scene=场景标识`，可选 `starfield`、`galaxy`、`stardust-butterfly`、`star-devouring`、`total-eclipse`、`sun`、`sun-umbrella`、`deep-sea-of-time` 和 `deer-stargazing`。
-- 独立观看使用 `/?mode=solo&scene=幕名`。第七幕入口 `/?mode=solo&scene=sun-umbrella` 从琥珀余星起播，约 9.2 秒后进入星伞下的持续自转与轻雨。
-- 开发调参：`/?mode=solo&scene=starfield&debug=1`。调试模块不进入正式构建。
-- 旋臂配色实验：`/?mode=solo&scene=starfield&tint=1`，也可点击开发页面右下角调色盘图标；选择三组动态色带或单色对照，调节强度/色段宽度/颜色流速，重播入场并复制链接；默认蓝紫预览，星尘保留原色。
-- 蝶翼微光的开发对照使用 `/?mode=solo&scene=stardust-butterfly&butterfly=glow`。
+- 独立观看使用 `/#solo=场景标识`。第七幕入口 `/#solo=sun-umbrella` 从琥珀余星起播，约 9.2 秒后进入星伞下的持续自转与轻雨。
+- 本地评审时可从终端用 `VITE_STUDY_TOOLS=1 npm run dev` 启用源码中的调试工具。调参使用 `/?debug=1#solo=starfield`，配色实验使用 `/?tint=1#solo=starfield`，蝶翼微光对照使用 `/?butterfly=glow#solo=stardust-butterfly`。
 
 右下角提供暂停动态、独立观看和幕间跳转。独立模式支持重播和返回，第三幕另有出屏补生，后两幕直接呈现各自的完整构图。滚轮、触摸上下滑、方向键、PageUp、PageDown、空格或幕间按钮每次切换一幕。动画结束后，滚轮静默 200 毫秒才能再次切幕。切幕完成后可用地址栏的 `#scene=` 链接回到该幕。停留时，振翅、星体自转、水光和终幕星点等环境运动继续播放。减少动态效果模式直接切到相邻静态分镜。HTML/CSS 星点在加载期间先呈现，JavaScript 或 WebGL 不可用时可看到简化星空，并滚动阅读分幕说明。
 

@@ -207,7 +207,7 @@ test('actual GPU star paths move outward along fixed arms and hide their wrap', 
 });
 
 test('changing flow speed holds the current pose and stopping freezes the stars', async ({ page }) => {
-  await page.goto('?mode=solo&scene=starfield');
+  await page.goto('#solo=starfield');
   await page.waitForFunction(() => ((window.__STUDY__?.snapshot().renderer as { draws?: number } | undefined)?.draws ?? 0) > 2);
   await page.evaluate(() => window.__STUDY__!.starfield!.update({ twinkleSpeed: 0 }));
   const before = await sample(page, 12);

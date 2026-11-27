@@ -53,17 +53,28 @@ test('@production procedural artwork, no visible text, local WebGL and independe
   expect(requests.some((url) => /\.(webp|jpe?g|png)(?:$|\?)/.test(url))).toBe(false);
   if (process.env.E2E_PRODUCTION) {
     expect(await page.evaluate(() => '__STUDY__' in window)).toBe(false);
-    await expect(page.locator('#color-lab, #color-lab-toggle')).toHaveCount(0);
+    await expect(page.locator('.debug-panel, #color-lab, #color-lab-toggle')).toHaveCount(0);
   }
   await page.getByRole('link', { name: '独立观看', exact: true }).click();
   await ready(page);
   await expect(page.locator('body')).toHaveAttribute('data-presentation', 'solo');
+  await expect(page).toHaveURL(/#solo=starfield$/);
+  if (process.env.E2E_PRODUCTION) expect(new URL(page.url()).search).toBe('');
   await page.getByRole('link', { name: '回到故事' }).click();
   await ready(page);
   await expect(page).toHaveURL(/#scene=starfield/);
   await page.goBack();
   await ready(page);
   await expect(page.locator('body')).toHaveAttribute('data-presentation', 'solo');
+  if (process.env.E2E_PRODUCTION) {
+    await page.goto('./?mode=solo&scene=stardust-butterfly&debug=1&tint=1&coreTint=%23ff0000&butterfly=glow');
+    await ready(page);
+    await expect(page.locator('body')).toHaveAttribute('data-presentation', 'step');
+    await expect(page.locator('#story')).toHaveAttribute('aria-label', '星空');
+    await expect(page.locator('.debug-panel, #color-lab, #color-lab-toggle')).toHaveCount(0);
+    expect(await page.evaluate(() => '__STUDY__' in window)).toBe(false);
+    expect(requests.some(url => /\/assets\/(debug|color-lab)-/.test(url))).toBe(false);
+  }
   expect(errors).toEqual([]);
   expect(missing).toEqual([]);
   expect(requests.filter((url) => /^https?:/.test(url) && !url.startsWith('http://127.0.0.1'))).toEqual([]);
@@ -114,7 +125,7 @@ test('the starfield holds its sampled pose while its lighting and stars evolve',
   await expect(page.locator('#next-scene')).toHaveAttribute('href', '#scene=stardust-butterfly');
 });
 test('autonomous solo animation, replay, environment pause and hidden clock', async ({ page }) => {
-  await page.goto('?mode=solo&scene=starfield');
+  await page.goto('#solo=starfield');
   await ready(page);
   await expect(page.locator('#solo-play')).toBeHidden();
   const initialTime = Number((await page.evaluate(() => window.__STUDY__!.snapshot())).ambientTime);

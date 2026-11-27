@@ -5,9 +5,9 @@
 ## 观看入口
 
 - 故事：`/#scene=stardust-butterfly`，或从银河切到下一幕。
-- 独立入口为 `/?mode=solo&scene=stardust-butterfly`。右下角支持暂停、重播、回到故事和切换相邻幕。
-- 开发定位：加 `&debug=1`，或通过 `window.__STUDY__` 固定环境时间与读取两臂个体状态。生产构建不暴露此接口。
-- 开发微光对照用 `/?mode=solo&scene=stardust-butterfly&butterfly=glow`，故事入口用 `/?butterfly=glow#scene=stardust-butterfly`。常规入口使用分层提亮。
+- 独立入口为 `/#solo=stardust-butterfly`。右下角支持暂停、重播、回到故事和切换相邻幕。
+- 用 `VITE_STUDY_TOOLS=1 npm run dev` 启用本地调试后，可使用 `/?debug=1#solo=stardust-butterfly` 或 `window.__STUDY__` 固定环境时间与读取两臂个体状态。
+- 启用本地调试后，用 `/?butterfly=glow#solo=stardust-butterfly` 或 `/?butterfly=glow#scene=stardust-butterfly` 对照微光。常规入口使用分层提亮。
 
 ## 已实现的画面与运动
 
