@@ -90,7 +90,7 @@
   <body>
     <main>
       <h1 class="sr-only">星空</h1>
-      <p id="scene-description" class="sr-only">程序生成的倾斜双旋臂星系。冷色星尘随滚动凝成星核，旋臂逐步向外展开。右下角可暂停动态或独立观看。</p>
+      <p id="scene-description" class="sr-only">程序生成的倾斜双旋臂星系。冷色星尘凝成星核，旋臂逐步向外展开。右下角可暂停动态或独立观看。</p>
       <section id="story" aria-label="星空" aria-describedby="scene-description">
         <div class="stage">
           <div id="canvas-host" aria-hidden="true" style="visibility: hidden"></div>
@@ -147,7 +147,7 @@
           </div>
           <nav class="controls" aria-label="画面播放控制">
             <a id="previous-scene" href="#scene=starfield" hidden aria-label="上一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg></a>
-            <a id="next-scene" href="#scene=stardust-butterfly" aria-label="下一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a>
+            <a id="next-scene" href="#scene=galaxy" aria-label="下一幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></a>
             <button id="solo-play" type="button" hidden aria-label="播放本幕"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z" /></svg></button>
             <button id="solo-replay" type="button" hidden aria-label="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a7 7 0 1 1-1 7M6 3v5h5" /></svg></button>
             <button id="ambient-toggle" type="button" hidden aria-label="暂停动态" aria-pressed="false"><svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg><svg class="resume-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 9 6-9 6Z" /></svg></button>
@@ -160,10 +160,15 @@
           </div>
         </div>
       </section>
-      <section class="sr-only" aria-label="几粒星辰的蝴蝶"><h2>几粒星辰的蝴蝶</h2><p>旋臂中少量星辰渐渐生出双翼。每条旋臂有四至五只蝴蝶，挥舞翅膀，随星流向外前进。它们离开画面时，新的星辰接续化蝶。</p></section>
-      <section class="sr-only" aria-label="噬星的幻灭"><h2>噬星的幻灭</h2><p>最后一段旋臂带着蝴蝶飞出画面。星核吞入残留星尘，熄灭以后只剩一粒琥珀色余光。</p></section>
-      <section class="sr-only" aria-label="给太阳撑一把雨伞"><h2>给太阳撑一把雨伞</h2><p>余光沿暗圆边缘亮起，像日食时的钻石环。点线太阳从暗影后出现，逐渐化成一颗缓慢自转的十四尖摩拉维亚星。星伞随后张开，银蓝星雨从伞的两边落下。</p></section>
-      <noscript><p class="sr-only">当前显示开场星尘。四幕的完整动画需要 JavaScript，文字说明可继续阅读。</p></noscript>
+      <section class="scene-summary sr-only"><h2>银河</h2><p>星尘凝成暖色星核，两条旋臂向外展开。星点沿着旋臂缓缓流动。</p></section>
+      <section class="scene-summary sr-only"><h2>几粒星辰的蝴蝶</h2><p>旋臂中少量星辰渐渐生出双翼。每条旋臂有四至五只蝴蝶，挥舞翅膀，随星流向外前进。它们离开画面时，新的星辰接续化蝶。</p></section>
+      <section class="scene-summary sr-only"><h2>噬星的幻灭</h2><p>最后一段旋臂带着蝴蝶飞出画面。星核吞入残留星尘，熄灭以后只剩一粒琥珀色余光。</p></section>
+      <section class="scene-summary sr-only"><h2>日全食</h2><p>余光沿暗圆边缘短暂亮起，随后月球完全遮住日面，珍珠白日冕环绕黑色圆盘。</p></section>
+      <section class="scene-summary sr-only"><h2>太阳</h2><p>月缘逐渐退开，暖色星点和细线勾出完整的太阳。</p></section>
+      <section class="scene-summary sr-only"><h2>给太阳撑一把雨伞</h2><p>点线太阳化成一颗缓慢自转的十四尖摩拉维亚星。星伞随后张开，银蓝星雨从伞的两边落下。</p></section>
+      <section class="scene-summary sr-only"><h2>时间的深海</h2><p>星雨停下，伞面收起。摩拉维亚星在原处自转，一头鲸和三群小鱼穿过由浅蓝沉入深蓝的水层。</p></section>
+      <section class="scene-summary sr-only"><h2>如小鹿一样看星辰</h2><p>水层退去，蓝星升向右上方，收成一颗冷白主星。草坡上的小鹿抬头望向它。</p></section>
+      <noscript><p class="sr-only">当前显示开场星尘。九幕的完整动画需要 JavaScript，文字说明可继续阅读。</p></noscript>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

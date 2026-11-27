@@ -9,6 +9,7 @@ interface Pose {
   water: number;
   retreat: number;
   starVisibility: number;
+  guideVisibility: number;
   whale: { x: number; visibility: number; fluke: number };
   look: number;
   gaze: number;
@@ -61,19 +62,17 @@ async function deepWaterPixels(page: Page) {
   });
 }
 
-async function isBlackFrame(page: Page) {
-  return page.locator('#canvas-host canvas').evaluate((canvas: HTMLCanvasElement) => {
-    const copy = document.createElement('canvas');
-    copy.width = canvas.width;
-    copy.height = canvas.height;
-    const context = copy.getContext('2d')!;
-    context.drawImage(canvas, 0, 0);
-    const pixels = context.getImageData(0, 0, copy.width, copy.height).data;
-    return !pixels.some((value, index) => value !== (index % 4 === 3 ? 255 : 0));
-  });
+async function starCore(page: Page, x: number, y: number) {
+  return page.locator('#canvas-host canvas').evaluate((canvas: HTMLCanvasElement, { x, y }) => {
+    const sample = new OffscreenCanvas(5, 5).getContext('2d')!;
+    const scale = canvas.width / canvas.clientWidth;
+    sample.drawImage(canvas, 2 - Math.round(x * scale), 2 - Math.round(y * scale));
+    const rgba = sample.getImageData(0, 0, 5, 5).data;
+    return Math.max(...Array.from(rgba).filter((_, index) => index % 4 === 2));
+  }, { x, y });
 }
 
-test('rain drains before the umbrella closes and the deep sea gives way to black, then stars and meadow', async ({ page }) => {
+test('rain drains before the umbrella closes and the blue star rises from the sea and becomes the fawn’s guide star', async ({ page }) => {
   await page.goto('./#scene=sun-umbrella');
   await ready(page);
   await page.evaluate(() => window.__STUDY__!.quality('balanced'));
@@ -108,46 +107,51 @@ test('rain drains before the umbrella closes and the deep sea gives way to black
   const laterWater = await deepWaterPixels(page);
   const lightChange = deepWater.reduce((sum, value, index) => sum + Math.abs(value - laterWater[index]!), 0);
   expect(lightChange / (deepWater.length * .75)).toBeGreaterThan(1);
+  await seek(page, 'transition', deer, 0);
+  const departureStart = (await snapshot(page)).scenes[sea]!;
+  expect(departureStart.star).toEqual(originalStar);
+
   await seek(page, 'transition', deer, .33);
   const tide = (await snapshot(page)).scenes[sea]!;
-  expect(tide.retreat).toBeGreaterThan(.4);
-  expect(tide.star.y).toBeGreaterThan(originalStar.y);
-  expect(tide.starVisibility).toBeGreaterThan(0);
-  expect(tide.starVisibility).toBeLessThan(.5);
-  await seek(page, 'transition', deer, .48);
-  expect((await snapshot(page)).scenes[sea]!.starVisibility).toBe(0);
-  expect(await isBlackFrame(page)).toBe(true);
-  const controls = page.getByRole('navigation', { name: '画面播放控制' });
-  await expect(controls).toHaveCSS('opacity', '0');
-  const next = page.getByRole('link', { name: /下一幕/ });
-  await next.focus();
-  await expect(controls).toHaveCSS('opacity', '1');
-  await next.blur();
-  await seek(page, 'transition', deer, .55);
-  expect(await isBlackFrame(page)).toBe(true);
+  expect(tide.retreat).toBeGreaterThan(0);
+  expect(tide.star.y).toBeLessThan(originalStar.y);
+  expect(tide.starVisibility).toBe(1);
+
+  await seek(page, 'transition', deer, .49);
+  const beforeCenter = (await snapshot(page)).scenes[sea]!.star;
+  expect(await starCore(page, beforeCenter.x, beforeCenter.y)).toBeGreaterThan(120);
+  await seek(page, 'transition', deer, .51);
+  const center = await snapshot(page);
+  const movingStar = center.scenes[sea]!.star;
+  expect(movingStar.x).toBeGreaterThan(beforeCenter.x);
+  expect(movingStar.y).toBeLessThan(beforeCenter.y);
+  expect(Math.hypot(movingStar.x - beforeCenter.x, movingStar.y - beforeCenter.y)).toBeLessThan(45);
+  expect(await starCore(page, movingStar.x, movingStar.y)).toBeGreaterThan(120);
+  expect(center.scenes[deer]!.stars).toBeGreaterThan(.6);
+  expect(center.renderer.surfaces).toBe(1);
+  const middle = await frameHash(page);
+
   await seek(page, 'transition', deer, .76);
   const night = (await snapshot(page)).scenes[deer]!;
-  expect(night.stars).toBeGreaterThan(.7);
-  expect(night.horizon).toBe(0);
-  expect(night.land).toBe(0);
+  expect(night.horizon).toBeGreaterThan(0);
   expect(night.silhouette).toBe(0);
-  expect(await isBlackFrame(page)).toBe(false);
-  await expect(controls).toHaveCSS('opacity', '1');
   const stars = await frameHash(page);
   await seek(page, 'transition', deer, .76, 7);
   expect(await frameHash(page)).not.toBe(stars);
 
-  await seek(page, 'transition', deer, .83);
-  const glow = (await snapshot(page)).scenes[deer]!;
-  expect(glow.horizon).toBeGreaterThan(0);
-  expect(glow.land).toBe(0);
-  const horizon = await frameHash(page);
+  await seek(page, 'transition', deer, .95);
+  const settled = (await snapshot(page)).scenes[sea]!;
+  expect(settled.starVisibility).toBe(0);
+  expect(settled.guideVisibility).toBe(1);
+  expect(settled.star.x).toBeCloseTo(1440 * .70);
+  expect(settled.star.y).toBeCloseTo(900 * .25);
+  expect(await starCore(page, settled.star.x, settled.star.y)).toBeGreaterThan(120);
+  // Compare the two owners at the handoff with the same ambient time.
+  await seek(page, 'transition', deer, .9999999);
+  const beforeHandoff = await frameHash(page);
+  await seek(page, 'scene', deer, 0);
+  expect(await frameHash(page)).toBe(beforeHandoff);
 
-  await seek(page, 'transition', deer, .86);
-  const meadow = (await snapshot(page)).scenes[deer]!;
-  expect(meadow.stars).toBe(1);
-  expect(meadow.land).toBeGreaterThan(0);
-  expect(meadow.silhouette).toBe(0);
   await seek(page, 'scene', deer, .15);
   const lookingUp = (await snapshot(page)).scenes[deer]!;
   expect(lookingUp.look).toBeGreaterThan(0);
@@ -163,12 +167,10 @@ test('rain drains before the umbrella closes and the deep sea gives way to black
   expect(glance.gaze).toBeLessThan(last.gaze);
   await seek(page, 'scene', deer, .64, 6.8);
   expect((await snapshot(page)).scenes[deer]!.meteor).toBeGreaterThan(.5);
-  await seek(page, 'transition', deer, .83);
-  expect(await frameHash(page)).toBe(horizon);
   await seek(page, 'transition', deer, .76);
   expect(await frameHash(page)).toBe(stars);
-  await seek(page, 'transition', deer, .48);
-  expect(await isBlackFrame(page)).toBe(true);
+  await seek(page, 'transition', deer, .51);
+  expect(await frameHash(page)).toBe(middle);
   await seek(page, 'scene', sea, .42);
   expect(await frameHash(page)).toBe(image);
   expect((await snapshot(page)).renderer.surfaces).toBe(1);

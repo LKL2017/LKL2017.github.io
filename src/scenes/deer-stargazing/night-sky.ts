@@ -2,12 +2,13 @@ import { Container, FillGradient, Graphics } from 'pixi.js';
 import type { Viewport } from '../../engine/contracts.ts';
 import { seededRandom } from '../../visuals/galaxy/galaxy.ts';
 import { easedRange } from '../../visuals/solar/eclipse.ts';
+import { createGuideStar, guideStarLayout, guideStarOpacity } from '../../visuals/stars/guide-star.ts';
 
 export function createNightSky() {
   const view = new Container({ eventMode: 'none' });
   const backdrop = new Graphics();
   const groups = Array.from({ length: 9 }, () => new Graphics());
-  const guideStar = new Graphics();
+  const guideStar = createGuideStar();
   const meteor = new Graphics();
   const skyGradient = new FillGradient({
     end: { x: 0, y: 1 },
@@ -19,17 +20,7 @@ export function createNightSky() {
       { offset: 1, color: '#26394d' },
     ],
   });
-  const halo = new FillGradient({
-    type: 'radial', center: { x: .5, y: .5 }, outerCenter: { x: .5, y: .5 },
-    innerRadius: 0, outerRadius: .5, textureSize: 64,
-    colorStops: [
-      { offset: 0, color: '#c8deffbd' },
-      { offset: .18, color: '#a9caff66' },
-      { offset: .48, color: '#8eb5ed20' },
-      { offset: 1, color: '#739fdb00' },
-    ],
-  });
-  view.addChild(...groups, guideStar, meteor);
+  view.addChild(...groups, guideStar.view, meteor);
   let meteorStartX = 0;
   let meteorStartY = 0;
   let meteorTravelX = 0;
@@ -37,11 +28,13 @@ export function createNightSky() {
 
   return {
     view, backdrop,
-    resize({ width, height, mobile }: Viewport, seed: number) {
+    resize(viewport: Viewport, seed: number) {
+      const { width, height, mobile } = viewport;
       backdrop.clear().rect(0, 0, width, height).fill(skyGradient);
       const random = seededRandom(seed);
-      const starX = mobile ? .76 : .70;
-      const starY = mobile ? .33 : .25;
+      const guide = guideStarLayout(viewport);
+      const starX = guide.x / width;
+      const starY = guide.y / height;
       for (const group of groups) group.clear();
       const count = mobile ? 260 : 490;
       for (let i = 0; i < count; i++) {
@@ -58,12 +51,8 @@ export function createNightSky() {
           .fill({ color, alpha: light * altitude * openness });
       }
 
-      const size = mobile ? .85 : 1;
-      guideStar.position.set(starX * width, starY * height);
-      guideStar.scale.set(size);
-      guideStar.clear().rect(-12, -12, 24, 24).fill(halo)
-        .poly([0, -7, .6, -.8, 5, 0, .6, .8, 0, 7, -.6, .8, -5, 0, -.6, -.8]).fill(0x789bc5)
-        .circle(0, 0, 1.45).fill(0xe5eeff);
+      guideStar.view.position.set(guide.x, guide.y);
+      guideStar.view.scale.set(guide.scale);
 
       meteorStartX = width * (mobile ? .79 : .81);
       meteorStartY = height * (mobile ? .34 : .29);
@@ -76,7 +65,7 @@ export function createNightSky() {
         .poly([-tail * .62, 0, 0, .57, 0, -.57]).fill({ color: 0xacccff, alpha: .61 })
         .circle(0, 0, 1.0).fill(0xd9eaff);
     },
-    sample(reveal: number, atmosphere: number, look: number, time: number, streak: { progress: number; opacity: number }) {
+    sample(reveal: number, atmosphere: number, look: number, time: number, streak: { progress: number; opacity: number }, showGuide: boolean) {
       backdrop.visible = atmosphere > 0;
       backdrop.alpha = atmosphere;
       view.visible = reveal > 0;
@@ -87,7 +76,8 @@ export function createNightSky() {
         const wave = Math.sin(index * 2.39 + time * (.76 + index * .12));
         group.alpha = appeared * (.80 + .20 * wave);
       }
-      guideStar.alpha = easedRange(reveal, .16, .77) * (.72 + .22 * look + .06 * Math.sin(time * .90));
+      guideStar.view.visible = showGuide;
+      guideStar.view.alpha = easedRange(reveal, .16, .77) * guideStarOpacity(look, time);
       meteor.visible = streak.opacity > 0;
       if (meteor.visible) {
         meteor.position.set(meteorStartX + meteorTravelX * streak.progress, meteorStartY + meteorTravelY * streak.progress);
@@ -96,7 +86,7 @@ export function createNightSky() {
     },
     dispose() {
       skyGradient.destroy();
-      halo.destroy();
+      guideStar.dispose();
     },
   };
 }

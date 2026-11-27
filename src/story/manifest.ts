@@ -1,5 +1,5 @@
 import type { StoryManifest } from '../engine/contracts.ts';
-import { STARFIELD_UNFOLD_END } from '../visuals/galaxy/entrance.ts';
+import { STARFIELD_CORE_END, STARFIELD_UNFOLD_END } from '../visuals/galaxy/entrance.ts';
 import { GALAXY_SEED } from '../visuals/galaxy/sampling.ts';
 
 export const manifest: StoryManifest = {
@@ -7,16 +7,26 @@ export const manifest: StoryManifest = {
     id: 'starfield',
     title: '星空',
     description: '星云深处，留一束光给此刻。',
-    weight: 1.25,
-    checkpoint: STARFIELD_UNFOLD_END,
+    weight: 2.7,
+    checkpoint: 0,
     seed: GALAXY_SEED,
     poster: '',
     playback: 'ambient',
     load: () => import('../scenes/starfield/index.ts'),
   }, {
+    id: 'galaxy',
+    title: '银河',
+    description: '暖金星核照亮两条细长的旋臂，星点沿着旋臂缓缓向外流动。',
+    weight: .40,
+    checkpoint: .5,
+    seed: GALAXY_SEED,
+    poster: '',
+    playback: 'ambient',
+    load: () => import('../scenes/starfield/index.ts').then(({ createGalaxyScene }) => ({ createScene: createGalaxyScene })),
+  }, {
     id: 'stardust-butterfly',
     title: '几粒星辰的蝴蝶',
-    description: '滚动使银河旋臂中的几颗星辰错峰生出双翼。停下来时，已成形的星尘蝶在旋臂附近振翅游飞。',
+    description: '银河旋臂中的几颗星辰错峰生出双翼。已成形的星尘蝶在旋臂附近振翅游飞。',
     weight: .65,
     checkpoint: .5,
     seed: 20261120,
@@ -35,9 +45,29 @@ export const manifest: StoryManifest = {
     soloDuration: 4.8,
     load: () => import('../scenes/star-devouring/index.ts'),
   }, {
+    id: 'total-eclipse',
+    title: '日全食',
+    description: '月球完全挡住日面，暗环外的珍珠白日冕微微起伏。',
+    weight: .30,
+    checkpoint: .5,
+    seed: 20261124,
+    poster: '',
+    playback: 'ambient',
+    load: () => import('../scenes/sun-umbrella/index.ts').then(({ createTotalityScene }) => ({ createScene: createTotalityScene })),
+  }, {
+    id: 'sun',
+    title: '太阳',
+    description: '月缘退开，暖色星点与细线勾出完整的太阳。',
+    weight: .30,
+    checkpoint: .5,
+    seed: 20261124,
+    poster: '',
+    playback: 'ambient',
+    load: () => import('../scenes/sun-umbrella/index.ts').then(({ createSunScene }) => ({ createScene: createSunScene })),
+  }, {
     id: 'sun-umbrella',
     title: '给太阳撑一把雨伞',
-    description: '钻石环淡入全食。日面重新露出，点线太阳化作缓缓自转的摩拉维亚星。星伞随后张开，银蓝星雨沿两侧落下。',
+    description: '点线太阳化作缓缓自转的摩拉维亚星。星伞随后张开，银蓝星雨沿两侧落下。',
     weight: 2.05,
     checkpoint: .88,
     seed: 20261124,
@@ -58,7 +88,7 @@ export const manifest: StoryManifest = {
   }, {
     id: 'deer-stargazing',
     title: '如小鹿一样看星辰',
-    description: '海退入黑暗，满天星点陆续亮起。一只小鹿立在草坡上，抬头望向闪烁的夜空。',
+    description: '水层退去，蓝星升向右上方，收成一颗冷白主星。草坡上的小鹿抬头望向它。',
     weight: 1,
     checkpoint: .65,
     seed: 20261126,
@@ -68,10 +98,31 @@ export const manifest: StoryManifest = {
     load: () => import('../scenes/deer-stargazing/index.ts'),
   }],
   transitions: [
-    { from: 'starfield', to: 'stardust-butterfly', weight: 1.65, kind: 'star-to-butterflies' },
-    { from: 'stardust-butterfly', to: 'star-devouring', weight: 1.4, kind: 'butterfly-departure' },
-    { from: 'star-devouring', to: 'sun-umbrella', weight: 1.18, kind: 'solar-eclipse' },
-    { from: 'sun-umbrella', to: 'deep-sea-of-time', weight: 1.4, kind: 'rain-to-sea' },
-    { from: 'deep-sea-of-time', to: 'deer-stargazing', weight: 1.45, kind: 'sea-to-night' },
+    {
+      from: 'starfield', to: 'galaxy', weight: .10, kind: 'hold-outgoing',
+      timing: { duration: 4.4, cues: [['from', STARFIELD_CORE_END, 1.35], ['from', STARFIELD_UNFOLD_END, 3.12]] },
+    }, {
+      from: 'galaxy', to: 'stardust-butterfly', weight: 1.65, kind: 'star-to-butterflies',
+      timing: { duration: 3.4, cues: [['transition', 0, .30], ['transition', 1, 2.75]] },
+    }, {
+      from: 'stardust-butterfly', to: 'star-devouring', weight: 1.4, kind: 'butterfly-departure',
+      timing: { duration: 3.1, cues: [['transition', .18, .42], ['transition', .85, 1.47], ['transition', 1, 1.75]] },
+    }, {
+      from: 'star-devouring', to: 'total-eclipse', weight: 1.9, kind: 'solar-eclipse',
+      timing: { duration: 3.5, cues: [['transition', .08, 1.88], ['transition', .60, 2.88]] },
+    }, {
+      from: 'total-eclipse', to: 'sun', weight: 2.3, kind: 'solar-uncover',
+      timing: { duration: 3.8, cues: [['transition', .28, 1.30], ['transition', .48, 2.00], ['transition', 1, 3.15]] },
+    }, {
+      from: 'sun', to: 'sun-umbrella', weight: .65, kind: 'hold-outgoing',
+      timing: { duration: 4.5, cues: [['to', 0, .54], ['to', .16, 1.15], ['to', .43, 2.08], ['to', .63, 2.80]] },
+    }, {
+      from: 'sun-umbrella', to: 'deep-sea-of-time', weight: 1.4, kind: 'rain-to-sea',
+      timing: { duration: 3.5, cues: [['transition', .24, .90], ['transition', .52, 1.70], ['transition', .98, 2.80]] },
+    }, {
+      from: 'deep-sea-of-time', to: 'deer-stargazing', weight: 1.45, kind: 'sea-to-night',
+      timing: { duration: 4, cues: [['transition', .27, 1.11], ['transition', .66, 2.38],
+        ['transition', .87, 3.03], ['to', .22, 3.70]] },
+    },
   ],
 };

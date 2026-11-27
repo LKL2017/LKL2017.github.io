@@ -22,7 +22,7 @@ export interface SceneContext {
 }
 export interface SceneFrame {
   q: number;
-  /** In the story, q and reveal come from native scroll position. */
+  /** Sample the narrative pose from q and reveal. */
   scrollDriven?: boolean;
   /** Incoming shared-element transition; absent means the scene is fully revealed. */
   reveal?: number;
@@ -65,6 +65,10 @@ export interface TransitionDefinition {
   from: string;
   to: string;
   weight: number;
-  kind: 'crossfade' | 'star-to-butterflies' | 'butterfly-departure' | 'solar-eclipse' | 'rain-to-sea' | 'sea-to-night';
+  kind: 'crossfade' | 'hold-outgoing' | 'star-to-butterflies' | 'butterfly-departure' | 'solar-eclipse' | 'solar-uncover' | 'rain-to-sea' | 'sea-to-night';
+  timing?: {
+    duration: number;
+    cues: readonly (readonly [part: 'from' | 'transition' | 'to', progress: number, seconds: number])[];
+  };
 }
 export interface StoryManifest { scenes: readonly SceneDefinition[]; transitions: readonly TransitionDefinition[] }

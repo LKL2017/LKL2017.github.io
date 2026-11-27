@@ -46,7 +46,10 @@ export function createScene(): Scene {
       const soloArrival = .84 * easedRange(q, 0, .64) + .16 * easedRange(q, .64, 1);
       const arrival = reducedMotion ? 1 : scrollDriven ? storyArrival : soloArrival;
       const stars = easedRange(arrival, 0, .46);
-      const atmosphere = easedRange(arrival, .20, .76);
+      // Let the night emerge behind the retreating water before the grass appears.
+      const atmosphere = reveal !== undefined && !reducedMotion
+        ? easedRange(reveal, .07, .78)
+        : easedRange(arrival, .20, .76);
       const horizon = easedRange(arrival, .43, .73);
       const land = easedRange(arrival, .52, .82);
       const silhouette = easedRange(arrival, .65, .89);
@@ -62,7 +65,8 @@ export function createScene(): Scene {
       const meteorEnd = 7.45;
       const meteor = easedRange(cycle, meteorStart, 6.70) * (1 - easedRange(cycle, 6.9, meteorEnd)) * settled * look;
 
-      sky.sample(stars, atmosphere, look, time, { progress: (cycle - meteorStart) / (meteorEnd - meteorStart), opacity: meteor });
+      sky.sample(stars, atmosphere, look, time,
+        { progress: (cycle - meteorStart) / (meteorEnd - meteorStart), opacity: meteor }, reveal === undefined || !!reducedMotion);
       meadow.horizon.visible = horizon > 0;
       meadow.horizon.alpha = horizon;
       ground.visible = land > 0;

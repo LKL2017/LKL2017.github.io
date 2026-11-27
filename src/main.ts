@@ -4,10 +4,10 @@ import { Renderer } from './engine/renderer.ts';
 import { FrameCadence } from './engine/frame-cadence.ts';
 import { measureViewport } from './engine/budget.ts';
 import type { Quality, SceneDefinition } from './engine/contracts.ts';
-import { StoryController } from './story/controller.ts';
+import { StepController } from './story/step-controller.ts';
 import { manifest } from './story/manifest.ts';
 import { clamp, compileTimeline, resourceWindow, sampleTimeline, sceneProgress } from './story/timeline.ts';
-import { sampleCoreOpening, storyStarfieldProgress } from './visuals/galaxy/entrance.ts';
+import { sampleCoreOpening, STARFIELD_UNFOLD_END, storyStarfieldProgress } from './visuals/galaxy/entrance.ts';
 
 const element = <T extends HTMLElement = HTMLElement>(id: string) => {
   const value = document.getElementById(id);
@@ -44,7 +44,7 @@ let progress = 0;
 let soloQ = 0.5;
 let selected = first;
 let renderer: Renderer | undefined;
-let controller: StoryController | undefined;
+let controller: StepController | undefined;
 let soloTween: gsap.core.Tween | undefined;
 let viewport = measureViewport(stage.clientWidth, stage.clientHeight, window.devicePixelRatio, quality, 0, compositionSurfaces);
 let dirty = true;
@@ -54,7 +54,6 @@ let ambientTime = 0;
 let hasPresented = false;
 const activationTimes = new Map<string, number>();
 let frozenTime: number | undefined;
-let previousProgress = 0;
 let lastUi = '';
 let lastStatus = '';
 let lastOpening: number | undefined;
@@ -83,7 +82,7 @@ function routeScene(): SceneDefinition {
   return definitions.find((scene) => scene.id === id) ?? first;
 }
 selected = routeScene();
-soloQ = solo && selected.soloDuration ? Number(reduced) : selected.checkpoint;
+soloQ = selected === first ? STARFIELD_UNFOLD_END : selected.soloDuration ? Number(reduced) : selected.checkpoint;
 if (hasSceneHash() || solo) progress = sceneProgress(segments, selected.id);
 
 function showStatus(text: string, canRetry = false): void {
@@ -122,17 +121,17 @@ function updateOpeningCue() {
 }
 
 function configurePresentation(): void {
-  document.body.dataset.presentation = failed ? 'fallback' : solo ? 'solo' : reduced ? 'reduced' : 'scroll';
-  rail.dataset.stageHeight = String(stage.clientHeight);
-  if (solo || failed) {
+  document.body.dataset.presentation = failed ? 'fallback' : solo ? 'solo' : renderer ? 'step' : 'loading';
+  if (solo || failed || !renderer) {
+    if (controller?.transition) progress = sceneProgress(segments, routeScene().id);
     controller?.dispose();
     controller = undefined;
   } else if (!controller) {
-    controller = new StoryController(rail, stage, segments, (next) => {
+    controller = new StepController(stage, segments, media, (next) => {
       progress = next;
       dirty = true;
     });
-    if (!location.hash || hasSceneHash()) controller.seek(progress);
+    controller.seek(progress);
   }
   ambientButton.hidden = !renderer || failed;
   soloPlay.hidden = !solo || failed || selected.playback === 'ambient';
@@ -155,7 +154,7 @@ function updateUi(scene: SceneDefinition, transition: boolean): void {
     if (definition) link.href = solo ? '?mode=solo&scene=' + definition.id : '#scene=' + definition.id;
   }
   element('scene-description').textContent = scene.id === first.id
-    ? '程序生成的倾斜双旋臂星系。冷色星尘随滚动凝成星核，旋臂随后向外展开，几颗星辰生出蝶翼。'
+    ? '静谧的冷色星点。切向下一幕时，星尘凝成暖色星核，双旋臂向外展开。'
     : scene.description;
 }
 function soloLabel(label: string): void { soloPlay.setAttribute('aria-label', label); }
@@ -172,27 +171,40 @@ function seek(next: number): void {
   manager.reset('seek');
   if (solo) {
     soloQ = clamp(next);
+  } else if (controller) {
+    controller.seek(next);
   } else {
     progress = clamp(next);
-    controller?.seek(progress);
   }
   dirty = true;
 }
 
 function selectScene(scene: SceneDefinition): void {
-  if (solo) return;
-  selected = scene;
-  seek(sceneProgress(segments, scene.id));
+  if (solo || controller?.transition?.[1] === scene.id) return;
+  const target = sceneProgress(segments, scene.id);
+  if (progress === target && !controller?.transition) return;
+  const current = sampleTimeline(segments, progress).scene;
+  const distance = definitions.indexOf(scene) - definitions.indexOf(current);
+  if (!reduced && (distance === -1 || distance === 1) && controller?.step(distance)) return;
+  seek(target);
   updateUi(scene, false);
 }
 
 function followHistory(): void {
   if (hasSceneHash()) selectScene(routeScene());
-  else if (!location.hash && !solo) seek(0);
+  else if (!location.hash) selectScene(first);
   // Ordinary content anchors, including the skip link, keep browser navigation.
 }
 window.addEventListener('hashchange', followHistory, { signal: events.signal });
 window.addEventListener('popstate', followHistory, { signal: events.signal });
+
+for (const [link, direction] of [[previousScene, -1], [nextScene, 1]] as const) {
+  link.addEventListener('click', (event) => {
+    if (!controller || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    controller.step(direction);
+  }, { signal: events.signal });
+}
 
 ambientButton.addEventListener('click', () => {
   paused = !paused;
@@ -238,6 +250,7 @@ document.addEventListener('visibilitychange', () => {
   hidden = document.hidden;
   openingSky.toggleAttribute('data-paused', paused || hidden);
   if (hidden) {
+    controller?.setPaused(true);
     if (soloTween && !soloTween.paused()) {
       soloTween.pause();
       soloLabel('继续播放');
@@ -254,6 +267,7 @@ media.addEventListener('change', () => {
   soloTween?.kill();
   soloTween = undefined;
   soloLabel('播放本幕');
+  if (reduced) controller?.finish();
   ambientLabel();
   configurePresentation();
   dirty = true;
@@ -310,11 +324,9 @@ function tick(_time: number, deltaMs: number): void {
     resizePending = false;
     const next = measureViewport(stage.clientWidth, stage.clientHeight, window.devicePixelRatio, quality, (renderer?.stats().imagePixels ?? 0) + (renderer?.stats().generatedPixels ?? 0), compositionSurfaces);
     if (next.width !== viewport.width || next.height !== viewport.height || next.density !== viewport.density) {
-      const resizeTrack = next.width !== viewport.width || Math.abs(next.height - viewport.height) > 180;
       viewport = next;
       renderer?.resize(viewport);
       manager.resize(viewport);
-      controller?.refresh(resizeTrack);
     }
   }
   if (!renderer) return;
@@ -332,17 +344,21 @@ function tick(_time: number, deltaMs: number): void {
   }
   const now = performance.now();
   const frameDue = cadence.due(now, quality === 'economy' ? 1000 / 30 : 1000 / 60);
-  if (frameDue || reduced) controller?.advance(now, reduced);
-  const sample = sampleTimeline(segments, progress);
+  const sample = sampleTimeline(segments, progress, reduced);
   if (solo && selected.soloDuration && manager.get(selected.id) && hasPresented && !paused && frozenTime === undefined) {
     soloQ = Math.min(1, soloQ + dt / selected.soloDuration);
   }
   const layers = solo ? [{ id: selected.id, q: soloQ, opacity: 1 }] : sample.layers;
   const scene = solo ? selected : sample.scene;
-  manager.setWindow(solo ? layers.map((layer) => layer.id) : resourceWindow(segments, sample));
+  const transition = controller?.transition;
+  const windowIds = solo ? [selected.id] : sample.segment.kind === 'scene' && transition?.includes(scene.id)
+    ? transition
+    : resourceWindow(segments, sample);
+  manager.setWindow(windowIds);
+  // Preload the reverse destination while the outgoing scene is still visible.
+  if (transition) controller?.setPaused(windowIds.some(id => manager.status(id) === 'loading'));
   updateUi(scene, !solo && sample.segment.kind === 'transition');
   const unavailable = layers.some((layer) => !manager.get(layer.id));
-  stage.toggleAttribute('data-blackout', Boolean(sample.blackout && !solo && !reduced && !unavailable));
   if (unavailable) {
     host.style.visibility = 'hidden';
     drawOpening(0);
@@ -354,14 +370,12 @@ function tick(_time: number, deltaMs: number): void {
   if (!renderer) return;
   // Start the ambient clock with the first visible frame.
   if (hasPresented && !paused && frozenTime === undefined) ambientTime += dt;
-  // One cadence for ambient and scroll updates. Explicit changes while paused
-  // still paint once; scroll callbacks cannot bypass the active frame budget.
+  // One cadence for ambient and narrative updates. A static scene paints again when dirty.
   if (paused || frozenTime !== undefined) {
     if (!dirty) return;
   } else if (!frameDue) return;
-  if (progress < previousProgress || Math.abs(progress - previousProgress) > 0.12) manager.reset('seek');
-  previousProgress = progress;
   renderer.request({
+    overlay: !solo && sample.overlay,
     layers: layers.map((layer) => {
       const definition = definitions.find((item) => item.id === layer.id)!;
       const time = frozenTime ?? ambientTime;

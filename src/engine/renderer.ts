@@ -7,7 +7,7 @@ import type { ImageAsset, Scene, SceneFrame, Viewport } from './contracts.ts';
 import { LatestFrame } from './frame-driver.ts';
 
 export interface RenderLayer { scene: Scene; frame: SceneFrame; opacity: number }
-export interface RenderFrame { layers: RenderLayer[] }
+export interface RenderFrame { layers: RenderLayer[]; overlay?: boolean }
 
 /** One GPU context, driven only by the existing GSAP frame driver. */
 export class Renderer {
@@ -43,7 +43,7 @@ export class Renderer {
         // Also preserves a paused frame for exports and browser visual verification.
         preserveDrawingBuffer: true, clearBeforeRender: true,
       });
-      gpu.canvas.style.touchAction = 'pan-y';
+      gpu.canvas.style.touchAction = 'none';
       host.append(gpu.canvas);
       return new Renderer(gpu, viewport, failed);
     } catch (error) {
@@ -96,10 +96,13 @@ export class Renderer {
     const started = performance.now();
     const layers = frame.layers;
     for (const layer of layers) { layer.scene.sample(layer.frame); layer.scene.render(); }
-    if (layers.length === 1) {
+    if (layers.length === 1 || frame.overlay) {
       this.releaseBuffers();
-      const view = layers[0]!.scene.view;
-      if (this.root.children[0] !== view) { this.root.removeChildren(); this.root.addChild(view); }
+      const views = layers.map(layer => layer.scene.view);
+      if (this.root.children.length !== views.length || views.some((view, index) => this.root.children[index] !== view)) {
+        this.root.removeChildren();
+        this.root.addChild(...views);
+      }
       this.gpu.render({ container: this.root });
     } else {
       if (!this.buffers.length) {

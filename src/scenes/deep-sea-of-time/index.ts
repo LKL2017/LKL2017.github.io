@@ -4,6 +4,7 @@ import { createGalaxyBackdrop } from '../../visuals/galaxy/backdrop.ts';
 import { seededRandom } from '../../visuals/galaxy/galaxy.ts';
 import { easedRange, solarLayout } from '../../visuals/solar/eclipse.ts';
 import { createMoravianStar, formedMoravianStar } from '../../visuals/solar/moravian-star.ts';
+import { createGuideStar, guideStarLayout, guideStarOpacity } from '../../visuals/stars/guide-star.ts';
 import { createUmbrella } from '../../visuals/solar/umbrella.ts';
 import { createFishSchool, schools } from './fish.ts';
 import { createWater } from './water.ts';
@@ -13,6 +14,7 @@ export function createScene(): Scene {
   const view = new Container({ eventMode: 'none' });
   const sky = createGalaxyBackdrop(false, 'field');
   const motes = new Graphics({ eventMode: 'none' });
+  const guideStar = createGuideStar();
   const umbrella = createUmbrella();
   let water: ReturnType<typeof createWater>;
   let whale: ReturnType<typeof createWhale>;
@@ -38,7 +40,7 @@ export function createScene(): Scene {
         r: .35 + random() ** 3 * 1.60, phase: random() * Math.PI * 2,
       }));
       view.addChild(water.view, fish[0]!.view, whale.view, fish[1]!.view, fish[2]!.view, motes,
-        star.view, umbrella.rainView, umbrella.view);
+        star.view, guideStar.view, umbrella.rainView, umbrella.view);
     },
     resize(viewport) { sky.resize(viewport); },
     sample(next) { frame = next; },
@@ -55,9 +57,9 @@ export function createScene(): Scene {
       const waterAmount = easedRange(entry, .52, .92);
       const animals = easedRange(entry, .64, 1);
       const depth = .25 + .64 * easedRange(reducedMotion ? .42 : q, .05, .93);
-      const retreat = easedRange(exit, .10, .94);
-      const starRetreat = easedRange(exit, .13, .87);
-      const starVisibility = 1 - starRetreat;
+      const retreat = easedRange(exit, .16, .85);
+      const animalExit = Math.min(1, exit / .8);
+      const starVisibility = 1 - easedRange(exit, .67, .90);
       const layout = solarLayout(viewport);
 
       sky.view.visible = waterAmount < 1;
@@ -66,8 +68,8 @@ export function createScene(): Scene {
         sky.render();
       }
       water.update(viewport, waterAmount, depth, retreat, time);
-      const whalePose = whale.update(viewport, time, animals, exit, quality);
-      fish.forEach(school => school.update(viewport, quality, time, animals, exit));
+      const whalePose = whale.update(viewport, time, animals, animalExit, quality);
+      fish.forEach(school => school.update(viewport, quality, time, animals, animalExit));
 
       const moteAlpha = waterAmount * (1 - easedRange(exit, .24, .94));
       motes.visible = moteAlpha > 0;
@@ -86,17 +88,38 @@ export function createScene(): Scene {
           if (alpha > .005) motes.circle(x * viewport.width, y * viewport.height, mote.r).fill({ color: 0x8fc4e2, alpha });
         }
       }
-      const starLayout = { ...layout, y: layout.y + viewport.height * .047 * starRetreat,
-        radius: layout.radius * (1 - .22 * starRetreat) };
-      const { top } = star.update(starLayout, formedMoravianStar, time, reducedMotion, starVisibility);
+      const destination = guideStarLayout(viewport);
+      const lift = easedRange(exit, .14, .92);
+      const drift = easedRange(exit, .24, .92);
+      const collapse = easedRange(exit, .38, .88);
+      const roundOff = easedRange(exit, .46, .84);
+      const starLayout = {
+        x: layout.x + (destination.x - layout.x) * drift,
+        y: layout.y + (destination.y - layout.y) * lift,
+        radius: layout.radius * (1 - .91 * collapse),
+      };
+      const starPose = {
+        ...formedMoravianStar,
+        longTips: 1 - roundOff, shortTips: 1 - easedRange(exit, .40, .79),
+        flashStrength: 1 - collapse,
+      };
+      const { top } = star.update(starLayout, starPose, time, reducedMotion, starVisibility);
+      const guideVisibility = easedRange(exit, .62, .90);
+      guideStar.view.visible = guideVisibility > 0;
+      if (guideStar.view.visible) {
+        guideStar.view.position.set(starLayout.x, starLayout.y);
+        guideStar.view.scale.set(destination.scale * (1 + .55 * (1 - collapse)));
+        guideStar.view.alpha = guideVisibility * guideStarOpacity(0, time);
+      }
       const shelter = umbrella.update(layout, 1, time, viewport, draining, closing);
       diagnostics = { water: waterAmount, depth, retreat, whale: whalePose, animals, draining, closing,
-        ...shelter, star: { ...starLayout, time, top }, starVisibility };
+        ...shelter, star: { ...starLayout, time, top }, starVisibility, guideVisibility };
     },
     reset(reason) { sky.reset(reason); },
     dispose() {
       sky.dispose();
       view.destroy({ children: true });
+      guideStar.dispose();
       frame = undefined;
     },
     diagnostics() { return diagnostics; },

@@ -77,29 +77,14 @@ test('last butterflies finish leaving before the nucleus contracts, and reverse 
   expect(errors).toEqual([]);
 });
 
-test('a large wheel step still lands on a visible departing tail', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('./#scene=stardust-butterfly');
-  await ready(page);
-  const edge = byId((await snapshot(page)).segments, 'transition', 'star-devouring');
-  await seek(page, edge, .025);
-  await page.mouse.move(720, 450);
-  await page.mouse.wheel(0, 750);
-  await expect.poll(async () => (await snapshot(page)).q).toBeGreaterThan(.50);
-  const landed = await snapshot(page);
-  expect(landed.q).toBeLessThan(.60);
-  expect(landed.scenes['stardust-butterfly']!.visibleInFrame).toBeGreaterThan(0);
-});
-
-test('a fast wheel crosses eclipse frames in order in either direction', async ({ page }) => {
+test('wheel gestures play the eclipse in both directions and a burst stays within one step', async ({ page }) => {
   await page.goto('./#scene=star-devouring');
   await ready(page);
-  const edge = byId((await snapshot(page)).segments, 'transition', 'sun-umbrella');
-  await seek(page, edge, .64);
+  const { segments } = await snapshot(page);
+  test.setTimeout(45_000);
   await page.mouse.move(720, 450);
 
-  async function roll(delta: number) {
-    const nativeStart = await page.evaluate(() => window.scrollY);
+  async function roll(delta: number, destination: string, edge: Segment, burst = false) {
     const trace = await page.evaluateHandle(() => {
       const samples: number[] = [];
       let frame = 0;
@@ -112,10 +97,10 @@ test('a fast wheel crosses eclipse frames in order in either direction', async (
     });
     try {
       await page.mouse.wheel(0, delta);
-      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(nativeStart + delta);
-      const landing = await page.evaluate(() => window.scrollY /
-        (document.querySelector('#story')!.clientHeight - document.querySelector('.stage')!.clientHeight));
-      await expect.poll(async () => Math.abs((await snapshot(page)).progress - landing)).toBeLessThan(1e-8);
+      if (burst) {
+        for (const extra of [-delta, delta, delta, -delta, delta]) await page.mouse.wheel(0, extra);
+      }
+      await expect(page).toHaveURL(new RegExp('#scene=' + destination + '$'));
       return await trace.evaluate(({ samples }, { start, end }) => samples.map(progress => (progress - start) / (end - start)), edge);
     } finally {
       await trace.evaluate(({ stop }) => stop());
@@ -123,15 +108,27 @@ test('a fast wheel crosses eclipse frames in order in either direction', async (
     }
   }
 
-  const down = await roll(750);
-  const up = await roll(-750);
-  for (const [trace, direction] of [[down, 1], [up, -1]] as const) {
-    expect(trace.some(q => q > .71 && q < .76)).toBe(true);
-    expect(trace.some(q => q > .80 && q < .89)).toBe(true);
-    expect(trace.every((q, index) => direction * (q - (trace[index - 1] ?? q)) >= 0)).toBe(true);
+  for (const [from, to, checkpoint] of [
+    ['star-devouring', 'total-eclipse', .50], ['total-eclipse', 'sun', .50], ['sun', 'sun-umbrella', .88],
+  ] as const) {
+    const edge = byId(segments, 'transition', to);
+    const trace = await roll(750, to, edge, true);
+    expect(trace.some(q => q > .20 && q < .80)).toBe(true);
+    expect(trace.every((q, index) => q >= (trace[index - 1] ?? q))).toBe(true);
+    const landing = byId(segments, 'scene', to);
+    expect((await snapshot(page)).progress).toBeCloseTo(landing.start + checkpoint * (landing.end - landing.start), 10);
+    const pose = () => snapshot(page).then(state => state.scenes[to]);
+    if (from === 'star-devouring') await expect.poll(pose).toMatchObject({ uncover: 0, corona: 1, open: 0 });
+    if (from === 'total-eclipse') await expect.poll(pose).toMatchObject({ uncover: 1, open: 0, star: { body: 0 } });
+    if (from === 'sun') await expect.poll(pose).toMatchObject({ uncover: 1, open: 1 });
+    await page.waitForTimeout(250);
   }
-  expect(down.at(-1)).toBeGreaterThan(1);
-  expect(up.at(-1)).toBeCloseTo(.64, 2);
+  for (const [from, to] of [['sun-umbrella', 'sun'], ['sun', 'total-eclipse'], ['total-eclipse', 'star-devouring']] as const) {
+    const trace = await roll(-750, to, byId(segments, 'transition', from));
+    expect(trace.some(q => q > .20 && q < .80)).toBe(true);
+    expect(trace.every((q, index) => q <= (trace[index - 1] ?? q))).toBe(true);
+    await page.waitForTimeout(250);
+  }
 });
 
 test('the eclipse reveals the sun, the Moravian star forms, and the umbrella opens on a phone viewport', async ({ page }) => {
@@ -140,24 +137,31 @@ test('the eclipse reveals the sun, the Moravian star forms, and the umbrella ope
   await ready(page);
   await page.evaluate(() => { window.__STUDY__!.freezeTime(6.4); window.__STUDY__!.quality('balanced'); });
   const { segments } = await snapshot(page);
-  const edge = byId(segments, 'transition', 'sun-umbrella');
+  const ingress = byId(segments, 'transition', 'total-eclipse');
+  const egress = byId(segments, 'transition', 'sun');
+  let poseId = 'sun-umbrella';
+  const seekEclipse = (reveal: number, time?: number) => {
+    poseId = reveal < .5 ? 'total-eclipse' : 'sun';
+    return seek(page, reveal < .5 ? ingress : egress, reveal < .5 ? reveal * 2 : reveal * 2 - 1, time);
+  };
   const umbrella = byId(segments, 'scene', 'sun-umbrella');
-  const sun = async () => (await snapshot(page)).scenes['sun-umbrella']!;
-  await seek(page, edge, .145);
+  const sun = async () => (await snapshot(page)).scenes[poseId]!;
+  await seekEclipse(.145);
   expect((await sun()).diamond).toBeGreaterThan(.95);
-  await seek(page, edge, .38);
+  await seekEclipse(.38);
   expect(await sun()).toMatchObject({ corona: 1, diamond: 0, uncover: 0, open: 0, rain: 0 });
   const totality = await image(page);
-  await seek(page, edge, .64);
+  await seekEclipse(.64);
   expect(await image(page)).toBe(totality);
-  await seek(page, edge, .64, 7.95);
+  await seekEclipse(.64, 7.95);
   expect(await image(page)).not.toBe(totality);
-  await seek(page, edge, .74);
+  await seekEclipse(.74);
   expect((await sun()).uncover).toBeGreaterThan(.01);
   expect((await sun()).uncover).toBeLessThan(.03);
-  await seek(page, edge, .86);
+  await seekEclipse(.86);
   expect((await sun()).uncover).toBeGreaterThan(.1);
   expect((await sun()).uncover).toBeLessThan(1);
+  poseId = 'sun-umbrella';
   await seek(page, umbrella, .15);
   expect(await sun()).toMatchObject({ uncover: 1, open: 0, rain: 0, star: { body: 0 } });
   await seek(page, umbrella, .28);
@@ -208,14 +212,15 @@ test('the eclipse reveals the sun, the Moravian star forms, and the umbrella ope
   expect(opening.starTop! - opening.handleBottom!).toBeGreaterThan(5);
   await seek(page, umbrella, .28);
   expect(await image(page)).toBe(intermediate);
-  await seek(page, edge, .38);
+  await seekEclipse(.38);
   expect(await image(page)).toBe(totality);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect.poll(async () => (await snapshot(page)).paused).toBe(true);
-  await seek(page, edge, .50);
+  await seekEclipse(.50);
   const still = await image(page);
   await page.waitForTimeout(160);
   expect(await image(page)).toBe(still);
+  poseId = 'sun-umbrella';
   await seek(page, umbrella, .52);
   expect(await sun()).toMatchObject({ open: 0, star: { longTips: 1, shortTips: 1, ignition: 0 } });
   const stillStar = await image(page);
@@ -250,12 +255,12 @@ test('the solar halo spreads from the exposed arc and cools during contraction',
   await page.goto('./#scene=star-devouring');
   await ready(page);
   const { segments } = await snapshot(page);
-  const edge = byId(segments, 'transition', 'sun-umbrella');
+  const edge = byId(segments, 'transition', 'sun');
   const umbrella = byId(segments, 'scene', 'sun-umbrella');
-  const sampleLight = () => page.locator('#canvas-host canvas').evaluate((canvas: HTMLCanvasElement) => {
+  const sampleLight = (id = 'sun-umbrella') => page.locator('#canvas-host canvas').evaluate((canvas: HTMLCanvasElement, sceneId) => {
     const { x, y, radius } = (window.__STUDY__!.snapshot().scenes as {
-      'sun-umbrella': { sun: { x: number; y: number; radius: number } };
-    })['sun-umbrella'].sun;
+      [key: string]: { sun: { x: number; y: number; radius: number } };
+    })[sceneId]!.sun;
     const scale = canvas.width / canvas.clientWidth;
     const pixel = new OffscreenCanvas(1, 1).getContext('2d')!;
     return [-1.75, -.2, 0, .2, 1.75].map(offset => {
@@ -264,9 +269,9 @@ test('the solar halo spreads from the exposed arc and cools during contraction',
       const [red, , blue] = pixel.getImageData(0, 0, 1, 1).data;
       return { red: red!, blue: blue! };
     });
-  });
-  await seek(page, edge, .78);
-  const arc = await sampleLight();
+  }, id);
+  await seek(page, edge, .56);
+  const arc = await sampleLight('sun');
   expect(arc[4]!.red).toBeGreaterThan(arc[0]!.red + 12);
 
   await seek(page, umbrella, .0612);
@@ -342,12 +347,20 @@ test('@production eclipse and independent shelter load under the deployed base p
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
-  await page.goto('#scene=star-devouring');
+  for (const [id, title] of [['total-eclipse', '日全食'], ['sun', '太阳']] as const) {
+    await page.goto('#scene=' + id);
+    await ready(page);
+    await expect(page.locator('#story')).toHaveAttribute('aria-label', title);
+    await page.getByRole('link', { name: '独立观看', exact: true }).click();
+    await ready(page);
+    await expect(page).toHaveURL(url => url.searchParams.get('mode') === 'solo' && url.searchParams.get('scene') === id);
+  }
+  await page.goto('./#scene=sun');
   await ready(page);
   await page.getByRole('link', { name: '下一幕', exact: true }).click();
   await expect(page).toHaveURL(/#scene=sun-umbrella/);
   await ready(page);
-  await expect(page.locator('#scene-description')).toContainText('钻石环');
+  await expect(page.locator('#scene-description')).toContainText('星伞');
   await page.getByRole('link', { name: '独立观看', exact: true }).click();
   await expect(page).toHaveURL(/\?mode=solo&scene=sun-umbrella/);
   await ready(page);

@@ -69,7 +69,7 @@ test('@production procedural artwork, no visible text, local WebGL and independe
   expect(requests.filter((url) => /^https?:/.test(url) && !url.startsWith('http://127.0.0.1'))).toEqual([]);
   expect(await page.evaluate(() => (window as unknown as { __contexts: string[] }).__contexts.some((kind) => kind === 'webgl2'))).toBe(true);
 });
-test('the starfield holds its scroll progress while its lighting and stars evolve', async ({ page }) => {
+test('the starfield holds its sampled pose while its lighting and stars evolve', async ({ page }) => {
   await page.goto('./');
   await ready(page);
   await page.evaluate(() => window.__STUDY__!.freezeTime(0));
@@ -103,19 +103,15 @@ test('the starfield holds its scroll progress while its lighting and stars evolv
   expect(stats.imagePixels).toBe(0);
   expect(stats.generatedPixels).toBe(0);
   expect(stats.backingPixels).toBeLessThanOrEqual(stats.pixelBudget);
-  expect(snapshot.resources).toEqual([{ id: 'starfield', status: 'ready' }, { id: 'stardust-butterfly', status: 'ready' }]);
+  expect(snapshot.resources).toEqual([{ id: 'starfield', status: 'ready' }, { id: 'galaxy', status: 'ready' }]);
   await page.mouse.move(1100, 400);
-  const seedLight = () => page.locator('#opening-sky').evaluate(element => Number(element.style.getPropertyValue('--seed-light')));
-  const seedPosition = () => page.locator('.opening-seed').evaluate(star => {
-    const { x, y, width, height } = star.getBoundingClientRect();
-    return { x, y, width, height };
-  });
-  const initialPosition = await seedPosition();
   await page.mouse.wheel(0, 45);
-  await expect.poll(seedLight).toBeGreaterThan(.15);
-  expect(await seedPosition()).toEqual(initialPosition);
-  await page.mouse.wheel(0, -45);
-  await expect.poll(seedLight).toBe(0);
+  await expect(page.locator('#opening-sky')).toHaveAttribute('data-cue', 'away');
+  await expect(page).toHaveURL(/#scene=galaxy$/);
+  await expect(page.locator('#story')).toHaveAttribute('aria-label', '银河');
+  await expect.poll(async () => (await page.evaluate(() => window.__STUDY__!.snapshot())).resources)
+    .toEqual([{ id: 'galaxy', status: 'ready' }, { id: 'stardust-butterfly', status: 'ready' }]);
+  await expect(page.locator('#next-scene')).toHaveAttribute('href', '#scene=stardust-butterfly');
 });
 test('autonomous solo animation, replay, environment pause and hidden clock', async ({ page }) => {
   await page.goto('?mode=solo&scene=starfield');
@@ -141,7 +137,7 @@ test('autonomous solo animation, replay, environment pause and hidden clock', as
   await page.evaluate(() => { Reflect.deleteProperty(document, 'hidden'); document.dispatchEvent(new Event('visibilitychange')); });
   await expect.poll(async () => Number((await page.evaluate(() => window.__STUDY__!.snapshot())).ambientTime)).toBeGreaterThan(Number(hiddenTime));
 });
-test('mobile touch scroll, narrow layout, orientation and generated-buffer budget', async ({ browser, baseURL }) => {
+test('mobile swipe steps once, preserving the checkpoint through resize and orientation changes', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   const page = await context.newPage();
   await page.goto(baseURL!);
@@ -149,32 +145,68 @@ test('mobile touch scroll, narrow layout, orientation and generated-buffer budge
   const settledSurfaces = ((await page.evaluate(() => window.__STUDY__!.snapshot())).renderer as { surfaces: number }).surfaces;
   const session = await context.newCDPSession(page);
   await session.send('Input.synthesizeScrollGesture', { x: 250, y: 600, yDistance: -450, speed: 900, gestureSourceType: 'touch' });
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(250);
-  await expect.poll(() => page.evaluate(() => {
-    const travel = document.querySelector('#story')!.clientHeight - document.querySelector('.stage')!.clientHeight;
-    return Math.abs(Number(window.__STUDY__!.snapshot().progress) - window.scrollY / travel);
-  })).toBeLessThan(.001);
+  await expect(page.locator('#opening-sky')).toHaveAttribute('data-cue', 'away');
+  await expect(page).toHaveURL(/#scene=galaxy$/);
   for (const size of [{ width: 360, height: 780 }, { width: 844, height: 390 }]) {
     const before = Number((await page.evaluate(() => window.__STUDY__!.snapshot())).progress);
     await page.setViewportSize(size);
     await expect.poll(async () => (await page.locator('#canvas-host canvas').boundingBox())?.width).toBe(size.width);
-    await expect.poll(async () => Number((await page.evaluate(() => window.__STUDY__!.snapshot())).progress)).toBeCloseTo(before, 1);
+    expect(Number((await page.evaluate(() => window.__STUDY__!.snapshot())).progress)).toBe(before);
     await expect.poll(async () => ((await page.evaluate(() => window.__STUDY__!.snapshot())).viewport as { width: number }).width).toBe(size.width);
     await expect.poll(async () => ((await page.evaluate(() => window.__STUDY__!.snapshot())).renderer as { surfaces: number }).surfaces).toBe(settledSurfaces);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const stats = (await page.evaluate(() => window.__STUDY__!.snapshot())).renderer as { backingPixels: number; pixelBudget: number };
     expect(stats.backingPixels).toBeLessThanOrEqual(stats.pixelBudget);
   }
+  await page.waitForTimeout(250);
+  await session.send('Input.synthesizeScrollGesture', { x: 250, y: 120, yDistance: 160, speed: 480, gestureSourceType: 'touch' });
+  await expect(page).toHaveURL(/#scene=starfield$/);
+  await expect(page.locator('#opening-sky')).toHaveAttribute('data-cue', 'return');
   await context.close();
+});
+test('keyboard and chapter links share the step lock, while history and debug seek can relocate', async ({ page }) => {
+  await page.goto('./');
+  await ready(page);
+  await page.mouse.move(720, 450);
+  await page.mouse.wheel(0, 7);
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Control+ArrowDown');
+  await page.locator('#next-scene').focus();
+  await page.keyboard.press('ArrowDown');
+  expect(await page.evaluate(() => window.__STUDY__!.snapshot().progress)).toBe(0);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#scene=galaxy$/);
+  await page.reload();
+  await ready(page);
+  expect(await page.evaluate(() => window.__STUDY__!.snapshot().selected)).toBe('galaxy');
+
+  await page.evaluate(() => { location.hash = 'scene=stardust-butterfly'; });
+  await page.waitForFunction(() => {
+    const { progress, segments } = window.__STUDY__!.snapshot();
+    const edge = (segments as { id: string; kind: string; start: number; end: number }[])
+      .find(segment => segment.id === 'stardust-butterfly' && segment.kind === 'transition')!;
+    return Number(progress) > edge.start && Number(progress) < edge.end;
+  });
+  await seek(page, 0);
+  await expect(page.locator('#opening-sky')).toHaveAttribute('data-cue', 'return');
+  await page.evaluate(() => { location.hash = 'scene=deer-stargazing'; });
+  await expect(page.locator('#story')).toHaveAttribute('aria-label', '如小鹿一样看星辰');
+  const last = await page.evaluate(() => window.__STUDY__!.snapshot().progress);
+  await page.waitForTimeout(250);
+  await page.keyboard.press('Space');
+  await page.mouse.wheel(0, 100);
+  await expect.poll(() => page.evaluate(() => window.__STUDY__!.snapshot().progress)).toBe(last);
+  await expect(page.locator('#next-scene')).toBeHidden();
 });
 test('@production reduced motion pauses the artwork and no JavaScript keeps accessible context', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto(baseURL!);
   await ready(page);
-  await expect(page.locator('body')).toHaveAttribute('data-presentation', 'reduced');
-  expect((await page.locator('#story').boundingBox())!.height).toBeGreaterThan(905);
+  await expect(page.locator('body')).toHaveAttribute('data-presentation', 'step');
   await expect(page.locator('#ambient-toggle')).toHaveAttribute('aria-label', '继续动态');
+  await page.keyboard.press('PageDown');
+  expect(new URL(page.url()).hash).toBe('#scene=galaxy');
   await context.close();
   const staticContext = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await staticContext.newPage();
@@ -182,6 +214,8 @@ test('@production reduced motion pauses the artwork and no JavaScript keeps acce
   await expect(staticPage.locator('#scene-description')).toContainText('程序生成');
   await expect(staticPage.locator('canvas')).toHaveCount(0);
   await expect(staticPage.locator('.quiet-sky')).toBeVisible();
+  await staticPage.getByRole('heading', { name: '如小鹿一样看星辰' }).scrollIntoViewIfNeeded();
+  await expect(staticPage.getByRole('heading', { name: '如小鹿一样看星辰' })).toBeInViewport();
   expect(await staticPage.locator('img').count()).toBe(0);
   await staticContext.close();
 });
@@ -200,6 +234,9 @@ test('canvas failure releases generated buffers and can recreate the artwork', a
   await ready(page);
   await page.evaluate(() => window.__STUDY__!.fail());
   await expect(page.locator('body')).toHaveAttribute('data-presentation', 'fallback');
+  await page.mouse.move(400, 400);
+  await page.mouse.wheel(0, 520);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await page.getByRole('button', { name: '重新载入' }).click();
   await ready(page);
   await expect(page.locator('#opening-sky')).toBeVisible();

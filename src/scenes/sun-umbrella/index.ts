@@ -6,6 +6,7 @@ import { createSolarLight, sampleEclipse, solarLayout } from '../../visuals/sola
 import { createSolarNetwork } from './solar-network.ts';
 import { createMoravianStar, sampleMoravianStar } from '../../visuals/solar/moravian-star.ts';
 import { createUmbrella } from '../../visuals/solar/umbrella.ts';
+import { TOTAL_ECLIPSE } from '../../visuals/solar/story-poses.ts';
 
 const SOLO_ECLIPSE_END = .33;
 const SHELTER_START = .63;
@@ -64,3 +65,14 @@ export function createScene(): Scene {
     diagnostics() { return diagnostics; },
   };
 }
+
+function createSolarPoseScene(reveal: number): Scene {
+  const solar = createScene();
+  return {
+    ...solar,
+    sample(frame) { solar.sample({ ...frame, q: 0, reveal: frame.reveal ?? reveal, scrollDriven: true }); },
+  };
+}
+
+export function createTotalityScene(): Scene { return createSolarPoseScene(TOTAL_ECLIPSE); }
+export function createSunScene(): Scene { return createSolarPoseScene(1); }

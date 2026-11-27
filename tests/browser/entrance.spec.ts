@@ -89,7 +89,7 @@ test('the same animated dust stays onscreen across delayed WebGL startup', async
   } finally { releaseScene(); }
 });
 
-test('stars flash at their peak and the dotted cue loops and redraws after scrolling back', async ({ page }) => {
+test('stars flash at their peak and the dotted cue loops and redraws after a return step', async ({ page }) => {
   await page.goto('./');
   const sky = page.locator('#opening-sky');
   const cue = sky.locator('.opening-cue');
@@ -136,9 +136,12 @@ test('stars flash at their peak and the dotted cue loops and redraws after scrol
   expect(await cueFrame(3550)).toEqual({ first: true, last: true, count: 27 });
   expect(await cueFrame(8650)).toEqual({ first: false, last: false, count: 0 });
   expect(await cueFrame(9050)).toMatchObject({ first: true, last: false });
+  await page.mouse.move(720, 450);
   await page.mouse.wheel(0, 45);
   await expect(sky).toHaveAttribute('data-cue', 'away');
   await expect(cue).toHaveCSS('opacity', '0');
+  await expect(page).toHaveURL(/#scene=galaxy$/);
+  await page.waitForTimeout(250);
   await page.mouse.wheel(0, -45);
   await expect(sky).toHaveAttribute('data-cue', 'return');
   expect(await cueFrame(100)).toEqual({ first: false, last: false, count: 0 });

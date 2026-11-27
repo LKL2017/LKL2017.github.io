@@ -1,8 +1,12 @@
 import type { StoryManifest, SceneDefinition, TransitionDefinition } from '../engine/contracts.ts';
 import { starToButterflies } from '../transitions/star-to-butterflies.ts';
+import { TOTAL_ECLIPSE } from '../visuals/solar/story-poses.ts';
 
 type SceneSegment = { kind: 'scene'; scene: SceneDefinition; weight: number };
-type BlendSegment = { kind: 'transition'; from: SceneDefinition; to: SceneDefinition; weight: number; effect: TransitionDefinition['kind'] };
+type BlendSegment = {
+  kind: 'transition'; from: SceneDefinition; to: SceneDefinition; weight: number;
+  effect: TransitionDefinition['kind']; timing?: TransitionDefinition['timing'];
+};
 export type Segment = (SceneSegment | BlendSegment) & { start: number; end: number };
 export interface SceneSample { id: string; q: number; opacity: number; reveal?: number; departure?: number }
 export interface StorySample {
@@ -10,7 +14,7 @@ export interface StorySample {
   local: number;
   layers: SceneSample[];
   scene: SceneDefinition;
-  blackout?: boolean;
+  overlay?: boolean;
 }
 export const clamp = (value: number) => Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
 
@@ -33,7 +37,10 @@ export function compileTimeline(manifest: StoryManifest): Segment[] {
     const next = manifest.scenes[index + 1];
     if (!next) return;
     const edge = manifest.transitions.find((item) => item.from === scene.id && item.to === next.id);
-    pending.push({ kind: 'transition', from: scene, to: next, weight: edge?.weight ?? 0.25, effect: edge?.kind ?? 'crossfade' });
+    pending.push({
+      kind: 'transition', from: scene, to: next, weight: edge?.weight ?? 0.25,
+      effect: edge?.kind ?? 'crossfade', timing: edge?.timing,
+    });
   });
   const total = pending.reduce((sum, item) => sum + item.weight, 0);
   let offset = 0;
@@ -43,7 +50,7 @@ export function compileTimeline(manifest: StoryManifest): Segment[] {
     return { ...item, start, end: index === pending.length - 1 ? 1 : offset / total };
   });
 }
-export function sampleTimeline(segments: readonly Segment[], progress: number): StorySample {
+export function sampleTimeline(segments: readonly Segment[], progress: number, reducedMotion = false): StorySample {
   const p = clamp(progress);
   const segment = segments.find((item) => p < item.end) ?? segments.at(-1);
   if (!segment) throw new Error('Empty timeline');
@@ -54,6 +61,9 @@ export function sampleTimeline(segments: readonly Segment[], progress: number): 
   const { from, to, effect } = segment;
   let layers: SceneSample[];
   switch (effect) {
+    case 'hold-outgoing':
+      layers = [{ id: from.id, q: 1, opacity: 1 }];
+      break;
     case 'star-to-butterflies':
       layers = starToButterflies(to.id, local);
       break;
@@ -61,17 +71,20 @@ export function sampleTimeline(segments: readonly Segment[], progress: number): 
       layers = [{ id: from.id, q: 1, opacity: 1, departure: local }];
       break;
     case 'solar-eclipse':
+      layers = [{ id: to.id, q: 0, opacity: 1, reveal: local * TOTAL_ECLIPSE }];
+      break;
+    case 'solar-uncover':
+      layers = [{ id: to.id, q: 0, opacity: 1, reveal: TOTAL_ECLIPSE + local * (1 - TOTAL_ECLIPSE) }];
+      break;
     case 'rain-to-sea':
       layers = [{ id: to.id, q: 0, opacity: 1, reveal: local }];
       break;
     case 'sea-to-night': {
-      const seaEnd = .47;
-      const nightStart = .58;
-      layers = local < .5
-        ? [{ id: from.id, q: 1, opacity: 1, departure: clamp(local / seaEnd) }]
-        : [{ id: to.id, q: 0, opacity: 1, reveal: clamp((local - nightStart) / (1 - nightStart)) }];
-      return { segment, local, layers, scene: local < .5 ? from : to,
-        blackout: local >= seaEnd && local <= nightStart };
+      const sea: SceneSample = { id: from.id, q: 1, opacity: 1, departure: local };
+      const night: SceneSample = { id: to.id, q: 0, opacity: 1, reveal: local };
+      const enteringNight = local >= .5;
+      layers = reducedMotion ? [enteringNight ? night : sea] : [night, sea];
+      return { segment, local, layers, scene: enteringNight ? to : from, overlay: !reducedMotion };
     }
     case 'crossfade':
       layers = [{ id: from.id, q: 1, opacity: 1 }, { id: to.id, q: 0, opacity: local }];

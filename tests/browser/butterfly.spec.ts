@@ -150,8 +150,9 @@ test('reduced-motion butterflies remain static and can navigate between scenes w
     expect((await snapshot(page)).scenes['stardust-butterfly']!.byArm).toEqual([5,5]);
     const before = await image(page); await page.waitForTimeout(120); expect(await image(page)).toEqual(before);
     await page.getByRole('link', { name: '上一幕', exact: true }).click(); await ready(page);
-    await expect(page).toHaveURL(/#scene=starfield/);
+    await expect(page).toHaveURL(/#scene=galaxy/);
     await expect.poll(async () => (await image(page)).some((value, i) => value !== before[i])).toBe(true);
+    await page.waitForTimeout(250);
     await page.getByRole('link', { name: '下一幕', exact: true }).click(); await ready(page);
     await expect.poll(async () => (await image(page)).every((value, i) => value === before[i])).toBe(true);
     await expect(page.locator('#scene-description')).toContainText('错峰生出双翼');
@@ -169,7 +170,7 @@ test('@production butterfly solo and story deep links work under the deployed ba
   await expect(page).toHaveURL(/#scene=stardust-butterfly/);
   await expect(page.locator('#canvas-host')).toHaveCSS('visibility', 'visible');
   await page.getByRole('link', { name: '上一幕', exact: true }).click();
-  await expect(page).toHaveURL(/#scene=starfield/);
+  await expect(page).toHaveURL(/#scene=galaxy/);
   await expect(page.locator('#canvas-host')).toHaveCSS('visibility', 'visible');
   expect(errors).toEqual([]); expect(missing).toEqual([]);
 });
