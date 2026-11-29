@@ -78,11 +78,17 @@ vec3 coronaLight(vec2 direction, float distance, float aa) {
   float inner = .40 * exp(-dr * 13.) * (.56 + .44 * detail);
   float streamer = .55 * reach * detail * exp(-dr * (5.7 - 3.0 * reach));
   float fringe = (.25 + .75 * pow(.5 + .5 * cos(angle * 7. + .5), 3.))
-    * .17 * exp(-abs(distance - .030) * 86.);
-  float veil = .19 * exp(-dr * 2.1);
+    * .19 * exp(-abs(distance - .030) * 82.);
+  // Two delicate chromosphere rose-coral prominences arching softly off the lunar limb.
+  float p1 = exp(-pow(angle - 2.34, 2.) * 42.) * exp(-abs(distance - .048) * 34.) * (.82 + .18 * sin(uTime * 1.4 + 1.1));
+  float p2 = exp(-pow(angle + .38, 2.) * 54.) * exp(-abs(distance - .038) * 40.) * (.80 + .20 * cos(uTime * 1.15 + 2.4));
+  float prominences = (p1 * .52 + p2 * .44) * smoothstep(-.01, .025, distance);
+  float veil = .20 * exp(-dr * 2.1);
   float taper = 1. - smoothstep(1.00, 1.92, dr);
   return smoothstep(-aa, .040, distance) * taper *
-    (vec3(.89, .93, 1.) * (inner + streamer + veil) + vec3(1., .72, .52) * fringe);
+    (vec3(.90, .94, 1.) * (inner + streamer + veil)
+      + vec3(1., .72, .52) * fringe
+      + vec3(1., .42, .48) * prominences);
 }
 
 float beadScatter(vec2 p, float angle) {
@@ -149,9 +155,10 @@ void main() {
   if (pastContact > .5 && dr < aa) {
     float depth = sqrt(max(0., 1. - r * r));
     vec2 fromCore = p - vec2(.22, -.18);
-    float core = exp(-dot(fromCore, fromCore) * 3.8);
-    float body = .023 + depth * (.050 + core * (.11 + .06 * crest));
-    light += vec3(1., .45, .14) * body * disk * facing;
+    float core = exp(-dot(fromCore, fromCore) * 3.6);
+    float limbHeat = exp(-depth * 3.8) * .045;
+    float body = .028 + depth * (.062 + core * (.135 + .07 * crest)) + limbHeat;
+    light += vec3(1., .46, .15) * body * disk * facing;
   }
   if (uUncover > .004 && dr > -.40) {
     light += photosphereScatter(direction, dr, moon, reveal, crest, settled);
@@ -161,7 +168,9 @@ void main() {
       light += vec3(1., .93, .79) * beads;
     }
   }
-  vec3 color = min(mix(light, vec3(.27, .49, .95) * light.r, uCooling), vec3(1.));
+  float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.;
+  vec3 cooled = mix(light, vec3(.27, .49, .95) * light.r, uCooling);
+  vec3 color = max(vec3(0.), min(cooled, vec3(1.)) + dither * step(.005, max(cooled.r, cooled.b)));
   float surfaceCover = disk * facing * pastContact;
   float cover = max(moonCover, surfaceCover);
   finalColor = vec4(color, max(cover, max(max(color.r, color.g), color.b))) * uOpacity;

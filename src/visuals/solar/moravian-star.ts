@@ -1,7 +1,7 @@
-import { Buffer, BufferUsage, Geometry, Mesh, Shader, UniformGroup } from 'pixi.js';
+import { Buffer, BufferUsage, Container, Geometry, Mesh, MeshGeometry, Shader, UniformGroup } from 'pixi.js';
 import type { SceneContext } from '../../engine/contracts.ts';
 import { easedRange, type solarLayout } from './eclipse.ts';
-import { fragment, vertex } from './moravian-light.ts';
+import { fragment, glintFragment, glintVertex, vertex } from './moravian-light.ts';
 
 type Point = [number, number, number];
 type Face = { vertices: number[]; peak?: number };
@@ -164,8 +164,27 @@ export function createMoravianStar(context: SceneContext) {
     uTravel: { value: 0, type: 'f32' },
   });
   const shader = Shader.from({ gl: { vertex, fragment }, resources: { uniforms } });
-  context.own({ dispose() { geometry.destroy(true); shader.destroy(); } });
-  const view = new Mesh({ geometry, shader, eventMode: 'none' });
+  const glintGeometry = new MeshGeometry({
+    positions: new Float32Array([-1, -1, 1, -1, 1, 1, -1, 1]),
+    indices: new Uint32Array([0, 1, 2, 0, 2, 3]),
+  });
+  const glintUniforms = new UniformGroup({
+    uIntensity: { value: 0, type: 'f32' },
+    uCooling: { value: 1, type: 'f32' },
+  });
+  const glintShader = Shader.from({ gl: { vertex: glintVertex, fragment: glintFragment }, resources: { uniforms: glintUniforms } });
+  context.own({
+    dispose() {
+      geometry.destroy(true);
+      shader.destroy();
+      glintGeometry.destroy(true);
+      glintShader.destroy();
+    },
+  });
+  const starMesh = new Mesh({ geometry, shader, eventMode: 'none' });
+  const glintMesh = new Mesh({ geometry: glintGeometry, shader: glintShader, blendMode: 'add', eventMode: 'none', visible: false });
+  const view = new Container({ eventMode: 'none' });
+  view.addChild(starMesh, glintMesh);
   let cursor = 0;
 
   function write(point: Point, edge: Point, facing: number, side: number, rise: number, glow: number) {
@@ -259,7 +278,15 @@ export function createMoravianStar(context: SceneContext) {
       });
 
       const top = layout.y + Math.min(...points.map(point => point[1])) * scale;
-      if (!flash || !flashPoint || flashAmount <= .01) return { top };
+      if (!flash || !flashPoint || flashAmount <= .01) {
+        glintMesh.visible = false;
+        return { top };
+      }
+      glintMesh.visible = true;
+      glintMesh.position.set(flashPoint[0], flashPoint[1]);
+      glintMesh.scale.set(.32 + .12 * flashAmount);
+      glintUniforms.uniforms.uIntensity = flashAmount * opacity;
+      glintUniforms.uniforms.uCooling = pose.cooling;
       return { top, flare: {
         index: flash.index, x: layout.x + flashPoint[0] * scale, y: layout.y + flashPoint[1] * scale, intensity: flashAmount,
       } };

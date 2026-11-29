@@ -81,13 +81,17 @@ void main() {
   float glow = (1. - smoothstep(.30, 1., r)) * exp(-r * r * 4.);
   vec2 arms = abs(vUV);
   float sparkle = exp(-min(arms.x * 20. + arms.y * 3.6, arms.y * 20. + arms.x * 3.6))
-    * (1. - smoothstep(.31, 1., r)) * smoothstep(.86, 1., vStyle.y) * front;
+    * (1. - smoothstep(.31, 1., r)) * smoothstep(.80, 1., vStyle.y) * front;
+  // Traveling warm energy pulses gliding gently along the spherical constellation edges.
+  float edgePulse = pow(.5 + .5 * sin(vUV.x * 2.8 - uTime * 2.15 + vStyle.y * 27.), 5.0) * front;
   float ink = isStar
-    ? core * (.78 + .28 * vStyle.y + .22 * sweep) + glow * (.16 + .23 * sweep) + sparkle * (.19 + .27 * sweep)
-    : (core * .45 + glow * .08) * (.51 + .49 * vStyle.y) * (1. + .90 * sweep);
+    ? core * (.82 + .30 * vStyle.y + .22 * sweep) + glow * (.20 + .24 * sweep) + sparkle * (.28 + .30 * sweep)
+    : (core * (.46 + .32 * edgePulse) + glow * (.09 + .10 * edgePulse)) * (.52 + .48 * vStyle.y) * (1. + .90 * sweep);
   float fade = smoothstep(.012, .053, uUncover);
-  vec3 gold = mix(vec3(1., .49, .16), vec3(1., .82, .51), front * (.51 + .45 * vStyle.y));
-  vec3 warm = isStar ? mix(gold, vec3(1., .95, .79), core * front * vStyle.y) : gold;
+  vec3 gold = mix(vec3(1., .49, .16), vec3(1., .84, .54), front * (.52 + .44 * vStyle.y));
+  vec3 warm = isStar
+    ? mix(gold, vec3(1., .96, .82), core * front * vStyle.y)
+    : mix(gold, vec3(1., .95, .78), edgePulse * .55);
   vec3 blue = mix(vec3(.19, .37, .94), vec3(.72, .88, 1.), front * (.34 + .54 * vStyle.y));
   vec3 color = mix(warm, blue, uCooling);
   float alpha = aperture * ink * depth * fade * energy * uVisibility;

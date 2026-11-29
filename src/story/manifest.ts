@@ -94,7 +94,7 @@ export const manifest: StoryManifest = {
     seed: 20261126,
     poster: '',
     playback: 'ambient',
-    soloDuration: 4.8,
+    soloDuration: 5.4,
     load: () => import('../scenes/deer-stargazing/index.ts'),
   }],
   transitions: [
@@ -121,8 +121,8 @@ export const manifest: StoryManifest = {
       timing: { duration: 3.5, cues: [['transition', .24, .90], ['transition', .52, 1.70], ['transition', .98, 2.80]] },
     }, {
       from: 'deep-sea-of-time', to: 'deer-stargazing', weight: 1.45, kind: 'sea-to-night',
-      timing: { duration: 4, cues: [['transition', .27, 1.11], ['transition', .66, 2.38],
-        ['transition', .87, 3.03], ['to', .22, 3.70]] },
+      timing: { duration: 5.0, cues: [['transition', .27, 1.15], ['transition', .66, 2.40],
+        ['transition', .87, 3.05], ['to', .12, 3.70]] },
     },
   ],
 };

@@ -7,17 +7,16 @@ import { createNightSky } from './night-sky.ts';
 
 export function createScene(): Scene {
   const view = new Container({ eventMode: 'none' });
-  const sky = createNightSky();
   const ground = new Container({ eventMode: 'none' });
-  const meadow = createMeadow();
   const fawn = createFawn();
+  let sky: ReturnType<typeof createNightSky>;
+  let meadow: ReturnType<typeof createMeadow>;
   let seed: number;
   let frame: SceneFrame | undefined;
   let diagnostics: Record<string, unknown> = {};
-  ground.addChild(meadow.farRidge, fawn.view, meadow.foreground, meadow.grass);
-  view.addChild(sky.backdrop, meadow.horizon, sky.view, ground);
 
   function resize(viewport: Viewport) {
+    if (!sky || !meadow) return;
     sky.resize(viewport, seed);
     const { width, height, mobile } = viewport;
     const hoofX = mobile ? .34 : .35;
@@ -33,17 +32,21 @@ export function createScene(): Scene {
     view,
     async prepare(context) {
       seed = context.seed;
+      sky = createNightSky(context);
+      meadow = createMeadow(context);
+      ground.addChild(meadow.farRidge, meadow.fireflies, fawn.view, meadow.foreground, meadow.grass);
+      view.addChild(sky.backdrop, meadow.horizon, sky.view, ground);
       resize(context.viewport);
     },
     resize,
     sample(next) { frame = next; },
     reset() { frame = undefined; },
     render() {
-      if (!frame) return;
+      if (!frame || !sky || !meadow) return;
       const { q, reveal, reducedMotion, scrollDriven } = frame;
       const time = reducedMotion ? 0 : Math.max(0, frame.ambientTime - (frame.activationTime ?? 0));
-      const storyArrival = reveal === undefined ? .84 + .16 * easedRange(q, 0, .30) : reveal * .84;
-      const soloArrival = .84 * easedRange(q, 0, .64) + .16 * easedRange(q, .64, 1);
+      const storyArrival = reveal === undefined ? .84 + .16 * Math.min(1, Math.max(0, q / .62)) : reveal * .84;
+      const soloArrival = .84 * easedRange(q, 0, .64) + .16 * Math.min(1, Math.max(0, (q - .64) / .36));
       const arrival = reducedMotion ? 1 : scrollDriven ? storyArrival : soloArrival;
       const stars = easedRange(arrival, 0, .46);
       // Let the night emerge behind the retreating water before the grass appears.
@@ -53,7 +56,10 @@ export function createScene(): Scene {
       const horizon = easedRange(arrival, .43, .73);
       const land = easedRange(arrival, .52, .82);
       const silhouette = easedRange(arrival, .65, .89);
-      const look = easedRange(arrival, .84, 1);
+      // Single-eased, unhurried head lift across the full entry into the stargazing checkpoint.
+      const look = reducedMotion ? 1
+        : reveal !== undefined ? 0
+        : scrollDriven ? easedRange(q, 0, .62) : easedRange(q, .64, 1);
 
       // A quiet glance and ear turn lead into the brief meteor, leaving room between passes.
       const cycle = time % 14;
@@ -73,15 +79,15 @@ export function createScene(): Scene {
       ground.alpha = land;
       if (ground.visible) {
         fawn.update(gaze, time, silhouette, earTurn);
-        meadow.sample(time);
+        meadow.sample(time, land * easedRange(arrival, .60, .84));
       }
       diagnostics = { stars, horizon, land, silhouette, look, gaze, meteor };
     },
     dispose() {
       view.destroy({ children: true });
-      meadow.dispose();
+      meadow?.dispose();
       fawn.dispose();
-      sky.dispose();
+      sky?.dispose();
       frame = undefined;
     },
     diagnostics() { return diagnostics; },

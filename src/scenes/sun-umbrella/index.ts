@@ -30,7 +30,7 @@ export function createScene(): Scene {
       glow = createSolarLight(context, 3.12);
       network = createSolarNetwork(context);
       moravian = createMoravianStar(context);
-      umbrella = createUmbrella();
+      umbrella = createUmbrella(context);
       view.addChild(glow.view, network.view, moravian.view, umbrella.rainView, umbrella.view);
     },
     resize(viewport) { sky.resize(viewport); },
