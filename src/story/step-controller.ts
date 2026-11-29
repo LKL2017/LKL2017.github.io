@@ -26,6 +26,7 @@ export class StepController {
   private motion: MediaQueryList;
   private changed: (progress: number) => void;
   private settled?: (scene: string) => void;
+  private boundary?: (direction: Direction) => void;
 
   constructor(
     stage: HTMLElement,
@@ -33,11 +34,13 @@ export class StepController {
     motion: MediaQueryList,
     changed: (progress: number) => void,
     settled?: (scene: string) => void,
+    boundary?: (direction: Direction) => void,
   ) {
     this.segments = segments;
     this.motion = motion;
     this.changed = changed;
     this.settled = settled;
+    this.boundary = boundary;
     this.ids = segments.flatMap(segment => segment.kind === 'scene' ? [segment.scene.id] : []);
     this.totalWeight = segments.reduce((sum, segment) => sum + segment.weight, 0);
     const { signal } = this.events;
@@ -94,7 +97,11 @@ export class StepController {
     const start = this.state.progress;
     const from = sampleTimeline(this.segments, start).scene.id;
     const to = this.ids[this.ids.indexOf(from) + direction];
-    if (!to || !this.gate.accept(now)) return false;
+    if (!to) {
+      this.boundary?.(direction);
+      return false;
+    }
+    if (!this.gate.accept(now)) return false;
     const end = sceneProgress(this.segments, to);
     const complete = () => {
       this.tween = undefined;

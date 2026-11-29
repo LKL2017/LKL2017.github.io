@@ -51,6 +51,14 @@ export interface Scene {
 export interface SceneDefinition {
   id: string;
   title: string;
+  /** Poetic handwritten display title; empty string hides the main title and keeps only the subtitle. */
+  poemTitle?: string;
+  /** Quiet poetic subtitle rendered beneath the handwritten title. */
+  poemSubtitle?: string;
+  /** Subtle starlight accent color for the caption glow and active constellation star. */
+  accent?: string;
+  /** Caption placement to avoid hero subjects (defaults to bottom-left). */
+  captionPosition?: 'bottom-left' | 'top-left';
   description: string;
   weight: number;
   checkpoint: number;

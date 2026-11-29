@@ -9,6 +9,20 @@
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%mark.svg" />
     <link rel="stylesheet" href="/src/styles/main.css" />
     <style>
+      @font-face {
+        font-family: 'ZhiMangXing';
+        src: url('%BASE_URL%fonts/zhi-mang-xing.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'LXGWWenKaiLight';
+        src: url('%BASE_URL%fonts/lxgw-wenkai-light.woff2') format('woff2');
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+      }
       .quiet-sky { position: absolute; inset: 0; pointer-events: none; opacity: var(--dust-opacity, 1); }
       .quiet-sky[hidden] { display: none; }
       .opening-dust {
@@ -34,9 +48,11 @@
       .opening-dust .opening-seed::before { opacity: var(--seed-light, 0); }
       .opening-cue {
         position: absolute; left: 50%; bottom: calc(max(26px, env(safe-area-inset-bottom)) + 46px);
-        width: 60px; height: 112px; transform: translateX(-50%); opacity: 0;
+        width: 60px; height: 112px; transform: translateX(-50%); opacity: 0; pointer-events: none;
       }
-      .quiet-sky:is([data-cue="initial"], [data-cue="return"]) .opening-cue { opacity: 1; }
+      .quiet-sky:is([data-cue="initial"], [data-cue="return"]) .opening-cue {
+        opacity: 1; pointer-events: auto; cursor: pointer;
+      }
       .opening-cue i {
         position: absolute; left: var(--x); top: var(--y); width: var(--size, 2px); height: var(--size, 2px);
         border-radius: 50%; background: #afc9ec; opacity: var(--rest, .68);
@@ -44,6 +60,9 @@
       .opening-cue i:nth-child(3n) { --size: 1.5px; --rest: .47; }
       .opening-cue i:first-child, .opening-cue .opening-cue-tip { --size: 2.8px; background: #dbeaff; }
       @media (max-width: 700px) { .opening-dust { top: 48%; } }
+      @media (max-width: 700px), (pointer: coarse) {
+        .opening-cue { transform: translateX(-50%) scaleY(-1); }
+      }
       @media (prefers-reduced-motion: no-preference) {
         .opening-dust i { animation: star-breath var(--half-period, 3.5s) ease-in-out var(--offset, -2.4s) infinite alternate; }
         .opening-dust i:nth-child(2n) { --half-period: 4.1s; --offset: -4.5s; }

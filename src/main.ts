@@ -7,6 +7,7 @@ import type { Quality, SceneDefinition } from './engine/contracts.ts';
 import { StepController } from './story/step-controller.ts';
 import { manifest } from './story/manifest.ts';
 import { clamp, compileTimeline, resourceWindow, sampleTimeline, sceneProgress } from './story/timeline.ts';
+import { createStoryChrome } from './ui/story-chrome.ts';
 import { sampleCoreOpening, STARFIELD_UNFOLD_END, storyStarfieldProgress } from './visuals/galaxy/entrance.ts';
 
 const element = <T extends HTMLElement = HTMLElement>(id: string) => {
@@ -33,7 +34,9 @@ const previousScene = element<HTMLAnchorElement>('previous-scene');
 const nextScene = element<HTMLAnchorElement>('next-scene');
 const studyTools = import.meta.env.DEV && import.meta.env.VITE_STUDY_TOOLS === '1';
 const studyControls = element('study-controls');
-if (!studyTools) {
+if (studyTools) {
+  document.body.dataset.study = '1';
+} else {
   studyControls.remove();
   const cleanUrl = location.origin + location.pathname;
   if (location.href !== cleanUrl) history.replaceState(null, '', cleanUrl);
@@ -73,6 +76,10 @@ let warmupSeconds = 0;
 let slowSeconds = 0;
 let automaticQuality = true;
 const events = new AbortController();
+const chrome = createStoryChrome(stage, definitions, selectScene, () => selectScene(first), events.signal);
+openingCue.addEventListener('click', () => {
+  if (!solo && progress === 0) controller?.step(1);
+}, { signal: events.signal });
 const manager = new SceneManager(definitions, viewport, () => { dirty = true; resizePending = true; }, (url, signal) => {
   if (!renderer) return Promise.reject(new Error('Renderer is not ready'));
   return renderer.loadImage(url, signal);
@@ -149,7 +156,7 @@ function configurePresentation(): void {
     controller = new StepController(stage, segments, media, (next) => {
       progress = next;
       dirty = true;
-    }, studyTools ? recordStudyScene : undefined);
+    }, studyTools ? recordStudyScene : undefined, (direction) => chrome.pulseBoundary(direction));
     controller.seek(progress);
   }
   storyKeys.hidden = !controller;
@@ -161,10 +168,21 @@ function configurePresentation(): void {
     storyLink.hidden = !solo;
     soloLink.hidden = solo;
   }
+  syncChrome(selected);
+}
+
+function syncChrome(scene: SceneDefinition): void {
+  chrome.update({
+    visible: Boolean(renderer) && !solo && !failed && hasPresented,
+    scene,
+    transition: controller?.transition,
+    reduced,
+    paused,
+  });
 }
 
 function updateUi(scene: SceneDefinition, transition: boolean): void {
-  const key = scene.id + String(transition) + String(solo);
+  const key = scene.id + String(transition) + String(solo) + String(paused) + String(reduced) + String(hasPresented) + String(controller?.transition?.join(':') ?? '');
   if (lastUi === key) return;
   lastUi = key;
   selected = scene;
@@ -181,6 +199,7 @@ function updateUi(scene: SceneDefinition, transition: boolean): void {
   sceneDescription.textContent = scene.id === first.id
     ? '静谧的冷色星点。切向下一幕时，星尘凝成暖色星核，双旋臂向外展开。'
     : scene.description;
+  syncChrome(scene);
 }
 function soloLabel(label: string): void { soloPlay.setAttribute('aria-label', label); }
 function ambientLabel(): void {
@@ -212,6 +231,7 @@ function selectScene(scene: SceneDefinition): void {
   const distance = definitions.indexOf(scene) - definitions.indexOf(current);
   if (!reduced && (distance === -1 || distance === 1) && controller?.step(distance)) return;
   seek(target);
+  if (studyTools) recordStudyScene(scene.id);
   updateUi(scene, false);
 }
 
@@ -254,6 +274,7 @@ if (studyTools) {
 function toggleAmbient(): void {
   paused = !paused;
   ambientLabel();
+  syncChrome(selected);
   dirty = true;
 }
 window.addEventListener('keydown', (event) => {
@@ -451,7 +472,10 @@ function tick(_time: number, deltaMs: number): void {
     host.style.visibility = 'visible';
     showStatus('');
   }
-  hasPresented = true;
+  if (!hasPresented) {
+    hasPresented = true;
+    syncChrome(scene);
+  }
   dirty = false;
 }
 gsap.ticker.add(tick);

@@ -7,6 +7,8 @@ PixiJS 8.23.0（MIT）已在 npm 注册表核验并精确锁定。完整依赖�
 - PixiJS：MIT，包内 LICENSE 随构建保存在 public/licenses/pixi.txt。
 - GSAP：包内标准免费许可说明与官方链接保存在 public/licenses/gsap.txt。
 - GCanvas：固定参考提交 5c55f9dc56436243827f7f1974b29bf379ecf39b；package.json 声明作者 guinetik、许可 ISC。对数旋臂布局参考其实现；曾复用的噪声辅助函数已于 2026-11-19 随背景云团移除。来源、改动与 ISC 声明继续保存在 public/licenses/gcanvas.txt。上游未发现独立 LICENSE 文件，许可依据为该提交 package.json 的 ISC 字段。
+- 志莽行书（Zhi Mang Xing）：SIL Open Font License 1.1，来源 Google Fonts（`google/fonts/ofl/zhimangxing`），按九幕主标题实际字符本地子集化为 `public/fonts/zhi-mang-xing.woff2`（约 11 KB），许可保存在 `public/licenses/zhi-mang-xing.txt`。
+- 霞鹜文楷 Light（LXGW WenKai Light）：SIL Open Font License 1.1，来源 `lxgw/LxgwWenKai` v1.530，按九幕副标题、序数与终幕落款字符本地子集化为 `public/fonts/lxgw-wenkai-light.woff2`（约 31 KB），许可保存在 `public/licenses/lxgw-wenkai.txt`。
 
 星系生成、固定种子、颜色、平面投影、星点 shader、图标和降级背景由本项目实现。运行依赖与素材全部本地部署。旋臂布局、横向散布、多尺度颗粒和局部粉色区域参考 GCanvas 的生成器。 [GCanvas 固定版本](https://github.com/guinetik/gcanvas/commit/5c55f9dc56436243827f7f1974b29bf379ecf39b) · [上游星系生成器](https://github.com/guinetik/gcanvas/blob/5c55f9dc56436243827f7f1974b29bf379ecf39b/demos/js/galaxy/galaxy.generator.js) · [项目许可声明](../public/licenses/gcanvas.txt)
 

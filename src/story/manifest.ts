@@ -6,6 +6,9 @@ export const manifest: StoryManifest = {
   scenes: [{
     id: 'starfield',
     title: '星空',
+    poemTitle: '故乡的旷野',
+    poemSubtitle: '万籁将醒，星光初现',
+    accent: '#d7e7ff',
     description: '星云深处，留一束光给此刻。',
     weight: 2.7,
     checkpoint: 0,
@@ -16,6 +19,9 @@ export const manifest: StoryManifest = {
   }, {
     id: 'galaxy',
     title: '银河',
+    poemTitle: '银河的夏夜',
+    poemSubtitle: '一百三十七亿年的星流',
+    accent: '#f4ddb4',
     description: '暖金星核照亮两条细长的旋臂，星点沿着旋臂缓缓向外流动。',
     weight: .40,
     checkpoint: .5,
@@ -26,6 +32,9 @@ export const manifest: StoryManifest = {
   }, {
     id: 'stardust-butterfly',
     title: '几粒星辰的蝴蝶',
+    poemTitle: '几粒星辰的蝴蝶',
+    poemSubtitle: '孤独与热烈，化翼而飞',
+    accent: '#d6d4ff',
     description: '银河旋臂中的几颗星辰错峰生出双翼。已成形的星尘蝶在旋臂附近振翅游飞。',
     weight: .65,
     checkpoint: .5,
@@ -36,6 +45,9 @@ export const manifest: StoryManifest = {
   }, {
     id: 'star-devouring',
     title: '噬星的幻灭',
+    poemTitle: '噬星的幻灭',
+    poemSubtitle: '坠入黑暗，仍留一点余温',
+    accent: '#f5c78b',
     description: '双旋臂带着蝶群出画，原星核吞入附近星尘，熄灭后留下一点琥珀色的余光。',
     weight: .90,
     checkpoint: .49,
@@ -47,6 +59,9 @@ export const manifest: StoryManifest = {
   }, {
     id: 'total-eclipse',
     title: '日全食',
+    poemTitle: '',
+    poemSubtitle: '屏息之间的珍珠白冕',
+    accent: '#eef4ff',
     description: '月球完全挡住日面，暗环外的珍珠白日冕微微起伏。',
     weight: .30,
     checkpoint: .5,
@@ -57,6 +72,9 @@ export const manifest: StoryManifest = {
   }, {
     id: 'sun',
     title: '太阳',
+    poemTitle: '',
+    poemSubtitle: '碎光复聚，灼灼如初',
+    accent: '#ffd79a',
     description: '月缘退开，暖色星点与细线勾出完整的太阳。',
     weight: .30,
     checkpoint: .5,
@@ -67,6 +85,9 @@ export const manifest: StoryManifest = {
   }, {
     id: 'sun-umbrella',
     title: '给太阳撑一把雨伞',
+    poemTitle: '给太阳撑一把雨伞',
+    poemSubtitle: '在幻灭的雨里，温柔守护',
+    accent: '#c8e2ff',
     description: '点线太阳化作缓缓自转的摩拉维亚星。星伞随后张开，银蓝星雨沿两侧落下。',
     weight: 2.05,
     checkpoint: .88,
@@ -78,6 +99,9 @@ export const manifest: StoryManifest = {
   }, {
     id: 'deep-sea-of-time',
     title: '时间的深海',
+    poemTitle: '时间的深海',
+    poemSubtitle: '鲸影掠过，向地球道一声晚安',
+    accent: '#a2e2f6',
     description: '星雨停下，伞面收起。摩拉维亚星在原处自转，一头鲸和三群小鱼穿过由浅蓝沉入深蓝的水层。',
     weight: 1.55,
     checkpoint: .42,
@@ -88,6 +112,10 @@ export const manifest: StoryManifest = {
   }, {
     id: 'deer-stargazing',
     title: '如小鹿一样看星辰',
+    poemTitle: '如小鹿一样看星辰',
+    poemSubtitle: '世界那么大，以渺小爱你',
+    accent: '#dcecff',
+    captionPosition: 'top-left',
     description: '水层退去，蓝星升向右上方，收成一颗冷白主星。草坡上的小鹿抬头望向它。',
     weight: 1,
     checkpoint: .65,
