@@ -1,0 +1,396 @@
+{
+  "id": 1050100,
+  "name": "Bathrobe for Men",
+  "zhName": "Bathrobe for Men",
+  "category": "longcoat",
+  "subCategory": "Overall",
+  "isCash": false,
+  "vslots": [
+    "Ma",
+    "Pn"
+  ],
+  "islots": [
+    "Ma",
+    "Pn"
+  ],
+  "icon": "items/longcoat/1050100/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f0.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -11
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f1.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": -12
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f2.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": -12
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f3.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": -9
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f4.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -12
+              }
+            },
+            "z": "backMailChest"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f5.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -12
+              }
+            },
+            "z": "backMailChest"
+          }
+        }
+      }
+    ],
+    "rope": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f6.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -15
+              }
+            },
+            "z": "backMailChest"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f7.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": -9
+              }
+            },
+            "z": "backMailChest"
+          }
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f8.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -10
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f9.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": -11
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f10.png",
+            "origin": {
+              "x": 10,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": -10
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f10.png",
+            "origin": {
+              "x": 10,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -5,
+                "y": -11
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f11.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": -9
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f12.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": -9
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f13.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": -11
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f14.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": -10
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f15.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": -10
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f16.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": -10
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/longcoat/1050100/frames/f17.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": -8
+              }
+            },
+            "z": "mailChestOverPants"
+          }
+        }
+      }
+    ]
+  }
+}

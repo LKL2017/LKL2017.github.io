@@ -1,0 +1,17 @@
+{
+  "id": 3010013,
+  "name": "Beach Chair",
+  "zhName": "阳光沙滩椅",
+  "description": "Sit to relax and enjoy classic MapleStory BGM.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010013/frames/0.png",
+      "origin": {
+        "x": 17,
+        "y": 33
+      },
+      "delay": 200
+    }
+  ]
+}

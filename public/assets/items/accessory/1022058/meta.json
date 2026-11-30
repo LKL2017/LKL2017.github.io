@@ -1,0 +1,335 @@
+{
+  "id": 1022058,
+  "name": "Raccoon Mask",
+  "zhName": "Raccoon Mask",
+  "category": "accessory",
+  "subCategory": "Eye Decoration",
+  "isCash": false,
+  "vslots": [
+    "Ay"
+  ],
+  "islots": [
+    "Ay"
+  ],
+  "icon": "items/accessory/1022058/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      }
+    ],
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1022058/frames/f0.png",
+            "origin": {
+              "x": 21,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "accessoryEyeOverCap"
+          }
+        }
+      }
+    ]
+  }
+}

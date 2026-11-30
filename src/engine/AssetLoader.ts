@@ -97,12 +97,10 @@ class AssetLoaderService {
     try {
       const zmap = await this.fetchJson<string[]>(data.zmap || 'zmap.json');
       this.zmapOrder.clear();
-      // In MapleStory WZ zmap, earlier entries are rendered ON TOP of later entries!
-      // Wait: zmap[0] = "Bd", ..., "hairOverHead" is near top, "backHair" is near bottom.
-      // We invert index so larger zIndex renders on top in PixiJS.
-      const total = zmap.length;
+      // In maplestory.io zmap.json, entries are already ordered bottom-to-top:
+      // e.g. backHair (61) < body (74) < pants (79) < mailChest (84) < arm (99) < head (105) < face (108) < hair (116) < cap (117) < hairOverHead (120).
       zmap.forEach((name, idx) => {
-        this.zmapOrder.set(name, total - idx);
+        this.zmapOrder.set(name, idx + 1);
       });
     } catch {
       // Fallback order if zmap is missing

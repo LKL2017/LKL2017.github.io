@@ -1,0 +1,1743 @@
+{
+  "version": "GMS-83-079-nostalgia",
+  "generatedAt": "2026-11-30T13:12:22.932Z",
+  "zmap": "zmap.json",
+  "maps": [
+    {
+      "id": 100000000,
+      "key": "henesys",
+      "name": "Henesys",
+      "zhName": "射手村",
+      "dataPath": "maps/100000000/data.json",
+      "imagePath": "maps/100000000/map.png",
+      "minimapPath": "maps/100000000/minimap.png",
+      "bgmPath": "audio/bgm/henesys.mp3"
+    },
+    {
+      "id": 101000000,
+      "key": "ellinia",
+      "name": "Ellinia",
+      "zhName": "魔法密林",
+      "dataPath": "maps/101000000/data.json",
+      "imagePath": "maps/101000000/map.png",
+      "minimapPath": "maps/101000000/minimap.png",
+      "bgmPath": "audio/bgm/ellinia.mp3"
+    },
+    {
+      "id": 104000000,
+      "key": "lith_harbor",
+      "name": "Lith Harbor",
+      "zhName": "明珠港",
+      "dataPath": "maps/104000000/data.json",
+      "imagePath": "maps/104000000/map.png",
+      "minimapPath": "maps/104000000/minimap.png",
+      "bgmPath": "audio/bgm/lith_harbor.mp3"
+    },
+    {
+      "id": 200000000,
+      "key": "orbis",
+      "name": "Orbis",
+      "zhName": "天空之城",
+      "dataPath": "maps/200000000/data.json",
+      "imagePath": "maps/200000000/map.png",
+      "minimapPath": "maps/200000000/minimap.png",
+      "bgmPath": "audio/bgm/orbis.mp3"
+    },
+    {
+      "id": 220000000,
+      "key": "ludibrium",
+      "name": "Ludibrium",
+      "zhName": "玩具城",
+      "dataPath": "maps/220000000/data.json",
+      "imagePath": "maps/220000000/map.png",
+      "minimapPath": "maps/220000000/minimap.png",
+      "bgmPath": "audio/bgm/ludibrium.mp3"
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "cashshop": "audio/bgm/cashshop.mp3",
+      "title": "audio/bgm/title.mp3"
+    },
+    "sfx": {
+      "gacha_open": "audio/sfx/gacha_open.mp3",
+      "bt_click": "audio/sfx/bt_click.mp3",
+      "tab_switch": "audio/sfx/tab_switch.mp3",
+      "portal": "audio/sfx/portal.mp3",
+      "pick_up": "audio/sfx/pick_up.mp3",
+      "drop_item": "audio/sfx/drop_item.mp3",
+      "jump": "audio/sfx/jump.mp3",
+      "hit_mob": "audio/sfx/hit_mob.mp3"
+    }
+  },
+  "skins": [
+    {
+      "id": 2000,
+      "name": "Light",
+      "zhName": "白皙",
+      "dataPath": "character/skins/2000/skin.json"
+    },
+    {
+      "id": 2001,
+      "name": "Tanned",
+      "zhName": "自然",
+      "dataPath": "character/skins/2001/skin.json"
+    },
+    {
+      "id": 2003,
+      "name": "Dark",
+      "zhName": "小麦",
+      "dataPath": "character/skins/2003/skin.json"
+    }
+  ],
+  "items": {
+    "hair": [
+      {
+        "id": 30000,
+        "name": "Black Toben",
+        "zhName": "Black Toben",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30000/icon.png",
+        "metaPath": "items/hair/30000/meta.json"
+      },
+      {
+        "id": 30010,
+        "name": "Zeta",
+        "zhName": "Zeta",
+        "subCategory": "Hair",
+        "isCash": false,
+        "iconPath": "items/hair/30010/icon.png",
+        "metaPath": "items/hair/30010/meta.json"
+      },
+      {
+        "id": 30020,
+        "name": "Black Rebel",
+        "zhName": "Black Rebel",
+        "subCategory": "Hair",
+        "isCash": false,
+        "iconPath": "items/hair/30020/icon.png",
+        "metaPath": "items/hair/30020/meta.json"
+      },
+      {
+        "id": 30021,
+        "name": "Red Rebel",
+        "zhName": "Red Rebel",
+        "subCategory": "Hair",
+        "isCash": false,
+        "iconPath": "items/hair/30021/icon.png",
+        "metaPath": "items/hair/30021/meta.json"
+      },
+      {
+        "id": 30030,
+        "name": "Black Buzz",
+        "zhName": "Black Buzz",
+        "subCategory": "Hair",
+        "isCash": false,
+        "iconPath": "items/hair/30030/icon.png",
+        "metaPath": "items/hair/30030/meta.json"
+      },
+      {
+        "id": 30040,
+        "name": "Black Rockstar",
+        "zhName": "Black Rockstar",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30040/icon.png",
+        "metaPath": "items/hair/30040/meta.json"
+      },
+      {
+        "id": 30050,
+        "name": "Black Metro",
+        "zhName": "Black Metro",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30050/icon.png",
+        "metaPath": "items/hair/30050/meta.json"
+      },
+      {
+        "id": 30070,
+        "name": "All Back",
+        "zhName": "All Back",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30070/icon.png",
+        "metaPath": "items/hair/30070/meta.json"
+      },
+      {
+        "id": 30080,
+        "name": "Military Buzzcut",
+        "zhName": "Military Buzzcut",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30080/icon.png",
+        "metaPath": "items/hair/30080/meta.json"
+      },
+      {
+        "id": 30090,
+        "name": "Mohawk",
+        "zhName": "Mohawk",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30090/icon.png",
+        "metaPath": "items/hair/30090/meta.json"
+      },
+      {
+        "id": 30100,
+        "name": "Blue Fantasy",
+        "zhName": "Blue Fantasy",
+        "subCategory": "Hair",
+        "isCash": false,
+        "iconPath": "items/hair/30100/icon.png",
+        "metaPath": "items/hair/30100/meta.json"
+      },
+      {
+        "id": 30110,
+        "name": "Black Fireball",
+        "zhName": "Black Fireball",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30110/icon.png",
+        "metaPath": "items/hair/30110/meta.json"
+      },
+      {
+        "id": 30120,
+        "name": "Black Vincent",
+        "zhName": "Black Vincent",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30120/icon.png",
+        "metaPath": "items/hair/30120/meta.json"
+      },
+      {
+        "id": 30130,
+        "name": "Black Antagonist",
+        "zhName": "Black Antagonist",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30130/icon.png",
+        "metaPath": "items/hair/30130/meta.json"
+      },
+      {
+        "id": 30260,
+        "name": "Black Metrosexual",
+        "zhName": "Black Metrosexual",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30260/icon.png",
+        "metaPath": "items/hair/30260/meta.json"
+      },
+      {
+        "id": 30351,
+        "name": "Red Astro",
+        "zhName": "Red Astro",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30351/icon.png",
+        "metaPath": "items/hair/30351/meta.json"
+      },
+      {
+        "id": 30440,
+        "name": "Black Fury",
+        "zhName": "Black Fury",
+        "subCategory": "Hair",
+        "isCash": false,
+        "iconPath": "items/hair/30440/icon.png",
+        "metaPath": "items/hair/30440/meta.json"
+      },
+      {
+        "id": 30720,
+        "name": "Black Exotica",
+        "zhName": "Black Exotica",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/30720/icon.png",
+        "metaPath": "items/hair/30720/meta.json"
+      },
+      {
+        "id": 31000,
+        "name": "Black Sammy",
+        "zhName": "Black Sammy",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/31000/icon.png",
+        "metaPath": "items/hair/31000/meta.json"
+      },
+      {
+        "id": 31001,
+        "name": "Red Sammy",
+        "zhName": "Red Sammy",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/31001/icon.png",
+        "metaPath": "items/hair/31001/meta.json"
+      },
+      {
+        "id": 31010,
+        "name": "Black Veronica",
+        "zhName": "Black Veronica",
+        "subCategory": "Hair",
+        "isCash": true,
+        "iconPath": "items/hair/31010/icon.png",
+        "metaPath": "items/hair/31010/meta.json"
+      },
+      {
+        "id": 31020,
+        "name": "Black Francesca",
+        "zhName": "Black Francesca",
+        "subCategory": "Hair",
+        "isCash": false,
+        "iconPath": "items/hair/31020/icon.png",
+        "metaPath": "items/hair/31020/meta.json"
+      },
+      {
+        "id": 31100,
+        "name": "Black Mary",
+        "zhName": "Black Mary",
+        "subCategory": "Hair",
+        "isCash": false,
+        "iconPath": "items/hair/31100/icon.png",
+        "metaPath": "items/hair/31100/meta.json"
+      },
+      {
+        "id": 31441,
+        "name": "Red Ravishing Raven",
+        "zhName": "Red Ravishing Raven",
+        "subCategory": "Hair",
+        "isCash": false,
+        "iconPath": "items/hair/31441/icon.png",
+        "metaPath": "items/hair/31441/meta.json"
+      }
+    ],
+    "face": [
+      {
+        "id": 20000,
+        "name": "Male 1 (Black)",
+        "zhName": "Male 1 (Black)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20000/icon.png",
+        "metaPath": "items/face/20000/meta.json"
+      },
+      {
+        "id": 20001,
+        "name": "Male 2 (Black)",
+        "zhName": "Male 2 (Black)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20001/icon.png",
+        "metaPath": "items/face/20001/meta.json"
+      },
+      {
+        "id": 20002,
+        "name": "Leisure Look (Black)",
+        "zhName": "Leisure Look (Black)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20002/icon.png",
+        "metaPath": "items/face/20002/meta.json"
+      },
+      {
+        "id": 20003,
+        "name": "Male 4 (Black)",
+        "zhName": "Male 4 (Black)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20003/icon.png",
+        "metaPath": "items/face/20003/meta.json"
+      },
+      {
+        "id": 20008,
+        "name": "Male 9 (Black)",
+        "zhName": "Male 9 (Black)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20008/icon.png",
+        "metaPath": "items/face/20008/meta.json"
+      },
+      {
+        "id": 20100,
+        "name": "Male 1 (Blue)",
+        "zhName": "Male 1 (Blue)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20100/icon.png",
+        "metaPath": "items/face/20100/meta.json"
+      },
+      {
+        "id": 20200,
+        "name": "Male 1 (Red)",
+        "zhName": "Male 1 (Red)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20200/icon.png",
+        "metaPath": "items/face/20200/meta.json"
+      },
+      {
+        "id": 20400,
+        "name": "Male 1 (Hazel)",
+        "zhName": "Male 1 (Hazel)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20400/icon.png",
+        "metaPath": "items/face/20400/meta.json"
+      },
+      {
+        "id": 20522,
+        "name": "Male Face 16(Sapphire Eyes)",
+        "zhName": "Male Face 16(Sapphire Eyes)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20522/icon.png",
+        "metaPath": "items/face/20522/meta.json"
+      },
+      {
+        "id": 20614,
+        "name": "Male 11 (Violet)",
+        "zhName": "Male 11 (Violet)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20614/icon.png",
+        "metaPath": "items/face/20614/meta.json"
+      },
+      {
+        "id": 20714,
+        "name": "Male 11 (Amethyst)",
+        "zhName": "Male 11 (Amethyst)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20714/icon.png",
+        "metaPath": "items/face/20714/meta.json"
+      },
+      {
+        "id": 20800,
+        "name": "Male 1 (White)",
+        "zhName": "Male 1 (White)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/20800/icon.png",
+        "metaPath": "items/face/20800/meta.json"
+      },
+      {
+        "id": 21000,
+        "name": "Female 1 (Black)",
+        "zhName": "Female 1 (Black)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/21000/icon.png",
+        "metaPath": "items/face/21000/meta.json"
+      },
+      {
+        "id": 21001,
+        "name": "Female 2 (Black)",
+        "zhName": "Female 2 (Black)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/21001/icon.png",
+        "metaPath": "items/face/21001/meta.json"
+      },
+      {
+        "id": 21002,
+        "name": "Female 3 (Black)",
+        "zhName": "Female 3 (Black)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/21002/icon.png",
+        "metaPath": "items/face/21002/meta.json"
+      },
+      {
+        "id": 21003,
+        "name": "Female 4 (Black)",
+        "zhName": "Female 4 (Black)",
+        "subCategory": "Face",
+        "isCash": true,
+        "iconPath": "items/face/21003/icon.png",
+        "metaPath": "items/face/21003/meta.json"
+      }
+    ],
+    "cap": [
+      {
+        "id": 1002000,
+        "name": "Brown Flight Headgear",
+        "zhName": "Brown Flight Headgear",
+        "subCategory": "Hat",
+        "isCash": true,
+        "iconPath": "items/cap/1002000/icon.png",
+        "metaPath": "items/cap/1002000/meta.json"
+      },
+      {
+        "id": 1002003,
+        "name": "Steel Helmet",
+        "zhName": "Steel Helmet",
+        "subCategory": "Hat",
+        "isCash": false,
+        "iconPath": "items/cap/1002003/icon.png",
+        "metaPath": "items/cap/1002003/meta.json"
+      },
+      {
+        "id": 1002006,
+        "name": "Bone Helm",
+        "zhName": "Bone Helm",
+        "subCategory": "Hat",
+        "isCash": false,
+        "iconPath": "items/cap/1002006/icon.png",
+        "metaPath": "items/cap/1002006/meta.json"
+      },
+      {
+        "id": 1002009,
+        "name": "Steel Football Helmet",
+        "zhName": "Steel Football Helmet",
+        "subCategory": "Hat",
+        "isCash": false,
+        "iconPath": "items/cap/1002009/icon.png",
+        "metaPath": "items/cap/1002009/meta.json"
+      },
+      {
+        "id": 1002012,
+        "name": "Red Baseball Cap",
+        "zhName": "Red Baseball Cap",
+        "subCategory": "Hat",
+        "isCash": false,
+        "iconPath": "items/cap/1002012/icon.png",
+        "metaPath": "items/cap/1002012/meta.json"
+      },
+      {
+        "id": 1002015,
+        "name": "Red Swimming Goggle",
+        "zhName": "Red Swimming Goggle",
+        "subCategory": "Hat",
+        "isCash": true,
+        "iconPath": "items/cap/1002015/icon.png",
+        "metaPath": "items/cap/1002015/meta.json"
+      },
+      {
+        "id": 1002018,
+        "name": "Green Camping Hat",
+        "zhName": "Green Camping Hat",
+        "subCategory": "Hat",
+        "isCash": true,
+        "iconPath": "items/cap/1002018/icon.png",
+        "metaPath": "items/cap/1002018/meta.json"
+      },
+      {
+        "id": 1002021,
+        "name": "Steel Nordic Helm",
+        "zhName": "Steel Nordic Helm",
+        "subCategory": "Hat",
+        "isCash": false,
+        "iconPath": "items/cap/1002021/icon.png",
+        "metaPath": "items/cap/1002021/meta.json"
+      },
+      {
+        "id": 1002024,
+        "name": "Emerald Dome",
+        "zhName": "Emerald Dome",
+        "subCategory": "Hat",
+        "isCash": false,
+        "iconPath": "items/cap/1002024/icon.png",
+        "metaPath": "items/cap/1002024/meta.json"
+      },
+      {
+        "id": 1002027,
+        "name": "Steel Sharp Helm",
+        "zhName": "Steel Sharp Helm",
+        "subCategory": "Hat",
+        "isCash": false,
+        "iconPath": "items/cap/1002027/icon.png",
+        "metaPath": "items/cap/1002027/meta.json"
+      },
+      {
+        "id": 1002030,
+        "name": "Silver Planet",
+        "zhName": "Silver Planet",
+        "subCategory": "Hat",
+        "isCash": false,
+        "iconPath": "items/cap/1002030/icon.png",
+        "metaPath": "items/cap/1002030/meta.json"
+      },
+      {
+        "id": 1002033,
+        "name": "Old Wisconsin",
+        "zhName": "Old Wisconsin",
+        "subCategory": "Hat",
+        "isCash": false,
+        "iconPath": "items/cap/1002033/icon.png",
+        "metaPath": "items/cap/1002033/meta.json"
+      },
+      {
+        "id": 1002036,
+        "name": "Green Jester",
+        "zhName": "Green Jester",
+        "subCategory": "Hat",
+        "isCash": false,
+        "iconPath": "items/cap/1002036/icon.png",
+        "metaPath": "items/cap/1002036/meta.json"
+      },
+      {
+        "id": 1002186,
+        "name": "Transparent Hat",
+        "zhName": "透明帽子",
+        "subCategory": "Hat",
+        "isCash": true,
+        "iconPath": "items/cap/1002186/icon.png",
+        "metaPath": "items/cap/1002186/meta.json"
+      },
+      {
+        "id": 1002357,
+        "name": "Zakum Helmet",
+        "zhName": "Zakum Helmet",
+        "subCategory": "Hat",
+        "isCash": false,
+        "iconPath": "items/cap/1002357/icon.png",
+        "metaPath": "items/cap/1002357/meta.json"
+      }
+    ],
+    "longcoat": [
+      {
+        "id": 1050000,
+        "name": "White Crusader Chainmail",
+        "zhName": "White Crusader Chainmail",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050000/icon.png",
+        "metaPath": "items/longcoat/1050000/meta.json"
+      },
+      {
+        "id": 1050001,
+        "name": "Brown Doros Robe",
+        "zhName": "Brown Doros Robe",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050001/icon.png",
+        "metaPath": "items/longcoat/1050001/meta.json"
+      },
+      {
+        "id": 1050002,
+        "name": "Blood Chaos Robe",
+        "zhName": "Blood Chaos Robe",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050002/icon.png",
+        "metaPath": "items/longcoat/1050002/meta.json"
+      },
+      {
+        "id": 1050003,
+        "name": "Blue Wizard Robe",
+        "zhName": "Blue Wizard Robe",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050003/icon.png",
+        "metaPath": "items/longcoat/1050003/meta.json"
+      },
+      {
+        "id": 1050005,
+        "name": "Blue Kendo Robe",
+        "zhName": "Blue Kendo Robe",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050005/icon.png",
+        "metaPath": "items/longcoat/1050005/meta.json"
+      },
+      {
+        "id": 1050006,
+        "name": "Red Kendo Robe",
+        "zhName": "Red Kendo Robe",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050006/icon.png",
+        "metaPath": "items/longcoat/1050006/meta.json"
+      },
+      {
+        "id": 1050007,
+        "name": "White Kendo Robe",
+        "zhName": "White Kendo Robe",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050007/icon.png",
+        "metaPath": "items/longcoat/1050007/meta.json"
+      },
+      {
+        "id": 1050008,
+        "name": "Beige Plain Robe",
+        "zhName": "Beige Plain Robe",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050008/icon.png",
+        "metaPath": "items/longcoat/1050008/meta.json"
+      },
+      {
+        "id": 1050009,
+        "name": "Blue Plain Robe",
+        "zhName": "Blue Plain Robe",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050009/icon.png",
+        "metaPath": "items/longcoat/1050009/meta.json"
+      },
+      {
+        "id": 1050018,
+        "name": "Blue Sauna Robe",
+        "zhName": "Blue Sauna Robe",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050018/icon.png",
+        "metaPath": "items/longcoat/1050018/meta.json"
+      },
+      {
+        "id": 1050064,
+        "name": "Dark Linnex",
+        "zhName": "Dark Linnex",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050064/icon.png",
+        "metaPath": "items/longcoat/1050064/meta.json"
+      },
+      {
+        "id": 1050100,
+        "name": "Bathrobe for Men",
+        "zhName": "Bathrobe for Men",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1050100/icon.png",
+        "metaPath": "items/longcoat/1050100/meta.json"
+      },
+      {
+        "id": 1051017,
+        "name": "Red Sauna Robe",
+        "zhName": "Red Sauna Robe",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1051017/icon.png",
+        "metaPath": "items/longcoat/1051017/meta.json"
+      },
+      {
+        "id": 1051053,
+        "name": "Red Requierre",
+        "zhName": "Red Requierre",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1051053/icon.png",
+        "metaPath": "items/longcoat/1051053/meta.json"
+      },
+      {
+        "id": 1051065,
+        "name": "Dark Lineros",
+        "zhName": "Dark Lineros",
+        "subCategory": "Overall",
+        "isCash": false,
+        "iconPath": "items/longcoat/1051065/icon.png",
+        "metaPath": "items/longcoat/1051065/meta.json"
+      }
+    ],
+    "coat": [
+      {
+        "id": 1040002,
+        "name": "White Undershirt",
+        "zhName": "经典白色T恤",
+        "subCategory": "Top",
+        "isCash": false,
+        "iconPath": "items/coat/1040002/icon.png",
+        "metaPath": "items/coat/1040002/meta.json"
+      },
+      {
+        "id": 1040006,
+        "name": "Undershirt",
+        "zhName": "Undershirt",
+        "subCategory": "Top",
+        "isCash": false,
+        "iconPath": "items/coat/1040006/icon.png",
+        "metaPath": "items/coat/1040006/meta.json"
+      },
+      {
+        "id": 1040010,
+        "name": "Grey T-Shirt",
+        "zhName": "Grey T-Shirt",
+        "subCategory": "Top",
+        "isCash": false,
+        "iconPath": "items/coat/1040010/icon.png",
+        "metaPath": "items/coat/1040010/meta.json"
+      },
+      {
+        "id": 1040036,
+        "name": "Blue-Striped Undershirt",
+        "zhName": "Blue-Striped Undershirt",
+        "subCategory": "Top",
+        "isCash": false,
+        "iconPath": "items/coat/1040036/icon.png",
+        "metaPath": "items/coat/1040036/meta.json"
+      },
+      {
+        "id": 1040050,
+        "name": "Black Sneak",
+        "zhName": "Black Sneak",
+        "subCategory": "Top",
+        "isCash": false,
+        "iconPath": "items/coat/1040050/icon.png",
+        "metaPath": "items/coat/1040050/meta.json"
+      },
+      {
+        "id": 1040074,
+        "name": "Green Legolier",
+        "zhName": "Green Legolier",
+        "subCategory": "Top",
+        "isCash": false,
+        "iconPath": "items/coat/1040074/icon.png",
+        "metaPath": "items/coat/1040074/meta.json"
+      },
+      {
+        "id": 1040100,
+        "name": "Dark Scorpio",
+        "zhName": "Dark Scorpio",
+        "subCategory": "Top",
+        "isCash": false,
+        "iconPath": "items/coat/1040100/icon.png",
+        "metaPath": "items/coat/1040100/meta.json"
+      },
+      {
+        "id": 1041002,
+        "name": "White Tubetop",
+        "zhName": "White Tubetop",
+        "subCategory": "Top",
+        "isCash": false,
+        "iconPath": "items/coat/1041002/icon.png",
+        "metaPath": "items/coat/1041002/meta.json"
+      }
+    ],
+    "pants": [
+      {
+        "id": 1060002,
+        "name": "Blue Jean Shorts",
+        "zhName": "经典牛仔短裤",
+        "subCategory": "Bottom",
+        "isCash": false,
+        "iconPath": "items/pants/1060002/icon.png",
+        "metaPath": "items/pants/1060002/meta.json"
+      },
+      {
+        "id": 1060006,
+        "name": "Brown Cotton Shorts",
+        "zhName": "Brown Cotton Shorts",
+        "subCategory": "Bottom",
+        "isCash": false,
+        "iconPath": "items/pants/1060006/icon.png",
+        "metaPath": "items/pants/1060006/meta.json"
+      },
+      {
+        "id": 1060015,
+        "name": "White Split Pants",
+        "zhName": "White Split Pants",
+        "subCategory": "Bottom",
+        "isCash": false,
+        "iconPath": "items/pants/1060015/icon.png",
+        "metaPath": "items/pants/1060015/meta.json"
+      },
+      {
+        "id": 1060026,
+        "name": "Blue-Striped Boxers",
+        "zhName": "Blue-Striped Boxers",
+        "subCategory": "Bottom",
+        "isCash": false,
+        "iconPath": "items/pants/1060026/icon.png",
+        "metaPath": "items/pants/1060026/meta.json"
+      },
+      {
+        "id": 1060065,
+        "name": "Brown Legolier Pants",
+        "zhName": "Brown Legolier Pants",
+        "subCategory": "Bottom",
+        "isCash": false,
+        "iconPath": "items/pants/1060065/icon.png",
+        "metaPath": "items/pants/1060065/meta.json"
+      },
+      {
+        "id": 1060080,
+        "name": "Red Orientican Pants",
+        "zhName": "Red Orientican Pants",
+        "subCategory": "Bottom",
+        "isCash": false,
+        "iconPath": "items/pants/1060080/icon.png",
+        "metaPath": "items/pants/1060080/meta.json"
+      },
+      {
+        "id": 1061002,
+        "name": "Red Miniskirt",
+        "zhName": "Red Miniskirt",
+        "subCategory": "Bottom",
+        "isCash": false,
+        "iconPath": "items/pants/1061002/icon.png",
+        "metaPath": "items/pants/1061002/meta.json"
+      },
+      {
+        "id": 1061008,
+        "name": "Indigo Miniskirt",
+        "zhName": "Indigo Miniskirt",
+        "subCategory": "Bottom",
+        "isCash": false,
+        "iconPath": "items/pants/1061008/icon.png",
+        "metaPath": "items/pants/1061008/meta.json"
+      }
+    ],
+    "cape": [
+      {
+        "id": 1102000,
+        "name": "Green Napoleon",
+        "zhName": "Green Napoleon",
+        "subCategory": "Cape",
+        "isCash": false,
+        "iconPath": "items/cape/1102000/icon.png",
+        "metaPath": "items/cape/1102000/meta.json"
+      },
+      {
+        "id": 1102001,
+        "name": "Blue Napoleon",
+        "zhName": "Blue Napoleon",
+        "subCategory": "Cape",
+        "isCash": false,
+        "iconPath": "items/cape/1102001/icon.png",
+        "metaPath": "items/cape/1102001/meta.json"
+      },
+      {
+        "id": 1102002,
+        "name": "Red Napoleon",
+        "zhName": "Red Napoleon",
+        "subCategory": "Cape",
+        "isCash": false,
+        "iconPath": "items/cape/1102002/icon.png",
+        "metaPath": "items/cape/1102002/meta.json"
+      },
+      {
+        "id": 1102003,
+        "name": "White Napoleon",
+        "zhName": "White Napoleon",
+        "subCategory": "Cape",
+        "isCash": false,
+        "iconPath": "items/cape/1102003/icon.png",
+        "metaPath": "items/cape/1102003/meta.json"
+      },
+      {
+        "id": 1102004,
+        "name": "Black Napoleon",
+        "zhName": "Black Napoleon",
+        "subCategory": "Cape",
+        "isCash": false,
+        "iconPath": "items/cape/1102004/icon.png",
+        "metaPath": "items/cape/1102004/meta.json"
+      },
+      {
+        "id": 1102005,
+        "name": "Baby Angel Wings",
+        "zhName": "Baby Angel Wings",
+        "subCategory": "Cape",
+        "isCash": true,
+        "iconPath": "items/cape/1102005/icon.png",
+        "metaPath": "items/cape/1102005/meta.json"
+      },
+      {
+        "id": 1102010,
+        "name": "Black Star Cape",
+        "zhName": "Black Star Cape",
+        "subCategory": "Cape",
+        "isCash": true,
+        "iconPath": "items/cape/1102010/icon.png",
+        "metaPath": "items/cape/1102010/meta.json"
+      },
+      {
+        "id": 1102039,
+        "name": "Transparent Cape",
+        "zhName": "透明披风",
+        "subCategory": "Cape",
+        "isCash": true,
+        "iconPath": "items/cape/1102039/icon.png",
+        "metaPath": "items/cape/1102039/meta.json"
+      },
+      {
+        "id": 1102041,
+        "name": "Pink Adventurer Cape",
+        "zhName": "Pink Adventurer Cape",
+        "subCategory": "Cape",
+        "isCash": false,
+        "iconPath": "items/cape/1102041/icon.png",
+        "metaPath": "items/cape/1102041/meta.json"
+      },
+      {
+        "id": 1102042,
+        "name": "Purple Adventurer Cape",
+        "zhName": "Purple Adventurer Cape",
+        "subCategory": "Cape",
+        "isCash": false,
+        "iconPath": "items/cape/1102042/icon.png",
+        "metaPath": "items/cape/1102042/meta.json"
+      },
+      {
+        "id": 1102054,
+        "name": "Icarus Cape (1)",
+        "zhName": "Icarus Cape (1)",
+        "subCategory": "Cape",
+        "isCash": false,
+        "iconPath": "items/cape/1102054/icon.png",
+        "metaPath": "items/cape/1102054/meta.json"
+      },
+      {
+        "id": 1102084,
+        "name": "Pink Gaia Cape",
+        "zhName": "Pink Gaia Cape",
+        "subCategory": "Cape",
+        "isCash": false,
+        "iconPath": "items/cape/1102084/icon.png",
+        "metaPath": "items/cape/1102084/meta.json"
+      }
+    ],
+    "shoes": [
+      {
+        "id": 1072001,
+        "name": "Red Rubber Boots",
+        "zhName": "Red Rubber Boots",
+        "subCategory": "Shoes",
+        "isCash": false,
+        "iconPath": "items/shoes/1072001/icon.png",
+        "metaPath": "items/shoes/1072001/meta.json"
+      },
+      {
+        "id": 1072004,
+        "name": "White Gomushin",
+        "zhName": "White Gomushin",
+        "subCategory": "Shoes",
+        "isCash": false,
+        "iconPath": "items/shoes/1072004/icon.png",
+        "metaPath": "items/shoes/1072004/meta.json"
+      },
+      {
+        "id": 1072010,
+        "name": "Black Dress Shoes",
+        "zhName": "Black Dress Shoes",
+        "subCategory": "Shoes",
+        "isCash": true,
+        "iconPath": "items/shoes/1072010/icon.png",
+        "metaPath": "items/shoes/1072010/meta.json"
+      },
+      {
+        "id": 1072038,
+        "name": "Blue Rubber Boots",
+        "zhName": "Blue Rubber Boots",
+        "subCategory": "Shoes",
+        "isCash": false,
+        "iconPath": "items/shoes/1072038/icon.png",
+        "metaPath": "items/shoes/1072038/meta.json"
+      },
+      {
+        "id": 1072070,
+        "name": "Blue Gidder Shoes",
+        "zhName": "Blue Gidder Shoes",
+        "subCategory": "Shoes",
+        "isCash": false,
+        "iconPath": "items/shoes/1072070/icon.png",
+        "metaPath": "items/shoes/1072070/meta.json"
+      },
+      {
+        "id": 1072130,
+        "name": "Red Goni Shoes",
+        "zhName": "Red Goni Shoes",
+        "subCategory": "Shoes",
+        "isCash": false,
+        "iconPath": "items/shoes/1072130/icon.png",
+        "metaPath": "items/shoes/1072130/meta.json"
+      },
+      {
+        "id": 1072153,
+        "name": "Transparent Shoes",
+        "zhName": "透明鞋子",
+        "subCategory": "Shoes",
+        "isCash": true,
+        "iconPath": "items/shoes/1072153/icon.png",
+        "metaPath": "items/shoes/1072153/meta.json"
+      },
+      {
+        "id": 1072170,
+        "name": "Green Snowshoes",
+        "zhName": "Green Snowshoes",
+        "subCategory": "Shoes",
+        "isCash": false,
+        "iconPath": "items/shoes/1072170/icon.png",
+        "metaPath": "items/shoes/1072170/meta.json"
+      },
+      {
+        "id": 1072210,
+        "name": "Red Rivers Boots",
+        "zhName": "Red Rivers Boots",
+        "subCategory": "Shoes",
+        "isCash": false,
+        "iconPath": "items/shoes/1072210/icon.png",
+        "metaPath": "items/shoes/1072210/meta.json"
+      },
+      {
+        "id": 1072238,
+        "name": "Violet Snowshoes",
+        "zhName": "Violet Snowshoes",
+        "subCategory": "Shoes",
+        "isCash": false,
+        "iconPath": "items/shoes/1072238/icon.png",
+        "metaPath": "items/shoes/1072238/meta.json"
+      }
+    ],
+    "glove": [
+      {
+        "id": 1082002,
+        "name": "Work Gloves",
+        "zhName": "Work Gloves",
+        "subCategory": "Glove",
+        "isCash": false,
+        "iconPath": "items/glove/1082002/icon.png",
+        "metaPath": "items/glove/1082002/meta.json"
+      },
+      {
+        "id": 1082024,
+        "name": "Adamantium Knuckle",
+        "zhName": "Adamantium Knuckle",
+        "subCategory": "Glove",
+        "isCash": false,
+        "iconPath": "items/glove/1082024/icon.png",
+        "metaPath": "items/glove/1082024/meta.json"
+      },
+      {
+        "id": 1082055,
+        "name": "Blue Noel",
+        "zhName": "Blue Noel",
+        "subCategory": "Glove",
+        "isCash": false,
+        "iconPath": "items/glove/1082055/icon.png",
+        "metaPath": "items/glove/1082055/meta.json"
+      },
+      {
+        "id": 1082080,
+        "name": "Dark Penance",
+        "zhName": "Dark Penance",
+        "subCategory": "Glove",
+        "isCash": false,
+        "iconPath": "items/glove/1082080/icon.png",
+        "metaPath": "items/glove/1082080/meta.json"
+      },
+      {
+        "id": 1082102,
+        "name": "Transparent Gloves",
+        "zhName": "透明手套",
+        "subCategory": "Glove",
+        "isCash": true,
+        "iconPath": "items/glove/1082102/icon.png",
+        "metaPath": "items/glove/1082102/meta.json"
+      },
+      {
+        "id": 1082115,
+        "name": "Emerald Emperor",
+        "zhName": "Emerald Emperor",
+        "subCategory": "Glove",
+        "isCash": false,
+        "iconPath": "items/glove/1082115/icon.png",
+        "metaPath": "items/glove/1082115/meta.json"
+      }
+    ],
+    "accessory": [
+      {
+        "id": 1012000,
+        "name": "Battle Scar",
+        "zhName": "Battle Scar",
+        "subCategory": "Face Accessory",
+        "isCash": true,
+        "iconPath": "items/accessory/1012000/icon.png",
+        "metaPath": "items/accessory/1012000/meta.json"
+      },
+      {
+        "id": 1012077,
+        "name": "Crying Mask",
+        "zhName": "Crying Mask",
+        "subCategory": "Face Accessory",
+        "isCash": false,
+        "iconPath": "items/accessory/1012077/icon.png",
+        "metaPath": "items/accessory/1012077/meta.json"
+      },
+      {
+        "id": 1022048,
+        "name": "Transparent Glasses",
+        "zhName": "透明眼镜",
+        "subCategory": "Eye Decoration",
+        "isCash": true,
+        "iconPath": "items/accessory/1022048/icon.png",
+        "metaPath": "items/accessory/1022048/meta.json"
+      },
+      {
+        "id": 1032020,
+        "name": "Gold Drop Earrings",
+        "zhName": "Gold Drop Earrings",
+        "subCategory": "Earrings",
+        "isCash": false,
+        "iconPath": "items/accessory/1032020/icon.png",
+        "metaPath": "items/accessory/1032020/meta.json"
+      },
+      {
+        "id": 1032024,
+        "name": "Transparent Earrings",
+        "zhName": "透明耳环",
+        "subCategory": "Earrings",
+        "isCash": true,
+        "iconPath": "items/accessory/1032024/icon.png",
+        "metaPath": "items/accessory/1032024/meta.json"
+      },
+      {
+        "id": 1012011,
+        "name": "Rudolph's Red Nose",
+        "zhName": "Rudolph's Red Nose",
+        "subCategory": "Face Accessory",
+        "isCash": false,
+        "iconPath": "items/accessory/1012011/icon.png",
+        "metaPath": "items/accessory/1012011/meta.json"
+      },
+      {
+        "id": 1012025,
+        "name": "War Paint",
+        "zhName": "War Paint",
+        "subCategory": "Face Accessory",
+        "isCash": true,
+        "iconPath": "items/accessory/1012025/icon.png",
+        "metaPath": "items/accessory/1012025/meta.json"
+      },
+      {
+        "id": 1012070,
+        "name": "Strawberry Icecream Bar",
+        "zhName": "Strawberry Icecream Bar",
+        "subCategory": "Face Accessory",
+        "isCash": false,
+        "iconPath": "items/accessory/1012070/icon.png",
+        "metaPath": "items/accessory/1012070/meta.json"
+      },
+      {
+        "id": 1022000,
+        "name": "Orange Shades",
+        "zhName": "Orange Shades",
+        "subCategory": "Eye Decoration",
+        "isCash": true,
+        "iconPath": "items/accessory/1022000/icon.png",
+        "metaPath": "items/accessory/1022000/meta.json"
+      },
+      {
+        "id": 1022058,
+        "name": "Raccoon Mask",
+        "zhName": "Raccoon Mask",
+        "subCategory": "Eye Decoration",
+        "isCash": false,
+        "iconPath": "items/accessory/1022058/icon.png",
+        "metaPath": "items/accessory/1022058/meta.json"
+      }
+    ],
+    "weapon": [
+      {
+        "id": 1302000,
+        "name": "Sword",
+        "zhName": "Sword",
+        "subCategory": "One-Handed Sword",
+        "isCash": false,
+        "iconPath": "items/weapon/1302000/icon.png",
+        "metaPath": "items/weapon/1302000/meta.json"
+      },
+      {
+        "id": 1302020,
+        "name": "Maple Sword",
+        "zhName": "Maple Sword",
+        "subCategory": "One-Handed Sword",
+        "isCash": false,
+        "iconPath": "items/weapon/1302020/icon.png",
+        "metaPath": "items/weapon/1302020/meta.json"
+      },
+      {
+        "id": 1302056,
+        "name": "Sparta",
+        "zhName": "Sparta",
+        "subCategory": "One-Handed Sword",
+        "isCash": false,
+        "iconPath": "items/weapon/1302056/icon.png",
+        "metaPath": "items/weapon/1302056/meta.json"
+      },
+      {
+        "id": 1372005,
+        "name": "Wooden Wand",
+        "zhName": "Wooden Wand",
+        "subCategory": "Wand",
+        "isCash": false,
+        "iconPath": "items/weapon/1372005/icon.png",
+        "metaPath": "items/weapon/1372005/meta.json"
+      },
+      {
+        "id": 1382000,
+        "name": "Wooden Staff",
+        "zhName": "Wooden Staff",
+        "subCategory": "Staff",
+        "isCash": false,
+        "iconPath": "items/weapon/1382000/icon.png",
+        "metaPath": "items/weapon/1382000/meta.json"
+      },
+      {
+        "id": 1382009,
+        "name": "Maple Staff",
+        "zhName": "Maple Staff",
+        "subCategory": "Staff",
+        "isCash": false,
+        "iconPath": "items/weapon/1382009/icon.png",
+        "metaPath": "items/weapon/1382009/meta.json"
+      },
+      {
+        "id": 1452000,
+        "name": "Battle Bow",
+        "zhName": "Battle Bow",
+        "subCategory": "Bow",
+        "isCash": false,
+        "iconPath": "items/weapon/1452000/icon.png",
+        "metaPath": "items/weapon/1452000/meta.json"
+      },
+      {
+        "id": 1452016,
+        "name": "Maple Bow",
+        "zhName": "Maple Bow",
+        "subCategory": "Bow",
+        "isCash": false,
+        "iconPath": "items/weapon/1452016/icon.png",
+        "metaPath": "items/weapon/1452016/meta.json"
+      },
+      {
+        "id": 1472000,
+        "name": "Garnier",
+        "zhName": "Garnier",
+        "subCategory": "Claw",
+        "isCash": false,
+        "iconPath": "items/weapon/1472000/icon.png",
+        "metaPath": "items/weapon/1472000/meta.json"
+      },
+      {
+        "id": 1472030,
+        "name": "Maple Claw",
+        "zhName": "Maple Claw",
+        "subCategory": "Claw",
+        "isCash": false,
+        "iconPath": "items/weapon/1472030/icon.png",
+        "metaPath": "items/weapon/1472030/meta.json"
+      },
+      {
+        "id": 1702001,
+        "name": "Bouquet",
+        "zhName": "Bouquet",
+        "subCategory": "Cash",
+        "isCash": true,
+        "iconPath": "items/weapon/1702001/icon.png",
+        "metaPath": "items/weapon/1702001/meta.json"
+      },
+      {
+        "id": 1702010,
+        "name": "Orange Toy Hammer",
+        "zhName": "Orange Toy Hammer",
+        "subCategory": "Cash",
+        "isCash": true,
+        "iconPath": "items/weapon/1702010/icon.png",
+        "metaPath": "items/weapon/1702010/meta.json"
+      }
+    ]
+  },
+  "chairs": [
+    {
+      "id": 3010000,
+      "name": "The Relaxer",
+      "zhName": "休闲木椅",
+      "rarity": "common",
+      "iconPath": "chairs/3010000/icon.png",
+      "metaPath": "chairs/3010000/meta.json"
+    },
+    {
+      "id": 3010001,
+      "name": "Blue Wooden Chair",
+      "zhName": "蓝木椅",
+      "rarity": "common",
+      "iconPath": "chairs/3010001/icon.png",
+      "metaPath": "chairs/3010001/meta.json"
+    },
+    {
+      "id": 3010007,
+      "name": "Pink Seal Cushion",
+      "zhName": "粉色海豹靠垫",
+      "rarity": "legendary",
+      "iconPath": "chairs/3010007/icon.png",
+      "metaPath": "chairs/3010007/meta.json"
+    },
+    {
+      "id": 3010009,
+      "name": "Pink Flower Tube",
+      "zhName": "Pink Flower Tube",
+      "rarity": "common",
+      "iconPath": "chairs/3010009/icon.png",
+      "metaPath": "chairs/3010009/meta.json"
+    },
+    {
+      "id": 3010018,
+      "name": "Maple Chair",
+      "zhName": "枫叶纪念椅",
+      "rarity": "legendary",
+      "iconPath": "chairs/3010018/icon.png",
+      "metaPath": "chairs/3010018/meta.json"
+    },
+    {
+      "id": 3010064,
+      "name": "Classic Chair #64",
+      "zhName": "Classic Chair #64",
+      "rarity": "common",
+      "iconPath": "chairs/3010064/icon.png",
+      "metaPath": "chairs/3010064/meta.json"
+    },
+    {
+      "id": 3010065,
+      "name": "Pink Beach Parasol",
+      "zhName": "Pink Beach Parasol",
+      "rarity": "rare",
+      "iconPath": "chairs/3010065/icon.png",
+      "metaPath": "chairs/3010065/meta.json"
+    },
+    {
+      "id": 3010067,
+      "name": "Red Designer Chair  ",
+      "zhName": "Red Designer Chair  ",
+      "rarity": "rare",
+      "iconPath": "chairs/3010067/icon.png",
+      "metaPath": "chairs/3010067/meta.json"
+    },
+    {
+      "id": 3010071,
+      "name": "Classic Chair #71",
+      "zhName": "Classic Chair #71",
+      "rarity": "rare",
+      "iconPath": "chairs/3010071/icon.png",
+      "metaPath": "chairs/3010071/meta.json"
+    },
+    {
+      "id": 3010073,
+      "name": "Giant Pink Bean Cushion",
+      "zhName": "Giant Pink Bean Cushion",
+      "rarity": "rare",
+      "iconPath": "chairs/3010073/icon.png",
+      "metaPath": "chairs/3010073/meta.json"
+    },
+    {
+      "id": 3010101,
+      "name": "Christmas Gift Box",
+      "zhName": "Christmas Gift Box",
+      "rarity": "rare",
+      "iconPath": "chairs/3010101/icon.png",
+      "metaPath": "chairs/3010101/meta.json"
+    },
+    {
+      "id": 3010107,
+      "name": "Classic Chair #107",
+      "zhName": "Classic Chair #107",
+      "rarity": "rare",
+      "iconPath": "chairs/3010107/icon.png",
+      "metaPath": "chairs/3010107/meta.json"
+    },
+    {
+      "id": 3010108,
+      "name": "Classic Chair #108",
+      "zhName": "Classic Chair #108",
+      "rarity": "epic",
+      "iconPath": "chairs/3010108/icon.png",
+      "metaPath": "chairs/3010108/meta.json"
+    },
+    {
+      "id": 3010109,
+      "name": "Classic Chair #109",
+      "zhName": "Classic Chair #109",
+      "rarity": "epic",
+      "iconPath": "chairs/3010109/icon.png",
+      "metaPath": "chairs/3010109/meta.json"
+    },
+    {
+      "id": 3010002,
+      "name": "Green Seal Cushion",
+      "zhName": "绿色海豹靠垫",
+      "rarity": "epic",
+      "iconPath": "chairs/3010002/icon.png",
+      "metaPath": "chairs/3010002/meta.json"
+    },
+    {
+      "id": 3010003,
+      "name": "Blue Seal Cushion",
+      "zhName": "蓝色海豹靠垫",
+      "rarity": "epic",
+      "iconPath": "chairs/3010003/icon.png",
+      "metaPath": "chairs/3010003/meta.json"
+    },
+    {
+      "id": 3010004,
+      "name": "Yellow Relaxer",
+      "zhName": "黄色休闲椅",
+      "rarity": "epic",
+      "iconPath": "chairs/3010004/icon.png",
+      "metaPath": "chairs/3010004/meta.json"
+    },
+    {
+      "id": 3010005,
+      "name": "Red Relaxer",
+      "zhName": "红色休闲椅",
+      "rarity": "legendary",
+      "iconPath": "chairs/3010005/icon.png",
+      "metaPath": "chairs/3010005/meta.json"
+    },
+    {
+      "id": 3010006,
+      "name": "Yellow Seal Cushion",
+      "zhName": "黄色海豹靠垫",
+      "rarity": "legendary",
+      "iconPath": "chairs/3010006/icon.png",
+      "metaPath": "chairs/3010006/meta.json"
+    },
+    {
+      "id": 3010008,
+      "name": "Grey Seal Cushion",
+      "zhName": "Grey Seal Cushion",
+      "rarity": "legendary",
+      "iconPath": "chairs/3010008/icon.png",
+      "metaPath": "chairs/3010008/meta.json"
+    },
+    {
+      "id": 3010010,
+      "name": "White Seal Cushion",
+      "zhName": "White Seal Cushion",
+      "rarity": "legendary",
+      "iconPath": "chairs/3010010/icon.png",
+      "metaPath": "chairs/3010010/meta.json"
+    },
+    {
+      "id": 3010011,
+      "name": "Amorian Relaxer",
+      "zhName": "海盗木桶椅",
+      "rarity": "legendary",
+      "iconPath": "chairs/3010011/icon.png",
+      "metaPath": "chairs/3010011/meta.json"
+    },
+    {
+      "id": 3010012,
+      "name": "Warrior Throne",
+      "zhName": "Warrior Throne",
+      "rarity": "legendary",
+      "iconPath": "chairs/3010012/icon.png",
+      "metaPath": "chairs/3010012/meta.json"
+    },
+    {
+      "id": 3010013,
+      "name": "Beach Chair",
+      "zhName": "阳光沙滩椅",
+      "rarity": "legendary",
+      "iconPath": "chairs/3010013/icon.png",
+      "metaPath": "chairs/3010013/meta.json"
+    }
+  ],
+  "mobs": [
+    {
+      "id": 100100,
+      "name": "Snail",
+      "zhName": "绿蜗牛",
+      "metaPath": "mobs/100100/meta.json"
+    },
+    {
+      "id": 100101,
+      "name": "Blue Snail",
+      "zhName": "蓝蜗牛",
+      "metaPath": "mobs/100101/meta.json"
+    },
+    {
+      "id": 210100,
+      "name": "Slime",
+      "zhName": "绿水灵",
+      "metaPath": "mobs/210100/meta.json"
+    },
+    {
+      "id": 1210100,
+      "name": "Pig",
+      "zhName": "漂漂猪",
+      "metaPath": "mobs/1210100/meta.json"
+    },
+    {
+      "id": 1210101,
+      "name": "Ribbon Pig",
+      "zhName": "缎带肥肥",
+      "metaPath": "mobs/1210101/meta.json"
+    },
+    {
+      "id": 1210102,
+      "name": "Orange Mushroom",
+      "zhName": "花蘑菇",
+      "metaPath": "mobs/1210102/meta.json"
+    },
+    {
+      "id": 2110200,
+      "name": "Horny Mushroom",
+      "zhName": "刺蘑菇",
+      "metaPath": "mobs/2110200/meta.json"
+    },
+    {
+      "id": 2230101,
+      "name": "Zombie Mushroom",
+      "zhName": "僵尸蘑菇",
+      "metaPath": "mobs/2230101/meta.json"
+    },
+    {
+      "id": 6130101,
+      "name": "Mushmom",
+      "zhName": "蘑菇王",
+      "metaPath": "mobs/6130101/meta.json"
+    },
+    {
+      "id": 1110100,
+      "name": "Green Mushroom",
+      "zhName": "绿蘑菇",
+      "metaPath": "mobs/1110100/meta.json"
+    }
+  ],
+  "npcs": [
+    {
+      "id": 9000036,
+      "name": "Agent E",
+      "zhName": "Agent E",
+      "metaPath": "npcs/9000036/meta.json"
+    },
+    {
+      "id": 9209000,
+      "name": "Abdula",
+      "zhName": "Abdula",
+      "metaPath": "npcs/9209000/meta.json"
+    },
+    {
+      "id": 1012111,
+      "name": "Bruce",
+      "zhName": "Bruce",
+      "metaPath": "npcs/1012111/meta.json"
+    },
+    {
+      "id": 9200000,
+      "name": "Cody",
+      "zhName": "Cody",
+      "metaPath": "npcs/9200000/meta.json"
+    },
+    {
+      "id": 9209008,
+      "name": "Lazy Daisy",
+      "zhName": "Lazy Daisy",
+      "metaPath": "npcs/9209008/meta.json"
+    },
+    {
+      "id": 9209001,
+      "name": "Mimi",
+      "zhName": "Mimi",
+      "metaPath": "npcs/9209001/meta.json"
+    },
+    {
+      "id": 9000021,
+      "name": "Gaga",
+      "zhName": "Gaga",
+      "metaPath": "npcs/9000021/meta.json"
+    },
+    {
+      "id": 9010010,
+      "name": "Cassandra",
+      "zhName": "Cassandra",
+      "metaPath": "npcs/9010010/meta.json"
+    },
+    {
+      "id": 9201001,
+      "name": "Nana(H)",
+      "zhName": "Nana(H)",
+      "metaPath": "npcs/9201001/meta.json"
+    },
+    {
+      "id": 9000020,
+      "name": "Spinel",
+      "zhName": "Spinel",
+      "metaPath": "npcs/9000020/meta.json"
+    },
+    {
+      "id": 1012000,
+      "name": "Regular Cab",
+      "zhName": "Regular Cab",
+      "metaPath": "npcs/1012000/meta.json"
+    },
+    {
+      "id": 9201088,
+      "name": "Barry",
+      "zhName": "Barry",
+      "metaPath": "npcs/9201088/meta.json"
+    },
+    {
+      "id": 9000017,
+      "name": "Coco",
+      "zhName": "Coco",
+      "metaPath": "npcs/9000017/meta.json"
+    },
+    {
+      "id": 1103001,
+      "name": "Roca",
+      "zhName": "Roca",
+      "metaPath": "npcs/1103001/meta.json"
+    },
+    {
+      "id": 9201118,
+      "name": "Hill",
+      "zhName": "Hill",
+      "metaPath": "npcs/9201118/meta.json"
+    },
+    {
+      "id": 1022101,
+      "name": "Rooney",
+      "zhName": "Rooney",
+      "metaPath": "npcs/1022101/meta.json"
+    },
+    {
+      "id": 9250052,
+      "name": "News Stand",
+      "zhName": "News Stand",
+      "metaPath": "npcs/9250052/meta.json"
+    },
+    {
+      "id": 2041017,
+      "name": "Ace of Hearts",
+      "zhName": "Ace of Hearts",
+      "metaPath": "npcs/2041017/meta.json"
+    },
+    {
+      "id": 9000069,
+      "name": "Inkwell",
+      "zhName": "Inkwell",
+      "metaPath": "npcs/9000069/meta.json"
+    },
+    {
+      "id": 1010100,
+      "name": "Rina",
+      "zhName": "Rina",
+      "metaPath": "npcs/1010100/meta.json"
+    },
+    {
+      "id": 1012003,
+      "name": "Chief Stan",
+      "zhName": "Chief Stan",
+      "metaPath": "npcs/1012003/meta.json"
+    },
+    {
+      "id": 1012106,
+      "name": "Mrs. Ming Ming",
+      "zhName": "Mrs. Ming Ming",
+      "metaPath": "npcs/1012106/meta.json"
+    },
+    {
+      "id": 1012108,
+      "name": "Camila",
+      "zhName": "Camila",
+      "metaPath": "npcs/1012108/meta.json"
+    },
+    {
+      "id": 1012109,
+      "name": "Jay",
+      "zhName": "Jay",
+      "metaPath": "npcs/1012109/meta.json"
+    }
+  ]
+}

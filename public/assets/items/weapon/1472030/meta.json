@@ -1,0 +1,274 @@
+{
+  "id": 1472030,
+  "name": "Maple Claw",
+  "zhName": "Maple Claw",
+  "category": "weapon",
+  "subCategory": "Claw",
+  "isCash": false,
+  "vslots": [
+    "Wp"
+  ],
+  "islots": [
+    "Wp"
+  ],
+  "icon": "items/weapon/1472030/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f0.png",
+            "origin": {
+              "x": 23,
+              "y": 10
+            },
+            "mapOffset": {
+              "hand": {
+                "x": -15,
+                "y": 5
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f0.png",
+            "origin": {
+              "x": 23,
+              "y": 10
+            },
+            "mapOffset": {
+              "hand": {
+                "x": -15,
+                "y": 4
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f0.png",
+            "origin": {
+              "x": 23,
+              "y": 10
+            },
+            "mapOffset": {
+              "hand": {
+                "x": -14,
+                "y": 3
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f1.png",
+            "origin": {
+              "x": 13,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -11,
+                "y": 9
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f2.png",
+            "origin": {
+              "x": 25,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": -18,
+                "y": 7
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f2.png",
+            "origin": {
+              "x": 25,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": -18,
+                "y": 7
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f2.png",
+            "origin": {
+              "x": 25,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": -18,
+                "y": 7
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f3.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 3,
+                "y": 7
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f4.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -18,
+                "y": 23
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f2.png",
+            "origin": {
+              "x": 25,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": -18,
+                "y": 8
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f0.png",
+            "origin": {
+              "x": 25,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": -19,
+                "y": 8
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f2.png",
+            "origin": {
+              "x": 25,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": -18,
+                "y": 8
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "weapon": {
+            "file": "items/weapon/1472030/frames/f2.png",
+            "origin": {
+              "x": 25,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": -17,
+                "y": 9
+              }
+            },
+            "z": "weaponOverGlove"
+          }
+        }
+      }
+    ]
+  }
+}

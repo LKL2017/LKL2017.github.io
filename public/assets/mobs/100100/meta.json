@@ -1,0 +1,12 @@
+{
+  "id": 100100,
+  "name": "Snail",
+  "zhName": "绿蜗牛",
+  "hp": 8,
+  "animations": {
+    "stand": "mobs/100100/stand.gif",
+    "move": "mobs/100100/move.gif",
+    "hit1": "mobs/100100/hit1.gif",
+    "die1": "mobs/100100/die1.gif"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": 1102039,
+  "name": "Transparent Cape",
+  "zhName": "透明披风",
+  "category": "cape",
+  "subCategory": "Cape",
+  "isCash": true,
+  "vslots": "",
+  "islots": "",
+  "icon": "items/cape/1102039/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 200,
+        "parts": {
+          "capeBelowBody": {
+            "file": "items/cape/1102039/frames/transparent.png",
+            "origin": {
+              "x": 0,
+              "y": 0
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ]
+  }
+}

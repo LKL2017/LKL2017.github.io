@@ -1,0 +1,25 @@
+{
+  "id": 3010064,
+  "name": "Classic Chair #64",
+  "zhName": "Classic Chair #64",
+  "description": "Sit to relax and enjoy classic MapleStory BGM.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010064/frames/0.png",
+      "origin": {
+        "x": 13,
+        "y": 52
+      },
+      "delay": 0
+    },
+    {
+      "file": "chairs/3010064/frames/1.png",
+      "origin": {
+        "x": 13,
+        "y": 52
+      },
+      "delay": 0
+    }
+  ]
+}

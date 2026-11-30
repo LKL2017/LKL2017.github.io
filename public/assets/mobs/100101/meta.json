@@ -1,0 +1,12 @@
+{
+  "id": 100101,
+  "name": "Blue Snail",
+  "zhName": "蓝蜗牛",
+  "hp": 15,
+  "animations": {
+    "stand": "mobs/100101/stand.gif",
+    "move": "mobs/100101/move.gif",
+    "hit1": "mobs/100101/hit1.gif",
+    "die1": "mobs/100101/die1.gif"
+  }
+}

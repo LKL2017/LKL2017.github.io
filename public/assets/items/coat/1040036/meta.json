@@ -1,0 +1,394 @@
+{
+  "id": 1040036,
+  "name": "Blue-Striped Undershirt",
+  "zhName": "Blue-Striped Undershirt",
+  "category": "coat",
+  "subCategory": "Top",
+  "isCash": false,
+  "vslots": [
+    "Ma"
+  ],
+  "islots": [
+    "Ma"
+  ],
+  "icon": "items/coat/1040036/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f0.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": 0
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f1.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": 0
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f2.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -5,
+                "y": 1
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f3.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 1
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f4.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -3
+              }
+            },
+            "z": "backMailChestBelowPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f5.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": -3
+              }
+            },
+            "z": "backMailChestBelowPants"
+          }
+        }
+      }
+    ],
+    "rope": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f6.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -3
+              }
+            },
+            "z": "backMailChestBelowPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f7.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "backMailChestBelowPants"
+          }
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f8.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 1
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f9.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": 0
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f10.png",
+            "origin": {
+              "x": 10,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 1
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f11.png",
+            "origin": {
+              "x": 10,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -5,
+                "y": 0
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f12.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -5,
+                "y": 2
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f13.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 1
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f14.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 1
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f15.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 1
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f16.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 0
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f15.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 1
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "mail": {
+            "file": "items/coat/1040036/frames/f17.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 2
+              }
+            },
+            "z": "mailChestBelowPants"
+          }
+        }
+      }
+    ]
+  }
+}

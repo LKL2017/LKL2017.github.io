@@ -1,0 +1,38 @@
+{
+  "id": 1012070,
+  "name": "Strawberry Icecream Bar",
+  "zhName": "Strawberry Icecream Bar",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": false,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "icon": "items/accessory/1012070/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012070/frames/f0.png",
+            "origin": {
+              "x": 5,
+              "y": 5
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -23
+              }
+            },
+            "z": "accessoryFace"
+          }
+        }
+      }
+    ]
+  }
+}

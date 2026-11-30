@@ -1,0 +1,12 @@
+{
+  "id": 1210102,
+  "name": "Orange Mushroom",
+  "zhName": "花蘑菇",
+  "hp": 80,
+  "animations": {
+    "stand": "mobs/1210102/stand.gif",
+    "move": "mobs/1210102/move.gif",
+    "hit1": "mobs/1210102/hit1.gif",
+    "die1": "mobs/1210102/die1.gif"
+  }
+}

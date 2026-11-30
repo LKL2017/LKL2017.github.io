@@ -1,0 +1,12 @@
+{
+  "id": 1110100,
+  "name": "Green Mushroom",
+  "zhName": "绿蘑菇",
+  "hp": 250,
+  "animations": {
+    "stand": "mobs/1110100/stand.gif",
+    "move": "mobs/1110100/move.gif",
+    "hit1": "mobs/1110100/hit1.gif",
+    "die1": "mobs/1110100/die1.gif"
+  }
+}

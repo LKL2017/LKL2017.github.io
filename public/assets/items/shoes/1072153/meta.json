@@ -1,0 +1,38 @@
+{
+  "id": 1072153,
+  "name": "Transparent Shoes",
+  "zhName": "透明鞋子",
+  "category": "shoes",
+  "subCategory": "Shoes",
+  "isCash": true,
+  "vslots": [
+    "Cp"
+  ],
+  "islots": [
+    "Cp"
+  ],
+  "icon": "items/shoes/1072153/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 200,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072153/frames/transparent.png",
+            "origin": {
+              "x": 0,
+              "y": 0
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ]
+  }
+}

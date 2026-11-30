@@ -439,6 +439,24 @@ export class MapScene {
       label.y = 4;
 
       holder.addChild(gif, label);
+      holder.eventMode = 'static';
+      holder.cursor = 'pointer';
+      holder.on('pointertap', () => {
+        audioManager.playSfx('bt_click');
+        const lower = npcName.toLowerCase();
+        if (lower.includes('gacha')) {
+          useGameStore.getState().setActiveModal('gacha');
+        } else if (lower.includes('cody') || lower.includes('nana')) {
+          useGameStore.getState().setActiveModal('salon');
+        } else if (lower.includes('spinel') || lower.includes('cassandra') || lower.includes('gaga')) {
+          useGameStore.getState().setActiveModal('cashshop');
+        } else {
+          useGameStore
+            .getState()
+            .pushMegaphone(`[${npcName}] 欢迎回到 079 冒险岛！逛街听歌累了就坐下休息吧~`, 'blue');
+        }
+      });
+
       const px = this.world.worldToPixel(placement.x, placement.y);
       holder.x = Math.round(px.x);
       holder.y = Math.round(px.y);

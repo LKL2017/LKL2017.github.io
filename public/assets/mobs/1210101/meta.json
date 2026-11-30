@@ -1,0 +1,12 @@
+{
+  "id": 1210101,
+  "name": "Ribbon Pig",
+  "zhName": "缎带肥肥",
+  "hp": 120,
+  "animations": {
+    "stand": "mobs/1210101/stand.gif",
+    "move": "mobs/1210101/move.gif",
+    "hit1": "mobs/1210101/hit1.gif",
+    "die1": "mobs/1210101/die1.gif"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": 3010000,
+  "name": "The Relaxer",
+  "zhName": "休闲木椅",
+  "description": "Catch your breath and relax by sitting on this chair to recover 50 HP every 10 seconds.\\n#cCannot be traded or dropped.#",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010000/frames/0.png",
+      "origin": {
+        "x": 25,
+        "y": 36
+      },
+      "delay": 0
+    }
+  ]
+}

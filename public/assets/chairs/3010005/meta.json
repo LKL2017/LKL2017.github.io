@@ -1,0 +1,17 @@
+{
+  "id": 3010005,
+  "name": "Red Relaxer",
+  "zhName": "红色休闲椅",
+  "description": "Sit to relax and enjoy classic MapleStory BGM.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010005/frames/0.png",
+      "origin": {
+        "x": 17,
+        "y": 28
+      },
+      "delay": 200
+    }
+  ]
+}

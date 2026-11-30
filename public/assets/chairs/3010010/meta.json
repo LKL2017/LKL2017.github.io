@@ -1,0 +1,17 @@
+{
+  "id": 3010010,
+  "name": "White Seal Cushion",
+  "zhName": "White Seal Cushion",
+  "description": "Sit to relax and enjoy classic MapleStory BGM.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010010/frames/0.png",
+      "origin": {
+        "x": 17,
+        "y": 28
+      },
+      "delay": 200
+    }
+  ]
+}

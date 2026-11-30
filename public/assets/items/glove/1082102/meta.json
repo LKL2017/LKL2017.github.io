@@ -1,0 +1,38 @@
+{
+  "id": 1082102,
+  "name": "Transparent Gloves",
+  "zhName": "透明手套",
+  "category": "glove",
+  "subCategory": "Glove",
+  "isCash": true,
+  "vslots": [
+    "Cp"
+  ],
+  "islots": [
+    "Cp"
+  ],
+  "icon": "items/glove/1082102/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 200,
+        "parts": {
+          "glove": {
+            "file": "items/glove/1082102/frames/transparent.png",
+            "origin": {
+              "x": 0,
+              "y": 0
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "glove"
+          }
+        }
+      }
+    ]
+  }
+}

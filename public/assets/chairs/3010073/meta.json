@@ -1,0 +1,17 @@
+{
+  "id": 3010073,
+  "name": "Giant Pink Bean Cushion",
+  "zhName": "Giant Pink Bean Cushion",
+  "description": "A cushion that resembles Pink Bean, the underling of the Black Mage. Leaning against the cushion and resting will recover 50 HP and 30 MP every 10 seconds. ",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010073/frames/0.png",
+      "origin": {
+        "x": 17,
+        "y": 32
+      },
+      "delay": 200
+    }
+  ]
+}

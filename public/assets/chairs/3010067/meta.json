@@ -1,0 +1,17 @@
+{
+  "id": 3010067,
+  "name": "Red Designer Chair  ",
+  "zhName": "Red Designer Chair  ",
+  "description": "A designer chair that glows with a passionate red. Restores 60 HP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010067/frames/0.png",
+      "origin": {
+        "x": 18,
+        "y": 34
+      },
+      "delay": 200
+    }
+  ]
+}

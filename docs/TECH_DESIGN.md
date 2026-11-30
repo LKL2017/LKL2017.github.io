@@ -205,9 +205,11 @@ maplestory/
 
 ---
 
-## 5. 分阶段开发里程碑（待资源验收通过后启动）
+## 5. 分阶段开发里程碑与当前状态
 
-1. **Milestone 0 — 资源验收**：运行 `node scripts/verify-assets.mjs` 并抽检 5 张地图与纸娃娃锚点，确保离线包 100% 达标。
-2. **Milestone 1 — 能走能听（核心骨架）**：搭好 Vite + PixiJS 工程、离线加载器、音频 Crossfade、五大主城渲染 + Foothold 物理 + Mac 兼容键位 + 裸体/基础素体跑跳爬梯。
-3. **Milestone 2 — 灵魂核心（纸娃娃 + 商城 + 美发 + 椅子）**：打通 `PaperDollRenderer` 全骨骼拼装 + 8 色染发 + `F1~F7` 表情 + 坐椅子 + 现金商城动态试衣间 + 8 槽衣柜 + 皇家美发沙龙。
-4. **Milestone 3 — 怀旧氛围拉满（AI 路人 + 扭蛋机 + 轻度打怪）**：接入 `NostalgiaBotSystem` 挂机坐椅聊天路人、百宝箱扭蛋机 + 祝贺喇叭、4 职业轻量位移特效与「怪物召唤袋」，最终全链路端到端验证。
+1. **Milestone 0 — 资源验收**：✅ 已完成（2,457 个离线文件 / 33.26 MB，`npm run assets:verify` 0 错误通过，详见 [ASSET_FETCH_REPORT.md](./ASSET_FETCH_REPORT.md)）。
+2. **Milestone 1 — 能走能听（核心骨架）**：✅ 已完成（Vite + React 19 + TypeScript + PixiJS v8 + Zustand、离线加载器、BGM Crossfade、五大主城渲染 + Foothold 物理 + 坐标 `originY` 校准 + Mac 兼容键位）。
+3. **Milestone 2 — 灵魂核心（纸娃娃 + 商城 + 美发 + 椅子）**：✅ 已完成（`PaperDollRenderer` 全骨骼拼装与 `zmap` 正向底→顶排序修复、8 色染发、`F1~F7`/`1~7` 表情与自动眨眼、24 张椅子坐姿、现金商城动态试衣间、一键透明套、8 槽衣柜持久化、皇家美发整形沙龙）。
+4. **Milestone 3 — 怀旧氛围拉满（AI 路人 + 扭蛋机 + 轻度打怪）**：✅ 已完成（`NostalgiaBotSystem` 挂机坐椅/逛街路人与互动聊天气泡、百宝箱单抽/十连与全服祝贺喇叭、24 个可点击动画 NPC、5 职业轻量位移特效与主城「怪物召唤袋」/蘑菇王）。
+
+> 交接开发、二次修改与避坑速查请直接阅读根目录 [README.md](../README.md)。

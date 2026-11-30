@@ -1,0 +1,34 @@
+{
+  "id": 1022048,
+  "name": "Transparent Glasses",
+  "zhName": "透明眼镜",
+  "category": "accessory",
+  "subCategory": "Eye Decoration",
+  "isCash": true,
+  "vslots": "",
+  "islots": "",
+  "icon": "items/accessory/1022048/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 200,
+        "parts": {
+          "accessoryEye": {
+            "file": "items/accessory/1022048/frames/transparent.png",
+            "origin": {
+              "x": 0,
+              "y": 0
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "accessoryEye"
+          }
+        }
+      }
+    ]
+  }
+}

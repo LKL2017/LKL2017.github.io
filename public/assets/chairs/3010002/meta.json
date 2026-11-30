@@ -1,0 +1,17 @@
+{
+  "id": 3010002,
+  "name": "Green Seal Cushion",
+  "zhName": "绿色海豹靠垫",
+  "description": "Sit to relax and enjoy classic MapleStory BGM.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010002/frames/0.png",
+      "origin": {
+        "x": 18,
+        "y": 34
+      },
+      "delay": 200
+    }
+  ]
+}

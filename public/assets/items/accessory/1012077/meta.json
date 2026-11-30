@@ -1,0 +1,38 @@
+{
+  "id": 1012077,
+  "name": "Crying Mask",
+  "zhName": "Crying Mask",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": false,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "icon": "items/accessory/1012077/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012077/frames/f0.png",
+            "origin": {
+              "x": 12,
+              "y": 38
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 1,
+                "y": -37
+              }
+            },
+            "z": "accessoryFaceOverFaceBelowCap"
+          }
+        }
+      }
+    ]
+  }
+}

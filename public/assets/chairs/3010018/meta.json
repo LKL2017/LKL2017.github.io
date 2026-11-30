@@ -1,0 +1,17 @@
+{
+  "id": 3010018,
+  "name": "Maple Chair",
+  "zhName": "枫叶纪念椅",
+  "description": "Sit to relax and enjoy classic MapleStory BGM.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010018/frames/0.png",
+      "origin": {
+        "x": 59,
+        "y": 151
+      },
+      "delay": 0
+    }
+  ]
+}

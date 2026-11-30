@@ -1,0 +1,17 @@
+{
+  "id": 3010065,
+  "name": "Pink Beach Parasol",
+  "zhName": "Pink Beach Parasol",
+  "description": "A pink beach chair that makes you want to go to the beach. Restores 60 HP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010065/frames/0.png",
+      "origin": {
+        "x": 17,
+        "y": 33
+      },
+      "delay": 200
+    }
+  ]
+}

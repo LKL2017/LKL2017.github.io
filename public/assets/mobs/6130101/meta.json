@@ -1,0 +1,12 @@
+{
+  "id": 6130101,
+  "name": "Mushmom",
+  "zhName": "蘑菇王",
+  "hp": 20000,
+  "animations": {
+    "stand": "mobs/6130101/stand.gif",
+    "move": "mobs/6130101/move.gif",
+    "hit1": "mobs/6130101/hit1.gif",
+    "die1": "mobs/6130101/die1.gif"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": 1002186,
+  "name": "Transparent Hat",
+  "zhName": "透明帽子",
+  "category": "cap",
+  "subCategory": "Hat",
+  "isCash": true,
+  "vslots": [
+    "Cp"
+  ],
+  "islots": [
+    "Cp"
+  ],
+  "icon": "items/cap/1002186/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 200,
+        "parts": {
+          "cap": {
+            "file": "items/cap/1002186/frames/transparent.png",
+            "origin": {
+              "x": 0,
+              "y": 0
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ]
+  }
+}

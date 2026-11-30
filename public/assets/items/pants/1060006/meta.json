@@ -1,0 +1,394 @@
+{
+  "id": 1060006,
+  "name": "Brown Cotton Shorts",
+  "zhName": "Brown Cotton Shorts",
+  "category": "pants",
+  "subCategory": "Bottom",
+  "isCash": false,
+  "vslots": [
+    "Pn"
+  ],
+  "islots": [
+    "Pn"
+  ],
+  "icon": "items/pants/1060006/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f0.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -6
+              }
+            },
+            "z": "pants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f1.png",
+            "origin": {
+              "x": 10,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": -7
+              }
+            },
+            "z": "pants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f2.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": -7
+              }
+            },
+            "z": "pants"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f3.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -5
+              }
+            },
+            "z": "pants"
+          }
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f4.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -6
+              }
+            },
+            "z": "backPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f5.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -6
+              }
+            },
+            "z": "backPants"
+          }
+        }
+      }
+    ],
+    "rope": [
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f6.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": -7
+              }
+            },
+            "z": "backPants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f7.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -5
+              }
+            },
+            "z": "backPants"
+          }
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f8.png",
+            "origin": {
+              "x": 9,
+              "y": 7
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -6
+              }
+            },
+            "z": "pants"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f9.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -5,
+                "y": -6
+              }
+            },
+            "z": "pants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f10.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": -5
+              }
+            },
+            "z": "pants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f11.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": -6
+              }
+            },
+            "z": "pants"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f12.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -3
+              }
+            },
+            "z": "pants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f13.png",
+            "origin": {
+              "x": 10,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": -3
+              }
+            },
+            "z": "pants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f14.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -3
+              }
+            },
+            "z": "pants"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f15.png",
+            "origin": {
+              "x": 9,
+              "y": 7
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -5,
+                "y": -7
+              }
+            },
+            "z": "pants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f16.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": -7
+              }
+            },
+            "z": "pants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f17.png",
+            "origin": {
+              "x": 9,
+              "y": 7
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -5,
+                "y": -7
+              }
+            },
+            "z": "pants"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "pants": {
+            "file": "items/pants/1060006/frames/f18.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -5,
+                "y": -5
+              }
+            },
+            "z": "pants"
+          }
+        }
+      }
+    ]
+  }
+}

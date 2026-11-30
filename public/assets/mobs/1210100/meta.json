@@ -1,0 +1,12 @@
+{
+  "id": 1210100,
+  "name": "Pig",
+  "zhName": "漂漂猪",
+  "hp": 75,
+  "animations": {
+    "stand": "mobs/1210100/stand.gif",
+    "move": "mobs/1210100/move.gif",
+    "hit1": "mobs/1210100/hit1.gif",
+    "die1": "mobs/1210100/die1.gif"
+  }
+}

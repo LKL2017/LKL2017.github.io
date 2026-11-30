@@ -1,0 +1,12 @@
+{
+  "id": 2110200,
+  "name": "Horny Mushroom",
+  "zhName": "刺蘑菇",
+  "hp": 300,
+  "animations": {
+    "stand": "mobs/2110200/stand.gif",
+    "move": "mobs/2110200/move.gif",
+    "hit1": "mobs/2110200/hit1.gif",
+    "die1": "mobs/2110200/die1.gif"
+  }
+}

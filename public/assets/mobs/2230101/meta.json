@@ -1,0 +1,12 @@
+{
+  "id": 2230101,
+  "name": "Zombie Mushroom",
+  "zhName": "僵尸蘑菇",
+  "hp": 500,
+  "animations": {
+    "stand": "mobs/2230101/stand.gif",
+    "move": "mobs/2230101/move.gif",
+    "hit1": "mobs/2230101/hit1.gif",
+    "die1": "mobs/2230101/die1.gif"
+  }
+}

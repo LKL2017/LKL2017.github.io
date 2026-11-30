@@ -1,0 +1,12 @@
+{
+  "id": 210100,
+  "name": "Slime",
+  "zhName": "绿水灵",
+  "hp": 50,
+  "animations": {
+    "stand": "mobs/210100/stand.gif",
+    "move": "mobs/210100/move.gif",
+    "hit1": "mobs/210100/hit1.gif",
+    "die1": "mobs/210100/die1.gif"
+  }
+}

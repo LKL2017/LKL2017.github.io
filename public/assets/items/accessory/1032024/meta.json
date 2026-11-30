@@ -1,0 +1,38 @@
+{
+  "id": 1032024,
+  "name": "Transparent Earrings",
+  "zhName": "透明耳环",
+  "category": "accessory",
+  "subCategory": "Earrings",
+  "isCash": true,
+  "vslots": [
+    "Ae"
+  ],
+  "islots": [
+    "Ae"
+  ],
+  "icon": "items/accessory/1032024/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 200,
+        "parts": {
+          "accessoryEye": {
+            "file": "items/accessory/1032024/frames/transparent.png",
+            "origin": {
+              "x": 0,
+              "y": 0
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "accessoryEye"
+          }
+        }
+      }
+    ]
+  }
+}

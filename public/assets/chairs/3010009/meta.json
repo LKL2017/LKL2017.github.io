@@ -1,0 +1,17 @@
+{
+  "id": 3010009,
+  "name": "Pink Flower Tube",
+  "zhName": "Pink Flower Tube",
+  "description": "Sit to relax and enjoy classic MapleStory BGM.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010009/frames/0.png",
+      "origin": {
+        "x": 37,
+        "y": 80
+      },
+      "delay": 0
+    }
+  ]
+}
