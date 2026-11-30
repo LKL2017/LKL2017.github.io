@@ -1,0 +1,106 @@
+import { audioManager } from '../engine/AudioManager';
+import { useGameStore } from '../store/useGameStore';
+import { EXPRESSION_SLOTS, JOB_META, type JobId } from '../types/game';
+
+const JOB_LIST: JobId[] = ['thief', 'magician', 'bowman', 'warrior', 'beginner'];
+
+export function ClassicHud() {
+  const playerName = useGameStore((s) => s.playerName);
+  const setPlayerName = useGameStore((s) => s.setPlayerName);
+  const job = useGameStore((s) => s.job);
+  const setJob = useGameStore((s) => s.setJob);
+  const isSitting = useGameStore((s) => s.isSitting);
+  const toggleSitting = useGameStore((s) => s.toggleSitting);
+  const triggerExpression = useGameStore((s) => s.triggerExpression);
+  const setActiveModal = useGameStore((s) => s.setActiveModal);
+  const toggleHudHidden = useGameStore((s) => s.toggleHudHidden);
+
+  const openModal = (modal: 'cashshop' | 'salon' | 'gacha' | 'help') => {
+    audioManager.playSfx('bt_click');
+    setActiveModal(modal);
+  };
+
+  return (
+    <div className="ms-bottom-hud">
+      <div className="ms-hud-row">
+        <div className="ms-hud-identity">
+          <input
+            className="ms-name-input"
+            value={playerName}
+            onChange={(e) => setPlayerName(e.target.value)}
+            maxLength={14}
+            title="点击修改角色昵称"
+          />
+          <div className="ms-job-tabs">
+            {JOB_LIST.map((j) => (
+              <button
+                key={j}
+                type="button"
+                className={`ms-job-pill ${job === j ? 'active' : ''}`}
+                title={`${JOB_META[j].title} · ${JOB_META[j].movementHint}`}
+                onClick={() => {
+                  audioManager.playSfx('tab_switch');
+                  setJob(j);
+                }}
+              >
+                {JOB_META[j].name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="ms-action-dock">
+          <button type="button" className="ms-btn amber" onClick={() => openModal('cashshop')}>
+            🛍️ 现金商城 / 衣柜
+          </button>
+          <button type="button" className="ms-btn primary" onClick={() => openModal('salon')}>
+            ✂️ 美发整形屋
+          </button>
+          <button type="button" className="ms-btn amber" onClick={() => openModal('gacha')}>
+            🎰 百宝箱扭蛋
+          </button>
+          <button
+            type="button"
+            className={`ms-btn ${isSitting ? 'active' : ''}`}
+            onClick={() => {
+              audioManager.playSfx('bt_click');
+              toggleSitting();
+            }}
+          >
+            🪑 {isSitting ? '起身 (C)' : '坐椅子 (C)'}
+          </button>
+          <button type="button" className="ms-btn" onClick={toggleHudHidden} title="快捷键 H">
+            📷 纯净拍照
+          </button>
+          <button type="button" className="ms-btn" onClick={() => openModal('help')}>
+            ⌨️ 键位
+          </button>
+        </div>
+      </div>
+
+      <div className="ms-hud-row">
+        <div className="ms-expr-strip">
+          <span style={{ fontSize: 11, color: '#93c5fd', fontWeight: 700, marginRight: 2 }}>
+            表情:
+          </span>
+          {EXPRESSION_SLOTS.map((ex) => (
+            <button
+              key={ex.key}
+              type="button"
+              className="ms-expr-btn"
+              onClick={() => triggerExpression(ex.key)}
+            >
+              {ex.numKey} {ex.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="ms-key-hint">
+          方向键移动/爬梯 · <b>Space/Alt</b> 跳 · <b>↓+跳</b> 下跳 · <b>X/Ctrl</b> 普攻 ·{' '}
+          <b>W/Shift</b> {JOB_META[job].skillName}
+          {job === 'magician' ? ' · Q 瞬移' : ''} · <b>Z</b> 拾取
+        </div>
+      </div>
+    </div>
+  );
+}
