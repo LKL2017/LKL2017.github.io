@@ -140,6 +140,27 @@ export interface MapMiniMapMeta {
   magnification?: number;
 }
 
+export interface MapBackgroundLayer {
+  idx: number;
+  bS: string;
+  no: number;
+  ani?: number;
+  file: string;
+  origin: Vec2;
+  width: number;
+  height: number;
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+  cx: number;
+  cy: number;
+  type: number;
+  f: number;
+  a: number;
+  front: number;
+}
+
 export interface MapData {
   id: number;
   name: string;
@@ -157,6 +178,7 @@ export interface MapData {
   };
   miniMapMeta?: MapMiniMapMeta;
   miniMap?: MapMiniMapMeta;
+  backgrounds?: MapBackgroundLayer[];
   footholds: Record<string, Foothold> | Foothold[];
   ladderRopes?: LadderRope[];
   portals?: MapPortal[];

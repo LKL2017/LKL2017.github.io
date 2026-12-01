@@ -4637,5 +4637,191 @@
       "hidden": false,
       "footholdId": 10
     }
+  ],
+  "backgrounds": [
+    {
+      "idx": 0,
+      "bS": "grassySoil",
+      "no": 0,
+      "ani": 0,
+      "file": "maps/backs/grassySoil/0.png",
+      "origin": {
+        "x": 128,
+        "y": 128
+      },
+      "width": 256,
+      "height": 256,
+      "x": 0,
+      "y": 0,
+      "rx": 0,
+      "ry": 0,
+      "cx": 0,
+      "cy": 0,
+      "type": 3,
+      "f": 0,
+      "a": 255,
+      "front": 0
+    },
+    {
+      "idx": 1,
+      "bS": "grassySoil",
+      "no": 1,
+      "ani": 0,
+      "file": "maps/backs/grassySoil/1.png",
+      "origin": {
+        "x": 512,
+        "y": 289
+      },
+      "width": 1024,
+      "height": 579,
+      "x": 116,
+      "y": -71,
+      "rx": -5,
+      "ry": -3,
+      "cx": 0,
+      "cy": 0,
+      "type": 4,
+      "f": 0,
+      "a": 255,
+      "front": 0
+    },
+    {
+      "idx": 2,
+      "bS": "grassySoil",
+      "no": 2,
+      "ani": 0,
+      "file": "maps/backs/grassySoil/2.png",
+      "origin": {
+        "x": 1246,
+        "y": 170
+      },
+      "width": 2493,
+      "height": 340,
+      "x": 495,
+      "y": 45,
+      "rx": -20,
+      "ry": 3,
+      "cx": 0,
+      "cy": 0,
+      "type": 0,
+      "f": 0,
+      "a": 255,
+      "front": 0
+    },
+    {
+      "idx": 3,
+      "bS": "grassySoil",
+      "no": 3,
+      "ani": 0,
+      "file": "maps/backs/grassySoil/3.png",
+      "origin": {
+        "x": 157,
+        "y": 134
+      },
+      "width": 315,
+      "height": 268,
+      "x": 374,
+      "y": -259,
+      "rx": -20,
+      "ry": 3,
+      "cx": 0,
+      "cy": 0,
+      "type": 0,
+      "f": 0,
+      "a": 255,
+      "front": 0
+    },
+    {
+      "idx": 4,
+      "bS": "grassySoil",
+      "no": 5,
+      "ani": 0,
+      "file": "maps/backs/grassySoil/5.png",
+      "origin": {
+        "x": 512,
+        "y": 128
+      },
+      "width": 1024,
+      "height": 257,
+      "x": -66,
+      "y": 186,
+      "rx": -40,
+      "ry": -5,
+      "cx": 0,
+      "cy": 0,
+      "type": 0,
+      "f": 0,
+      "a": 255,
+      "front": 0
+    },
+    {
+      "idx": 5,
+      "bS": "grassySoil",
+      "no": 6,
+      "ani": 0,
+      "file": "maps/backs/grassySoil/6.png",
+      "origin": {
+        "x": 512,
+        "y": 147
+      },
+      "width": 1024,
+      "height": 294,
+      "x": 958,
+      "y": 168,
+      "rx": -40,
+      "ry": -5,
+      "cx": 0,
+      "cy": 0,
+      "type": 0,
+      "f": 0,
+      "a": 255,
+      "front": 0
+    },
+    {
+      "idx": 6,
+      "bS": "grassySoil",
+      "no": 5,
+      "ani": 0,
+      "file": "maps/backs/grassySoil/5.png",
+      "origin": {
+        "x": 512,
+        "y": 128
+      },
+      "width": 1024,
+      "height": 257,
+      "x": 1982,
+      "y": 186,
+      "rx": -40,
+      "ry": -5,
+      "cx": 0,
+      "cy": 0,
+      "type": 0,
+      "f": 0,
+      "a": 255,
+      "front": 0
+    },
+    {
+      "idx": 7,
+      "bS": "grassySoil",
+      "no": 6,
+      "ani": 0,
+      "file": "maps/backs/grassySoil/6.png",
+      "origin": {
+        "x": 512,
+        "y": 147
+      },
+      "width": 1024,
+      "height": 294,
+      "x": 3006,
+      "y": 168,
+      "rx": -40,
+      "ry": -5,
+      "cx": 0,
+      "cy": 0,
+      "type": 0,
+      "f": 0,
+      "a": 255,
+      "front": 0
+    }
   ]
 }

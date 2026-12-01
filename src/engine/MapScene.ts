@@ -7,6 +7,7 @@ import { assetLoader, resolveRelativeToJson } from './AssetLoader';
 import { audioManager } from './AudioManager';
 import { FootholdWorld, type PhysicsBody } from './FootholdPhysics';
 import { InputManager } from './InputManager';
+import { MapBackgroundRenderer } from './MapBackgroundLayer';
 import { MobSpawnerSystem } from './MobSpawnerSystem';
 import { NostalgiaBotSystem } from './NostalgiaBotSystem';
 import { PaperDollRenderer } from './PaperDollRenderer';
@@ -57,6 +58,7 @@ export class MapScene {
   private portalLayer = new Container();
   private npcLayer = new Container();
   private playerLayer = new Container();
+  private parallaxBack = new MapBackgroundRenderer();
 
   private bots = new NostalgiaBotSystem();
   private mobs: MobSpawnerSystem;
@@ -131,7 +133,11 @@ export class MapScene {
       this.skills.layer,
       this.debugLayer,
     );
-    this.app.stage.addChild(this.worldContainer);
+    this.app.stage.addChild(
+      this.parallaxBack.backContainer,
+      this.worldContainer,
+      this.parallaxBack.frontContainer,
+    );
 
     // Create main player doll
     const state = useGameStore.getState();
@@ -275,6 +281,7 @@ export class MapScene {
   async loadMap(mapId: number): Promise<void> {
     const loadVersion = ++this.mapLoadVersion;
 
+    this.parallaxBack.clear();
     this.mapBgLayer.removeChildren();
     this.portalLayer.removeChildren();
     this.clearNpcLayer();
@@ -340,10 +347,17 @@ export class MapScene {
     });
     state.setPlayerWorldPos(spawn.x, spawn.y);
 
+    // Load authentic parallax background & foreground overlay layers
+    if (mapData.backgrounds?.length) {
+      await this.parallaxBack.load(mapData.backgrounds);
+      if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
+    }
+
     // Snap camera immediately to player
     const px = this.world.worldToPixel(spawn.x, spawn.y);
     this.camX = px.x;
     this.camY = px.y;
+    this.syncCameraAndBackground(0);
 
     // Render debug footholds / ladders / portals
     this.buildDebugOverlay();
@@ -807,11 +821,21 @@ export class MapScene {
     this.skills.update(deltaMs);
 
     // Smooth camera follow clamped to map bounds
-    const viewW = this.app.screen.width;
-    const viewH = this.app.screen.height;
     this.camX += (playerPx.x - this.camX) * Math.min(1, dt * 7.5);
     this.camY += (playerPx.y - 45 - this.camY) * Math.min(1, dt * 6.5);
+    this.syncCameraAndBackground(dt);
 
+    // Periodically push player position to store for MiniMap dot (10Hz)
+    if (nowMs - this.lastPosSyncMs > 100) {
+      this.lastPosSyncMs = nowMs;
+      state.setPlayerWorldPos(this.playerBody.x, this.playerBody.y);
+    }
+  };
+
+  private syncCameraAndBackground(dt: number): void {
+    if (!this.world) return;
+    const viewW = this.app.screen.width;
+    const viewH = this.app.screen.height;
     const imgW = this.world.bounds.imgWidth;
     const imgH = this.world.bounds.imgHeight;
     let offsetX = viewW / 2 - this.camX;
@@ -830,15 +854,15 @@ export class MapScene {
     }
 
     const shake = this.skills.getShakeOffset();
-    this.worldContainer.x = Math.round(offsetX + shake.x);
-    this.worldContainer.y = Math.round(offsetY + shake.y);
+    const worldScreenX = offsetX + shake.x;
+    const worldScreenY = offsetY + shake.y;
+    this.worldContainer.x = Math.round(worldScreenX);
+    this.worldContainer.y = Math.round(worldScreenY);
 
-    // Periodically push player position to store for MiniMap dot (10Hz)
-    if (nowMs - this.lastPosSyncMs > 100) {
-      this.lastPosSyncMs = nowMs;
-      state.setPlayerWorldPos(this.playerBody.x, this.playerBody.y);
-    }
-  };
+    const camWorldX = viewW / 2 - worldScreenX - this.world.bounds.originX;
+    const camWorldY = viewH / 2 - worldScreenY - this.world.bounds.originY;
+    this.parallaxBack.update(camWorldX, camWorldY, viewW, viewH, dt);
+  }
 
   destroy(): void {
     this.destroyed = true;
@@ -846,6 +870,7 @@ export class MapScene {
     for (const unsub of this.unsubscribers) unsub();
     this.unsubscribers = [];
     this.clearNpcLayer();
+    this.parallaxBack.destroy();
     this.bots.destroy();
     this.mobs.destroy();
     this.skills.destroy();

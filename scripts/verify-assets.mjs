@@ -323,6 +323,20 @@ function inspectManifest(manifest) {
     if (isText(entry.bgmPath)) bgm.add(entry.bgmPath);
     check(isText(data.backgroundMusic) && isText(data.name) && isText(data.zhName), folder + ' 缺少地图名称或曲目');
     check(Array.isArray(data.footholds) && data.footholds.length > 0, folder + ' 缺少 footholds');
+    check(Array.isArray(data.backgrounds) && data.backgrounds.length > 0, folder + ' 缺少背景图层 backgrounds');
+    if (Array.isArray(data.backgrounds)) {
+      for (const bg of data.backgrounds) {
+        const bgImg = reference(bg?.file, folder + '/backgrounds', { folder: 'maps/backs', extensions: ['.png'] }).dimensions;
+        check(isPoint(bg?.origin), String(bg?.file) + ' 的 origin 无效');
+        check(bgImg && bg.width === bgImg.width && bg.height === bgImg.height, String(bg?.file) + ' 的背景尺寸与 PNG 不一致');
+        check(
+          Number.isFinite(bg?.x) && Number.isFinite(bg?.y) &&
+          Number.isFinite(bg?.rx) && Number.isFinite(bg?.ry) &&
+          Number.isFinite(bg?.type),
+          folder + ' 背景图层参数无效',
+        );
+      }
+    }
     for (const key of ['ladderRopes', 'portals', 'npcs']) {
       check(Array.isArray(data[key]), folder + ' 缺少地图数组 ' + key);
     }

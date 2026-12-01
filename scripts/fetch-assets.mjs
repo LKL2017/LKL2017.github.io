@@ -636,9 +636,168 @@ async function fetchZmap() {
 
 /* ==================== Step 2: 5 Classic Maps ==================== */
 
+async function fetchBackSprite(bS, no, spriteCache) {
+  const key = `${bS}/${no}`;
+  if (spriteCache.has(key)) return spriteCache.get(key);
+
+  const relFile = `maps/backs/${bS}/${no}.png`;
+  let wzPath = `Map/Back/${bS}.img/back/${no}`;
+  let node = await wzGet(wzPath, { timeoutMs: 20000, maxRetries: 4 });
+  if (!node) return null;
+
+  // Follow UOL / _inlink / _outlink if present
+  for (let hop = 0; hop < 4 && node; hop++) {
+    if (node.type === 16 && typeof node.value === 'string') {
+      wzPath = resolveUol(wzPath, node.value);
+      node = await wzGet(wzPath, { timeoutMs: 20000, maxRetries: 4 });
+      continue;
+    }
+    if (node.children?.includes('_outlink')) {
+      const out = await wzGet(`${wzPath}/_outlink`, { timeoutMs: 15000, maxRetries: 3 });
+      if (typeof out?.value === 'string') {
+        wzPath = out.value.replace(/^Map\//i, 'Map/');
+        node = await wzGet(wzPath, { timeoutMs: 20000, maxRetries: 4 });
+        continue;
+      }
+    }
+    if (node.children?.includes('_inlink')) {
+      const inl = await wzGet(`${wzPath}/_inlink`, { timeoutMs: 15000, maxRetries: 3 });
+      if (typeof inl?.value === 'string') {
+        wzPath = `Map/Back/${bS}.img/${inl.value}`;
+        node = await wzGet(wzPath, { timeoutMs: 20000, maxRetries: 4 });
+        continue;
+      }
+    }
+    break;
+  }
+
+  if (!node || typeof node.value !== 'string' || node.value.length < 20) {
+    return null;
+  }
+
+  const clean = sanitizePng(Buffer.from(node.value, 'base64'));
+  if (!clean) return null;
+
+  let origin = { x: 0, y: 0 };
+  if (node.children?.includes('origin')) {
+    const origNode = await wzGet(`${wzPath}/origin`, { timeoutMs: 15000, maxRetries: 3 });
+    if (origNode?.value && Number.isFinite(origNode.value.x) && Number.isFinite(origNode.value.y)) {
+      origin = { x: origNode.value.x, y: origNode.value.y };
+    }
+  }
+
+  await atomicWrite(relFile, clean.data);
+  const meta = { file: relFile, origin, width: clean.width, height: clean.height };
+  spriteCache.set(key, meta);
+  return meta;
+}
+
+async function fetchMapBackgrounds(mapId, spriteCache) {
+  const area = Math.floor(mapId / 100000000);
+  const mapWzPath = `Map/Map/Map${area}/${String(mapId).padStart(9, '0')}.img`;
+  const backRoot = await wzGet(`${mapWzPath}/back`, { timeoutMs: 20000, maxRetries: 4 });
+  if (!backRoot?.children?.length) return [];
+
+  const indices = backRoot.children.map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+
+  const layerDirs = await runPool(
+    indices,
+    async (idx) => {
+      const dir = await wzGet(`${mapWzPath}/back/${idx}`, { timeoutMs: 15000, maxRetries: 3 });
+      return { idx, children: dir?.children ?? [] };
+    },
+    8,
+  );
+
+  const leafTasks = [];
+  for (const ld of layerDirs) {
+    for (const prop of ld.children) {
+      leafTasks.push({ idx: ld.idx, prop });
+    }
+  }
+
+  const leafResults = await runPool(
+    leafTasks,
+    async (t) => {
+      const v = await wzGet(`${mapWzPath}/back/${t.idx}/${t.prop}`, { timeoutMs: 15000, maxRetries: 3 });
+      return { ...t, val: v?.value };
+    },
+    10,
+  );
+
+  const rawByIdx = new Map(indices.map((idx) => [idx, { idx }]));
+  for (const r of leafResults) {
+    if (r.val !== undefined) rawByIdx.get(r.idx)[r.prop] = r.val;
+  }
+
+  const rawLayers = indices.map((idx) => rawByIdx.get(idx));
+
+  // Fetch all unique background sprites referenced by this map
+  const uniqueKeys = [];
+  const seen = new Set();
+  for (const l of rawLayers) {
+    if (!l.bS || l.no === undefined) continue;
+    const key = `${l.bS}/${l.no}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      uniqueKeys.push({ bS: String(l.bS), no: Number(l.no) });
+    }
+  }
+
+  await runPool(
+    uniqueKeys,
+    async ({ bS, no }) => {
+      await fetchBackSprite(bS, no, spriteCache);
+    },
+    6,
+  );
+
+  const backgrounds = [];
+  for (const l of rawLayers) {
+    if (!l.bS || l.no === undefined) continue;
+    const sprite = spriteCache.get(`${l.bS}/${l.no}`);
+    if (!sprite) {
+      REPORT_STATS.warnings.push(`Map ${mapId} back[${l.idx}] missing sprite ${l.bS}/${l.no}`);
+      continue;
+    }
+    backgrounds.push({
+      idx: l.idx,
+      bS: String(l.bS),
+      no: Number(l.no),
+      ani: Number(l.ani ?? 0),
+      file: sprite.file,
+      origin: sprite.origin,
+      width: sprite.width,
+      height: sprite.height,
+      x: Number(l.x ?? 0),
+      y: Number(l.y ?? 0),
+      rx: Number(l.rx ?? 0),
+      ry: Number(l.ry ?? 0),
+      cx: Number(l.cx ?? 0),
+      cy: Number(l.cy ?? 0),
+      type: Number(l.type ?? 0),
+      f: Number(l.f ?? 0),
+      a: Number(l.a ?? 255),
+      front: Number(l.front ?? 0),
+    });
+  }
+
+  return backgrounds;
+}
+
+async function hasCompleteBackgrounds(existing) {
+  if (FORCE) return false;
+  if (!Array.isArray(existing?.backgrounds) || existing.backgrounds.length === 0) return false;
+  for (const bg of existing.backgrounds) {
+    if (!bg?.file || !(await existsNonEmpty(bg.file))) return false;
+  }
+  return true;
+}
+
 async function fetchMaps() {
   const mapEntries = [];
   const collectedNpcs = new Map();
+  const spriteCache = new Map();
 
   for (const m of TARGET_MAPS) {
     const folder = `maps/${m.id}`;
@@ -655,7 +814,17 @@ async function fetchMaps() {
     ) {
       const existing = await readExistingJson(dataPath);
       if (existing) {
-        console.log(`[maps] cached ${m.id} (${m.zhName})`);
+        if (!(await hasCompleteBackgrounds(existing))) {
+          console.log(`[maps] fetching backgrounds for ${m.id} (${m.zhName})...`);
+          existing.backgrounds = await fetchMapBackgrounds(m.id, spriteCache);
+          if (existing.backgrounds.length === 0) {
+            throw new Error(`Failed fetching backgrounds for map ${m.id}`);
+          }
+          await atomicWriteJson(dataPath, existing);
+          console.log(`[maps] ok backgrounds ${m.zhName} (${existing.backgrounds.length} layers)`);
+        } else {
+          console.log(`[maps] cached ${m.id} (${m.zhName}, ${existing.backgrounds.length} bg layers)`);
+        }
         for (const npc of existing.npcs ?? []) {
           if (npc?.id && !npc.hidden && !collectedNpcs.has(npc.id)) {
             collectedNpcs.set(npc.id, npc.name || `NPC ${npc.id}`);
@@ -676,13 +845,17 @@ async function fetchMaps() {
     }
 
     console.log(`[maps] fetching ${m.id} (${m.zhName})...`);
-    const [jsonRes, pngRes] = await Promise.all([
+    const [jsonRes, pngRes, backgrounds] = await Promise.all([
       fetchWithRetry(`${API_BASE}/${REGION}/${VERSION}/map/${m.id}`, 'json'),
       fetchWithRetry(`${API_BASE}/${REGION}/${VERSION}/map/${m.id}/render`, 'buffer'),
+      fetchMapBackgrounds(m.id, spriteCache),
     ]);
 
     if (!jsonRes.ok || !pngRes.ok) {
       throw new Error(`Failed fetching map ${m.id}: json=${jsonRes.status}, png=${pngRes.status}`);
+    }
+    if (backgrounds.length === 0) {
+      throw new Error(`Failed fetching backgrounds for map ${m.id}`);
     }
 
     const raw = jsonRes.data;
@@ -754,6 +927,7 @@ async function fetchMaps() {
         height: mmDims.height,
         magnification: mmRaw.magnification ?? 4,
       },
+      backgrounds,
       footholds,
       ladderRopes: raw.ladderRopes ?? [],
       portals: (raw.portals ?? []).map((p) => ({
@@ -773,7 +947,7 @@ async function fetchMaps() {
     await fetchBgmTrack(cleanedData.backgroundMusic, bgmPath);
 
     REPORT_STATS.mapAlignments.push(
-      `${m.zhName}(${m.id}): map=${mapDims.width}x${mapDims.height}, minimap=${mmDims.width}x${mmDims.height}, origin=(${originX},${originY}), fh=${footholds.length}`,
+      `${m.zhName}(${m.id}): map=${mapDims.width}x${mapDims.height}, minimap=${mmDims.width}x${mmDims.height}, origin=(${originX},${originY}), fh=${footholds.length}, bg=${backgrounds.length}`,
     );
 
     mapEntries.push({
@@ -786,7 +960,7 @@ async function fetchMaps() {
       minimapPath,
       bgmPath,
     });
-    console.log(`[maps] ok ${m.zhName} (${mapDims.width}x${mapDims.height}, ${footholds.length} footholds)`);
+    console.log(`[maps] ok ${m.zhName} (${mapDims.width}x${mapDims.height}, ${footholds.length} footholds, ${backgrounds.length} bg layers)`);
   }
 
   return { mapEntries, collectedNpcs };
