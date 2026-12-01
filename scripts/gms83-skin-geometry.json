@@ -1,0 +1,175 @@
+{
+  "body": {
+    "stand1": [
+      {
+        "delay": 500,
+        "parts": {
+          "body": {"sprite": "p1.png", "origin": {"x": 16, "y": 31}, "map": {"neck": {"x": -4, "y": -32}, "navel": {"x": -8, "y": -21}}, "z": "body"},
+          "arm": {"sprite": "p0.png", "origin": {"x": 5, "y": 9}, "map": {"navel": {"x": -13, "y": -1}, "hand": {"x": -1, "y": 5}}, "z": "arm"}
+        }
+      },
+      {
+        "delay": 500,
+        "parts": {
+          "body": {"sprite": "p3.png", "origin": {"x": 17, "y": 31}, "map": {"neck": {"x": -4, "y": -32}, "navel": {"x": -7, "y": -20}}, "z": "body"},
+          "arm": {"sprite": "p2.png", "origin": {"x": 5, "y": 9}, "map": {"navel": {"x": -13, "y": 0}, "hand": {"x": -1, "y": 5}}, "z": "arm"}
+        }
+      },
+      {
+        "delay": 500,
+        "parts": {
+          "body": {"sprite": "p5.png", "origin": {"x": 18, "y": 31}, "map": {"neck": {"x": -4, "y": -32}, "navel": {"x": -6, "y": -21}}, "z": "body"},
+          "arm": {"sprite": "p4.png", "origin": {"x": 6, "y": 9}, "map": {"navel": {"x": -13, "y": -1}, "hand": {"x": -1, "y": 5}}, "z": "arm"}
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "body": {"sprite": "p7.png", "origin": {"x": 19, "y": 32}, "map": {"neck": {"x": -4, "y": -32}, "navel": {"x": -6, "y": -20}}, "z": "body"},
+          "arm": {"sprite": "p6.png", "origin": {"x": 6, "y": 8}, "map": {"navel": {"x": -12, "y": 2}, "hand": {"x": 1, "y": 5}}, "z": "arm"}
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "body": {"sprite": "p9.png", "origin": {"x": 16, "y": 32}, "map": {"neck": {"x": -4, "y": -31}, "navel": {"x": -6, "y": -20}}, "z": "body"},
+          "arm": {"sprite": "p8.png", "origin": {"x": 6, "y": 9}, "map": {"navel": {"x": -6, "y": -1}, "hand": {"x": -2, "y": 5}}, "z": "arm"}
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "body": {"sprite": "p10.png", "origin": {"x": 19, "y": 32}, "map": {"neck": {"x": -4, "y": -32}, "navel": {"x": -6, "y": -20}}, "z": "body"},
+          "arm": {"sprite": "p6.png", "origin": {"x": 6, "y": 8}, "map": {"navel": {"x": -12, "y": 2}, "hand": {"x": 1, "y": 6}}, "z": "arm"}
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "body": {"sprite": "p12.png", "origin": {"x": 21, "y": 31}, "map": {"neck": {"x": -4, "y": -31}, "navel": {"x": -6, "y": -18}}, "z": "body"},
+          "arm": {"sprite": "p11.png", "origin": {"x": 7, "y": 7}, "map": {"navel": {"x": -13, "y": 4}, "hand": {"x": 3, "y": 5}}, "z": "arm"}
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 200,
+        "parts": {
+          "body": {"sprite": "p14.png", "origin": {"x": 22, "y": 30}, "map": {"neck": {"x": -4, "y": -30}, "navel": {"x": -5, "y": -18}}, "z": "body"},
+          "arm": {"sprite": "p13.png", "origin": {"x": 7, "y": 7}, "map": {"navel": {"x": -7, "y": 5}, "hand": {"x": -3, "y": -3}}, "z": "armOverHair"},
+          "lHand": {"sprite": "p15.png", "origin": {"x": 13, "y": 24}, "map": {"navel": {"x": -2, "y": -17}}, "z": "handBelowWeapon"},
+          "rHand": {"sprite": "p16.png", "origin": {"x": 4, "y": 4}, "map": {"navel": {"x": -4, "y": 8}}, "z": "handOverHair"}
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "delay": 250,
+        "parts": {
+          "body": {"sprite": "ladder_0_body.png", "origin": {"x": 11, "y": 43}, "map": {"neck": {"x": -1, "y": -30}, "navel": {"x": 0, "y": -21}, "hand": {"x": -4, "y": -39}}, "z": "backBody"}
+        }
+      },
+      {
+        "delay": 250,
+        "parts": {
+          "body": {"sprite": "ladder_1_body.png", "origin": {"x": 10, "y": 41}, "map": {"neck": {"x": 2, "y": -28}, "navel": {"x": 2, "y": -19}, "hand": {"x": 7, "y": -38}}, "z": "backBody"}
+        }
+      }
+    ],
+    "rope": [
+      {
+        "delay": 250,
+        "parts": {
+          "body": {"sprite": "rope_0_body.png", "origin": {"x": 8, "y": 43}, "map": {"neck": {"x": 1, "y": -33}, "navel": {"x": 2, "y": -24}, "hand": {"x": 1, "y": -39}}, "z": "backBody"}
+        }
+      },
+      {
+        "delay": 250,
+        "parts": {
+          "body": {"sprite": "rope_1_body.png", "origin": {"x": 8, "y": 30}, "map": {"neck": {"x": 1, "y": -28}, "navel": {"x": 1, "y": -18}, "hand": {"x": 1, "y": -29}}, "z": "backBody"}
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 200,
+        "parts": {
+          "body": {"sprite": "p17.png", "origin": {"x": 19, "y": 28}, "map": {"neck": {"x": -1, "y": -28}, "navel": {"x": -2, "y": -17}}, "z": "body"},
+          "arm": {"sprite": "sit_0_arm.png", "origin": {"x": 5, "y": 7}, "map": {"navel": {"x": -4, "y": 2}, "hand": {"x": -1, "y": -7}}, "z": "arm"}
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 300,
+        "parts": {
+          "body": {"sprite": "p19.png", "origin": {"x": 11, "y": 27}, "map": {"neck": {"x": -9, "y": -26}, "navel": {"x": -1, "y": -16}}, "z": "body"},
+          "arm": {"sprite": "p18.png", "origin": {"x": 7, "y": 7}, "map": {"navel": {"x": 5, "y": 2}, "hand": {"x": 0, "y": 2}}, "z": "arm"}
+        }
+      },
+      {
+        "delay": 150,
+        "parts": {
+          "body": {"sprite": "p21.png", "origin": {"x": 11, "y": 31}, "map": {"neck": {"x": -10, "y": -31}, "navel": {"x": -8, "y": -20}}, "z": "body"},
+          "arm": {"sprite": "p20.png", "origin": {"x": 7, "y": 7}, "map": {"navel": {"x": 5, "y": 4}, "hand": {"x": -3, "y": 5}}, "z": "armOverHair"}
+        }
+      },
+      {
+        "delay": 350,
+        "parts": {
+          "body": {"sprite": "p23.png", "origin": {"x": 38, "y": 27}, "map": {"neck": {"x": -37, "y": -25}, "navel": {"x": -29, "y": -17}}, "z": "body"},
+          "arm": {"sprite": "p22.png", "origin": {"x": 6, "y": 7}, "map": {"navel": {"x": -8, "y": 18}, "hand": {"x": 11, "y": -1}}, "z": "armOverHair"}
+        }
+      }
+    ],
+    "alert": [
+      {
+        "delay": 500,
+        "parts": {
+          "body": {"sprite": "alert_0_body.png", "origin": {"x": 16, "y": 29}, "map": {"neck": {"x": -4, "y": -29}, "navel": {"x": -3, "y": -18}}, "z": "body"},
+          "arm": {"sprite": "p24.png", "origin": {"x": 6, "y": 8}, "map": {"navel": {"x": -11, "y": 1}, "hand": {"x": -5, "y": 5}}, "z": "armOverHair"},
+          "lHand": {"sprite": "p15.png", "origin": {"x": 15, "y": 24}, "map": {"handMove": {"x": -11, "y": -20}}, "z": "handBelowWeapon"},
+          "rHand": {"sprite": "p25.png", "origin": {"x": 4, "y": 4}, "map": {"navel": {"x": -4, "y": -2}}, "z": "handOverHair"}
+        }
+      },
+      {
+        "delay": 500,
+        "parts": {
+          "body": {"sprite": "p27.png", "origin": {"x": 16, "y": 30}, "map": {"neck": {"x": -4, "y": -30}, "navel": {"x": -3, "y": -19}}, "z": "body"},
+          "arm": {"sprite": "p26.png", "origin": {"x": 7, "y": 8}, "map": {"navel": {"x": -11, "y": 1}, "hand": {"x": -6, "y": 6}}, "z": "armOverHair"},
+          "lHand": {"sprite": "p15.png", "origin": {"x": 15, "y": 23}, "map": {"handMove": {"x": -13, "y": -19}}, "z": "handBelowWeapon"},
+          "rHand": {"sprite": "p25.png", "origin": {"x": 4, "y": 4}, "map": {"navel": {"x": -4, "y": -4}}, "z": "handOverHair"}
+        }
+      },
+      {
+        "delay": 500,
+        "parts": {
+          "body": {"sprite": "alert_2_body.png", "origin": {"x": 16, "y": 31}, "map": {"neck": {"x": -4, "y": -31}, "navel": {"x": -3, "y": -20}}, "z": "body"},
+          "arm": {"sprite": "alert_2_arm.png", "origin": {"x": 6, "y": 10}, "map": {"navel": {"x": -11, "y": -1}, "hand": {"x": -5, "y": 5}}, "z": "armOverHair"},
+          "lHand": {"sprite": "p15.png", "origin": {"x": 15, "y": 22}, "map": {"handMove": {"x": -15, "y": -17}}, "z": "handBelowWeapon"},
+          "rHand": {"sprite": "p25.png", "origin": {"x": 4, "y": 4}, "map": {"navel": {"x": -4, "y": -6}}, "z": "handOverHair"}
+        }
+      }
+    ]
+  },
+  "head": {
+    "front": [
+      {
+        "delay": 200,
+        "parts": {
+          "head": {"sprite": "head_front.png", "origin": {"x": 19, "y": 17}, "map": {"neck": {"x": 0, "y": 15}, "earOverHead": {"x": 15, "y": 10}, "earBelowHead": {"x": -17, "y": 9}, "brow": {"x": -4, "y": -5}}, "z": "head"}
+        }
+      }
+    ],
+    "back": [
+      {
+        "delay": 200,
+        "parts": {
+          "head": {"sprite": "head_back.png", "origin": {"x": 20, "y": 17}, "map": {"neck": {"x": 0, "y": 15}, "brow": {"x": -4, "y": -5}}, "z": "backHead"}
+        }
+      }
+    ]
+  }
+}

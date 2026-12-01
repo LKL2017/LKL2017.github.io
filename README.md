@@ -51,7 +51,7 @@ npm run assets:fetch -- --only=chairs
 | **主城「怪物召唤袋」& 5 职业轻度特效**（召唤 10 种经典怪与蘑菇王、击退与复古暴击伤害飘字、掉金币/枫叶 `Z` 键拾取、飞侠二段跳/法师瞬移/职业观赏特效） | ✅ 已完成 | `src/engine/MobSpawnerSystem.ts`<br>`src/engine/SkillEffectSystem.ts` |
 | **老玩家键位 + macOS 专项兼容**（物理 `e.code` 识别、`Space/Alt` 跳、`X/Ctrl` 攻、`1~7/F1~F7` 表情、`H` 拍照隐藏 HUD、`\` 显示 Foothold 调试线） | ✅ 已完成 | `src/engine/InputManager.ts` |
 | **可点击原版动画 NPC（24 个）**（点击 Gachapon 打开扭蛋、点击 Cody/Nana 打开美发屋、点击 Spinel/Cassandra 打开商城） | ✅ 已完成 | `src/engine/MapScene.ts` |
-| **离线资源抓取与全自动验收管线**（2,457 文件 / 33.26 MB，0 错误通过） | ✅ 已完成 | `scripts/fetch-assets.mjs`<br>`scripts/verify-assets.mjs` |
+| **离线资源抓取与全自动验收管线**（2,480 文件 / 33.26 MB，0 错误通过） | ✅ 已完成 | `scripts/fetch-assets.mjs`<br>`scripts/verify-assets.mjs` |
 
 ---
 
@@ -66,7 +66,7 @@ maplestory/
 ├── scripts/
 │   ├── fetch-assets.mjs          # GMS/83 离线抓取、音频解码、PNG/GIF 裁剪与清单生成
 │   └── verify-assets.mjs         # 严格二进制/结构/锚点/清单双向验收脚本
-├── public/assets/                # 100% 离线资源包（2,457 文件，约 33.3 MB）
+├── public/assets/                # 100% 离线资源包（2,480 文件，约 33.3 MB）
 │   ├── manifest.json             # 前端唯一总索引
 │   ├── zmap.json                 # 官方 151 层纸娃娃 Z 序表（底→顶递增）
 │   ├── maps/{mapId}/             # map.png + minimap.png + data.json

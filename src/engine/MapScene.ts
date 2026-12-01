@@ -799,7 +799,7 @@ export class MapScene {
     const playerPx = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
     this.playerDoll.root.x = Math.round(playerPx.x);
     this.playerDoll.root.y = Math.round(playerPx.y);
-    this.playerDoll.update(deltaMs);
+    this.playerDoll.update(deltaMs, !this.playerBody.onLadder || snap.up !== snap.down);
 
     // Update Bots, Mobs & Skill Particles
     this.bots.update(this.world, deltaMs, nowMs);

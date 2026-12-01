@@ -144,15 +144,20 @@ class AssetLoaderService {
     const pending = this.pendingJson.get(url);
     if (pending) return pending as Promise<T>;
 
-    const req = fetch(url).then(async (res) => {
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} loading ${url}`);
-      }
-      const parsed = (await res.json()) as T;
-      this.jsonCache.set(url, parsed);
-      this.pendingJson.delete(url);
-      return parsed;
-    });
+    const req = fetch(url)
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} loading ${url}`);
+        }
+        const parsed = (await res.json()) as T;
+        this.jsonCache.set(url, parsed);
+        this.pendingJson.delete(url);
+        return parsed;
+      })
+      .catch((err) => {
+        this.pendingJson.delete(url);
+        throw err;
+      });
     this.pendingJson.set(url, req);
     return req;
   }
@@ -161,7 +166,8 @@ class AssetLoaderService {
     const url = resolveAssetUrl(urlOrRelPath);
     if (!url) return null;
     const cached = this.textureCache.get(url);
-    if (cached) return cached;
+    if (cached && !cached.destroyed && cached.width > 0) return cached;
+    if (cached) this.textureCache.delete(url);
     const pending = this.pendingTexture.get(url);
     if (pending) return pending;
 
@@ -170,11 +176,13 @@ class AssetLoaderService {
       data: { scaleMode: 'nearest' },
     })
       .then((tex) => {
-        if (tex) {
+        if (tex && !tex.destroyed && tex.width > 0) {
           this.textureCache.set(url, tex);
+          this.pendingTexture.delete(url);
+          return tex;
         }
         this.pendingTexture.delete(url);
-        return tex ?? null;
+        return null;
       })
       .catch(() => {
         this.pendingTexture.delete(url);

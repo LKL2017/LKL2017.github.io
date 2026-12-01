@@ -39,11 +39,11 @@ const shouldRun = (mod) => !ONLY_SET || ONLY_SET.has(mod);
 /* ==================== Curated 079 Constants ==================== */
 
 const TARGET_MAPS = [
-  { id: 100000000, key: 'henesys', zhName: '射手村' },
-  { id: 101000000, key: 'ellinia', zhName: '魔法密林' },
-  { id: 104000000, key: 'lith_harbor', zhName: '明珠港' },
-  { id: 200000000, key: 'orbis', zhName: '天空之城' },
-  { id: 220000000, key: 'ludibrium', zhName: '玩具城' },
+  { id: 100000000, key: 'henesys', originX: 989, zhName: '射手村' },
+  { id: 101000000, key: 'ellinia', originX: 1235, zhName: '魔法密林' },
+  { id: 104000000, key: 'lith_harbor', originX: 842, zhName: '明珠港' },
+  { id: 200000000, key: 'orbis', originX: 1624, zhName: '天空之城' },
+  { id: 220000000, key: 'ludibrium', originX: 3605, zhName: '玩具城' },
 ];
 
 const TARGET_SKINS = [
@@ -598,22 +598,6 @@ async function wzGet(path, opts = {}) {
   return res.ok ? res.data : null;
 }
 
-async function wzVector(path, opts) {
-  const node = await wzGet(path, opts);
-  if (!node) return null;
-  const v = node.value ?? node;
-  if (v && Number.isFinite(v.x) && Number.isFinite(v.y)) {
-    return { x: Number(v.x), y: Number(v.y) };
-  }
-  return null;
-}
-
-async function wzScalar(path, opts) {
-  const node = await wzGet(path, opts);
-  if (!node) return null;
-  return node.value ?? null;
-}
-
 function resolveUol(currentPath, uolTarget) {
   const baseParts = currentPath.split('/');
   baseParts.pop(); // remove current node name
@@ -728,12 +712,8 @@ async function fetchMaps() {
       maxY = Math.max(maxY, fh.y1, fh.y2);
     }
 
-    const fhSpanX = maxX - minX;
-    const originX = Number.isFinite(minX)
-      ? Math.round(-minX + Math.max(0, (mapDims.width - fhSpanX) / 2))
-      : Number.isFinite(mmRaw.centerX)
-        ? mmRaw.centerX
-        : 0;
+    // The rendered PNGs have asymmetric horizontal crops. Calibrated against ladder rails and ropes.
+    const originX = m.originX;
     const originY = Number.isFinite(mmRaw.centerY) ? mmRaw.centerY - 152 : Math.round(-minY);
 
     const cleanedNpcs = (raw.npcs ?? []).map((n) => ({
@@ -897,158 +877,11 @@ async function fetchExtraAudio() {
 
 /* ==================== Step 4: Character Skins ==================== */
 
-async function fetchSkinGeometryTemplate(validLayers) {
-  const baseBody = 'Character/00002000.img';
-  const baseHead = 'Character/00012000.img';
-  const template = { body: {}, head: {} };
-
-  const PART_Z_MAP = {
-    body: 'body',
-    backBody: 'backBody',
-    arm: 'arm',
-    armOverHair: 'armOverHair',
-    armOverHairBelowWeapon: 'armOverHairBelowWeapon',
-    armBelowHead: 'armBelowHead',
-    armBelowHeadOverMailChest: 'armBelowHeadOverMailChest',
-    lHand: 'handBelowWeapon',
-    rHand: 'handOverHair',
-    hand: 'handOverHair',
-    head: 'head',
-    backHead: 'backHead',
-    ear: 'head',
-  };
-
-  const resolvePartMeta = async (partPath, partName, isHead = false) => {
-    const node = await wzGet(partPath);
-    if (!node) return null;
-    // Handle UOL reference (type 14)
-    if (node.type === 14 && typeof node.value === 'string') {
-      const target = resolveUol(partPath, node.value);
-      return resolvePartMeta(target, partName, isHead);
-    }
-    if (node.type !== 12 || typeof node.value !== 'string') return null;
-
-    const children = new Set(node.children ?? []);
-    const fastProbe = { timeoutMs: 4000, maxRetries: 0, logFail: false };
-    const isBackBody = partPath.includes('/ladder/') || partPath.includes('/rope/');
-    const anchorKeys = isHead
-      ? partPath.includes('/back/')
-        ? ['neck']
-        : ['neck', 'brow']
-      : partName === 'body'
-        ? isBackBody
-          ? ['navel', 'neck']
-          : ['navel', 'neck']
-        : ['navel'];
-
-    const [originRes, ...anchorResults] = await Promise.all([
-      children.has('origin') ? wzVector(`${partPath}/origin`) : Promise.resolve(null),
-      ...(children.has('map')
-        ? anchorKeys.map((k) => wzVector(`${partPath}/map/${k}`, fastProbe))
-        : anchorKeys.map(() => Promise.resolve(null))),
-    ]);
-    const origin = originRes ?? { x: 0, y: 0 };
-    const mappedZ =
-      isHead && partPath.includes('/back/')
-        ? 'backHead'
-        : isBackBody && partName === 'body'
-          ? 'backBody'
-          : PART_Z_MAP[partName] ?? partName;
-    const z = validLayers.has(mappedZ) ? mappedZ : isHead ? 'head' : 'body';
-
-    const map = {};
-    anchorKeys.forEach((k, idx) => {
-      if (anchorResults[idx]) map[k] = anchorResults[idx];
-    });
-
-    return {
-      wzSubPath: partPath.replace(/^Character\/000[01]2000\.img\//, ''),
-      origin,
-      map,
-      z,
-      pngBase64_2000: node.value,
-    };
-  };
-
-  // Body actions (run 2 actions concurrently for fast skin template extraction)
-  await runPool(
-    BODY_ACTIONS,
-    async (action) => {
-      console.log(`[skins] scanning body template: ${action}...`);
-      const actNode = await wzGet(`${baseBody}/${action}`);
-      const frameKeys = (actNode?.children ?? [])
-        .filter((k) => /^\d+$/.test(k))
-        .sort((a, b) => Number(a) - Number(b))
-        .slice(0, 4);
-
-      const frames = [];
-      for (const fKey of frameKeys) {
-        const fPath = `${baseBody}/${action}/${fKey}`;
-        const fNode = await wzGet(fPath);
-        if (!fNode?.children) continue;
-
-        const delayRaw = fNode.children.includes('delay') ? await wzScalar(`${fPath}/delay`) : null;
-        const delay = Number.isFinite(Number(delayRaw)) ? Math.abs(Number(delayRaw)) : 180;
-
-        const partKeys = fNode.children.filter(
-          (k) => k !== 'delay' && k !== 'face' && k !== 'action' && k !== 'frame',
-        );
-        const parts = {};
-        for (const pKey of partKeys) {
-          const meta = await resolvePartMeta(`${fPath}/${pKey}`, pKey, false);
-          if (meta) parts[pKey] = meta;
-        }
-
-        if (Object.keys(parts).length > 0) {
-          // Ensure body frame has both navel and neck anchors (back poses like ladder/rope sometimes omit neck)
-          const hasNavel = Object.values(parts).some((p) => p.map.navel);
-          const hasNeck = Object.values(parts).some((p) => p.map.neck);
-          const primary = parts.body ?? Object.values(parts)[0];
-          if (!hasNavel) primary.map.navel = { x: 0, y: -15 };
-          if (!hasNeck) primary.map.neck = { x: 0, y: -32 };
-          frames.push({ frameKey: fKey, delay, parts });
-        }
-      }
-      template.body[action] = frames;
-      console.log(`[skins] template ok: ${action} (${frames.length} frames)`);
-    },
-    2,
-  );
-
-  // Head front & back
-  for (const hAct of ['front', 'back']) {
-    console.log(`[skins] scanning head template: ${hAct}...`);
-    const hPath = `${baseHead}/${hAct}`;
-    const hNode = await wzGet(hPath);
-    const partKeys = (hNode?.children ?? []).filter((k) => k === 'head' || k === 'ear');
-    const parts = {};
-    for (const pKey of partKeys) {
-      const meta = await resolvePartMeta(`${hPath}/${pKey}`, 'head', true);
-      if (meta) parts[pKey] = meta;
-    }
-    if (Object.keys(parts).length > 0) {
-      const primary = parts.head ?? Object.values(parts)[0];
-      if (!primary.map.neck) primary.map.neck = { x: 0, y: 0 };
-      if (hAct === 'front' && !primary.map.brow) primary.map.brow = { x: -4, y: -15 };
-      template.head[hAct] = [{ delay: 200, parts }];
-    }
-  }
-
-  return template;
-}
-
-async function fetchSkins(validLayers) {
+async function fetchSkins() {
+  // These WZ origin/map/z values are shared by all three GMS 83 palettes.
+  // Keep frame order and geometry available even when individual WZ metadata nodes time out.
+  const geometry = JSON.parse(await readFile(join(__dirname, 'gms83-skin-geometry.json'), 'utf8'));
   const skinEntries = [];
-  let cachedCount = 0;
-  for (const sk of TARGET_SKINS) {
-    if (await existsNonEmpty(`character/skins/${sk.id}/skin.json`)) cachedCount++;
-  }
-
-  let template = null;
-  if (cachedCount < TARGET_SKINS.length) {
-    template = await fetchSkinGeometryTemplate(validLayers);
-  }
-
   for (const sk of TARGET_SKINS) {
     const folder = `character/skins/${sk.id}`;
     const dataPath = `${folder}/skin.json`;
@@ -1061,82 +894,39 @@ async function fetchSkins(validLayers) {
 
     console.log(`[skins] building skin ${sk.id} (${sk.zhName})...`);
     const skinJson = { id: sk.id, name: sk.name, zhName: sk.zhName, body: {}, head: {} };
-    const savedByHash = new Map();
-    let frameCounter = 0;
+    const images = new Map();
 
-    const savePng = async (base64Str) => {
-      const clean = sanitizePng(Buffer.from(base64Str, 'base64'));
-      if (!clean) return null;
-      const hash = createHash('sha1').update(clean.data).digest('hex');
-      if (savedByHash.has(hash)) return savedByHash.get(hash);
-      const rel = `${folder}/frames/p${frameCounter++}.png`;
-      await atomicWrite(rel, clean.data);
-      savedByHash.set(hash, rel);
-      return rel;
-    };
-
-    const getPngForSkin = async (isHead, wzSubPath, fallback2000) => {
-      if (sk.id === 2000) return fallback2000;
-      const prefix = isHead ? `Character/0001${sk.id}.img` : `Character/0000${sk.id}.img`;
-      const node = await wzGet(`${prefix}/${wzSubPath}`);
-      if (node?.type === 12 && typeof node.value === 'string') return node.value;
-      if (node?.type === 14 && typeof node.value === 'string') {
-        const target = resolveUol(`${prefix}/${wzSubPath}`, node.value);
-        const targetNode = await wzGet(target);
-        if (targetNode?.type === 12 && typeof targetNode.value === 'string') return targetNode.value;
-      }
-      return fallback2000;
-    };
-
-    // Body
-    for (const action of BODY_ACTIONS) {
-      const outFrames = [];
-      for (const f of template.body[action] ?? []) {
-        const outParts = {};
-        for (const [pKey, meta] of Object.entries(f.parts)) {
-          const b64 = await getPngForSkin(false, meta.wzSubPath, meta.pngBase64_2000);
-          const file = await savePng(b64);
-          if (!file) continue;
-          outParts[pKey] = {
-            file,
-            origin: meta.origin,
-            map: meta.map,
-            z: meta.z,
-          };
+    for (const [group, actions] of Object.entries(geometry)) {
+      const isHead = group === 'head';
+      const id = isHead ? sk.id + 10000 : sk.id;
+      const prefix = `Character/${String(id).padStart(8, '0')}.img`;
+      for (const [action, clip] of Object.entries(actions)) {
+        const frames = [];
+        for (const [index, frame] of clip.entries()) {
+          const parts = {};
+          const framePath = isHead ? action : `${action}/${index}`;
+          for (const [name, { sprite, ...placement }] of Object.entries(frame.parts)) {
+            const file = `${folder}/frames/${sprite}`;
+            if (!images.has(file)) {
+              const path = `${prefix}/${framePath}/${name}`;
+              let node = await wzGet(path);
+              if (node?.type === 14) node = await wzGet(resolveUol(path, node.value));
+              const png = node?.type === 12 && sanitizePng(Buffer.from(node.value, 'base64'));
+              if (!png) throw new Error(`Missing skin frame: ${path}`);
+              images.set(file, png.data);
+            }
+            parts[name] = { file, ...placement };
+          }
+          frames.push({ delay: frame.delay, parts });
         }
-        if (Object.keys(outParts).length > 0) {
-          outFrames.push({ delay: f.delay, parts: outParts });
-        }
+        skinJson[group][action] = frames;
       }
-      skinJson.body[action] = outFrames;
     }
 
-    // Head
-    for (const hAct of ['front', 'back']) {
-      const outFrames = [];
-      for (const f of template.head[hAct] ?? []) {
-        const outParts = {};
-        for (const [pKey, meta] of Object.entries(f.parts)) {
-          const b64 = await getPngForSkin(true, meta.wzSubPath, meta.pngBase64_2000);
-          const file = await savePng(b64);
-          if (!file) continue;
-          outParts[pKey] = {
-            file,
-            origin: meta.origin,
-            map: meta.map,
-            z: meta.z,
-          };
-        }
-        if (Object.keys(outParts).length > 0) {
-          outFrames.push({ delay: f.delay, parts: outParts });
-        }
-      }
-      skinJson.head[hAct] = outFrames;
-    }
-
+    for (const [file, png] of images) await atomicWrite(file, png);
     await atomicWriteJson(dataPath, skinJson);
     skinEntries.push({ id: sk.id, name: sk.name, zhName: sk.zhName, dataPath });
-    console.log(`[skins] saved skin ${sk.id} (${savedByHash.size} unique PNGs)`);
+    console.log(`[skins] saved skin ${sk.id} (${images.size} unique PNGs)`);
   }
 
   return skinEntries;
@@ -1930,8 +1720,7 @@ async function main() {
 
   const existingManifest = (await readExistingJson('manifest.json')) ?? {};
 
-  const zmap = await fetchZmap();
-  const validLayers = new Set(zmap);
+  await fetchZmap();
 
   let mapEntries = existingManifest.maps ?? [];
   let collectedNpcs = new Map();
@@ -1957,7 +1746,7 @@ async function main() {
 
   let skins = existingManifest.skins ?? [];
   if (shouldRun('skins')) {
-    skins = await fetchSkins(validLayers);
+    skins = await fetchSkins();
   }
 
   let chairs = existingManifest.chairs ?? [];

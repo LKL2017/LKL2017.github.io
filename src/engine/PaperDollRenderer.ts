@@ -73,46 +73,13 @@ function hasExplicitPoseFrames(meta: ItemMetaData, poses: string[]): boolean {
   return false;
 }
 
-interface PoseAnchorFix {
-  navel: Vec2;
-  neck: Vec2;
-  armNavel?: Vec2;
-  armHand?: Vec2;
-}
-
-/**
- * Canonical GMS v83 anchors for poses where offline skin metadata fell back to
- * placeholder values (e.g. navel={0,-15}, neck={0,-32}, or arm.map={}).
- */
-const CANONICAL_POSE_ANCHORS: Partial<Record<CharacterPose, PoseAnchorFix[]>> = {
-  stand1: [
-    { navel: { x: -8, y: -21 }, neck: { x: -4, y: -32 }, armNavel: { x: -13, y: -1 }, armHand: { x: 0, y: 5 } },
-    { navel: { x: -7, y: -20 }, neck: { x: -4, y: -32 }, armNavel: { x: -13, y: 3 }, armHand: { x: 0, y: 5 } },
-    { navel: { x: -6, y: -21 }, neck: { x: -4, y: -32 }, armNavel: { x: -13, y: 2 }, armHand: { x: 0, y: 5 } },
-  ],
-  walk1: [
-    { navel: { x: -6, y: -18 }, neck: { x: -4, y: -32 }, armNavel: { x: -10, y: 5 }, armHand: { x: 1, y: 5 } },
-    { navel: { x: -6, y: -19 }, neck: { x: -4, y: -32 }, armNavel: { x: -9, y: 3 }, armHand: { x: -2, y: 6 } },
-    { navel: { x: -6, y: -19 }, neck: { x: -4, y: -32 }, armNavel: { x: -10, y: 5 }, armHand: { x: 1, y: 5 } },
-    { navel: { x: -6, y: -16 }, neck: { x: -4, y: -31 }, armNavel: { x: -10, y: 6 }, armHand: { x: 2, y: 4 } },
-  ],
-  jump: [
-    { navel: { x: -6, y: -18 }, neck: { x: -4, y: -30 }, armNavel: { x: -7, y: 5 }, armHand: { x: -2, y: -2 } },
-  ],
-  swingO1: [
-    { navel: { x: -1, y: -16 }, neck: { x: -4, y: -27 }, armNavel: { x: 5, y: 4 }, armHand: { x: -2, y: 2 } },
-    { navel: { x: -8, y: -20 }, neck: { x: -4, y: -31 }, armNavel: { x: 1, y: 6 }, armHand: { x: -2, y: 4 } },
-    { navel: { x: -29, y: -17 }, neck: { x: -10, y: -27 }, armNavel: { x: -5, y: 8 }, armHand: { x: -4, y: 4 } },
-  ],
-  sit: [
-    { navel: { x: -6, y: -15 }, neck: { x: -4, y: -26 } },
-  ],
-};
-
 function getItemFrames(meta: ItemMetaData, pose: string): ActionFrame[] {
   if (meta.frames?.[pose]?.length) return meta.frames[pose];
   if (meta.frameBooks?.[pose]?.frames?.length) return meta.frameBooks[pose].frames;
   if (pose === 'ladder' || pose === 'rope') {
+    const otherClimb = pose === 'ladder' ? 'rope' : 'ladder';
+    if (meta.frames?.[otherClimb]?.length) return meta.frames[otherClimb];
+    if (meta.frameBooks?.[otherClimb]?.frames?.length) return meta.frameBooks[otherClimb].frames;
     if (meta.frames?.backDefault?.length) return meta.frames.backDefault;
     if (meta.frameBooks?.backDefault?.frames?.length) return meta.frameBooks.backDefault.frames;
   }
@@ -120,7 +87,30 @@ function getItemFrames(meta: ItemMetaData, pose: string): ActionFrame[] {
   if (meta.frameBooks?.default?.frames?.length) return meta.frameBooks.default.frames;
   if (meta.frames?.stand1?.length) return meta.frames.stand1;
   if (meta.frameBooks?.stand1?.frames?.length) return meta.frameBooks.stand1.frames;
+  if (meta.frames?.walk1?.length) return [meta.frames.walk1[0]];
+  if (meta.frameBooks?.walk1?.frames?.length) return [meta.frameBooks.walk1.frames[0]];
+  if (meta.frames?.alert?.length) return meta.frames.alert;
+  if (meta.frameBooks?.alert?.frames?.length) return meta.frameBooks.alert.frames;
   return [];
+}
+
+/**
+ * Resolves the active item frame for a body frame index.
+ * In GMS v83, some gloves and claws only define swingO1 keys 0 and 2 (omitting frame 1),
+ * which are stored as a 2-element array [frame0, frame2].
+ */
+function selectItemFrame(
+  frames: ActionFrame[],
+  pose: CharacterPose,
+  frameIdx: number,
+  bodyFrameCount: number,
+): ActionFrame | null {
+  if (frames.length === 0) return null;
+  if (pose === 'swingO1' && bodyFrameCount === 3 && frames.length === 2) {
+    if (frameIdx === 1) return null;
+    return frameIdx === 0 ? frames[0] : frames[1];
+  }
+  return frames[frameIdx % frames.length] ?? frames[0] ?? null;
 }
 
 /**
@@ -159,6 +149,7 @@ export class PaperDollRenderer {
   private loadVersion = 0;
   private renderVersion = 0;
   private dirtyRender = true;
+  private retryFrameMs = 0;
   private isLoaded = false;
 
   constructor(initialAppearance: AvatarAppearance, displayName?: string) {
@@ -352,9 +343,58 @@ export class PaperDollRenderer {
 
     this.isLoaded = true;
     this.dirtyRender = true;
+    this.prewarmCorePoseTextures();
   }
 
-  update(deltaMs: number): void {
+  private prewarmCorePoseTextures(): void {
+    const urls = new Set<string>();
+    const warmPoses: CharacterPose[] = ['stand1', 'walk1', 'jump', 'ladder', 'rope'];
+
+    if (this.skinBundle) {
+      const { data, basePath } = this.skinBundle;
+      for (const pose of warmPoses) {
+        for (const frame of data.body[pose] ?? []) {
+          for (const part of Object.values(getFrameParts(frame))) {
+            if (part.file) urls.add(resolveRelativeToJson(basePath, part.file));
+          }
+        }
+      }
+      for (const raw of [data.head.front, data.head.back]) {
+        const parts = Array.isArray(raw)
+          ? getFrameParts(raw[0])
+          : raw && ('parts' in raw || 'effects' in raw)
+            ? getFrameParts(raw as ActionFrame)
+            : ((raw ?? {}) as Record<string, SpritePartFrame>);
+        for (const part of Object.values(parts)) {
+          if (part.file) urls.add(resolveRelativeToJson(basePath, part.file));
+        }
+      }
+    }
+
+    for (const [slot, bundle] of this.itemBundles.entries()) {
+      if (slot === 'face') {
+        for (const frame of getItemFrames(bundle.data, 'default')) {
+          for (const part of Object.values(getFrameParts(frame))) {
+            if (part.file) urls.add(resolveRelativeToJson(bundle.basePath, part.file));
+          }
+        }
+        continue;
+      }
+      for (const pose of warmPoses) {
+        for (const frame of getItemFrames(bundle.data, pose)) {
+          for (const part of Object.values(getFrameParts(frame))) {
+            if (part.file) urls.add(resolveRelativeToJson(bundle.basePath, part.file));
+          }
+        }
+      }
+    }
+
+    for (const url of urls) {
+      if (url) void assetLoader.loadTexture(url);
+    }
+  }
+
+  update(deltaMs: number, advancePose = true): void {
     if (this.chatBubbleRemainingMs > 0) {
       this.chatBubbleRemainingMs -= deltaMs;
       if (this.chatBubbleRemainingMs <= 0) {
@@ -381,7 +421,7 @@ export class PaperDollRenderer {
 
     // Advance body pose animation
     const bodyFrames = this.getActiveBodyFrames();
-    if (bodyFrames.length > 1) {
+    if (advancePose && bodyFrames.length > 1) {
       const currentFrame = bodyFrames[this.poseFrameIdx % bodyFrames.length];
       const delay = Math.max(60, Math.abs(currentFrame?.delay ?? 200));
       this.poseElapsedMs += deltaMs;
@@ -403,6 +443,11 @@ export class PaperDollRenderer {
         this.chairFrameIdx = (this.chairFrameIdx + 1) % frames.length;
         this.dirtyRender = true;
       }
+    }
+
+    if (this.retryFrameMs > 0) {
+      this.retryFrameMs = Math.max(0, this.retryFrameMs - deltaMs);
+      if (this.retryFrameMs === 0) this.dirtyRender = true;
     }
 
     if (this.dirtyRender) {
@@ -443,34 +488,11 @@ export class PaperDollRenderer {
     if (!bodyCore) return;
 
     const isBackPose = this.pose === 'ladder' || this.pose === 'rope';
-    const poseFixes = CANONICAL_POSE_ANCHORS[this.pose];
-    const poseFix = poseFixes?.length ? poseFixes[frameIdx % poseFixes.length] : undefined;
     const bodyOrigin = getPartOrigin(bodyCore);
+    // WZ map points are relative to the sprite origin. The core body's origin is at the feet.
     const bodyMap = getPartMap(bodyCore);
-
-    const hasSyntheticNavel =
-      !bodyMap.navel || (bodyMap.navel.x === 0 && bodyMap.navel.y === -15);
-    const hasSyntheticNeck =
-      !bodyMap.neck || (bodyMap.neck.x === 0 && bodyMap.neck.y === -32);
-
-    const bodyNavel = hasSyntheticNavel
-      ? (poseFix?.navel ?? { x: -6, y: -18 })
-      : bodyMap.navel;
-    const bodyNeck = hasSyntheticNeck
-      ? (poseFix?.neck ?? { x: -4, y: -32 })
-      : bodyMap.neck;
-
-    // Anchor coordinate system:
-    // Character feet sit at (0, 0) in local avatar coordinates.
-    // Body sprite top-left is at (-bodyOrigin.x, -bodyOrigin.y)
-    const navelWorld: Vec2 = {
-      x: bodyNavel.x,
-      y: bodyNavel.y,
-    };
-    const neckWorld: Vec2 = {
-      x: bodyNeck.x,
-      y: bodyNeck.y,
-    };
+    const navelWorld = bodyMap.navel ?? { x: 0, y: -18 };
+    const neckWorld = bodyMap.neck ?? { x: 0, y: -32 };
 
     // Resolve head frame (front vs back)
     const headRaw = this.skinBundle.data.head[isBackPose ? 'back' : 'front'] ?? this.skinBundle.data.head.front;
@@ -519,12 +541,17 @@ export class PaperDollRenderer {
     // Arm hand anchor (if present)
     const armPart = bodyParts.arm ?? bodyParts.armOverHair;
     const armMap = armPart ? getPartMap(armPart) : {};
-    const armNavel = armMap.navel ?? poseFix?.armNavel ?? bodyNavel;
-    const armHand = armMap.hand ?? poseFix?.armHand ?? { x: 0, y: 5 };
-    const handWorld: Vec2 = {
+    const armNavel = armMap.navel ?? navelWorld;
+    const armHand = armMap.hand ?? { x: 0, y: 5 };
+    const handWorld: Vec2 = bodyMap.hand ?? {
       x: navelWorld.x - armNavel.x + armHand.x,
       y: navelWorld.y - armNavel.y + armHand.y,
     };
+
+    // Left-hand handMove anchor (used in alert pose by lHand and lGlove)
+    const lHandPart = bodyParts.lHand;
+    const lHandMap = lHandPart ? getPartMap(lHandPart) : {};
+    const handMoveWorld: Vec2 = lHandMap.handMove ?? { x: -11, y: -20 };
 
     // Check cap vslots for hair occlusion
     const capBundle = this.itemBundles.get('cap');
@@ -593,7 +620,13 @@ export class PaperDollRenderer {
         } else if (pMap.navel) {
           x = navelWorld.x - pMap.navel.x - origin.x;
           y = navelWorld.y - pMap.navel.y - origin.y;
+        } else if (pMap.handMove) {
+          x = handMoveWorld.x - pMap.handMove.x - origin.x;
+          y = handMoveWorld.y - pMap.handMove.y - origin.y;
         }
+      } else if (!pMap.navel && pMap.handMove) {
+        x = handMoveWorld.x - pMap.handMove.x - origin.x;
+        y = handMoveWorld.y - pMap.handMove.y - origin.y;
       } else {
         const ref = pMap.navel ?? { x: 0, y: 0 };
         x = navelWorld.x - ref.x - origin.x;
@@ -633,7 +666,7 @@ export class PaperDollRenderer {
           continue;
         }
         const pMap = getPartMap(part);
-        if ((partName === 'lHand' || partName === 'rHand') && !pMap.navel && !pMap.hand) {
+        if ((partName === 'lHand' || partName === 'rHand') && !pMap.navel && !pMap.hand && !pMap.handMove) {
           continue;
         }
         pushPart(part, this.skinBundle.basePath, 'body', false, partName);
@@ -660,11 +693,14 @@ export class PaperDollRenderer {
     // 4. Hair
     const hairBundle = this.itemBundles.get('hair');
     if (hairBundle) {
-      const hairFrames = getItemFrames(hairBundle.data, isBackPose ? 'backDefault' : this.pose);
+      const hairFrames = getItemFrames(hairBundle.data, this.pose);
       const hairFrame = hairFrames[frameIdx % Math.max(1, hairFrames.length)] ?? hairFrames[0];
       const hairParts = getFrameParts(hairFrame);
       const hasBackHair = Object.entries(hairParts).some(
         ([k, p]) => k === 'backHair' || p.z === 'backHair',
+      );
+      const hasBackHairBelowCapNarrow = Object.entries(hairParts).some(
+        ([k, p]) => k === 'backHairBelowCapNarrow' || p.z === 'backHairBelowCapNarrow',
       );
       for (const [partName, part] of Object.entries(hairParts)) {
         const zName = part.z ?? part.position ?? partName;
@@ -672,9 +708,22 @@ export class PaperDollRenderer {
           if (hideBackHair && (partName === 'backHair' || zName === 'backHair')) {
             continue;
           }
+          const isBackHairUnderCap =
+            partName === 'backHairBelowCap' ||
+            partName === 'backHairBelowCapNarrow' ||
+            partName === 'backHairBelowCapWide' ||
+            zName === 'backHairBelowCap' ||
+            zName === 'backHairBelowCapNarrow' ||
+            zName === 'backHairBelowCapWide';
           if (
-            (partName === 'backHairBelowCap' || zName === 'backHairBelowCap') &&
+            isBackHairUnderCap &&
             (hideBackHairBelowCap || (!isSolidCap && hasBackHair))
+          ) {
+            continue;
+          }
+          if (
+            hasBackHairBelowCapNarrow &&
+            (partName === 'backHairBelowCapWide' || zName === 'backHairBelowCapWide')
           ) {
             continue;
           }
@@ -723,7 +772,8 @@ export class PaperDollRenderer {
         }
       }
       const frames = getItemFrames(bundle.data, this.pose);
-      const frame = frames[frameIdx % Math.max(1, frames.length)] ?? frames[0];
+      const frame = selectItemFrame(frames, this.pose, frameIdx, bodyFrames.length);
+      if (!frame) continue;
       const anchor = equipAnchorBySlot[slot] ?? 'navel';
       for (const [partName, part] of Object.entries(getFrameParts(frame))) {
         pushPart(part, bundle.basePath, anchor, false, partName);
@@ -751,18 +801,29 @@ export class PaperDollRenderer {
     const textures = await Promise.all(drawTasks.map((t) => assetLoader.loadTexture(t.url)));
     if (token !== this.loadVersion || renderToken !== this.renderVersion) return;
 
-    // Commit to PixiJS display list
-    this.avatarLayer.removeChildren();
-    this.chairBehindLayer.removeChildren();
-    this.chairFrontLayer.removeChildren();
+    // A failed texture must leave the previous complete pose on screen, including its clothes.
+    if (textures.some(texture => !texture)) {
+      this.retryFrameMs = 350;
+      return;
+    }
+    this.retryFrameMs = 0;
+
+    // Sort deterministically by zIndex so equal-z parts preserve stable visual order
+    const orderedEntries = drawTasks
+      .map((task, idx) => ({ task, tex: textures[idx], order: idx }))
+      .sort((a, b) => a.task.zIndex - b.task.zIndex || a.order - b.order);
+
+    // Commit to PixiJS display list and dispose transient sprites (keep shared textures & fallbackGraphics)
+    this.clearLayerSprites(this.avatarLayer);
+    this.clearLayerSprites(this.chairBehindLayer);
+    this.clearLayerSprites(this.chairFrontLayer);
 
     this.avatarLayer.x = this.pose === 'sit' ? bodyRelMove.x * (this.facing === -1 ? 1 : -1) : 0;
     this.avatarLayer.y = this.pose === 'sit' ? bodyRelMove.y : 0;
 
     let renderedCount = 0;
-    drawTasks.forEach((task, i) => {
-      const tex = textures[i];
-      if (!tex) return;
+    for (const { task, tex } of orderedEntries) {
+      if (!tex) continue;
       const sp = new Sprite(tex);
       sp.x = Math.round(task.x);
       sp.y = Math.round(task.y);
@@ -772,7 +833,7 @@ export class PaperDollRenderer {
       }
       this.avatarLayer.addChild(sp);
       renderedCount++;
-    });
+    }
 
     if (renderedCount === 0) {
       this.avatarLayer.addChild(this.fallbackGraphics);
@@ -786,6 +847,15 @@ export class PaperDollRenderer {
         this.chairFrontLayer.addChild(csp);
       } else {
         this.chairBehindLayer.addChild(csp);
+      }
+    }
+  }
+
+  private clearLayerSprites(layer: Container): void {
+    const removed = layer.removeChildren();
+    for (const child of removed) {
+      if (child !== this.fallbackGraphics) {
+        child.destroy({ texture: false, textureSource: false });
       }
     }
   }

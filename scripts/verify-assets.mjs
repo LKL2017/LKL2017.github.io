@@ -272,6 +272,17 @@ function inspectSkin(entry, layers) {
       const context = folder + '/' + group + '/' + action;
       const frames = skin[group]?.[action];
       if (!check(Array.isArray(frames) && frames.length > 0, context + ' 缺少动作帧')) continue;
+      const climbing = action === 'ladder' || action === 'rope';
+      if (climbing || action === 'walk1') {
+        check(frames.length === (climbing ? 2 : 4), context + ' 动作帧数不完整');
+        for (const { parts } of frames) {
+          check(parts?.body?.z === (climbing ? 'backBody' : 'body'), context + ' 身体朝向错误');
+          check(isPoint(parts?.body?.map?.navel) && isPoint(parts?.body?.map?.neck),
+            context + ' 身体缺少衣服或头部锚点');
+          const hand = climbing ? parts?.body?.map?.hand : parts?.arm?.map?.hand;
+          check(isPoint(hand), context + ' 缺少手部锚点');
+        }
+      }
       for (const frame of frames) {
         if (group === 'body') check(Number.isFinite(frame?.delay), context + ' 缺少帧时长');
         const anchors = new Set();
@@ -356,6 +367,14 @@ function inspectManifest(manifest) {
       check((meta.icon ?? meta.iconPath) === entry.iconPath, folder + ' 的图标路径与清单不一致');
       const actions = category === 'face' ? expressions : [...bodyActions, 'default', 'backDefault'];
       const frames = isObject(meta.frames) ? Object.entries(meta.frames) : [];
+      if (['coat', 'longcoat', 'pants'].includes(category)) {
+        for (const [pose, length] of [['walk1', 4], ['ladder', 2], ['rope', 2]]) {
+          const clip = meta.frames?.[pose];
+          const layer = category === 'pants' ? 'pants' : 'mail';
+          check(clip?.length === length && clip.every(f => isPoint(f.parts?.[layer]?.mapOffset?.navel)),
+            folder + '/' + pose + ' 服装缺少匹配身体的逐帧贴图或锚点');
+        }
+      }
       for (const [action] of frames) check(actions.includes(action), folder + ' 包含计划以外的动作 ' + action);
       let validActions = 0;
       for (const [, value] of frames) {
