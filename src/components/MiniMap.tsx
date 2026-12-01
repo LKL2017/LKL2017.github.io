@@ -13,6 +13,7 @@ const FALLBACK_MAPS = [
 export function MiniMap() {
   const manifest = useGameStore((s) => s.manifest);
   const currentMapId = useGameStore((s) => s.currentMapId);
+  const currentMapBounds = useGameStore((s) => s.currentMapBounds);
   const setCurrentMapId = useGameStore((s) => s.setCurrentMapId);
   const playerWorldPos = useGameStore((s) => s.playerWorldPos);
   const botsEnabled = useGameStore((s) => s.botsEnabled);
@@ -30,9 +31,19 @@ export function MiniMap() {
   const activeMap = maps.find((m) => m.id === currentMapId) ?? maps[0];
   const minimapPath = manifest?.maps.find((m) => m.id === currentMapId)?.minimapPath;
 
-  // Approximate dot position inside minimap box
-  const dotLeft = Math.max(8, Math.min(92, 50 + playerWorldPos.x / 90));
-  const dotTop = Math.max(14, Math.min(86, 55 + playerWorldPos.y / 25));
+  let dotLeft = Math.max(8, Math.min(92, 50 + playerWorldPos.x / 90));
+  let dotTop = Math.max(14, Math.min(86, 55 + playerWorldPos.y / 25));
+  if (
+    currentMapBounds &&
+    currentMapBounds.mapId === currentMapId &&
+    currentMapBounds.imgWidth > 0 &&
+    currentMapBounds.imgHeight > 0
+  ) {
+    const px = playerWorldPos.x + currentMapBounds.originX;
+    const py = playerWorldPos.y + currentMapBounds.originY;
+    dotLeft = Math.max(2, Math.min(98, (px / currentMapBounds.imgWidth) * 100));
+    dotTop = Math.max(3, Math.min(97, (py / currentMapBounds.imgHeight) * 100));
+  }
 
   return (
     <>
@@ -43,11 +54,16 @@ export function MiniMap() {
         </div>
         <div className="ms-minimap-canvas">
           {minimapPath ? (
-            <img src={resolveAssetUrl(minimapPath)} alt={activeMap?.zhName} />
+            <div className="ms-minimap-img-wrap">
+              <img src={resolveAssetUrl(minimapPath)} alt={activeMap?.zhName} />
+              <div className="ms-minimap-dot" style={{ left: `${dotLeft}%`, top: `${dotTop}%` }} />
+            </div>
           ) : (
-            <span style={{ fontSize: 11, color: '#94a3b8' }}>小地图就绪中…</span>
+            <>
+              <span style={{ fontSize: 11, color: '#94a3b8' }}>小地图就绪中…</span>
+              <div className="ms-minimap-dot" style={{ left: `${dotLeft}%`, top: `${dotTop}%` }} />
+            </>
           )}
-          <div className="ms-minimap-dot" style={{ left: `${dotLeft}%`, top: `${dotTop}%` }} />
         </div>
         <div
           style={{

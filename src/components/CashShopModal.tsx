@@ -74,11 +74,30 @@ export function CashShopModal() {
             </div>
 
             {tab === 'presets' ? (
-              <div style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div
+                style={{
+                  padding: 14,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 10,
+                  flex: 1,
+                  minHeight: 0,
+                  overflowY: 'auto',
+                }}
+              >
                 <div style={{ display: 'flex', gap: 8 }}>
                   <input
                     value={presetName}
+                    maxLength={16}
                     onChange={(e) => setPresetName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                        e.preventDefault();
+                        audioManager.playSfx('bt_click');
+                        savePreset(presetName);
+                        setPresetName('');
+                      }
+                    }}
                     placeholder="给当前穿搭起个名字（如：射手村白翅膀）"
                     style={{
                       flex: 1,
@@ -139,7 +158,10 @@ export function CashShopModal() {
                           <button
                             type="button"
                             className="ms-btn danger"
-                            onClick={() => deletePreset(p.id)}
+                            onClick={() => {
+                              audioManager.playSfx('bt_click');
+                              deletePreset(p.id);
+                            }}
                           >
                             删
                           </button>
@@ -186,6 +208,13 @@ export function CashShopModal() {
                 <div
                   className="ms-item-card"
                   onClick={() => {
+                    if (tab === 'accessory') {
+                      audioManager.playSfx('bt_click');
+                      equipItem('eyeAcc', undefined);
+                      equipItem('faceAcc', undefined);
+                      equipItem('earring', undefined);
+                      return;
+                    }
                     const slot = categoryToEquipSlot(tab);
                     if (slot) {
                       audioManager.playSfx('bt_click');

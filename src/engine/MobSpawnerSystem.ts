@@ -53,11 +53,22 @@ export class MobSpawnerSystem {
   private mobs: ActiveMob[] = [];
   private drops: GroundDrop[] = [];
   private damages: FloatingDamage[] = [];
+  private spawnVersion = 0;
   private onCountChange?: (count: number) => void;
 
   constructor(onCountChange?: (count: number) => void) {
     this.onCountChange = onCountChange;
     this.layer.addChild(this.mobLayer, this.dropLayer, this.damageLayer);
+  }
+
+  private destroyMobRoot(mob: ActiveMob): void {
+    for (const child of [...mob.visualHolder.children]) {
+      if (child instanceof GifSprite) {
+        mob.visualHolder.removeChild(child);
+        child.destroy(false);
+      }
+    }
+    mob.root.destroy({ children: true });
   }
 
   async spawnPack(
@@ -67,13 +78,14 @@ export class MobSpawnerSystem {
     centerY: number,
     bossOnly = false,
   ): Promise<void> {
+    const version = this.spawnVersion;
     const mobList = manifest?.mobs ?? [];
     const regularPool = mobList.filter((m) => m.id !== 6130101);
     const bossEntry = mobList.find((m) => m.id === 6130101) ?? mobList[mobList.length - 1];
 
     const count = bossOnly ? 1 : 6;
     for (let i = 0; i < count; i++) {
-      if (this.mobs.length >= 24) break;
+      if (version !== this.spawnVersion || this.mobs.length >= 24) break;
       const offsetX = bossOnly ? 120 : (i - (count - 1) / 2) * 75 + (Math.random() - 0.5) * 35;
       const spawnX = Math.max(
         world.bounds.minX + 40,
@@ -87,10 +99,13 @@ export class MobSpawnerSystem {
           ? regularPool[Math.floor(Math.random() * regularPool.length)]
           : mobList[0];
 
-      await this.spawnSingleMob(world, entry, spawnX, spawnY, landing?.fh.id ?? null, bossOnly);
+      await this.spawnSingleMob(world, entry, spawnX, spawnY, landing?.fh.id ?? null, bossOnly, version);
+      if (version !== this.spawnVersion) return;
     }
 
-    this.onCountChange?.(this.mobs.length);
+    if (version === this.spawnVersion) {
+      this.onCountChange?.(this.mobs.length);
+    }
   }
 
   private async spawnSingleMob(
@@ -100,31 +115,33 @@ export class MobSpawnerSystem {
     y: number,
     footholdId: number | null,
     isBoss: boolean,
+    version: number,
   ): Promise<void> {
-    const root = new Container();
-    const visualHolder = new Container();
-    const hpBar = new Graphics();
-
+    if (version !== this.spawnVersion) return;
     const maxHp = isBoss ? 12000 : 1200;
     const name = entry?.zhName || entry?.name || (isBoss ? '蘑菇王' : '绿水灵');
 
     // Load animated GIF if available, otherwise draw a cute slime/mushroom fallback
-    let loadedGif = false;
+    let gifSource = null;
     if (entry) {
       const meta = await assetLoader.loadMobMeta(entry.id);
+      if (version !== this.spawnVersion) return;
       const animRel = meta?.data.animations?.move ?? meta?.data.animations?.stand;
       if (meta && animRel) {
-        const gifSource = await assetLoader.loadGif(resolveRelativeToJson(meta.basePath, animRel));
-        if (gifSource) {
-          const gif = new GifSprite({ source: gifSource, autoPlay: true, loop: true });
-          gif.anchor.set(0.5, 1);
-          visualHolder.addChild(gif);
-          loadedGif = true;
-        }
+        gifSource = await assetLoader.loadGif(resolveRelativeToJson(meta.basePath, animRel));
+        if (version !== this.spawnVersion) return;
       }
     }
 
-    if (!loadedGif) {
+    const root = new Container();
+    const visualHolder = new Container();
+    const hpBar = new Graphics();
+
+    if (gifSource) {
+      const gif = new GifSprite({ source: gifSource, autoPlay: true, loop: true });
+      gif.anchor.set(0.5, 1);
+      visualHolder.addChild(gif);
+    } else {
       const g = new Graphics();
       const radius = isBoss ? 30 : 16;
       g.ellipse(0, -radius * 0.85, radius, radius * 0.85)
@@ -316,7 +333,7 @@ export class MobSpawnerSystem {
         mob.root.alpha = Math.max(0, mob.dyingMs / 360);
         mob.root.y -= 18 * dt;
         if (mob.dyingMs <= 0) {
-          mob.root.destroy({ children: true });
+          this.destroyMobRoot(mob);
           this.mobs.splice(i, 1);
           removedAny = true;
         }
@@ -421,7 +438,8 @@ export class MobSpawnerSystem {
   }
 
   clear(): void {
-    for (const m of this.mobs) m.root.destroy({ children: true });
+    this.spawnVersion++;
+    for (const m of this.mobs) this.destroyMobRoot(m);
     for (const d of this.drops) d.sprite.destroy();
     for (const dmg of this.damages) dmg.text.destroy();
     this.mobs = [];

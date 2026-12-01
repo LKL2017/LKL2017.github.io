@@ -11,6 +11,9 @@ export class PreviewScene {
   private app = new Application();
   private hostEl: HTMLElement;
   private doll: PaperDollRenderer | null = null;
+  private shadow: Graphics | null = null;
+  private lastAppearance: AvatarAppearance | null = null;
+  private currentPose: CharacterPose = 'stand1';
   private destroyed = false;
   private initialized = false;
 
@@ -23,6 +26,8 @@ export class PreviewScene {
     pose: CharacterPose = 'stand1',
     expression: FaceExpression = 'default',
   ): Promise<void> {
+    this.lastAppearance = appearance;
+    this.currentPose = pose;
     await this.app.init({
       width: 220,
       height: 220,
@@ -34,7 +39,7 @@ export class PreviewScene {
     });
 
     if (this.destroyed) {
-      this.app.destroy({ removeView: true, releaseGlobalResources: false }, { children: true });
+      this.releaseApp();
       return;
     }
 
@@ -44,7 +49,10 @@ export class PreviewScene {
 
     // Classic cozy shadow oval under character's feet
     const shadow = new Graphics();
-    shadow.ellipse(110, 162, 34, 9).fill({ color: 0x0f172a, alpha: 0.25 });
+    shadow.ellipse(0, 0, 34, 9).fill({ color: 0x0f172a, alpha: 0.25 });
+    shadow.x = 110;
+    shadow.y = 162;
+    this.shadow = shadow;
     this.app.stage.addChild(shadow);
 
     this.doll = new PaperDollRenderer(appearance);
@@ -64,26 +72,57 @@ export class PreviewScene {
     expression: FaceExpression,
     facing: -1 | 1,
   ): void {
+    this.currentPose = pose;
     if (!this.doll) return;
-    this.doll.setAppearance(appearance);
+    if (appearance !== this.lastAppearance) {
+      this.lastAppearance = appearance;
+      this.doll.setAppearance(appearance);
+    }
     this.doll.setPose(pose);
     this.doll.setExpression(expression);
     this.doll.setFacing(facing);
   }
 
   private onTick = (ticker: { deltaMS: number }): void => {
-    this.doll?.update(Math.min(50, ticker.deltaMS));
+    if (!this.doll) return;
+    const isTallChair =
+      this.currentPose === 'sit' && this.doll.getActiveChairOriginY() > 85;
+    const targetScale = isTallChair ? 1.2 : 1.65;
+    const targetY = isTallChair ? 186 : 160;
+    if (this.doll.root.scale.x !== targetScale) {
+      this.doll.root.scale.set(targetScale);
+    }
+    if (this.doll.root.y !== targetY) {
+      this.doll.root.y = targetY;
+    }
+    if (this.shadow) {
+      this.shadow.y = targetY + 2;
+      this.shadow.scale.set(isTallChair ? 0.85 : 1);
+    }
+    this.doll.update(Math.min(50, ticker.deltaMS));
   };
+
+  private releaseApp(): void {
+    const gl =
+      (this.app.renderer as { gl?: WebGLRenderingContext | WebGL2RenderingContext } | undefined)
+        ?.gl ?? null;
+    this.app.destroy(
+      { removeView: true, releaseGlobalResources: false },
+      { children: true, texture: false, textureSource: false },
+    );
+    try {
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch {
+      // Ignore if context is already lost
+    }
+  }
 
   destroy(): void {
     this.destroyed = true;
     if (this.initialized) {
       this.app.ticker.remove(this.onTick);
       this.doll?.destroy();
-      this.app.destroy(
-        { removeView: true, releaseGlobalResources: false },
-        { children: true, texture: false, textureSource: false },
-      );
+      this.releaseApp();
     }
   }
 }

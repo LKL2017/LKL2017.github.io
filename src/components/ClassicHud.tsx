@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { audioManager } from '../engine/AudioManager';
 import { useGameStore } from '../store/useGameStore';
 import { EXPRESSION_SLOTS, JOB_META, type JobId } from '../types/game';
@@ -15,6 +16,22 @@ export function ClassicHud() {
   const setActiveModal = useGameStore((s) => s.setActiveModal);
   const toggleHudHidden = useGameStore((s) => s.toggleHudHidden);
 
+  const [nameDraft, setNameDraft] = useState(playerName);
+  const isEditingRef = useRef(false);
+  const isComposingRef = useRef(false);
+
+  useEffect(() => {
+    if (!isEditingRef.current) {
+      setNameDraft(playerName);
+    }
+  }, [playerName]);
+
+  const commitName = (raw: string) => {
+    const normalized = raw.trim().slice(0, 14) || '枫叶旅人';
+    setPlayerName(normalized);
+    setNameDraft(normalized);
+  };
+
   const openModal = (modal: 'cashshop' | 'salon' | 'gacha' | 'help') => {
     audioManager.playSfx('bt_click');
     setActiveModal(modal);
@@ -26,9 +43,43 @@ export function ClassicHud() {
         <div className="ms-hud-identity">
           <input
             className="ms-name-input"
-            value={playerName}
-            onChange={(e) => setPlayerName(e.target.value)}
-            maxLength={14}
+            value={nameDraft}
+            onFocus={() => {
+              isEditingRef.current = true;
+            }}
+            onCompositionStart={() => {
+              isComposingRef.current = true;
+            }}
+            onCompositionEnd={(e) => {
+              isComposingRef.current = false;
+              const next = e.currentTarget.value.slice(0, 14);
+              setNameDraft(next);
+              if (next.trim()) {
+                setPlayerName(next);
+              }
+            }}
+            onChange={(e) => {
+              if (isComposingRef.current) {
+                setNameDraft(e.target.value);
+                return;
+              }
+              const next = e.target.value.slice(0, 14);
+              setNameDraft(next);
+              if (next.trim()) {
+                setPlayerName(next);
+              }
+            }}
+            onBlur={() => {
+              isEditingRef.current = false;
+              isComposingRef.current = false;
+              commitName(nameDraft);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !isComposingRef.current && !e.nativeEvent.isComposing) {
+                commitName(nameDraft);
+                e.currentTarget.blur();
+              }
+            }}
             title="点击修改角色昵称"
           />
           <div className="ms-job-tabs">

@@ -211,9 +211,14 @@ export class SkillEffectSystem {
     }
   }
 
-  destroy(): void {
+  clear(): void {
     for (const p of this.particles) p.g.destroy();
     this.particles = [];
+    this.screenShakeMs = 0;
+  }
+
+  destroy(): void {
+    this.clear();
     this.layer.destroy({ children: true });
   }
 }

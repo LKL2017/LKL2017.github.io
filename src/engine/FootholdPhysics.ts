@@ -21,6 +21,7 @@ export interface PhysicsBody {
   footholdId: number | null;
   onLadder: LadderRope | null;
   dropThroughUntil: number;
+  ladderCooldownUntil?: number;
   airJumpsUsed: number;
 }
 
@@ -168,6 +169,22 @@ export class FootholdWorld {
     return best;
   }
 
+  findFootholdAbove(
+    x: number,
+    y: number,
+    maxDist = 230,
+  ): { fh: Foothold; y: number } | null {
+    let best: { fh: Foothold; y: number } | null = null;
+    for (const fh of this.walkable) {
+      if (x < fh.x1 - 1 || x > fh.x2 + 1) continue;
+      const fy = this.getFootholdY(fh, x);
+      if (fy <= y - 12 && fy >= y - maxDist && (!best || fy > best.y)) {
+        best = { fh, y: fy };
+      }
+    }
+    return best;
+  }
+
   /**
    * Pick nice flat platforms for AI nostalgia bots to sit or stroll on.
    */
@@ -201,11 +218,18 @@ export class FootholdWorld {
     const clampedDt = Math.min(dt, 0.05);
 
     // 1. Ladder / Rope attachment check
-    if (!body.onLadder && (input.up || input.down)) {
-      const ladder = this.findNearbyLadder(body.x, body.y, input.down);
+    if (!body.onLadder && nowMs >= (body.ladderCooldownUntil ?? 0) && (input.up || input.down)) {
+      const goingDown = input.down && !input.up;
+      const ladder = this.findNearbyLadder(body.x, body.y, goingDown);
       if (ladder) {
         body.onLadder = ladder;
         body.x = ladder.x;
+        // Nudge inside [y1+4, y2-2] on attach so the player never immediately detaches on the attach frame
+        if (goingDown && body.y < ladder.y1 + 4) {
+          body.y = Math.min(ladder.y2 - 2, ladder.y1 + 4);
+        } else if (!goingDown && body.y > ladder.y2 - 2) {
+          body.y = Math.max(ladder.y1 + 4, ladder.y2 - 2);
+        }
         body.vx = 0;
         body.vy = 0;
         body.onGround = false;
@@ -222,6 +246,7 @@ export class FootholdWorld {
         body.facing = input.left ? -1 : 1;
         body.vx = body.facing * WALK_SPEED;
         body.vy = JUMP_VELOCITY * 0.85;
+        body.ladderCooldownUntil = nowMs + 220;
         res.jumped = true;
         return res;
       }
@@ -229,18 +254,22 @@ export class FootholdWorld {
       if (input.down) body.y += CLIMB_SPEED * clampedDt;
 
       // Reached top of ladder -> step onto platform
-      if (body.y <= lr.y1) {
+      if (input.up && body.y <= lr.y1) {
         body.y = lr.y1;
         body.onLadder = null;
+        body.ladderCooldownUntil = nowMs + 180;
         const landing = this.findFootholdBelow(body.x, body.y - 10);
         if (landing && Math.abs(landing.y - body.y) < 28) {
           body.y = landing.y;
           body.onGround = true;
           body.footholdId = landing.fh.id;
+          body.airJumpsUsed = 0;
         }
-      } else if (body.y >= lr.y2) {
+      } else if (input.down && body.y >= lr.y2) {
         body.y = lr.y2;
         body.onLadder = null;
+        body.vy = 0;
+        body.ladderCooldownUntil = nowMs + 180;
       }
       return res;
     }
@@ -410,9 +439,9 @@ export class FootholdWorld {
     for (const lr of this.ladders) {
       if (Math.abs(x - lr.x) > 18) continue;
       if (goingDown) {
-        if (y >= lr.y1 - 14 && y <= lr.y2 - 8) return lr;
+        if (y >= lr.y1 - 16 && y <= lr.y2 - 8) return lr;
       } else {
-        if (y >= lr.y1 + 6 && y <= lr.y2 + 16) return lr;
+        if (y >= lr.y1 + 6 && y <= lr.y2 + 60) return lr;
       }
     }
     return null;

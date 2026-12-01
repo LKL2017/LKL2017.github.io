@@ -14,6 +14,8 @@ class AudioManagerService {
   private pendingBgmUrl: string | null = null;
   private sfxPaths: Record<string, string> = {};
   private fadeTimer: number | null = null;
+  private bgmRequestId = 0;
+  private fadingFrom: HTMLAudioElement | null = null;
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -50,9 +52,11 @@ class AudioManagerService {
     if (!relOrFullUrl) return;
     const url = resolveAssetUrl(relOrFullUrl);
     if (url === this.currentBgmUrl && this.currentBgm && !this.currentBgm.paused) {
+      this.bgmRequestId++;
       return;
     }
 
+    const reqId = ++this.bgmRequestId;
     if (!this.unlocked) {
       this.pendingBgmUrl = url;
       return;
@@ -69,8 +73,15 @@ class AudioManagerService {
     try {
       await nextBgm.play();
     } catch {
+      if (reqId !== this.bgmRequestId) return;
       // Autoplay blocked or missing file
       this.pendingBgmUrl = url;
+      return;
+    }
+
+    if (reqId !== this.bgmRequestId) {
+      nextBgm.pause();
+      nextBgm.src = '';
       return;
     }
 
@@ -78,11 +89,17 @@ class AudioManagerService {
   }
 
   private crossfade(from: HTMLAudioElement | null, to: HTMLAudioElement, durationMs: number): void {
+    if (this.fadingFrom && this.fadingFrom !== from && this.fadingFrom !== to) {
+      this.fadingFrom.pause();
+      this.fadingFrom.src = '';
+      this.fadingFrom = null;
+    }
     if (this.fadeTimer !== null) {
       window.clearInterval(this.fadeTimer);
       this.fadeTimer = null;
     }
 
+    this.fadingFrom = from && from !== to ? from : null;
     const startTime = performance.now();
     const fromStartVol = from ? from.volume : 0;
 
@@ -101,6 +118,7 @@ class AudioManagerService {
           from.pause();
           from.src = '';
         }
+        this.fadingFrom = null;
         if (this.fadeTimer !== null) {
           window.clearInterval(this.fadeTimer);
           this.fadeTimer = null;

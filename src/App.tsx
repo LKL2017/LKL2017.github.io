@@ -13,14 +13,32 @@ import { useGameStore } from './store/useGameStore';
 function HelpModal({ onClose }: { onClose: () => void }) {
   return (
     <div className="ms-modal-backdrop" onClick={onClose}>
-      <div className="ms-window" style={{ width: 'min(480px, 92vw)' }} onClick={(e) => e.stopPropagation()}>
+      <div
+        className="ms-window"
+        style={{ width: 'min(480px, 92vw)', maxHeight: '88vh' }}
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="ms-window-header">
           <span>⌨️ 079 经典键位（macOS 专项兼容）</span>
-          <button type="button" className="ms-close-btn" onClick={onClose}>
+          <button
+            type="button"
+            className="ms-close-btn"
+            onClick={onClose}
+            aria-label="关闭键位说明"
+          >
             ✕
           </button>
         </div>
-        <div style={{ padding: 16, fontSize: 13, lineHeight: 1.85, color: '#1e293b' }}>
+        <div
+          style={{
+            padding: 16,
+            fontSize: 13,
+            lineHeight: 1.85,
+            color: '#1e293b',
+            overflowY: 'auto',
+            minHeight: 0,
+          }}
+        >
           <div><b>← / → / ↑ / ↓</b>：行走、爬梯子/绳索、靠近传送门按 ↑ 切图</div>
           <div><b>Space 或 Alt(Option)</b>：跳跃（飞侠空中再按一次触发二段跳）</div>
           <div><b>↓ + Space/Alt</b>：从当前高台下跳</div>
@@ -47,6 +65,12 @@ export function App() {
   const toggleHudHidden = useGameStore((s) => s.toggleHudHidden);
   const setManifest = useGameStore((s) => s.setManifest);
   const syncDefaultsFromManifest = useGameStore((s) => s.syncDefaultsFromManifest);
+
+  useEffect(() => {
+    if (activeModal !== 'none' && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+  }, [activeModal]);
 
   useEffect(() => {
     let cancelled = false;

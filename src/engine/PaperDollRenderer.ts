@@ -22,17 +22,31 @@ const HAIR_DYE_TINTS: Record<HairColorKey, [number, number, number] | null> = {
   brown: [1.22, 0.86, 0.62],
 };
 
-function createHairDyeFilter(color: HairColorKey): ColorMatrixFilter | null {
+function createHairDyeFilter(color: HairColorKey, forceBlack = false): ColorMatrixFilter | null {
+  const lr = 0.299;
+  const lg = 0.587;
+  const lb = 0.114;
+  if (color === 'black') {
+    if (!forceBlack) return null;
+    const f = new ColorMatrixFilter();
+    f.matrix = [
+      0.42 * lr, 0.42 * lg, 0.42 * lb, 0, 0,
+      0.44 * lr, 0.44 * lg, 0.44 * lb, 0, 0,
+      0.48 * lr, 0.48 * lg, 0.48 * lb, 0, 0,
+      0,         0,         0,         1, 0,
+    ];
+    return f;
+  }
   const rgb = HAIR_DYE_TINTS[color];
   if (!rgb) return null;
   const f = new ColorMatrixFilter();
   const [r, g, b] = rgb;
-  // Boost luminance gently on black base hair then tint channels
+  // Convert to luminance first so non-black base hairs dye cleanly without hue pollution
   f.matrix = [
-    r, 0, 0, 0, (r - 0.5) * 0.14,
-    0, g, 0, 0, (g - 0.5) * 0.14,
-    0, 0, b, 0, (b - 0.5) * 0.14,
-    0, 0, 0, 1, 0,
+    r * lr, r * lg, r * lb, 0, (r - 0.5) * 0.14,
+    g * lr, g * lg, g * lb, 0, (g - 0.5) * 0.14,
+    b * lr, b * lg, b * lb, 0, (b - 0.5) * 0.14,
+    0,      0,      0,      1, 0,
   ];
   return f;
 }
@@ -49,6 +63,51 @@ function getFrameParts(frame: ActionFrame | undefined): Record<string, SpritePar
   if (!frame) return {};
   return frame.parts ?? frame.effects ?? {};
 }
+
+function hasExplicitPoseFrames(meta: ItemMetaData, poses: string[]): boolean {
+  for (const pose of poses) {
+    if (meta.frames?.[pose]?.length || meta.frameBooks?.[pose]?.frames?.length) {
+      return true;
+    }
+  }
+  return false;
+}
+
+interface PoseAnchorFix {
+  navel: Vec2;
+  neck: Vec2;
+  armNavel?: Vec2;
+  armHand?: Vec2;
+}
+
+/**
+ * Canonical GMS v83 anchors for poses where offline skin metadata fell back to
+ * placeholder values (e.g. navel={0,-15}, neck={0,-32}, or arm.map={}).
+ */
+const CANONICAL_POSE_ANCHORS: Partial<Record<CharacterPose, PoseAnchorFix[]>> = {
+  stand1: [
+    { navel: { x: -8, y: -21 }, neck: { x: -4, y: -32 }, armNavel: { x: -13, y: -1 }, armHand: { x: 0, y: 5 } },
+    { navel: { x: -7, y: -20 }, neck: { x: -4, y: -32 }, armNavel: { x: -13, y: 3 }, armHand: { x: 0, y: 5 } },
+    { navel: { x: -6, y: -21 }, neck: { x: -4, y: -32 }, armNavel: { x: -13, y: 2 }, armHand: { x: 0, y: 5 } },
+  ],
+  walk1: [
+    { navel: { x: -6, y: -18 }, neck: { x: -4, y: -32 }, armNavel: { x: -10, y: 5 }, armHand: { x: 1, y: 5 } },
+    { navel: { x: -6, y: -19 }, neck: { x: -4, y: -32 }, armNavel: { x: -9, y: 3 }, armHand: { x: -2, y: 6 } },
+    { navel: { x: -6, y: -19 }, neck: { x: -4, y: -32 }, armNavel: { x: -10, y: 5 }, armHand: { x: 1, y: 5 } },
+    { navel: { x: -6, y: -16 }, neck: { x: -4, y: -31 }, armNavel: { x: -10, y: 6 }, armHand: { x: 2, y: 4 } },
+  ],
+  jump: [
+    { navel: { x: -6, y: -18 }, neck: { x: -4, y: -30 }, armNavel: { x: -7, y: 5 }, armHand: { x: -2, y: -2 } },
+  ],
+  swingO1: [
+    { navel: { x: -1, y: -16 }, neck: { x: -4, y: -27 }, armNavel: { x: 5, y: 4 }, armHand: { x: -2, y: 2 } },
+    { navel: { x: -8, y: -20 }, neck: { x: -4, y: -31 }, armNavel: { x: 1, y: 6 }, armHand: { x: -2, y: 4 } },
+    { navel: { x: -29, y: -17 }, neck: { x: -10, y: -27 }, armNavel: { x: -5, y: 8 }, armHand: { x: -4, y: 4 } },
+  ],
+  sit: [
+    { navel: { x: -6, y: -15 }, neck: { x: -4, y: -26 } },
+  ],
+};
 
 function getItemFrames(meta: ItemMetaData, pose: string): ActionFrame[] {
   if (meta.frames?.[pose]?.length) return meta.frames[pose];
@@ -98,6 +157,7 @@ export class PaperDollRenderer {
   private chatBubbleRemainingMs = 0;
 
   private loadVersion = 0;
+  private renderVersion = 0;
   private dirtyRender = true;
   private isLoaded = false;
 
@@ -154,6 +214,9 @@ export class PaperDollRenderer {
       label.height + padY * 2,
       4,
     ).fill({ color: isBot ? 0x101828 : 0x0b2239, alpha: 0.72 });
+    if (!isBot) {
+      bg.stroke({ color: 0xfacc15, width: 1.2, alpha: 0.85 });
+    }
 
     label.y = padY;
     this.nameTagContainer.addChild(bg, label);
@@ -205,6 +268,9 @@ export class PaperDollRenderer {
     this.avatarLayer.scale.x = sx;
     this.chairBehindLayer.scale.x = sx;
     this.chairFrontLayer.scale.x = sx;
+    if (this.pose === 'sit') {
+      this.dirtyRender = true;
+    }
   }
 
   setPose(pose: CharacterPose): void {
@@ -237,11 +303,16 @@ export class PaperDollRenderer {
     const colorEntry = HAIR_COLORS.find((c) => c.key === app.hairColor);
     const baseHairId = Math.floor(app.hairId / 10) * 10;
     const targetColorHairId = colorEntry ? baseHairId + colorEntry.offset : app.hairId;
-    const useNativeColorId =
-      colorEntry && colorEntry.offset > 0 && assetLoader.hasHairId(targetColorHairId);
+    const hasNativeTarget = Boolean(colorEntry) && assetLoader.hasHairId(targetColorHairId);
+    const hasNativeBaseBlack = assetLoader.hasHairId(baseHairId);
 
-    const hairIdToLoad = useNativeColorId ? targetColorHairId : app.hairId;
-    const shouldDye = !useNativeColorId && app.hairColor !== 'black';
+    const hairIdToLoad = hasNativeTarget
+      ? targetColorHairId
+      : hasNativeBaseBlack
+        ? baseHairId
+        : app.hairId;
+    const isLoadedIdNonBlack = hairIdToLoad % 10 !== 0;
+    const shouldDye = !hasNativeTarget && (app.hairColor !== 'black' || isLoadedIdNonBlack);
 
     const equipEntries: [string, number][] = [];
     if (hairIdToLoad) equipEntries.push(['hair', hairIdToLoad]);
@@ -260,11 +331,18 @@ export class PaperDollRenderer {
 
     if (token !== this.loadVersion) return;
 
+    const chairChanged = this.chairBundle?.data.id !== chairRes?.data.id;
     this.skinBundle = skinRes;
     this.chairBundle = chairRes;
+    if (chairChanged) {
+      this.chairFrameIdx = 0;
+      this.chairElapsedMs = 0;
+    }
     this.resolvedHairId = hairIdToLoad;
     this.useHairDyeFilter = shouldDye;
-    this.activeDyeFilter = shouldDye ? createHairDyeFilter(app.hairColor) : null;
+    this.activeDyeFilter = shouldDye
+      ? createHairDyeFilter(app.hairColor, isLoadedIdNonBlack)
+      : null;
 
     this.itemBundles.clear();
     equipEntries.forEach(([slot], idx) => {
@@ -341,6 +419,7 @@ export class PaperDollRenderer {
 
   private async rebuildSprites(): Promise<void> {
     const token = this.loadVersion;
+    const renderToken = ++this.renderVersion;
 
     if (!this.isLoaded || !this.skinBundle) {
       this.avatarLayer.removeChildren();
@@ -364,10 +443,22 @@ export class PaperDollRenderer {
     if (!bodyCore) return;
 
     const isBackPose = this.pose === 'ladder' || this.pose === 'rope';
+    const poseFixes = CANONICAL_POSE_ANCHORS[this.pose];
+    const poseFix = poseFixes?.length ? poseFixes[frameIdx % poseFixes.length] : undefined;
     const bodyOrigin = getPartOrigin(bodyCore);
     const bodyMap = getPartMap(bodyCore);
-    const bodyNavel = bodyMap.navel ?? { x: 0, y: 0 };
-    const bodyNeck = bodyMap.neck ?? { x: 0, y: -32 };
+
+    const hasSyntheticNavel =
+      !bodyMap.navel || (bodyMap.navel.x === 0 && bodyMap.navel.y === -15);
+    const hasSyntheticNeck =
+      !bodyMap.neck || (bodyMap.neck.x === 0 && bodyMap.neck.y === -32);
+
+    const bodyNavel = hasSyntheticNavel
+      ? (poseFix?.navel ?? { x: -6, y: -18 })
+      : bodyMap.navel;
+    const bodyNeck = hasSyntheticNeck
+      ? (poseFix?.neck ?? { x: -4, y: -32 })
+      : bodyMap.neck;
 
     // Anchor coordinate system:
     // Character feet sit at (0, 0) in local avatar coordinates.
@@ -395,34 +486,57 @@ export class PaperDollRenderer {
     const headCore = headParts.head ?? Object.values(headParts)[0];
     const headMap = headCore ? getPartMap(headCore) : {};
     const headNeck = headMap.neck ?? { x: 0, y: 0 };
-    const headBrow = headMap.brow ?? { x: 0, y: -12 };
 
     const headBasePos: Vec2 = {
       x: neckWorld.x - headNeck.x,
       y: neckWorld.y - headNeck.y,
     };
-    const browWorld: Vec2 = {
-      x: headBasePos.x + headBrow.x,
-      y: headBasePos.y + headBrow.y,
-    };
+
+    let browWorld: Vec2;
+    if (headMap.brow) {
+      browWorld = {
+        x: headBasePos.x + headMap.brow.x,
+        y: headBasePos.y + headMap.brow.y,
+      };
+    } else {
+      // Back head sprite omits map.brow; align with front head's neck->brow vector
+      const frontRaw = this.skinBundle.data.head.front;
+      const frontParts = Array.isArray(frontRaw)
+        ? getFrameParts(frontRaw[0])
+        : frontRaw && ('parts' in frontRaw || 'effects' in frontRaw)
+          ? getFrameParts(frontRaw as ActionFrame)
+          : ((frontRaw ?? {}) as Record<string, SpritePartFrame>);
+      const frontCore = frontParts.head ?? Object.values(frontParts)[0];
+      const frontMap = frontCore ? getPartMap(frontCore) : {};
+      const frontNeck = frontMap.neck ?? { x: 0, y: 15 };
+      const frontBrow = frontMap.brow ?? { x: -4, y: -5 };
+      browWorld = {
+        x: neckWorld.x,
+        y: neckWorld.y + (frontBrow.y - frontNeck.y),
+      };
+    }
 
     // Arm hand anchor (if present)
     const armPart = bodyParts.arm ?? bodyParts.armOverHair;
     const armMap = armPart ? getPartMap(armPart) : {};
-    const armNavel = armMap.navel ?? bodyNavel;
-    const armHand = armMap.hand ?? { x: -4, y: 4 };
+    const armNavel = armMap.navel ?? poseFix?.armNavel ?? bodyNavel;
+    const armHand = armMap.hand ?? poseFix?.armHand ?? { x: 0, y: 5 };
     const handWorld: Vec2 = {
       x: navelWorld.x - armNavel.x + armHand.x,
       y: navelWorld.y - armNavel.y + armHand.y,
     };
 
-    // Check if cap hides hairOverHead
+    // Check cap vslots for hair occlusion
     const capBundle = this.itemBundles.get('cap');
-    const capVslots = capBundle?.data.vslots ?? '';
+    const rawVslots = capBundle?.data.vslots;
+    const vslotStr = Array.isArray(rawVslots) ? rawVslots.join('') : String(rawVslots ?? '');
+    const isSolidCap = Boolean(capBundle) && capBundle?.data.id !== 1002186;
     const hideHairOverHead =
-      Boolean(capBundle) &&
-      capBundle?.data.id !== 1002186 &&
-      (capVslots.includes('H1') || capVslots.includes('H2') || capVslots.includes('Cp'));
+      isSolidCap && (vslotStr.includes('H1') || vslotStr.includes('H2') || vslotStr.includes('Cp'));
+    const hideFrontHair = isSolidCap && (vslotStr.includes('Hf') || vslotStr.includes('H3'));
+    const hideBackHair =
+      isSolidCap && (vslotStr.includes('H1') || vslotStr.includes('H5') || vslotStr.includes('Hb'));
+    const hideBackHairBelowCap = isSolidCap && vslotStr.includes('Hb');
 
     interface DrawTask {
       url: string;
@@ -458,6 +572,9 @@ export class PaperDollRenderer {
         if (pMap.navel) {
           x = navelWorld.x - pMap.navel.x - origin.x;
           y = navelWorld.y - pMap.navel.y - origin.y;
+        } else if (fallbackZ === 'arm' || fallbackZ === 'armOverHair') {
+          x = navelWorld.x - armNavel.x - origin.x;
+          y = navelWorld.y - armNavel.y - origin.y;
         } else {
           x = -origin.x;
           y = -origin.y;
@@ -507,11 +624,18 @@ export class PaperDollRenderer {
             url: src,
             x: -bodyOrigin.x,
             y: -bodyOrigin.y,
-            zIndex: assetLoader.getZOrder(part.z ?? 'body'),
+            zIndex: assetLoader.getZOrder(isBackPose ? 'backBody' : (part.z ?? 'body')),
             isHair: false,
           });
         }
       } else {
+        if (isBackPose && partName === 'arm') {
+          continue;
+        }
+        const pMap = getPartMap(part);
+        if ((partName === 'lHand' || partName === 'rHand') && !pMap.navel && !pMap.hand) {
+          continue;
+        }
         pushPart(part, this.skinBundle.basePath, 'body', false, partName);
       }
     }
@@ -538,9 +662,35 @@ export class PaperDollRenderer {
     if (hairBundle) {
       const hairFrames = getItemFrames(hairBundle.data, isBackPose ? 'backDefault' : this.pose);
       const hairFrame = hairFrames[frameIdx % Math.max(1, hairFrames.length)] ?? hairFrames[0];
-      for (const [partName, part] of Object.entries(getFrameParts(hairFrame))) {
-        if (hideHairOverHead && (partName === 'hairOverHead' || part.z === 'hairOverHead')) {
-          continue;
+      const hairParts = getFrameParts(hairFrame);
+      const hasBackHair = Object.entries(hairParts).some(
+        ([k, p]) => k === 'backHair' || p.z === 'backHair',
+      );
+      for (const [partName, part] of Object.entries(hairParts)) {
+        const zName = part.z ?? part.position ?? partName;
+        if (isBackPose) {
+          if (hideBackHair && (partName === 'backHair' || zName === 'backHair')) {
+            continue;
+          }
+          if (
+            (partName === 'backHairBelowCap' || zName === 'backHairBelowCap') &&
+            (hideBackHairBelowCap || (!isSolidCap && hasBackHair))
+          ) {
+            continue;
+          }
+        } else {
+          if (hideHairOverHead && (partName === 'hairOverHead' || zName === 'hairOverHead')) {
+            continue;
+          }
+          if (
+            hideFrontHair &&
+            (partName === 'hair' ||
+              partName === 'hairBelowBody' ||
+              zName === 'hair' ||
+              zName === 'hairBelowBody')
+          ) {
+            continue;
+          }
         }
         pushPart(part, hairBundle.basePath, 'brow', true, partName);
       }
@@ -563,6 +713,15 @@ export class PaperDollRenderer {
 
     for (const [slot, bundle] of this.itemBundles.entries()) {
       if (slot === 'hair' || slot === 'face') continue;
+      if (isBackPose && (slot === 'eyeAcc' || slot === 'faceAcc')) continue;
+      if (slot === 'weapon') {
+        if (isBackPose && !hasExplicitPoseFrames(bundle.data, ['ladder', 'rope', 'backDefault'])) {
+          continue;
+        }
+        if (this.pose === 'sit' && !hasExplicitPoseFrames(bundle.data, ['sit'])) {
+          continue;
+        }
+      }
       const frames = getItemFrames(bundle.data, this.pose);
       const frame = frames[frameIdx % Math.max(1, frames.length)] ?? frames[0];
       const anchor = equipAnchorBySlot[slot] ?? 'navel';
@@ -590,7 +749,7 @@ export class PaperDollRenderer {
 
     // Load all part textures in parallel
     const textures = await Promise.all(drawTasks.map((t) => assetLoader.loadTexture(t.url)));
-    if (token !== this.loadVersion) return;
+    if (token !== this.loadVersion || renderToken !== this.renderVersion) return;
 
     // Commit to PixiJS display list
     this.avatarLayer.removeChildren();
@@ -635,8 +794,13 @@ export class PaperDollRenderer {
     return this.resolvedHairId;
   }
 
+  getActiveChairOriginY(): number {
+    return this.chairBundle?.data.frames?.[0]?.origin?.y ?? 0;
+  }
+
   destroy(): void {
     this.loadVersion++;
-    this.root.destroy({ children: true });
+    this.renderVersion++;
+    this.root.destroy({ children: true, texture: false, textureSource: false });
   }
 }

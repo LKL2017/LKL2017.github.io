@@ -85,6 +85,7 @@ export function GachaModal() {
           iconPath: chosen.iconPath,
           rarity,
           category: chosen.category,
+          subCategory: chosen.subCategory,
           isNew,
         };
         batch.push(reward);
@@ -106,7 +107,7 @@ export function GachaModal() {
     if (r.kind === 'chair') {
       equipChair(r.id);
     } else if (r.kind === 'item' && r.category) {
-      const slot = categoryToEquipSlot(r.category as ItemCategory);
+      const slot = categoryToEquipSlot(r.category as ItemCategory, r.subCategory);
       if (slot) equipItem(slot, r.id);
     }
   };
@@ -158,7 +159,7 @@ export function GachaModal() {
           </div>
         </div>
 
-        <div style={{ flex: 1, overflowY: 'auto' }}>
+        <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
           {results.length === 0 ? (
             <div style={{ padding: '44px 20px', textAlign: 'center', color: '#64748b', fontSize: 13 }}>
               点击上方按钮开启 079 百宝箱！抽中史诗 / 传说绝版外观会触发经典全服祝贺喇叭 🎉

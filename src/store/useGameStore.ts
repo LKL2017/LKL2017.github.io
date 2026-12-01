@@ -11,6 +11,7 @@ import type {
   MegaphoneMessage,
   OutfitPreset,
 } from '../types/game';
+import { HAIR_COLORS } from '../types/game';
 
 export const TRANSPARENT_IDS = {
   cap: 1002186,
@@ -41,8 +42,16 @@ export interface GameState {
 
   // World & UI state
   currentMapId: number;
+  currentMapBounds: {
+    mapId: number;
+    originX: number;
+    originY: number;
+    imgWidth: number;
+    imgHeight: number;
+  } | null;
   playerWorldPos: { x: number; y: number };
   isSitting: boolean;
+  sitToggleSignal: number;
   expression: FaceExpression;
   expressionUntil: number;
   activeModal: ActiveModal;
@@ -68,6 +77,15 @@ export interface GameState {
   setPlayerName: (name: string) => void;
   setJob: (job: JobId) => void;
   setCurrentMapId: (mapId: number) => void;
+  setCurrentMapBounds: (
+    bounds: {
+      mapId: number;
+      originX: number;
+      originY: number;
+      imgWidth: number;
+      imgHeight: number;
+    } | null,
+  ) => void;
   setPlayerWorldPos: (x: number, y: number) => void;
   setSitting: (sitting: boolean) => void;
   toggleSitting: () => void;
@@ -174,8 +192,10 @@ export const useGameStore = create<GameState>()(
       gachaPullCount: 0,
 
       currentMapId: 100000000,
+      currentMapBounds: null,
       playerWorldPos: { x: 0, y: 0 },
       isSitting: false,
+      sitToggleSignal: 0,
       expression: 'default',
       expressionUntil: 0,
       activeModal: 'none',
@@ -197,9 +217,10 @@ export const useGameStore = create<GameState>()(
       setPlayerName: (playerName) => set({ playerName: playerName.trim().slice(0, 14) || '枫叶旅人' }),
       setJob: (job) => set({ job }),
       setCurrentMapId: (currentMapId) => set({ currentMapId, isSitting: false }),
+      setCurrentMapBounds: (currentMapBounds) => set({ currentMapBounds }),
       setPlayerWorldPos: (x, y) => set({ playerWorldPos: { x, y } }),
       setSitting: (isSitting) => set({ isSitting }),
-      toggleSitting: () => set((s) => ({ isSitting: !s.isSitting })),
+      toggleSitting: () => set((s) => ({ sitToggleSignal: s.sitToggleSignal + 1 })),
       triggerExpression: (expression, durationMs = 3500) =>
         set({ expression, expressionUntil: Date.now() + durationMs }),
       setActiveModal: (activeModal) => set({ activeModal }),
@@ -215,13 +236,24 @@ export const useGameStore = create<GameState>()(
         set((s) => ({ appearance: { ...s.appearance, skinId } })),
 
       setHair: (hairId, unlock = true) =>
-        set((s) => ({
-          appearance: { ...s.appearance, hairId },
-          unlockedHairs:
-            unlock && !s.unlockedHairs.includes(hairId)
-              ? [...s.unlockedHairs, hairId]
-              : s.unlockedHairs,
-        })),
+        set((s) => {
+          const nativeOffset = hairId % 10;
+          const nativeColor =
+            nativeOffset > 0
+              ? HAIR_COLORS.find((c) => c.offset === nativeOffset)?.key
+              : undefined;
+          return {
+            appearance: {
+              ...s.appearance,
+              hairId,
+              ...(nativeColor ? { hairColor: nativeColor } : {}),
+            },
+            unlockedHairs:
+              unlock && !s.unlockedHairs.includes(hairId)
+                ? [...s.unlockedHairs, hairId]
+                : s.unlockedHairs,
+          };
+        }),
 
       setHairColor: (hairColor) =>
         set((s) => ({ appearance: { ...s.appearance, hairColor } })),
@@ -303,9 +335,19 @@ export const useGameStore = create<GameState>()(
 
       savePreset: (name) =>
         set((s) => {
+          const trimmed = name.trim().slice(0, 16);
+          let finalName = trimmed;
+          if (!finalName) {
+            const existingNames = new Set(s.presets.map((p) => p.name));
+            let idx = s.presets.length + 1;
+            while (existingNames.has(`穿搭方案 ${idx}`)) {
+              idx++;
+            }
+            finalName = `穿搭方案 ${idx}`;
+          }
           const preset: OutfitPreset = {
             id: `preset_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-            name: name.trim().slice(0, 16) || `穿搭方案 ${s.presets.length + 1}`,
+            name: finalName,
             savedAt: Date.now(),
             appearance: {
               ...s.appearance,

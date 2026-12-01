@@ -79,6 +79,7 @@ export interface GachaReward {
   iconPath?: string;
   rarity: ChairRarity;
   category?: string;
+  subCategory?: string;
   isNew: boolean;
 }
 

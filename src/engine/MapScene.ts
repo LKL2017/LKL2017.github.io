@@ -76,6 +76,7 @@ export class MapScene {
     footholdId: null,
     onLadder: null,
     dropThroughUntil: 0,
+    ladderCooldownUntil: 0,
     airJumpsUsed: 0,
   };
 
@@ -86,6 +87,7 @@ export class MapScene {
   private camX = 0;
   private camY = 0;
   private lastPosSyncMs = 0;
+  private mapLoadVersion = 0;
   private destroyed = false;
   private unsubscribers: (() => void)[] = [];
 
@@ -159,6 +161,7 @@ export class MapScene {
     let prevBotsEnabled = useGameStore.getState().botsEnabled;
     let prevDebug = useGameStore.getState().debugFootholds;
     let prevModal = useGameStore.getState().activeModal;
+    let prevSitSig = useGameStore.getState().sitToggleSignal;
     let prevMobSig = useGameStore.getState().mobSpawnSignal;
     let prevBossSig = useGameStore.getState().bossSpawnSignal;
     let prevClearSig = useGameStore.getState().mobClearSignal;
@@ -207,6 +210,11 @@ export class MapScene {
         }
       }
 
+      if (s.sitToggleSignal !== prevSitSig) {
+        prevSitSig = s.sitToggleSignal;
+        this.tryToggleSitting();
+      }
+
       if (s.mobSpawnSignal !== prevMobSig) {
         prevMobSig = s.mobSpawnSignal;
         if (this.world) {
@@ -249,19 +257,43 @@ export class MapScene {
     this.unsubscribers.push(unsub);
   }
 
+  private clearNpcLayer(): void {
+    for (const holder of [...this.npcLayer.children]) {
+      if (holder instanceof Container) {
+        for (const child of [...holder.children]) {
+          if (child instanceof GifSprite) {
+            holder.removeChild(child);
+            child.destroy(false);
+          }
+        }
+        holder.destroy({ children: true });
+      }
+    }
+    this.npcLayer.removeChildren();
+  }
+
   async loadMap(mapId: number): Promise<void> {
+    const loadVersion = ++this.mapLoadVersion;
+
     this.mapBgLayer.removeChildren();
     this.portalLayer.removeChildren();
-    this.npcLayer.removeChildren();
+    this.clearNpcLayer();
     this.debugLayer.removeChildren();
     this.mobs.clear();
+    this.skills.clear();
+    this.bots.clear();
 
     const state = useGameStore.getState();
     const manifest = state.manifest;
     const mapEntry = manifest?.maps.find((m) => m.id === mapId);
 
     const loaded = manifest ? await assetLoader.loadMapData(mapId) : null;
-    if (this.destroyed) return;
+    if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
+
+    this.mapBgLayer.removeChildren();
+    this.portalLayer.removeChildren();
+    this.clearNpcLayer();
+    this.debugLayer.removeChildren();
 
     let mapData: MapData;
     let imgWidth = 1800;
@@ -295,8 +327,18 @@ export class MapScene {
       footholdId: spawn.footholdId,
       onLadder: null,
       dropThroughUntil: 0,
+      ladderCooldownUntil: 0,
       airJumpsUsed: 0,
     };
+
+    state.setCurrentMapBounds({
+      mapId,
+      originX: this.world.bounds.originX,
+      originY: this.world.bounds.originY,
+      imgWidth: this.world.bounds.imgWidth,
+      imgHeight: this.world.bounds.imgHeight,
+    });
+    state.setPlayerWorldPos(spawn.x, spawn.y);
 
     // Snap camera immediately to player
     const px = this.world.worldToPixel(spawn.x, spawn.y);
@@ -306,7 +348,7 @@ export class MapScene {
     // Render debug footholds / ladders / portals
     this.buildDebugOverlay();
     this.buildTownPortals();
-    void this.buildTownNpcs(mapData);
+    void this.buildTownNpcs(mapData, loadVersion);
 
     // Spawn nostalgic AI bots
     this.bots.spawnForMap(this.world, manifest);
@@ -390,9 +432,16 @@ export class MapScene {
     if (!this.world || !this.currentMapData) return;
     const manifest = useGameStore.getState().manifest;
     const validMapIds = new Set((manifest?.maps ?? []).map((m) => m.id));
+    const portals = this.currentMapData.portals ?? [];
 
-    for (const portal of this.currentMapData.portals ?? []) {
+    for (const portal of portals) {
       if (portal.portalName === 'sp' || !validMapIds.has(portal.toMap)) continue;
+      if (
+        portal.toMap === this.currentMapData.id &&
+        !portals.some((p) => p.portalName === portal.toName)
+      ) {
+        continue;
+      }
       const px = this.world.worldToPixel(portal.x, portal.y);
       const glow = new Graphics();
       glow.ellipse(0, -28, 22, 34).fill({ color: 0x38bdf8, alpha: 0.35 });
@@ -403,22 +452,25 @@ export class MapScene {
     }
   }
 
-  private async buildTownNpcs(mapData: MapData): Promise<void> {
-    if (!this.world) return;
+  private async buildTownNpcs(mapData: MapData, loadVersion: number): Promise<void> {
+    if (!this.world || this.destroyed || loadVersion !== this.mapLoadVersion) return;
     const manifest = useGameStore.getState().manifest;
     if (!manifest?.npcs?.length) return;
     const availableNpcIds = new Set(manifest.npcs.map((n) => n.id));
     const seen = new Set<number>();
 
     for (const placement of mapData.npcs ?? []) {
+      if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
       if (placement.hidden || !availableNpcIds.has(placement.id) || seen.has(placement.id)) continue;
       seen.add(placement.id);
       const meta = await assetLoader.loadNpcMeta(placement.id);
-      if (this.destroyed || !meta?.data.stand) continue;
+      if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
+      if (!meta?.data.stand) continue;
       const gifSource = await assetLoader.loadGif(
         resolveRelativeToJson(meta.basePath, meta.data.stand),
       );
-      if (this.destroyed || !gifSource) continue;
+      if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
+      if (!gifSource) continue;
 
       const holder = new Container();
       const gif = new GifSprite({ source: gifSource, autoPlay: true, loop: true });
@@ -442,6 +494,7 @@ export class MapScene {
       holder.eventMode = 'static';
       holder.cursor = 'pointer';
       holder.on('pointertap', () => {
+        if (useGameStore.getState().activeModal !== 'none') return;
         audioManager.playSfx('bt_click');
         const lower = npcName.toLowerCase();
         if (lower.includes('gacha')) {
@@ -462,6 +515,20 @@ export class MapScene {
       holder.y = Math.round(px.y);
       this.npcLayer.addChild(holder);
     }
+  }
+
+  private tryToggleSitting(): void {
+    const state = useGameStore.getState();
+    if (state.isSitting) {
+      state.setSitting(false);
+      return;
+    }
+    if (!this.playerBody.onGround || this.playerBody.onLadder) {
+      return;
+    }
+    state.setSitting(true);
+    this.playerBody.vx = 0;
+    this.bots.reactToPlayer('sit', this.playerBody.x, this.playerBody.y);
   }
 
   private onTick = (ticker: { deltaMS: number }): void => {
@@ -493,18 +560,21 @@ export class MapScene {
     this.playerDoll.setExpression(activeExpr);
 
     // Toggle sitting on chair (C)
-    if (snap.sitJustPressed && this.playerBody.onGround && !this.playerBody.onLadder) {
-      const nextSit = !state.isSitting;
-      state.setSitting(nextSit);
-      if (nextSit) {
-        this.playerBody.vx = 0;
-        this.bots.reactToPlayer('sit', this.playerBody.x, this.playerBody.y);
-      }
+    if (snap.sitJustPressed) {
+      this.tryToggleSitting();
     }
 
-    // Stand up automatically if player moves or jumps while sitting
+    // Stand up automatically if player moves, jumps, attacks, casts skills, or teleports while sitting
     let isSitting = useGameStore.getState().isSitting;
-    if (isSitting && (snap.left || snap.right || snap.jumpJustPressed || snap.attackJustPressed)) {
+    if (
+      isSitting &&
+      (snap.left ||
+        snap.right ||
+        snap.jumpJustPressed ||
+        snap.attackJustPressed ||
+        snap.skillJustPressed ||
+        (state.job === 'magician' && snap.teleportJustPressed))
+    ) {
       state.setSitting(false);
       isSitting = false;
     }
@@ -519,24 +589,87 @@ export class MapScene {
       this.teleportCooldownMs = 360;
       const oldPx = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
       this.skills.spawnTeleport(oldPx.x, oldPx.y);
+
+      const wasOnLadder = this.playerBody.onLadder !== null;
       const dirX = snap.left ? -1 : snap.right ? 1 : this.playerBody.facing;
       const dirY = snap.up ? -1 : snap.down ? 1 : 0;
+      if (snap.left && !snap.right) this.playerBody.facing = -1;
+      else if (snap.right && !snap.left) this.playerBody.facing = 1;
+
       const targetX = Math.max(
         this.world.bounds.minX + 30,
         Math.min(this.world.bounds.maxX - 30, this.playerBody.x + (dirY === 0 ? dirX * 150 : 0)),
       );
-      const targetY = this.playerBody.y + dirY * 130;
-      const land = this.world.findFootholdBelow(targetX, targetY - 40);
-      if (land) {
-        this.playerBody.x = targetX;
-        this.playerBody.y = land.y;
-        this.playerBody.footholdId = land.fh.id;
-        this.playerBody.onGround = true;
-        this.playerBody.vy = 0;
-        this.playerBody.onLadder = null;
+
+      if (dirY === -1) {
+        // Upward teleport: snap to nearest reachable upper platform if one exists
+        const upper = this.world.findFootholdAbove(targetX, this.playerBody.y, 230);
+        if (upper) {
+          this.playerBody.x = targetX;
+          this.playerBody.y = upper.y;
+          this.playerBody.footholdId = upper.fh.id;
+          this.playerBody.onGround = true;
+          this.playerBody.vx = 0;
+          this.playerBody.vy = 0;
+          this.playerBody.onLadder = null;
+          this.playerBody.airJumpsUsed = 0;
+          this.playerBody.ladderCooldownUntil = nowMs + 220;
+        } else if (wasOnLadder) {
+          // Detach cleanly from ladder even when no upper platform exists
+          this.playerBody.onLadder = null;
+          this.playerBody.onGround = false;
+          this.playerBody.footholdId = null;
+          this.playerBody.vy = 0;
+          this.playerBody.ladderCooldownUntil = nowMs + 220;
+        }
+      } else if (dirY === 1) {
+        // Downward teleport: snap to nearest reachable lower platform below
+        const lower = this.world.findFootholdBelow(
+          targetX,
+          this.playerBody.y + 12,
+          this.playerBody.footholdId,
+        );
+        if (lower && lower.y <= this.playerBody.y + 280) {
+          this.playerBody.x = targetX;
+          this.playerBody.y = lower.y;
+          this.playerBody.footholdId = lower.fh.id;
+          this.playerBody.onGround = true;
+          this.playerBody.vx = 0;
+          this.playerBody.vy = 0;
+          this.playerBody.onLadder = null;
+          this.playerBody.airJumpsUsed = 0;
+          this.playerBody.ladderCooldownUntil = nowMs + 220;
+        } else if (wasOnLadder) {
+          this.playerBody.onLadder = null;
+          this.playerBody.onGround = false;
+          this.playerBody.footholdId = null;
+          this.playerBody.vy = 0;
+          this.playerBody.ladderCooldownUntil = nowMs + 220;
+        }
       } else {
-        this.playerBody.x = targetX;
+        // Horizontal teleport: land on nearby elevation platform, or enter free-fall over cliffs
+        const land = this.world.findFootholdBelow(targetX, this.playerBody.y - 60);
+        if (land && land.y <= this.playerBody.y + 110) {
+          this.playerBody.x = targetX;
+          this.playerBody.y = land.y;
+          this.playerBody.footholdId = land.fh.id;
+          this.playerBody.onGround = true;
+          this.playerBody.vx = 0;
+          this.playerBody.vy = 0;
+          this.playerBody.onLadder = null;
+          this.playerBody.airJumpsUsed = 0;
+          this.playerBody.ladderCooldownUntil = nowMs + 220;
+        } else {
+          this.playerBody.x = targetX;
+          this.playerBody.onGround = false;
+          this.playerBody.footholdId = null;
+          this.playerBody.onLadder = null;
+          this.playerBody.vx = 0;
+          this.playerBody.vy = 0;
+          this.playerBody.ladderCooldownUntil = nowMs + 220;
+        }
       }
+
       const newPx = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
       this.skills.spawnTeleport(newPx.x, newPx.y);
       audioManager.playSfx('jump');
@@ -607,11 +740,38 @@ export class MapScene {
     }
 
     // Portal warp check (Up key near a linked town portal)
-    if (snap.portalJustPressed && this.portalCooldownMs <= 0 && this.currentMapData) {
+    if (
+      !isSitting &&
+      !this.playerBody.onLadder &&
+      snap.portalJustPressed &&
+      this.portalCooldownMs <= 0 &&
+      this.currentMapData
+    ) {
       const validIds = new Set((state.manifest?.maps ?? []).map((m) => m.id));
-      for (const portal of this.currentMapData.portals ?? []) {
-        if (!validIds.has(portal.toMap)) continue;
+      const portals = this.currentMapData.portals ?? [];
+      for (const portal of portals) {
+        if (portal.portalName === 'sp' || !validIds.has(portal.toMap)) continue;
         if (Math.hypot(portal.x - this.playerBody.x, portal.y - this.playerBody.y) < 52) {
+          if (portal.toMap === this.currentMapData.id) {
+            const dest = portals.find((p) => p.portalName === portal.toName);
+            if (!dest) continue;
+            this.portalCooldownMs = 800;
+            audioManager.playSfx('portal');
+            const landing = this.world.findFootholdBelow(dest.x, dest.y - 24);
+            this.playerBody.x = dest.x;
+            this.playerBody.y = landing ? landing.y : dest.y;
+            this.playerBody.vx = 0;
+            this.playerBody.vy = 0;
+            this.playerBody.onGround = landing !== null;
+            this.playerBody.footholdId = landing ? landing.fh.id : null;
+            this.playerBody.onLadder = null;
+            this.playerBody.airJumpsUsed = 0;
+            const destPx = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
+            this.camX = destPx.x;
+            this.camY = destPx.y;
+            state.setPlayerWorldPos(this.playerBody.x, this.playerBody.y);
+            return;
+          }
           this.portalCooldownMs = 800;
           audioManager.playSfx('portal');
           state.setCurrentMapId(portal.toMap);
@@ -685,6 +845,7 @@ export class MapScene {
     this.input.detach();
     for (const unsub of this.unsubscribers) unsub();
     this.unsubscribers = [];
+    this.clearNpcLayer();
     this.bots.destroy();
     this.mobs.destroy();
     this.skills.destroy();

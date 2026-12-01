@@ -61,14 +61,20 @@ export function SalonModal() {
                 <button
                   type="button"
                   className={`ms-btn ${tab === 'hair' ? 'primary' : ''}`}
-                  onClick={() => setTab('hair')}
+                  onClick={() => {
+                    audioManager.playSfx('tab_switch');
+                    setTab('hair');
+                  }}
                 >
                   💇 经典发型 ({hairs.length} · 已解锁 {unlockedHairs.length})
                 </button>
                 <button
                   type="button"
                   className={`ms-btn ${tab === 'face' ? 'primary' : ''}`}
-                  onClick={() => setTab('face')}
+                  onClick={() => {
+                    audioManager.playSfx('tab_switch');
+                    setTab('face');
+                  }}
                 >
                   👀 经典脸型 ({faces.length} · 已解锁 {unlockedFaces.length})
                 </button>

@@ -78,18 +78,31 @@ export class InputManager {
     window.addEventListener('keydown', this.handleKeyDown);
     window.addEventListener('keyup', this.handleKeyUp);
     window.addEventListener('blur', this.handleBlur);
+    document.addEventListener('visibilitychange', this.handleVisibilityChange);
   }
 
   detach(): void {
     window.removeEventListener('keydown', this.handleKeyDown);
     window.removeEventListener('keyup', this.handleKeyUp);
     window.removeEventListener('blur', this.handleBlur);
+    document.removeEventListener('visibilitychange', this.handleVisibilityChange);
+  }
+
+  private clearKeys(): void {
+    this.held.clear();
+    this.justPressed.clear();
   }
 
   private isTypingInField(target: EventTarget | null): boolean {
     if (!(target instanceof HTMLElement)) return false;
+    if (target.isContentEditable) return true;
     const tag = target.tagName;
-    return tag === 'INPUT' || tag === 'TEXTAREA' || target.isContentEditable;
+    if (tag === 'TEXTAREA') return true;
+    if (tag === 'INPUT') {
+      const type = ((target as HTMLInputElement).type || 'text').toLowerCase();
+      return !['range', 'checkbox', 'radio', 'button', 'submit', 'reset'].includes(type);
+    }
+    return false;
   }
 
   private handleKeyDown = (e: KeyboardEvent): void => {
@@ -98,16 +111,19 @@ export class InputManager {
     // Allow Cmd shortcuts (macOS Cmd+R, Cmd+C, etc.)
     if (e.metaKey) return;
 
-    if (e.code === 'KeyH' && !e.repeat && !this.isBlocked()) {
+    if (e.code === 'KeyH' && !e.repeat && !e.ctrlKey && !e.altKey && !this.isBlocked()) {
       this.onToggleHud?.();
       return;
     }
-    if (e.code === 'Backslash' && !e.repeat && !this.isBlocked()) {
+    if (e.code === 'Backslash' && !e.repeat && !e.ctrlKey && !e.altKey && !this.isBlocked()) {
       this.onToggleDebug?.();
       return;
     }
 
-    if (this.isBlocked()) return;
+    if (this.isBlocked()) {
+      this.clearKeys();
+      return;
+    }
 
     if (GAME_PREVENT_CODES.has(e.code)) {
       e.preventDefault();
@@ -124,11 +140,35 @@ export class InputManager {
   };
 
   private handleBlur = (): void => {
-    this.held.clear();
-    this.justPressed.clear();
+    this.clearKeys();
+  };
+
+  private handleVisibilityChange = (): void => {
+    if (document.hidden) {
+      this.clearKeys();
+    }
   };
 
   consumeSnapshot(): InputSnapshot {
+    if (this.isBlocked() || this.isTypingInField(document.activeElement)) {
+      this.clearKeys();
+      return {
+        left: false,
+        right: false,
+        up: false,
+        down: false,
+        jumpHeld: false,
+        jumpJustPressed: false,
+        attackJustPressed: false,
+        pickupHeld: false,
+        skillJustPressed: false,
+        teleportJustPressed: false,
+        sitJustPressed: false,
+        portalJustPressed: false,
+        expressionJustPressed: null,
+      };
+    }
+
     let expressionJustPressed: FaceExpression | null = null;
     for (const [code, expr] of Object.entries(EXPRESSION_BY_CODE)) {
       if (this.justPressed.has(code)) {
