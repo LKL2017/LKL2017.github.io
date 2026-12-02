@@ -1,0 +1,136 @@
+{
+  "id": 5000100,
+  "name": "Kino",
+  "zhName": "Kino",
+  "iconPath": "pets/5000100/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000100/frames/stand0_0.png",
+        "origin": {
+          "x": 17,
+          "y": 35
+        },
+        "width": 37,
+        "height": 35,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000100/frames/stand0_1.png",
+        "origin": {
+          "x": 16,
+          "y": 34
+        },
+        "width": 37,
+        "height": 34,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000100/frames/stand0_2.png",
+        "origin": {
+          "x": 15,
+          "y": 35
+        },
+        "width": 37,
+        "height": 35,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000100/frames/stand0_3.png",
+        "origin": {
+          "x": 16,
+          "y": 34
+        },
+        "width": 37,
+        "height": 34,
+        "delay": 180
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000100/frames/move_0.png",
+        "origin": {
+          "x": 17,
+          "y": 35
+        },
+        "width": 37,
+        "height": 35,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000100/frames/move_1.png",
+        "origin": {
+          "x": 18,
+          "y": 33
+        },
+        "width": 40,
+        "height": 33,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000100/frames/move_2.png",
+        "origin": {
+          "x": 16,
+          "y": 40
+        },
+        "width": 35,
+        "height": 36,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000100/frames/move_3.png",
+        "origin": {
+          "x": 16,
+          "y": 41
+        },
+        "width": 35,
+        "height": 36,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000100/frames/move_4.png",
+        "origin": {
+          "x": 18,
+          "y": 42
+        },
+        "width": 37,
+        "height": 35,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000100/frames/move_5.png",
+        "origin": {
+          "x": 17,
+          "y": 39
+        },
+        "width": 37,
+        "height": 35,
+        "delay": 180
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000100/frames/jump_0.png",
+        "origin": {
+          "x": 17,
+          "y": 42
+        },
+        "width": 35,
+        "height": 36,
+        "delay": 240
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000100/frames/hang_0.png",
+        "origin": {
+          "x": 17,
+          "y": 42
+        },
+        "width": 37,
+        "height": 35,
+        "delay": 160
+      }
+    ]
+  }
+}

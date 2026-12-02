@@ -1,0 +1,1042 @@
+{
+  "id": 1082232,
+  "name": "Goddess Wristband",
+  "zhName": "Goddess Wristband",
+  "category": "glove",
+  "subCategory": "Glove",
+  "isCash": false,
+  "vslots": [
+    "Gl",
+    "Gw"
+  ],
+  "islots": [
+    "Gv"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/glove/1082232/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f0.png",
+            "origin": {
+              "x": 0,
+              "y": 6
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f1.png",
+            "origin": {
+              "x": 0,
+              "y": 6
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f1.png",
+            "origin": {
+              "x": 1,
+              "y": 5
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f2.png",
+            "origin": {
+              "x": -1,
+              "y": -1
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      }
+    ],
+    "prone": [
+      {
+        "delay": 180,
+        "parts": {
+          "lGlove": {
+            "file": "items/glove/1082232/frames/f3.png",
+            "origin": {
+              "x": -4,
+              "y": 2
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          },
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f3.png",
+            "origin": {
+              "x": -4,
+              "y": 2
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      }
+    ],
+    "proneStab": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f3.png",
+            "origin": {
+              "x": -4,
+              "y": 2
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f4.png",
+            "origin": {
+              "x": -4,
+              "y": 5
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      }
+    ],
+    "shoot1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f5.png",
+            "origin": {
+              "x": -4,
+              "y": 4
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f6.png",
+            "origin": {
+              "x": -4,
+              "y": 3
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f6.png",
+            "origin": {
+              "x": -4,
+              "y": 3
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      }
+    ],
+    "shoot2": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f6.png",
+            "origin": {
+              "x": -2,
+              "y": 4
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f7.png",
+            "origin": {
+              "x": 10,
+              "y": 9
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f7.png",
+            "origin": {
+              "x": 3,
+              "y": 2
+            },
+            "mapOffset": {
+              "hand": {
+                "x": -20,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f8.png",
+            "origin": {
+              "x": -6,
+              "y": -4
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f6.png",
+            "origin": {
+              "x": -9,
+              "y": -4
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f9.png",
+            "origin": {
+              "x": -2,
+              "y": -6
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      }
+    ],
+    "stabO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f10.png",
+            "origin": {
+              "x": 2,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f11.png",
+            "origin": {
+              "x": -5,
+              "y": 4
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      }
+    ],
+    "stabT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f12.png",
+            "origin": {
+              "x": 6,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f13.png",
+            "origin": {
+              "x": 3,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f14.png",
+            "origin": {
+              "x": -4,
+              "y": 5
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f15.png",
+            "origin": {
+              "x": 2,
+              "y": 6
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f15.png",
+            "origin": {
+              "x": 2,
+              "y": 6
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f15.png",
+            "origin": {
+              "x": 2,
+              "y": 6
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      }
+    ],
+    "stand2": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f3.png",
+            "origin": {
+              "x": -2,
+              "y": 1
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f3.png",
+            "origin": {
+              "x": -2,
+              "y": 1
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f3.png",
+            "origin": {
+              "x": -2,
+              "y": 1
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f16.png",
+            "origin": {
+              "x": 3,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f17.png",
+            "origin": {
+              "x": 9,
+              "y": 0
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      }
+    ],
+    "swingO2": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f18.png",
+            "origin": {
+              "x": 1,
+              "y": -2
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristBelowHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f19.png",
+            "origin": {
+              "x": -1,
+              "y": 9
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristBelowHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f20.png",
+            "origin": {
+              "x": 7,
+              "y": 6
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      }
+    ],
+    "swingO3": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f21.png",
+            "origin": {
+              "x": -4,
+              "y": 5
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristBelowHead"
+          }
+        }
+      }
+    ],
+    "swingP1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f22.png",
+            "origin": {
+              "x": -9,
+              "y": -2
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f23.png",
+            "origin": {
+              "x": -2,
+              "y": -2
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f24.png",
+            "origin": {
+              "x": -1,
+              "y": 8
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      }
+    ],
+    "swingT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f25.png",
+            "origin": {
+              "x": -3,
+              "y": 1
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristBelowWeapon"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f26.png",
+            "origin": {
+              "x": -6,
+              "y": 5
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f24.png",
+            "origin": {
+              "x": -1,
+              "y": 8
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      }
+    ],
+    "swingT2": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f11.png",
+            "origin": {
+              "x": -5,
+              "y": 3
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "lGlove": {
+            "file": "items/glove/1082232/frames/f27.png",
+            "origin": {
+              "x": -1,
+              "y": 10
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      }
+    ],
+    "swingT3": [
+      {
+        "delay": 180,
+        "parts": {
+          "lGlove": {
+            "file": "items/glove/1082232/frames/f28.png",
+            "origin": {
+              "x": 0,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f29.png",
+            "origin": {
+              "x": 5,
+              "y": 7
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristBelowHead"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f16.png",
+            "origin": {
+              "x": 2,
+              "y": 8
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": -1
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f1.png",
+            "origin": {
+              "x": -2,
+              "y": 6
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f16.png",
+            "origin": {
+              "x": 2,
+              "y": 8
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": -1
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f30.png",
+            "origin": {
+              "x": 4,
+              "y": 8
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWrist"
+          }
+        }
+      }
+    ],
+    "walk2": [
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f31.png",
+            "origin": {
+              "x": -3,
+              "y": 2
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f31.png",
+            "origin": {
+              "x": -3,
+              "y": 2
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f31.png",
+            "origin": {
+              "x": -3,
+              "y": 2
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rWrist": {
+            "file": "items/glove/1082232/frames/f32.png",
+            "origin": {
+              "x": -3,
+              "y": 4
+            },
+            "mapOffset": {
+              "hand": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "gloveWristOverHair"
+          }
+        }
+      }
+    ]
+  }
+}

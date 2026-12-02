@@ -1,0 +1,17 @@
+{
+  "id": 3010017,
+  "name": "Gold Seal Cushion",
+  "zhName": "Gold Seal Cushion",
+  "description": "An adorable gold cushion that resembles a seal.  Recovers MP 60 every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010017/frames/0.png",
+      "origin": {
+        "x": 25,
+        "y": -19
+      },
+      "delay": 0
+    }
+  ]
+}

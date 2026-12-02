@@ -25,6 +25,25 @@ export type ItemCategory =
 
 export type ChairRarity = 'common' | 'rare' | 'epic' | 'legendary';
 
+export interface MapTileEntry {
+  col: number;
+  row: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  file: string;
+}
+
+export interface MapTilesMeta {
+  tileSize: number;
+  width: number;
+  height: number;
+  cols: number;
+  rows: number;
+  tiles: MapTileEntry[];
+}
+
 export interface ManifestMapEntry {
   id: number;
   key: string;
@@ -32,6 +51,7 @@ export interface ManifestMapEntry {
   zhName: string;
   dataPath: string;
   imagePath: string;
+  tilesPath?: string;
   minimapPath?: string;
   bgmPath?: string;
   isWild?: boolean;

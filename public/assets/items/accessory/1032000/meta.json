@@ -1,0 +1,1244 @@
+{
+  "id": 1032000,
+  "name": "Weighted Earrings",
+  "zhName": "Weighted Earrings",
+  "category": "accessory",
+  "subCategory": "Earrings",
+  "isCash": false,
+  "vslots": [
+    "Ae"
+  ],
+  "islots": [
+    "Ae"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1032000/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "backDefault": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f1.png",
+            "origin": {
+              "x": 15,
+              "y": 3
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -19
+              }
+            },
+            "z": "backAccessoryEar"
+          }
+        }
+      }
+    ],
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f1.png",
+            "origin": {
+              "x": 15,
+              "y": 3
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -19
+              }
+            },
+            "z": "backAccessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f1.png",
+            "origin": {
+              "x": 15,
+              "y": 3
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -19
+              }
+            },
+            "z": "backAccessoryEar"
+          }
+        }
+      }
+    ],
+    "prone": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "proneStab": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "rope": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f1.png",
+            "origin": {
+              "x": 15,
+              "y": 3
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -19
+              }
+            },
+            "z": "backAccessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f1.png",
+            "origin": {
+              "x": 15,
+              "y": 3
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -19
+              }
+            },
+            "z": "backAccessoryEar"
+          }
+        }
+      }
+    ],
+    "shoot1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "shoot2": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "stabO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "stabT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "stand2": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "swingO2": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "swingO3": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "swingP1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "swingT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "swingT2": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "swingT3": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ],
+    "walk2": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1032000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -42
+              }
+            },
+            "z": "accessoryEar"
+          }
+        }
+      }
+    ]
+  }
+}

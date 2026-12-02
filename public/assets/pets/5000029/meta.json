@@ -1,0 +1,136 @@
+{
+  "id": 5000029,
+  "name": "Baby Dragon",
+  "zhName": "幼龙",
+  "iconPath": "pets/5000029/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000029/frames/stand0_0.png",
+        "origin": {
+          "x": 19,
+          "y": 49
+        },
+        "width": 38,
+        "height": 34,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000029/frames/stand0_1.png",
+        "origin": {
+          "x": 19,
+          "y": 50
+        },
+        "width": 39,
+        "height": 34,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000029/frames/stand0_2.png",
+        "origin": {
+          "x": 19,
+          "y": 51
+        },
+        "width": 39,
+        "height": 34,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000029/frames/stand0_3.png",
+        "origin": {
+          "x": 19,
+          "y": 50
+        },
+        "width": 39,
+        "height": 34,
+        "delay": 150
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000029/frames/move_0.png",
+        "origin": {
+          "x": 19,
+          "y": 49
+        },
+        "width": 38,
+        "height": 34,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000029/frames/move_1.png",
+        "origin": {
+          "x": 19,
+          "y": 50
+        },
+        "width": 39,
+        "height": 34,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000029/frames/move_2.png",
+        "origin": {
+          "x": 19,
+          "y": 51
+        },
+        "width": 39,
+        "height": 34,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000029/frames/move_3.png",
+        "origin": {
+          "x": 19,
+          "y": 50
+        },
+        "width": 39,
+        "height": 34,
+        "delay": 150
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000029/frames/jump_0.png",
+        "origin": {
+          "x": 19,
+          "y": 50
+        },
+        "width": 39,
+        "height": 34,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000029/frames/jump_1.png",
+        "origin": {
+          "x": 19,
+          "y": 50
+        },
+        "width": 39,
+        "height": 34,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000029/frames/jump_2.png",
+        "origin": {
+          "x": 19,
+          "y": 51
+        },
+        "width": 39,
+        "height": 34,
+        "delay": 150
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000029/frames/hang_0.png",
+        "origin": {
+          "x": 18,
+          "y": 58
+        },
+        "width": 36,
+        "height": 35,
+        "delay": 160
+      }
+    ]
+  }
+}

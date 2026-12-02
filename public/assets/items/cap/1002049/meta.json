@@ -1,0 +1,1257 @@
+{
+  "id": 1002049,
+  "name": "Gold Burgernet Helm",
+  "zhName": "Gold Burgernet Helm",
+  "category": "cap",
+  "subCategory": "Hat",
+  "isCash": false,
+  "vslots": [
+    "Cp",
+    "Hd",
+    "H1",
+    "H2",
+    "H3",
+    "H5",
+    "Hf",
+    "Hs",
+    "Fc",
+    "Af",
+    "Ay",
+    "As",
+    "Af",
+    "Ae"
+  ],
+  "islots": [
+    "Cp"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/cap/1002049/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "backDefault": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f1.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 1,
+                "y": -9
+              }
+            },
+            "z": "backCap"
+          }
+        }
+      }
+    ],
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f1.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 1,
+                "y": -9
+              }
+            },
+            "z": "backCap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f1.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 1,
+                "y": -9
+              }
+            },
+            "z": "backCap"
+          }
+        }
+      }
+    ],
+    "prone": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "proneStab": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "rope": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f1.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 1,
+                "y": -9
+              }
+            },
+            "z": "backCap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f1.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 1,
+                "y": -9
+              }
+            },
+            "z": "backCap"
+          }
+        }
+      }
+    ],
+    "shoot1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "shoot2": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "stabO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "stabT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "stand2": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "swingO2": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "swingO3": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "swingP1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "swingT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "swingT2": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "swingT3": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ],
+    "walk2": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/cap/1002049/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "cap"
+          }
+        }
+      }
+    ]
+  }
+}

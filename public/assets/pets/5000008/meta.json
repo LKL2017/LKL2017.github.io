@@ -1,0 +1,96 @@
+{
+  "id": 5000008,
+  "name": "Panda",
+  "zhName": "小熊猫",
+  "iconPath": "pets/5000008/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000008/frames/stand0_0.png",
+        "origin": {
+          "x": 20,
+          "y": 33
+        },
+        "width": 41,
+        "height": 33,
+        "delay": 2000
+      },
+      {
+        "file": "pets/5000008/frames/stand0_1.png",
+        "origin": {
+          "x": 20,
+          "y": 33
+        },
+        "width": 41,
+        "height": 33,
+        "delay": 70
+      },
+      {
+        "file": "pets/5000008/frames/stand0_2.png",
+        "origin": {
+          "x": 20,
+          "y": 33
+        },
+        "width": 41,
+        "height": 33,
+        "delay": 90
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000008/frames/move_0.png",
+        "origin": {
+          "x": 22,
+          "y": 33
+        },
+        "width": 41,
+        "height": 33,
+        "delay": 100
+      },
+      {
+        "file": "pets/5000008/frames/move_1.png",
+        "origin": {
+          "x": 23,
+          "y": 32
+        },
+        "width": 43,
+        "height": 32,
+        "delay": 100
+      },
+      {
+        "file": "pets/5000008/frames/move_2.png",
+        "origin": {
+          "x": 22,
+          "y": 34
+        },
+        "width": 41,
+        "height": 34,
+        "delay": 100
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000008/frames/jump_0.png",
+        "origin": {
+          "x": 20,
+          "y": 32
+        },
+        "width": 42,
+        "height": 32,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000008/frames/hang_0.png",
+        "origin": {
+          "x": 13,
+          "y": 58
+        },
+        "width": 28,
+        "height": 41,
+        "delay": 160
+      }
+    ]
+  }
+}

@@ -57,7 +57,7 @@ export class PreviewScene {
     this.shadow = shadow;
     this.app.stage.addChild(shadow);
 
-    this.doll = new PaperDollRenderer(appearance);
+    this.doll = new PaperDollRenderer(appearance, undefined, 'preview');
     this.applyPreviewPose(pose);
     this.doll.setExpression(expression);
     this.doll.root.x = 110;

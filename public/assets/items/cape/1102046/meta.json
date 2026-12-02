@@ -1,0 +1,1202 @@
+{
+  "id": 1102046,
+  "name": "Blue Musketeer Cape",
+  "zhName": "Blue Musketeer Cape",
+  "category": "cape",
+  "subCategory": "Cape",
+  "isCash": false,
+  "vslots": [
+    "Sr"
+  ],
+  "islots": [
+    "Sr"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/cape/1102046/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f0.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": 3
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f1.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f2.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f3.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f4.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": 0
+              }
+            },
+            "z": "backCape"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f5.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": 1
+              }
+            },
+            "z": "backCape"
+          }
+        }
+      }
+    ],
+    "prone": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f6.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 17,
+                "y": 9
+              }
+            },
+            "z": "cape"
+          }
+        }
+      }
+    ],
+    "proneStab": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f6.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 17,
+                "y": 9
+              }
+            },
+            "z": "cape"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f6.png",
+            "origin": {
+              "x": 12,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 16,
+                "y": 9
+              }
+            },
+            "z": "cape"
+          }
+        }
+      }
+    ],
+    "rope": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f7.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": 1
+              }
+            },
+            "z": "backCape"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f8.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": 2
+              }
+            },
+            "z": "backCape"
+          }
+        }
+      }
+    ],
+    "shoot1": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f9.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f10.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f10.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "shoot2": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f11.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f11.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f11.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f11.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f12.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f13.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "stabO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f14.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 11,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f15.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 5
+              }
+            },
+            "z": "capeOverHead"
+          }
+        }
+      }
+    ],
+    "stabT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f16.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 9,
+                "y": 7
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f17.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f18.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f19.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 2
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f20.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -5,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f21.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "stand2": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f19.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 2
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f20.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -5,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f21.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f22.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": 4
+              }
+            },
+            "z": "capeOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f23.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -9,
+                "y": 4
+              }
+            },
+            "z": "capeOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f24.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "swingO2": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f25.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": 3
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f26.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f27.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "swingO3": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f28.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f29.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 5
+              }
+            },
+            "z": "capeOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f30.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 6
+              }
+            },
+            "z": "capeOverHead"
+          }
+        }
+      }
+    ],
+    "swingP1": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f31.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f32.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 6
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f33.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": 6
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "swingT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f34.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": 2
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f35.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f36.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "swingT2": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f37.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -10,
+                "y": 3
+              }
+            },
+            "z": "capeOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f38.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f39.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "swingT3": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f40.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f41.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": 2
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f42.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": 3
+              }
+            },
+            "z": "capeOverHead"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f43.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 3
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f44.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 3
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f45.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f46.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ],
+    "walk2": [
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f43.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 3
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f44.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 3
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f45.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 4
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "cape": {
+            "file": "items/cape/1102046/frames/f46.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -7,
+                "y": 5
+              }
+            },
+            "z": "capeBelowBody"
+          }
+        }
+      }
+    ]
+  }
+}

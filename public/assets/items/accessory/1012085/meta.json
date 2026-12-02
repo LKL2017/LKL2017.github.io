@@ -1,0 +1,39 @@
+{
+  "id": 1012085,
+  "name": "Cherry Bubblegum",
+  "zhName": "Cherry Bubblegum",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": true,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012085/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012085/frames/f0.png",
+            "origin": {
+              "x": 5,
+              "y": 5
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 6,
+                "y": -23
+              }
+            },
+            "z": "accessoryFace"
+          }
+        }
+      }
+    ]
+  }
+}

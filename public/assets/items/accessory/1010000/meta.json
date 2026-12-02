@@ -1,0 +1,39 @@
+{
+  "id": 1010000,
+  "name": "Long Brown Beard",
+  "zhName": "Long Brown Beard",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": true,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1010000/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1010000/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -10,
+                "y": -44
+              }
+            },
+            "z": "accessoryFace"
+          }
+        }
+      }
+    ]
+  }
+}

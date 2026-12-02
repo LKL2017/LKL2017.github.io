@@ -1,0 +1,156 @@
+{
+  "id": 5000028,
+  "name": "Dragon",
+  "zhName": "迷你黑龙",
+  "iconPath": "pets/5000028/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000028/frames/stand0_0.png",
+        "origin": {
+          "x": 10,
+          "y": 27
+        },
+        "width": 24,
+        "height": 28,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000028/frames/stand0_1.png",
+        "origin": {
+          "x": 10,
+          "y": 27
+        },
+        "width": 24,
+        "height": 28,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000028/frames/stand0_2.png",
+        "origin": {
+          "x": 10,
+          "y": 27
+        },
+        "width": 24,
+        "height": 28,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000028/frames/stand0_3.png",
+        "origin": {
+          "x": 11,
+          "y": 25
+        },
+        "width": 26,
+        "height": 26,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000028/frames/stand0_4.png",
+        "origin": {
+          "x": 11,
+          "y": 26
+        },
+        "width": 26,
+        "height": 27,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000028/frames/stand0_5.png",
+        "origin": {
+          "x": 61,
+          "y": 51
+        },
+        "width": 127,
+        "height": 60,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000028/frames/stand0_6.png",
+        "origin": {
+          "x": 79,
+          "y": 91
+        },
+        "width": 164,
+        "height": 119,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000028/frames/stand0_7.png",
+        "origin": {
+          "x": 88,
+          "y": 90
+        },
+        "width": 182,
+        "height": 121,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000028/frames/stand0_8.png",
+        "origin": {
+          "x": 77,
+          "y": 74
+        },
+        "width": 160,
+        "height": 105,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000028/frames/stand0_9.png",
+        "origin": {
+          "x": 65,
+          "y": 74
+        },
+        "width": 136,
+        "height": 110,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000028/frames/stand0_10.png",
+        "origin": {
+          "x": 18,
+          "y": 70
+        },
+        "width": 38,
+        "height": 71,
+        "delay": 160
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000028/frames/move_0.png",
+        "origin": {
+          "x": 11,
+          "y": 28
+        },
+        "width": 24,
+        "height": 28,
+        "delay": 160
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000028/frames/jump_0.png",
+        "origin": {
+          "x": 11,
+          "y": 28
+        },
+        "width": 24,
+        "height": 28,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000028/frames/hang_0.png",
+        "origin": {
+          "x": 11,
+          "y": 47
+        },
+        "width": 24,
+        "height": 28,
+        "delay": 160
+      }
+    ]
+  }
+}

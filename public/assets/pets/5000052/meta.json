@@ -1,0 +1,146 @@
+{
+  "id": 5000052,
+  "name": "Gold Robo",
+  "zhName": "Gold Robo",
+  "iconPath": "pets/5000052/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000052/frames/stand0_0.png",
+        "origin": {
+          "x": 29,
+          "y": 52
+        },
+        "width": 83,
+        "height": 54,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000052/frames/stand0_1.png",
+        "origin": {
+          "x": 29,
+          "y": 51
+        },
+        "width": 83,
+        "height": 53,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000052/frames/stand0_2.png",
+        "origin": {
+          "x": 29,
+          "y": 50
+        },
+        "width": 83,
+        "height": 52,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000052/frames/stand0_3.png",
+        "origin": {
+          "x": 29,
+          "y": 51
+        },
+        "width": 83,
+        "height": 53,
+        "delay": 150
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000052/frames/move_0.png",
+        "origin": {
+          "x": 31,
+          "y": 57
+        },
+        "width": 85,
+        "height": 58,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000052/frames/move_1.png",
+        "origin": {
+          "x": 40,
+          "y": 61
+        },
+        "width": 92,
+        "height": 58,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000052/frames/move_2.png",
+        "origin": {
+          "x": 39,
+          "y": 59
+        },
+        "width": 81,
+        "height": 59,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000052/frames/move_3.png",
+        "origin": {
+          "x": 38,
+          "y": 56
+        },
+        "width": 75,
+        "height": 57,
+        "delay": 180
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000052/frames/jump_0.png",
+        "origin": {
+          "x": 40,
+          "y": 73
+        },
+        "width": 92,
+        "height": 56,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000052/frames/hang_0.png",
+        "origin": {
+          "x": -32,
+          "y": 116
+        },
+        "width": 50,
+        "height": 103,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000052/frames/hang_1.png",
+        "origin": {
+          "x": -32,
+          "y": 115
+        },
+        "width": 52,
+        "height": 103,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000052/frames/hang_2.png",
+        "origin": {
+          "x": -32,
+          "y": 114
+        },
+        "width": 55,
+        "height": 118,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000052/frames/hang_3.png",
+        "origin": {
+          "x": -32,
+          "y": 115
+        },
+        "width": 52,
+        "height": 116,
+        "delay": 160
+      }
+    ]
+  }
+}

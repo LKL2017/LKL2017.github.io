@@ -1,0 +1,17 @@
+{
+  "id": 3011000,
+  "name": "Fishing Chair",
+  "zhName": "Fishing Chair",
+  "description": "The perfect chair for fishing.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3011000/frames/0.png",
+      "origin": {
+        "x": 47,
+        "y": 1
+      },
+      "delay": 0
+    }
+  ]
+}

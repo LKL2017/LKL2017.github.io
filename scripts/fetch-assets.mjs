@@ -33,6 +33,10 @@ const onlyArg = args.find((a) => a.startsWith('--only='));
 const ONLY_SET = onlyArg
   ? new Set(onlyArg.slice('--only='.length).split(',').map((s) => s.trim()).filter(Boolean))
   : null;
+const catsArg = args.find((a) => a.startsWith('--cats='));
+const CATS_SET = catsArg
+  ? new Set(catsArg.slice('--cats='.length).split(',').map((s) => s.trim()).filter(Boolean))
+  : null;
 
 const shouldRun = (mod) => !ONLY_SET || ONLY_SET.has(mod);
 
@@ -51,7 +55,13 @@ const TARGET_MAPS = [
 const TARGET_SKINS = [
   { id: 2000, name: 'Light', zhName: '白皙' },
   { id: 2001, name: 'Tanned', zhName: '自然' },
-  { id: 2003, name: 'Dark', zhName: '小麦' },
+  { id: 2002, name: 'Dark', zhName: '古铜' },
+  { id: 2003, name: 'Pale', zhName: '象牙白' },
+  { id: 2004, name: 'Ashen', zhName: '冰蓝' },
+  { id: 2005, name: 'Green', zhName: '精灵绿' },
+  { id: 2009, name: 'White', zhName: '瓷白' },
+  { id: 2010, name: 'Clay', zhName: '魅惑灰' },
+  { id: 2011, name: 'Warm', zhName: '暖玉' },
 ];
 
 const BODY_ACTIONS = [
@@ -113,8 +123,9 @@ const ITEM_CONFIGS = [
   {
     category: 'hair',
     wzDir: 'Hair',
-    target: 24,
+    target: 205,
     min: 20,
+    baseStyleOnly: true,
     required: [],
     priority: [
       30000, 30010, 30020, 30030, 30040, 30050, 30060, 30070, 30080, 30090,
@@ -126,8 +137,9 @@ const ITEM_CONFIGS = [
   {
     category: 'face',
     wzDir: 'Face',
-    target: 16,
+    target: 600,
     min: 14,
+    fetchAll: true,
     required: [],
     priority: [
       20000, 20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010, 20011, 20012,
@@ -137,7 +149,7 @@ const ITEM_CONFIGS = [
   {
     category: 'cap',
     wzDir: 'Cap',
-    target: 15,
+    target: 120,
     min: 12,
     required: [1002186],
     priority: [
@@ -149,8 +161,9 @@ const ITEM_CONFIGS = [
   {
     category: 'longcoat',
     wzDir: 'Longcoat',
-    target: 15,
+    target: 100,
     min: 12,
+    preferRanges: [[1052000, 1052999]],
     required: [],
     priority: [
       1050018, 1050032, 1050064, 1050076, 1050089, 1050092, 1050100, 1050112,
@@ -161,8 +174,9 @@ const ITEM_CONFIGS = [
   {
     category: 'coat',
     wzDir: 'Coat',
-    target: 8,
+    target: 70,
     min: 6,
+    preferRanges: [[1042000, 1042999]],
     required: [1040002],
     priority: [
       1040002, 1040006, 1040010, 1040036, 1040050, 1040074, 1040100, 1040115,
@@ -172,8 +186,9 @@ const ITEM_CONFIGS = [
   {
     category: 'pants',
     wzDir: 'Pants',
-    target: 8,
+    target: 70,
     min: 6,
+    preferRanges: [[1062000, 1062999]],
     required: [1060002],
     priority: [
       1060002, 1060006, 1060015, 1060026, 1060040, 1060065, 1060080, 1060096,
@@ -183,7 +198,7 @@ const ITEM_CONFIGS = [
   {
     category: 'cape',
     wzDir: 'Cape',
-    target: 12,
+    target: 80,
     min: 10,
     required: [1102039],
     priority: [
@@ -195,7 +210,7 @@ const ITEM_CONFIGS = [
   {
     category: 'shoes',
     wzDir: 'Shoes',
-    target: 10,
+    target: 70,
     min: 8,
     required: [1072153],
     priority: [
@@ -206,7 +221,7 @@ const ITEM_CONFIGS = [
   {
     category: 'glove',
     wzDir: 'Glove',
-    target: 6,
+    target: 60,
     min: 4,
     required: [1082102],
     priority: [
@@ -217,7 +232,7 @@ const ITEM_CONFIGS = [
   {
     category: 'accessory',
     wzDir: 'Accessory',
-    target: 10,
+    target: 100,
     min: 8,
     required: [1022048, 1032024],
     priority: [
@@ -229,8 +244,9 @@ const ITEM_CONFIGS = [
   {
     category: 'weapon',
     wzDir: 'Weapon',
-    target: 18,
+    target: 120,
     min: 15,
+    preferRanges: [[1702000, 1702999]],
     required: [1332025, 1402014, 1432000, 1442024, 1462019],
     priority: [
       1332025, 1332000, 1402014, 1402000, 1432000, 1442024, 1442000, 1462019, 1462000,
@@ -242,8 +258,9 @@ const ITEM_CONFIGS = [
   {
     category: 'shield',
     wzDir: 'Shield',
-    target: 6,
+    target: 65,
     min: 5,
+    fetchAll: true,
     required: [1092008, 1092030],
     priority: [1092008, 1092030, 1092000, 1092003, 1092018, 1092020, 1092045],
   },
@@ -1180,7 +1197,9 @@ async function fetchSkins() {
     console.log(`[skins] building skin ${sk.id} (${sk.zhName})...`);
     const skinJson = { id: sk.id, name: sk.name, zhName: sk.zhName, body: {}, head: {} };
     const images = new Map();
+    const pendingFetches = new Map();
 
+    // Collect all unique sprite WZ paths first
     for (const [group, actions] of Object.entries(geometry)) {
       const isHead = group === 'head';
       const id = isHead ? sk.id + 10000 : sk.id;
@@ -1192,28 +1211,8 @@ async function fetchSkins() {
           const framePath = isHead ? action : `${action}/${index}`;
           for (const [name, { sprite, ...placement }] of Object.entries(frame.parts)) {
             const file = `${folder}/frames/${sprite}`;
-            if (!images.has(file)) {
-              const diskPath = join(ASSETS_DIR, file);
-              let existingBuf = null;
-              if (!FORCE) {
-                try {
-                  const buf = await readFile(diskPath);
-                  if (buf.length > 0 && getPngDimensions(buf)) existingBuf = buf;
-                } catch {
-                  // Not on disk yet
-                }
-              }
-              if (existingBuf) {
-                images.set(file, existingBuf);
-              } else {
-                const path = `${prefix}/${framePath}/${name}`;
-                let node = await wzGet(path);
-                if (node?.type === 14) node = await wzGet(resolveUol(path, node.value));
-                const png = node?.type === 12 && sanitizePng(Buffer.from(node.value, 'base64'));
-                if (!png) throw new Error(`Missing skin frame: ${path}`);
-                images.set(file, png.data);
-                await atomicWrite(file, png.data);
-              }
+            if (!pendingFetches.has(file)) {
+              pendingFetches.set(file, `${prefix}/${framePath}/${name}`);
             }
             parts[name] = { file, ...placement };
           }
@@ -1221,6 +1220,45 @@ async function fetchSkins() {
         }
         skinJson[group][action] = frames;
       }
+    }
+
+    let skinOk = true;
+    const tasks = Array.from(pendingFetches.entries());
+    await runPool(
+      tasks,
+      async ([file, wzPath]) => {
+        const diskPath = join(ASSETS_DIR, file);
+        if (!FORCE) {
+          try {
+            const buf = await readFile(diskPath);
+            if (buf.length > 0 && getPngDimensions(buf)) {
+              images.set(file, buf);
+              return;
+            }
+          } catch {
+            // Not on disk yet
+          }
+        }
+        let node = await wzGet(wzPath, { timeoutMs: 12000, maxRetries: 2 });
+        if (node?.type === 14 || node?.type === 16) {
+          node = await wzGet(resolveUol(wzPath, node.value), { timeoutMs: 12000, maxRetries: 2 });
+        }
+        const png = node?.type === 12 && sanitizePng(Buffer.from(node.value, 'base64'));
+        if (!png) {
+          console.warn(`  [skins] missing frame for skin ${sk.id}: ${wzPath}`);
+          skinOk = false;
+          return;
+        }
+        images.set(file, png.data);
+        await atomicWrite(file, png.data);
+      },
+      12,
+    );
+
+    if (!skinOk) {
+      console.warn(`[skins] skipping incomplete skin ${sk.id} (${sk.zhName})`);
+      await rm(join(ASSETS_DIR, folder), { recursive: true, force: true });
+      continue;
     }
 
     await atomicWriteJson(dataPath, skinJson);
@@ -1740,89 +1778,167 @@ async function fetchWorldMaps() {
   return outPath;
 }
 
-const PET_SPECS = [
-  { id: 5000054, name: 'Snail', zhName: '迷你蜗牛' },
-  { id: 5000000, name: 'Brown Kitty', zhName: '小棕猫' },
-  { id: 5000001, name: 'Brown Puppy', zhName: '小棕狗' },
-  { id: 5000006, name: 'Husky', zhName: '哈士奇' },
-];
+const PET_ZH_OVERRIDES = new Map([
+  [5000000, '小棕猫'],
+  [5000001, '小棕狗'],
+  [5000002, '粉红小猪'],
+  [5000003, '绿帽企鹅'],
+  [5000004, '小黑猫'],
+  [5000005, '小兔子'],
+  [5000006, '哈士奇'],
+  [5000007, '小黑猪'],
+  [5000008, '小熊猫'],
+  [5000009, '小恐龙'],
+  [5000010, '小猴子'],
+  [5000011, '小白虎'],
+  [5000012, '企鹅王'],
+  [5000013, '迷你雪人'],
+  [5000014, '鲁道夫'],
+  [5000015, '小银猫'],
+  [5000017, '机器狗'],
+  [5000020, '迷你白龙'],
+  [5000021, '迷你绿龙'],
+  [5000022, '迷你火鸡'],
+  [5000023, '小羊驼'],
+  [5000024, '黑巴洛古'],
+  [5000025, '黄金猪'],
+  [5000028, '迷你黑龙'],
+  [5000029, '幼龙'],
+  [5000030, '进化蓝龙'],
+  [5000031, '进化绿龙'],
+  [5000032, '进化红龙'],
+  [5000033, '进化黑龙'],
+  [5000034, '小刺猬'],
+  [5000036, '小企鹅'],
+  [5000039, '小白猫'],
+  [5000041, '橘子蘑菇'],
+  [5000042, '小雪人'],
+  [5000044, '小海豹'],
+  [5000045, '小蝙蝠'],
+  [5000046, '南瓜怪'],
+  [5000048, '迷你死神'],
+  [5000050, '小树精'],
+  [5000054, '迷你蜗牛'],
+]);
 
 async function fetchPets() {
-  console.log('[pets] fetching classic 079 following pets...');
-  const collected = [];
+  console.log('[pets] scanning GMS/83 Item/Pet directory...');
   const petActions = ['stand0', 'move', 'jump', 'hang'];
+  const petDir = await wzGet('Item/Pet', { timeoutMs: 15000, maxRetries: 2 });
+  const wzPetIds = (petDir?.children ?? [])
+    .map((c) => Number(String(c).replace(/\.img$/, '')))
+    .filter((n) => Number.isSafeInteger(n) && n >= 5000000)
+    .sort((a, b) => a - b);
 
-  for (const spec of PET_SPECS) {
-    const folder = `pets/${spec.id}`;
-    const metaPath = `${folder}/meta.json`;
-    const iconPath = `${folder}/icon.png`;
+  const requiredIds = [5000054, 5000000, 5000001, 5000006];
+  const allPetIds = Array.from(new Set([...requiredIds, ...wzPetIds]));
+  console.log(`[pets] found ${allPetIds.length} candidate pets, fetching in parallel...`);
 
-    const existing = !FORCE ? await readExistingJson(metaPath) : null;
-    if (
-      existing &&
-      (await existsNonEmpty(iconPath)) &&
-      petActions.every((a) => Array.isArray(existing.actions?.[a]) && existing.actions[a].length > 0)
-    ) {
-      collected.push({
-        id: spec.id,
-        name: existing.name || spec.name,
-        zhName: existing.zhName || spec.zhName,
+  const results = await runPool(
+    allPetIds,
+    async (id) => {
+      const folder = `pets/${id}`;
+      const metaPath = `${folder}/meta.json`;
+      const iconPath = `${folder}/icon.png`;
+
+      const existing = !FORCE ? await readExistingJson(metaPath) : null;
+      if (
+        existing &&
+        (await existsNonEmpty(iconPath)) &&
+        petActions.every((a) => Array.isArray(existing.actions?.[a]) && existing.actions[a].length > 0)
+      ) {
+        return {
+          id,
+          name: existing.name || `Pet ${id}`,
+          zhName: existing.zhName || PET_ZH_OVERRIDES.get(id) || existing.name || `Pet ${id}`,
+          iconPath,
+          metaPath,
+        };
+      }
+
+      const [iconRaw, nameNode] = await Promise.all([
+        wzGet(`Item/Pet/${id}.img/info/iconRaw`, { timeoutMs: 7000, maxRetries: 1, logFail: false }),
+        wzGet(`String/Pet.img/${id}/name`, { timeoutMs: 5000, maxRetries: 0, logFail: false }),
+      ]);
+      const iconNode =
+        iconRaw?.type === 12
+          ? iconRaw
+          : await wzGet(`Item/Pet/${id}.img/info/icon`, { timeoutMs: 7000, maxRetries: 1, logFail: false });
+      const cleanIcon =
+        iconNode?.type === 12 && typeof iconNode.value === 'string'
+          ? sanitizePng(Buffer.from(iconNode.value, 'base64'))
+          : null;
+      if (!cleanIcon) {
+        await rm(join(ASSETS_DIR, folder), { recursive: true, force: true });
+        return null;
+      }
+
+      const actions = {};
+      let ok = true;
+      for (const act of petActions) {
+        const actNode = await wzGet(`Item/Pet/${id}.img/${act}`, {
+          timeoutMs: 7000,
+          maxRetries: 1,
+          logFail: false,
+        });
+        const frameKeys = (actNode?.children ?? [])
+          .filter((c) => /^\d+$/.test(c))
+          .sort((a, b) => Number(a) - Number(b));
+        if (frameKeys.length === 0) {
+          ok = false;
+          break;
+        }
+        const frames = (
+          await Promise.all(
+            frameKeys.map((fk) =>
+              fetchWzCanvasFrame(
+                `Item/Pet/${id}.img/${act}/${fk}`,
+                `${folder}/frames/${act}_${fk}.png`,
+                160,
+              ),
+            ),
+          )
+        ).filter(Boolean);
+        if (frames.length === 0) {
+          ok = false;
+          break;
+        }
+        actions[act] = frames;
+      }
+
+      if (!ok) {
+        await rm(join(ASSETS_DIR, folder), { recursive: true, force: true });
+        return null;
+      }
+
+      await atomicWrite(iconPath, cleanIcon.data);
+      const enName =
+        typeof nameNode?.value === 'string' && nameNode.value.trim()
+          ? nameNode.value.trim()
+          : `Pet #${id - 5000000}`;
+      const zhName = PET_ZH_OVERRIDES.get(id) || enName;
+      const meta = {
+        id,
+        name: enName,
+        zhName,
+        iconPath,
+        actions,
+      };
+      await atomicWriteJson(metaPath, meta);
+      console.log(`  [pets] saved ${id} (${zhName})`);
+      return {
+        id,
+        name: enName,
+        zhName,
         iconPath,
         metaPath,
-      });
-      console.log(`  [pets] cached ${spec.id} (${spec.zhName})`);
-      continue;
-    }
+      };
+    },
+    6,
+  );
 
-    const iconRaw = await wzGet(`Item/Pet/${spec.id}.img/info/iconRaw`);
-    const iconNode =
-      iconRaw?.type === 12 ? iconRaw : await wzGet(`Item/Pet/${spec.id}.img/info/icon`);
-    const cleanIcon =
-      iconNode?.type === 12 && typeof iconNode.value === 'string'
-        ? sanitizePng(Buffer.from(iconNode.value, 'base64'))
-        : null;
-    if (!cleanIcon) throw new Error(`Missing icon for pet ${spec.id}`);
-    await atomicWrite(iconPath, cleanIcon.data);
-
-    const actions = {};
-    for (const act of petActions) {
-      const actNode = await wzGet(`Item/Pet/${spec.id}.img/${act}`);
-      const frameKeys = (actNode?.children ?? [])
-        .filter((c) => /^\d+$/.test(c))
-        .sort((a, b) => Number(a) - Number(b));
-      const frames = [];
-      for (const fk of frameKeys) {
-        const f = await fetchWzCanvasFrame(
-          `Item/Pet/${spec.id}.img/${act}/${fk}`,
-          `${folder}/frames/${act}_${fk}.png`,
-          160,
-        );
-        if (f) frames.push(f);
-      }
-      if (frames.length === 0) {
-        throw new Error(`Missing frames for pet ${spec.id} action ${act}`);
-      }
-      actions[act] = frames;
-    }
-
-    const meta = {
-      id: spec.id,
-      name: spec.name,
-      zhName: spec.zhName,
-      iconPath,
-      actions,
-    };
-    await atomicWriteJson(metaPath, meta);
-    collected.push({
-      id: spec.id,
-      name: spec.name,
-      zhName: spec.zhName,
-      iconPath,
-      metaPath,
-    });
-    console.log(`  [pets] saved ${spec.id} (${spec.zhName})`);
-  }
-
+  const collected = results.filter(Boolean);
+  console.log(`[pets] done (${collected.length} pets)`);
   return collected;
 }
 
@@ -1924,8 +2040,8 @@ async function processSingleItem(category, id, isRequired = false, refreshExisti
   }
 
   const res = await fetchWithRetry(`${API_BASE}/${REGION}/${VERSION}/item/${id}`, 'json', {
-    timeoutMs: isRequired || refreshExisting ? 12000 : 4500,
-    maxRetries: isRequired || refreshExisting ? 2 : 0,
+    timeoutMs: isRequired || refreshExisting ? 12000 : 8000,
+    maxRetries: isRequired || refreshExisting ? 2 : 1,
     logFail: isRequired || refreshExisting,
   });
 
@@ -2149,6 +2265,45 @@ async function processSingleItem(category, id, isRequired = false, refreshExisti
     return null;
   }
 
+  // Enforce same strict pose/anchor contract as verify-assets.mjs so zero broken items enter the offline pack
+  if (['coat', 'longcoat', 'pants'].includes(category) && !isTransparentEquip) {
+    const layer = category === 'pants' ? 'pants' : 'mail';
+    const bodySyncOk = [
+      ['walk1', 4],
+      ['ladder', 2],
+      ['rope', 2],
+    ].every(([pose, len]) => {
+      const clip = framesOut[pose];
+      return (
+        Array.isArray(clip) &&
+        clip.length === len &&
+        clip.every(
+          (f) =>
+            Number.isFinite(f?.parts?.[layer]?.mapOffset?.navel?.x) &&
+            Number.isFinite(f?.parts?.[layer]?.mapOffset?.navel?.y),
+        )
+      );
+    });
+    if (!bodySyncOk) {
+      if (!refreshExisting) {
+        await rm(join(ASSETS_DIR, folder), { recursive: true, force: true });
+      }
+      return null;
+    }
+  }
+
+  if (category === 'weapon' && !isTransparentEquip) {
+    const hasAttackPose = ATTACK_ACTIONS.some(
+      (a) => Array.isArray(framesOut[a]) && framesOut[a].length > 0,
+    );
+    if (!hasAttackPose) {
+      if (!refreshExisting) {
+        await rm(join(ASSETS_DIR, folder), { recursive: true, force: true });
+      }
+      return null;
+    }
+  }
+
   // Replace frames folder cleanly so zero orphan PNGs remain when refreshing poses
   await rm(join(ASSETS_DIR, folder, 'frames'), { recursive: true, force: true });
   for (const { rel, data } of pendingPngs) {
@@ -2234,10 +2389,13 @@ async function processSingleItem(category, id, isRequired = false, refreshExisti
   };
 }
 
-async function fetchItems() {
-  const itemsByCat = {};
+async function fetchItems(existingItems = {}) {
+  const itemsByCat = { ...existingItems };
 
   for (const cfg of ITEM_CONFIGS) {
+    if (CATS_SET && !CATS_SET.has(cfg.category)) {
+      continue;
+    }
     const collected = [];
     const collectedIds = new Set();
 
@@ -2315,7 +2473,7 @@ async function fetchItems() {
     }
     const wzIdSet = new Set(wzIds);
 
-    // Build ordered candidate queue: required -> priority -> diverse WZ discovery
+    // Build ordered candidate queue: required -> priority -> preferred cash ranges -> diverse WZ discovery
     const seen = new Set(collectedIds);
     const queue = [];
     const pushId = (id) => {
@@ -2328,19 +2486,37 @@ async function fetchItems() {
     for (const id of cfg.required) pushId(id);
     for (const id of cfg.priority) pushId(id);
 
-    // For hair, prioritize base black styles first, then popular color variants & broader discovery
     const sortedWz = [...wzIds].sort((a, b) => a - b);
-    const extraPool = cfg.category === 'hair'
-      ? [...sortedWz.filter((id) => id % 10 === 0), ...sortedWz.filter((id) => id % 10 !== 0)]
-      : sortedWz;
-
-    const step = Math.max(1, Math.floor(extraPool.length / 260));
-    for (let i = 0; i < extraPool.length && queue.length < 300; i += step) {
-      pushId(extraPool[i]);
+    let extraPool = sortedWz;
+    if (cfg.baseStyleOnly && cfg.category === 'hair') {
+      // Deduplicate hair by base style (% 10 === 0); salon provides 8-color dyeing automatically
+      extraPool = sortedWz.filter((id) => id % 10 === 0);
     }
-    for (const id of extraPool) {
-      if (queue.length >= 360) break;
-      pushId(id);
+
+    if (cfg.fetchAll || cfg.baseStyleOnly) {
+      for (const id of extraPool) pushId(id);
+    } else {
+      // Prioritize Cash Shop / unisex ranges first (sampled evenly), then spread evenly across the rest
+      if (Array.isArray(cfg.preferRanges) && cfg.preferRanges.length > 0) {
+        const preferred = extraPool.filter((id) =>
+          cfg.preferRanges.some(([lo, hi]) => id >= lo && id <= hi),
+        );
+        const prefQuota = Math.max(20, Math.round(cfg.target * 0.55));
+        const prefStep = Math.max(1, Math.floor(preferred.length / prefQuota));
+        for (let i = 0; i < preferred.length && queue.length < prefQuota + cfg.priority.length; i += prefStep) {
+          pushId(preferred[i]);
+        }
+      }
+
+      const maxQueue = Math.max(400, cfg.target * 3);
+      const step = Math.max(1, Math.floor(extraPool.length / Math.max(200, cfg.target * 2)));
+      for (let i = 0; i < extraPool.length && queue.length < maxQueue; i += step) {
+        pushId(extraPool[i]);
+      }
+      for (const id of extraPool) {
+        if (queue.length >= maxQueue) break;
+        pushId(id);
+      }
     }
 
     // Process required items first (with generous retry)
@@ -2355,11 +2531,11 @@ async function fetchItems() {
       }
     }
 
-    // Fast parallel sweep in chunks of 16 (concurrency=10) so cached items return in <1s!
+    // Fast parallel sweep in chunks of 24 (concurrency=12)
     const remaining = queue.filter((id) => !collectedIds.has(id));
-    for (let offset = 0; offset < remaining.length && collected.length < cfg.target; offset += 16) {
-      const chunk = remaining.slice(offset, offset + 16);
-      const resList = await runPool(chunk, (id) => processSingleItem(cfg.category, id, false), 10);
+    for (let offset = 0; offset < remaining.length && collected.length < cfg.target; offset += 24) {
+      const chunk = remaining.slice(offset, offset + 24);
+      const resList = await runPool(chunk, (id) => processSingleItem(cfg.category, id, false), 12);
       for (const entry of resList) {
         if (entry && !collectedIds.has(entry.id)) {
           if (collected.length < cfg.target) {
@@ -2371,7 +2547,7 @@ async function fetchItems() {
         }
       }
       if (collected.length < cfg.target) {
-        console.log(`  [items:${cfg.category}] progress ${collected.length}/${cfg.target} (scanned ${Math.min(offset + 16, remaining.length)}/${remaining.length})`);
+        console.log(`  [items:${cfg.category}] progress ${collected.length}/${cfg.target} (scanned ${Math.min(offset + 24, remaining.length)}/${remaining.length})`);
       }
     }
 
@@ -2379,6 +2555,7 @@ async function fetchItems() {
       throw new Error(`Category ${cfg.category} only got ${collected.length}, need >= ${cfg.min}`);
     }
 
+    collected.sort((a, b) => a.id - b.id);
     itemsByCat[cfg.category] = collected;
     console.log(`[items:${cfg.category}] done (${collected.length} items)`);
   }
@@ -2389,9 +2566,9 @@ async function fetchItems() {
 /* ==================== Step 6: Animated Chairs ==================== */
 
 function assignChairRarity(id, idx) {
-  if (id === 3010018 || id === 3010025 || id === 3010007 || idx >= 17) return 'legendary';
-  if (id === 3010014 || id === 3010003 || id === 3010013 || idx >= 12) return 'epic';
-  if (idx >= 6) return 'rare';
+  if (id === 3010018 || id === 3010025 || id === 3010007 || idx >= 52) return 'legendary';
+  if (id === 3010014 || id === 3010003 || id === 3010013 || idx >= 36) return 'epic';
+  if (idx >= 18) return 'rare';
   return 'common';
 }
 
@@ -2539,7 +2716,7 @@ async function processSingleChair(id, idx) {
 }
 
 async function fetchChairs() {
-  const target = 24;
+  const target = 70;
   const collected = [];
   const collectedIds = new Set();
 
@@ -2569,8 +2746,8 @@ async function fetchChairs() {
     return collected.slice(0, target);
   }
 
-  // Pull real pre-Big Bang chair directory from GMS/92 (110 real chairs) + broader classic pool
-  const listRes = await fetchWithRetry(`${API_BASE}/wz/GMS/92/Item/Install/0301.img`, 'json', {
+  // Pull real GMS/83 chair directory first (all 63 real 083 chairs), then fallback candidates
+  const listRes = await fetchWithRetry(`${API_BASE}/wz/GMS/83/Item/Install/0301.img`, 'json', {
     timeoutMs: 12000,
     maxRetries: 1,
     logFail: false,
@@ -2823,7 +3000,7 @@ async function main() {
 
   let items = existingManifest.items ?? {};
   if (shouldRun('items')) {
-    items = await fetchItems();
+    items = await fetchItems(items);
   }
 
   let mobs = existingManifest.mobs ?? [];

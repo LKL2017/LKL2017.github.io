@@ -2,7 +2,9 @@ import { resolveAssetUrl } from './AssetLoader';
 
 /**
  * Manages classic MapleStory BGM with smooth crossfade and multi-channel SFX.
- * Gracefully handles browser autoplay restrictions by queuing BGM until first user gesture.
+ * - Queues BGM until first user gesture (iOS/mobile autoplay compliant).
+ * - Skips BGM MP3 downloads while muted; resumes on unmute.
+ * - Uses Web Audio API AudioBuffer cache for low-latency, leak-free SFX on mobile.
  */
 class AudioManagerService {
   private currentBgm: HTMLAudioElement | null = null;
@@ -18,21 +20,46 @@ class AudioManagerService {
   private bgmRequestId = 0;
   private fadingFrom: HTMLAudioElement | null = null;
 
+  private audioCtx: AudioContext | null = null;
+  private sfxBufferCache = new Map<string, AudioBuffer>();
+  private pendingSfxDecode = new Map<string, Promise<AudioBuffer | null>>();
+
   constructor() {
     if (typeof window !== 'undefined') {
       const unlockHandler = () => {
         this.unlocked = true;
-        if (this.pendingBgmUrl) {
+        this.ensureAudioContext();
+        if (this.audioCtx && this.audioCtx.state === 'suspended') {
+          void this.audioCtx.resume().catch(() => {});
+        }
+        if (this.pendingBgmUrl && !this.muted) {
           const url = this.pendingBgmUrl;
           this.pendingBgmUrl = null;
           void this.playBgm(url);
         }
         window.removeEventListener('pointerdown', unlockHandler);
+        window.removeEventListener('touchend', unlockHandler);
         window.removeEventListener('keydown', unlockHandler);
       };
       window.addEventListener('pointerdown', unlockHandler, { passive: true });
+      window.addEventListener('touchend', unlockHandler, { passive: true });
       window.addEventListener('keydown', unlockHandler, { passive: true });
     }
+  }
+
+  private ensureAudioContext(): AudioContext | null {
+    if (typeof window === 'undefined') return null;
+    if (this.audioCtx) return this.audioCtx;
+    const Ctor =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctor) return null;
+    try {
+      this.audioCtx = new Ctor();
+    } catch {
+      this.audioCtx = null;
+    }
+    return this.audioCtx;
   }
 
   registerSfxMap(sfxMap?: Record<string, string>): void {
@@ -41,11 +68,29 @@ class AudioManagerService {
   }
 
   setVolumes(bgmVolume: number, sfxVolume: number, muted: boolean): void {
+    const wasMuted = this.muted;
     this.bgmVolume = bgmVolume;
     this.sfxVolume = sfxVolume;
     this.muted = muted;
     if (this.currentBgm) {
       this.currentBgm.volume = muted ? 0 : bgmVolume;
+    }
+    if (wasMuted && !muted && this.pendingBgmUrl && this.unlocked) {
+      const url = this.pendingBgmUrl;
+      this.pendingBgmUrl = null;
+      void this.playBgm(url);
+    }
+  }
+
+  pauseBgm(): void {
+    if (this.currentBgm && !this.currentBgm.paused) {
+      this.currentBgm.pause();
+    }
+  }
+
+  resumeBgm(): void {
+    if (!this.muted && this.unlocked && this.currentBgm && this.currentBgm.paused) {
+      void this.currentBgm.play().catch(() => {});
     }
   }
 
@@ -58,7 +103,7 @@ class AudioManagerService {
     }
 
     const reqId = ++this.bgmRequestId;
-    if (!this.unlocked) {
+    if (this.muted || !this.unlocked) {
       this.pendingBgmUrl = url;
       return;
     }
@@ -75,7 +120,6 @@ class AudioManagerService {
       await nextBgm.play();
     } catch {
       if (reqId !== this.bgmRequestId) return;
-      // Autoplay blocked or missing file
       this.pendingBgmUrl = url;
       return;
     }
@@ -132,6 +176,31 @@ class AudioManagerService {
     return Boolean(this.sfxPaths[key]);
   }
 
+  private async loadSfxBuffer(url: string, ctx: AudioContext): Promise<AudioBuffer | null> {
+    const cached = this.sfxBufferCache.get(url);
+    if (cached) return cached;
+    const pending = this.pendingSfxDecode.get(url);
+    if (pending) return pending;
+
+    const req = fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.arrayBuffer();
+      })
+      .then((buf) => ctx.decodeAudioData(buf))
+      .then((decoded) => {
+        this.sfxBufferCache.set(url, decoded);
+        this.pendingSfxDecode.delete(url);
+        return decoded;
+      })
+      .catch(() => {
+        this.pendingSfxDecode.delete(url);
+        return null;
+      });
+    this.pendingSfxDecode.set(url, req);
+    return req;
+  }
+
   playSfx(
     key: string,
     options?: { minIntervalMs?: number; volumeScale?: number },
@@ -146,15 +215,45 @@ class AudioManagerService {
     this.lastSfxPlayedAt.set(key, now);
 
     const url = resolveAssetUrl(path);
+    const vol = Math.max(0, Math.min(1, this.sfxVolume * (options?.volumeScale ?? 1)));
+    const ctx = this.ensureAudioContext();
+    if (ctx && this.unlocked) {
+      if (ctx.state === 'suspended') {
+        void ctx.resume().catch(() => {});
+      }
+      const cached = this.sfxBufferCache.get(url);
+      if (cached) {
+        this.playDecodedBuffer(ctx, cached, vol);
+        return;
+      }
+      void this.loadSfxBuffer(url, ctx).then((buf) => {
+        if (buf && !this.muted) {
+          this.playDecodedBuffer(ctx, buf, vol);
+        }
+      });
+      return;
+    }
+
     try {
       const audio = new Audio(url);
-      const scale = options?.volumeScale ?? 1;
-      audio.volume = Math.max(0, Math.min(1, this.sfxVolume * scale));
-      void audio.play().catch(() => {
-        // Ignore missing audio or autoplay errors
-      });
+      audio.volume = vol;
+      void audio.play().catch(() => {});
     } catch {
       // Ignore
+    }
+  }
+
+  private playDecodedBuffer(ctx: AudioContext, buffer: AudioBuffer, volume: number): void {
+    try {
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      const gain = ctx.createGain();
+      gain.gain.value = volume;
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      src.start();
+    } catch {
+      // Ignore Web Audio errors
     }
   }
 }

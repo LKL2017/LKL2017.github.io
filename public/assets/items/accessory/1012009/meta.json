@@ -1,0 +1,39 @@
+{
+  "id": 1012009,
+  "name": "Kiss Mark",
+  "zhName": "Kiss Mark",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": true,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012009/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012009/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -20,
+                "y": -42
+              }
+            },
+            "z": "accessoryFace"
+          }
+        }
+      }
+    ]
+  }
+}

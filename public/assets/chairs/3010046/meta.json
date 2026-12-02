@@ -1,0 +1,33 @@
+{
+  "id": 3010046,
+  "name": "Dragon Chair(Inferno)",
+  "zhName": "Dragon Chair(Inferno)",
+  "description": "Inferno will comfort your body. Recovers 60 HP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010046/frames/0.png",
+      "origin": {
+        "x": 82,
+        "y": 55
+      },
+      "delay": 2400
+    },
+    {
+      "file": "chairs/3010046/frames/1.png",
+      "origin": {
+        "x": 82,
+        "y": 55
+      },
+      "delay": 96
+    },
+    {
+      "file": "chairs/3010046/frames/2.png",
+      "origin": {
+        "x": 82,
+        "y": 55
+      },
+      "delay": 120
+    }
+  ]
+}

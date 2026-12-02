@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { audioManager } from '../engine/AudioManager';
 import { useGameStore } from '../store/useGameStore';
+import { useRuntimeStore } from '../store/useRuntimeStore';
 import { EXPRESSION_SLOTS, JOB_META, type JobId } from '../types/game';
 
 const JOB_LIST: JobId[] = ['thief', 'magician', 'bowman', 'warrior', 'beginner'];
@@ -10,11 +11,11 @@ export function ClassicHud() {
   const setPlayerName = useGameStore((s) => s.setPlayerName);
   const job = useGameStore((s) => s.job);
   const setJob = useGameStore((s) => s.setJob);
-  const isSitting = useGameStore((s) => s.isSitting);
-  const toggleSitting = useGameStore((s) => s.toggleSitting);
-  const triggerExpression = useGameStore((s) => s.triggerExpression);
-  const setActiveModal = useGameStore((s) => s.setActiveModal);
-  const toggleHudHidden = useGameStore((s) => s.toggleHudHidden);
+  const isSitting = useRuntimeStore((s) => s.isSitting);
+  const toggleSitting = useRuntimeStore((s) => s.toggleSitting);
+  const triggerExpression = useRuntimeStore((s) => s.triggerExpression);
+  const setActiveModal = useRuntimeStore((s) => s.setActiveModal);
+  const toggleHudHidden = useRuntimeStore((s) => s.toggleHudHidden);
 
   const [nameDraft, setNameDraft] = useState(playerName);
   const isEditingRef = useRef(false);

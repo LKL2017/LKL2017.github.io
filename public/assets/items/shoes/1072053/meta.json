@@ -1,0 +1,1202 @@
+{
+  "id": 1072053,
+  "name": "Gold War Boots",
+  "zhName": "Gold War Boots",
+  "category": "shoes",
+  "subCategory": "Shoes",
+  "isCash": false,
+  "vslots": [
+    "So"
+  ],
+  "islots": [
+    "So"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/shoes/1072053/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f0.png",
+            "origin": {
+              "x": 12,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": -13
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f1.png",
+            "origin": {
+              "x": 12,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": -14
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f2.png",
+            "origin": {
+              "x": 12,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": -15
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f3.png",
+            "origin": {
+              "x": 17,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -11
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f4.png",
+            "origin": {
+              "x": 8,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -14
+              }
+            },
+            "z": "backShoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f5.png",
+            "origin": {
+              "x": 8,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -14
+              }
+            },
+            "z": "backShoes"
+          }
+        }
+      }
+    ],
+    "prone": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f6.png",
+            "origin": {
+              "x": 5,
+              "y": 3
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -17,
+                "y": 0
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "proneStab": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f6.png",
+            "origin": {
+              "x": 5,
+              "y": 3
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -17,
+                "y": 0
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f6.png",
+            "origin": {
+              "x": 5,
+              "y": 3
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -17,
+                "y": 0
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "rope": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f7.png",
+            "origin": {
+              "x": 7,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -17
+              }
+            },
+            "z": "backShoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f8.png",
+            "origin": {
+              "x": 9,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": -13
+              }
+            },
+            "z": "backShoes"
+          }
+        }
+      }
+    ],
+    "shoot1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f9.png",
+            "origin": {
+              "x": 13,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": -14
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f9.png",
+            "origin": {
+              "x": 13,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": -14
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f9.png",
+            "origin": {
+              "x": 13,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": -14
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "shoot2": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f10.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": -13
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f10.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": -13
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f10.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": -13
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f10.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": -13
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f10.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": -13
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f11.png",
+            "origin": {
+              "x": 17,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -10
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "stabO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f12.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 9,
+                "y": -12
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f13.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": -10
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "stabT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f14.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 5,
+                "y": -14
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f15.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": -13
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f16.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": -9
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f17.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": -16
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f18.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -15
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f19.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": -16
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "stand2": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f17.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": -16
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f18.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -15
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f19.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": -16
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f20.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": -11
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f21.png",
+            "origin": {
+              "x": 14,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -10,
+                "y": -14
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f22.png",
+            "origin": {
+              "x": 14,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": -12
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "swingO2": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f23.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -15
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f24.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": -13
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f25.png",
+            "origin": {
+              "x": 14,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -11
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "swingO3": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f26.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": -11
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f27.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": -12
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f20.png",
+            "origin": {
+              "x": 14,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": -11
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "swingP1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f28.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": -14
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f29.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": -12
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f30.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -10
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "swingT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f31.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -16
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f24.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 1,
+                "y": -13
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f22.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": -12
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "swingT2": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f32.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 5,
+                "y": -8
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f33.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -13
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f22.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -11
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "swingT3": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f34.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": -13
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f35.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": -11
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f36.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": -12
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f37.png",
+            "origin": {
+              "x": 5,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": -14
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f38.png",
+            "origin": {
+              "x": 13,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": -15
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f39.png",
+            "origin": {
+              "x": 6,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": -15
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f40.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -12
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ],
+    "walk2": [
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f37.png",
+            "origin": {
+              "x": 5,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": -14
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f38.png",
+            "origin": {
+              "x": 13,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -3,
+                "y": -15
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f39.png",
+            "origin": {
+              "x": 6,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": -15
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shoes": {
+            "file": "items/shoes/1072053/frames/f40.png",
+            "origin": {
+              "x": 11,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -2,
+                "y": -12
+              }
+            },
+            "z": "shoes"
+          }
+        }
+      }
+    ]
+  }
+}

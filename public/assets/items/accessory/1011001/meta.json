@@ -1,0 +1,39 @@
+{
+  "id": 1011001,
+  "name": "SF Ninja Mask",
+  "zhName": "SF Ninja Mask",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": true,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1011001/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1011001/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -34
+              }
+            },
+            "z": "accessoryFace"
+          }
+        }
+      }
+    ]
+  }
+}

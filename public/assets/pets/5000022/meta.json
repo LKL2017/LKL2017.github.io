@@ -1,0 +1,116 @@
+{
+  "id": 5000022,
+  "name": "Turkey",
+  "zhName": "迷你火鸡",
+  "iconPath": "pets/5000022/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000022/frames/stand0_0.png",
+        "origin": {
+          "x": 25,
+          "y": 42
+        },
+        "width": 33,
+        "height": 43,
+        "delay": 840
+      },
+      {
+        "file": "pets/5000022/frames/stand0_1.png",
+        "origin": {
+          "x": 25,
+          "y": 42
+        },
+        "width": 33,
+        "height": 43,
+        "delay": 120
+      },
+      {
+        "file": "pets/5000022/frames/stand0_2.png",
+        "origin": {
+          "x": 25,
+          "y": 42
+        },
+        "width": 33,
+        "height": 43,
+        "delay": 360
+      },
+      {
+        "file": "pets/5000022/frames/stand0_3.png",
+        "origin": {
+          "x": 25,
+          "y": 42
+        },
+        "width": 33,
+        "height": 43,
+        "delay": 120
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000022/frames/move_0.png",
+        "origin": {
+          "x": 27,
+          "y": 43
+        },
+        "width": 37,
+        "height": 44,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000022/frames/move_1.png",
+        "origin": {
+          "x": 27,
+          "y": 42
+        },
+        "width": 35,
+        "height": 45,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000022/frames/move_2.png",
+        "origin": {
+          "x": 27,
+          "y": 42
+        },
+        "width": 37,
+        "height": 43,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000022/frames/move_3.png",
+        "origin": {
+          "x": 28,
+          "y": 42
+        },
+        "width": 35,
+        "height": 44,
+        "delay": 180
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000022/frames/jump_0.png",
+        "origin": {
+          "x": 33,
+          "y": 44
+        },
+        "width": 38,
+        "height": 45,
+        "delay": 100
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000022/frames/hang_0.png",
+        "origin": {
+          "x": 10,
+          "y": 51
+        },
+        "width": 24,
+        "height": 43,
+        "delay": 160
+      }
+    ]
+  }
+}

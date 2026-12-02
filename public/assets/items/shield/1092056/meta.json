@@ -1,0 +1,39 @@
+{
+  "id": 1092056,
+  "name": "Transparent Shield",
+  "zhName": "Transparent Shield",
+  "category": "shield",
+  "subCategory": "Shield",
+  "isCash": true,
+  "vslots": [
+    "Si"
+  ],
+  "islots": [
+    "Si"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/shield/1092056/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 200,
+        "parts": {
+          "accessoryEye": {
+            "file": "items/shield/1092056/frames/transparent.png",
+            "origin": {
+              "x": 0,
+              "y": 0
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 0,
+                "y": 0
+              }
+            },
+            "z": "accessoryEye"
+          }
+        }
+      }
+    ]
+  }
+}

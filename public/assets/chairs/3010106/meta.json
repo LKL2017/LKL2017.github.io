@@ -1,0 +1,33 @@
+{
+  "id": 3010106,
+  "name": "Ryko Chair",
+  "zhName": "Ryko Chair",
+  "description": "Snuggle up with Aran's loyal mount, Ryko, to recover 50 HP and MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010106/frames/0.png",
+      "origin": {
+        "x": 72,
+        "y": 35
+      },
+      "delay": 144
+    },
+    {
+      "file": "chairs/3010106/frames/1.png",
+      "origin": {
+        "x": 72,
+        "y": 35
+      },
+      "delay": 144
+    },
+    {
+      "file": "chairs/3010106/frames/2.png",
+      "origin": {
+        "x": 72,
+        "y": 35
+      },
+      "delay": 144
+    }
+  ]
+}

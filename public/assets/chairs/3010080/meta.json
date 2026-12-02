@@ -1,0 +1,17 @@
+{
+  "id": 3010080,
+  "name": "Swing on the Persimmon Tree",
+  "zhName": "Swing on the Persimmon Tree",
+  "description": "There is a swing on the Persimmon Tree with ripe persimmons.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010080/frames/0.png",
+      "origin": {
+        "x": 54,
+        "y": 137
+      },
+      "delay": 0
+    }
+  ]
+}

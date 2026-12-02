@@ -11,6 +11,7 @@ import type {
   ItemCategory,
   ItemMetaData,
   MapData,
+  MapTilesMeta,
   MobMetaData,
   NpcMetaData,
   PetMetaData,
@@ -71,9 +72,14 @@ class AssetLoaderService {
   private jsonCache = new Map<string, unknown>();
   private pendingJson = new Map<string, Promise<unknown>>();
   private textureCache = new Map<string, Texture>();
+  private textureLastUsed = new Map<string, number>();
+  private textureUseSeq = 0;
   private pendingTexture = new Map<string, Promise<Texture | null>>();
+  private worldMapPromise: Promise<WorldMapAtlas | null> | null = null;
   private gifCache = new Map<string, GifSource>();
   private pendingGif = new Map<string, Promise<GifSource | null>>();
+  private mapTextureGroups = new Map<number, Set<string>>();
+  private retainedMapOrder: number[] = [];
 
   // Lookup maps from manifest
   private itemPathById = new Map<number, string>();
@@ -203,15 +209,6 @@ class AssetLoaderService {
               this.uiAtlas = null;
             })
         : Promise.resolve(),
-      data.worldMaps
-        ? this.fetchJson<WorldMapAtlas>(data.worldMaps)
-            .then((res) => {
-              this.worldMapAtlas = res;
-            })
-            .catch(() => {
-              this.worldMapAtlas = null;
-            })
-        : Promise.resolve(),
     ]);
 
     return data;
@@ -239,6 +236,24 @@ class AssetLoaderService {
 
   getWorldMapAtlas(): WorldMapAtlas | null {
     return this.worldMapAtlas;
+  }
+
+  async ensureWorldMapAtlas(): Promise<WorldMapAtlas | null> {
+    if (this.worldMapAtlas) return this.worldMapAtlas;
+    const relPath = this.manifest?.worldMaps;
+    if (!relPath) return null;
+    if (this.worldMapPromise) return this.worldMapPromise;
+    this.worldMapPromise = this.fetchJson<WorldMapAtlas>(relPath)
+      .then((res) => {
+        this.worldMapAtlas = res;
+        this.worldMapPromise = null;
+        return res;
+      })
+      .catch(() => {
+        this.worldMapPromise = null;
+        return null;
+      });
+    return this.worldMapPromise;
   }
 
   getAfterimageAction(afterImageType: string | null | undefined, action: string): AfterimageAction | null {
@@ -304,8 +319,14 @@ class AssetLoaderService {
     const url = resolveAssetUrl(urlOrRelPath);
     if (!url) return null;
     const cached = this.textureCache.get(url);
-    if (cached && !cached.destroyed && cached.width > 0) return cached;
-    if (cached) this.textureCache.delete(url);
+    if (cached && !cached.destroyed && cached.width > 0) {
+      this.textureLastUsed.set(url, ++this.textureUseSeq);
+      return cached;
+    }
+    if (cached) {
+      this.textureCache.delete(url);
+      this.textureLastUsed.delete(url);
+    }
     const pending = this.pendingTexture.get(url);
     if (pending) return pending;
 
@@ -316,6 +337,7 @@ class AssetLoaderService {
       .then((tex) => {
         if (tex && !tex.destroyed && tex.width > 0) {
           this.textureCache.set(url, tex);
+          this.textureLastUsed.set(url, ++this.textureUseSeq);
           this.pendingTexture.delete(url);
           return tex;
         }
@@ -363,6 +385,26 @@ class AssetLoaderService {
       this.loadTexture(entry.imagePath),
     ]);
     return { data, texture };
+  }
+
+  async loadMapDataOnly(mapId: number): Promise<MapData | null> {
+    const entry = this.manifest?.maps.find((m) => m.id === mapId);
+    if (!entry) return null;
+    try {
+      return await this.fetchJson<MapData>(entry.dataPath);
+    } catch {
+      return null;
+    }
+  }
+
+  async loadMapTilesMeta(mapId: number): Promise<MapTilesMeta | null> {
+    const entry = this.manifest?.maps.find((m) => m.id === mapId);
+    if (!entry?.tilesPath) return null;
+    try {
+      return await this.fetchJson<MapTilesMeta>(entry.tilesPath);
+    } catch {
+      return null;
+    }
   }
 
   async loadSkin(skinId: number): Promise<{ data: SkinData; basePath: string } | null> {
@@ -433,6 +475,124 @@ class AssetLoaderService {
 
   hasHairId(hairId: number): boolean {
     return this.itemPathById.has(hairId);
+  }
+
+  /**
+   * Tracks map-owned textures (map.png & parallax backgrounds) by mapId and evicts
+   * older maps beyond `maxRetainedMaps`, preserving any textures still referenced
+   * by currently retained maps.
+   */
+  async registerMapTextures(
+    mapId: number,
+    relPaths: string[],
+    maxRetainedMaps = 2,
+  ): Promise<string[]> {
+    const urls = new Set(
+      relPaths.map((p) => resolveAssetUrl(p)).filter((u) => u.length > 0),
+    );
+    this.mapTextureGroups.set(mapId, urls);
+    this.retainedMapOrder = this.retainedMapOrder.filter((id) => id !== mapId);
+    this.retainedMapOrder.push(mapId);
+
+    const evicted: string[] = [];
+    while (this.retainedMapOrder.length > maxRetainedMaps) {
+      const evictId = this.retainedMapOrder.shift();
+      if (evictId === undefined) break;
+      const evictUrls = this.mapTextureGroups.get(evictId);
+      this.mapTextureGroups.delete(evictId);
+      if (!evictUrls) continue;
+
+      const stillNeeded = new Set<string>();
+      for (const keepId of this.retainedMapOrder) {
+        for (const u of this.mapTextureGroups.get(keepId) ?? []) {
+          stillNeeded.add(u);
+        }
+      }
+
+      for (const url of evictUrls) {
+        if (stillNeeded.has(url) || this.pendingTexture.has(url)) continue;
+        this.textureCache.delete(url);
+        this.textureLastUsed.delete(url);
+        evicted.push(url);
+      }
+    }
+
+    if (evicted.length > 0) {
+      await Promise.allSettled(
+        evicted.map((url) =>
+          Assets.unload(url).catch(() => {
+            // Ignore if already unloaded from Pixi Assets cache
+          }),
+        ),
+      );
+    }
+    return evicted;
+  }
+
+  async evictOldItemTextures(
+    maxItemTextures: number,
+    protectedUrls?: Set<string>,
+  ): Promise<string[]> {
+    const candidates: { url: string; lastUsed: number }[] = [];
+    for (const url of this.textureCache.keys()) {
+      if (!/\/(items|chairs|pets)\//i.test(url)) continue;
+      if (this.pendingTexture.has(url)) continue;
+      if (protectedUrls?.has(url)) continue;
+      candidates.push({ url, lastUsed: this.textureLastUsed.get(url) ?? 0 });
+    }
+    if (candidates.length <= maxItemTextures) return [];
+    candidates.sort((a, b) => a.lastUsed - b.lastUsed);
+    const toRemoveCount = candidates.length - maxItemTextures;
+    const evicted: string[] = [];
+    for (let i = 0; i < toRemoveCount; i++) {
+      const url = candidates[i].url;
+      this.textureCache.delete(url);
+      this.textureLastUsed.delete(url);
+      evicted.push(url);
+    }
+    if (evicted.length > 0) {
+      await Promise.allSettled(
+        evicted.map((url) =>
+          Assets.unload(url).catch(() => {
+            // Ignore if already unloaded
+          }),
+        ),
+      );
+    }
+    return evicted;
+  }
+
+  getDiagnostics(): {
+    textureCount: number;
+    gifCount: number;
+    jsonCount: number;
+    estimatedTextureGpuBytes: number;
+    mapTextureUrls: string[];
+    mapTileUrls: string[];
+    retainedMapIds: number[];
+  } {
+    let estimatedTextureGpuBytes = 0;
+    const mapTextureUrls: string[] = [];
+    const mapTileUrls: string[] = [];
+    for (const [url, tex] of this.textureCache.entries()) {
+      if (tex && !tex.destroyed) {
+        estimatedTextureGpuBytes += tex.width * tex.height * 4;
+        if (/\/maps\/\d+\/map\.png$/i.test(url)) {
+          mapTextureUrls.push(url);
+        } else if (/\/maps\/\d+\/tiles\/\d+_\d+\.webp$/i.test(url)) {
+          mapTileUrls.push(url);
+        }
+      }
+    }
+    return {
+      textureCount: this.textureCache.size,
+      gifCount: this.gifCache.size,
+      jsonCount: this.jsonCache.size,
+      estimatedTextureGpuBytes,
+      mapTextureUrls,
+      mapTileUrls,
+      retainedMapIds: [...this.retainedMapOrder],
+    };
   }
 }
 

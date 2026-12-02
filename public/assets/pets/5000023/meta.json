@@ -1,0 +1,126 @@
+{
+  "id": 5000023,
+  "name": "Penguin",
+  "zhName": "小羊驼",
+  "iconPath": "pets/5000023/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000023/frames/stand0_0.png",
+        "origin": {
+          "x": 17,
+          "y": 38
+        },
+        "width": 33,
+        "height": 38,
+        "delay": 1200
+      },
+      {
+        "file": "pets/5000023/frames/stand0_1.png",
+        "origin": {
+          "x": 17,
+          "y": 38
+        },
+        "width": 33,
+        "height": 38,
+        "delay": 120
+      },
+      {
+        "file": "pets/5000023/frames/stand0_2.png",
+        "origin": {
+          "x": 17,
+          "y": 38
+        },
+        "width": 33,
+        "height": 38,
+        "delay": 120
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000023/frames/move_0.png",
+        "origin": {
+          "x": 17,
+          "y": 38
+        },
+        "width": 33,
+        "height": 38,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000023/frames/move_1.png",
+        "origin": {
+          "x": 17,
+          "y": 39
+        },
+        "width": 32,
+        "height": 39,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000023/frames/move_2.png",
+        "origin": {
+          "x": 17,
+          "y": 38
+        },
+        "width": 33,
+        "height": 38,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000023/frames/move_3.png",
+        "origin": {
+          "x": 16,
+          "y": 38
+        },
+        "width": 32,
+        "height": 38,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000023/frames/move_4.png",
+        "origin": {
+          "x": 17,
+          "y": 39
+        },
+        "width": 33,
+        "height": 39,
+        "delay": 60
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000023/frames/jump_0.png",
+        "origin": {
+          "x": 22,
+          "y": 38
+        },
+        "width": 34,
+        "height": 38,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000023/frames/jump_1.png",
+        "origin": {
+          "x": 24,
+          "y": 44
+        },
+        "width": 34,
+        "height": 39,
+        "delay": 180
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000023/frames/hang_0.png",
+        "origin": {
+          "x": 16,
+          "y": 60
+        },
+        "width": 31,
+        "height": 41,
+        "delay": 160
+      }
+    ]
+  }
+}

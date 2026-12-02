@@ -1,0 +1,17 @@
+{
+  "id": 3010062,
+  "name": "Bamboo Chair ",
+  "zhName": "Bamboo Chair ",
+  "description": "A chair that restores HP every 10 seconds when used. It's very strong since it was made from bamboo grown on Rien.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010062/frames/0.png",
+      "origin": {
+        "x": 26,
+        "y": 40
+      },
+      "delay": 0
+    }
+  ]
+}

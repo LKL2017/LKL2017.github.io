@@ -1,0 +1,39 @@
+{
+  "id": 1012113,
+  "name": "ROC Paint (Taiwan)",
+  "zhName": "ROC Paint (Taiwan)",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": true,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012113/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012113/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": -23
+              }
+            },
+            "z": "accessoryFaceBelowFace"
+          }
+        }
+      }
+    ]
+  }
+}

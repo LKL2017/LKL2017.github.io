@@ -80,6 +80,14 @@ function pngDimensions(bytes) {
   return null;
 }
 
+function webpValid(bytes) {
+  if (bytes.length < 16) return false;
+  if (bytes.toString('ascii', 0, 4) !== 'RIFF') return false;
+  if (bytes.toString('ascii', 8, 12) !== 'WEBP') return false;
+  const riffEnd = bytes.readUInt32LE(4) + 8;
+  return riffEnd === bytes.length;
+}
+
 function gifValid(bytes) {
   if (bytes.length < 14 || !/^GIF8[79]a$/.test(bytes.toString('ascii', 0, 6))) return false;
   if (!bytes.readUInt16LE(6) || !bytes.readUInt16LE(8)) return false;
@@ -207,6 +215,9 @@ async function scan(directory = root, prefix = '') {
       case '.png':
         file.dimensions = pngDimensions(bytes);
         check(file.dimensions, path + ' 的 PNG 结构无效');
+        break;
+      case '.webp':
+        check(webpValid(bytes), path + ' 的 WEBP 结构无效');
         break;
       case '.gif':
         check(gifValid(bytes), path + ' 的 GIF 结构无效');
@@ -437,6 +448,29 @@ function inspectManifest(manifest) {
     const folder = 'maps/' + id;
     const data = readMeta(entry.dataPath, folder + '/data.json', id);
     const image = reference(entry.imagePath, folder, { exact: folder + '/map.png' }).dimensions;
+    if (entry.tilesPath) {
+      const { json: tilesMeta } = reference(entry.tilesPath, folder, {
+        exact: folder + '/tiles/tiles.json',
+      });
+      check(
+        isObject(tilesMeta) &&
+          Number.isFinite(tilesMeta.tileSize) &&
+          image &&
+          tilesMeta.width === image.width &&
+          tilesMeta.height === image.height &&
+          Array.isArray(tilesMeta.tiles) &&
+          tilesMeta.tiles.length > 0,
+        folder + ' 的 tiles.json 元数据与主图尺寸不一致',
+      );
+      if (Array.isArray(tilesMeta?.tiles)) {
+        for (const tile of tilesMeta.tiles) {
+          reference(tile?.file, folder + '/tiles', {
+            folder: folder + '/tiles',
+            extensions: ['.webp'],
+          });
+        }
+      }
+    }
     const minimap = reference(entry.minimapPath, folder, { exact: folder + '/minimap.png' }).dimensions;
     reference(entry.bgmPath, key, { folder: 'audio/bgm', extensions: ['.mp3'] });
     if (isText(entry.bgmPath)) bgm.add(entry.bgmPath);
@@ -485,7 +519,7 @@ function inspectManifest(manifest) {
   for (const [key, path] of sfx) reference(path, key, { folder: 'audio/sfx', extensions: audioExtensions });
 
   for (const entry of entries(manifest.skins, 2, '肤色').values()) {
-    check([2000, 2001, 2003].includes(entry.id), '肤色 ID 不在计划范围内（' + entry.id + '）');
+    check([2000, 2001, 2002, 2003, 2004, 2005, 2009, 2010, 2011].includes(entry.id), '肤色 ID 不在计划范围内（' + entry.id + '）');
     inspectSkin(entry, layers);
   }
   for (const [category, minimum] of Object.entries(itemMinimums)) {

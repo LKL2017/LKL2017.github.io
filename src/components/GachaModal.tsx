@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { resolveAssetUrl } from '../engine/AssetLoader';
 import { audioManager } from '../engine/AudioManager';
 import { categoryToEquipSlot, useGameStore } from '../store/useGameStore';
+import { useRuntimeStore } from '../store/useRuntimeStore';
 import type { ChairRarity, ItemCategory } from '../types/assets';
 import type { GachaReward } from '../types/game';
 
@@ -13,7 +14,7 @@ const RARITY_LABELS: Record<ChairRarity, string> = {
 };
 
 export function GachaModal() {
-  const manifest = useGameStore((s) => s.manifest);
+  const manifest = useRuntimeStore((s) => s.manifest);
   const playerName = useGameStore((s) => s.playerName);
   const gachaPullCount = useGameStore((s) => s.gachaPullCount);
   const unlockedChairs = useGameStore((s) => s.unlockedChairs);
@@ -21,8 +22,8 @@ export function GachaModal() {
   const equipChair = useGameStore((s) => s.equipChair);
   const equipItem = useGameStore((s) => s.equipItem);
   const incrementGachaPulls = useGameStore((s) => s.incrementGachaPulls);
-  const pushMegaphone = useGameStore((s) => s.pushMegaphone);
-  const setActiveModal = useGameStore((s) => s.setActiveModal);
+  const pushMegaphone = useRuntimeStore((s) => s.pushMegaphone);
+  const setActiveModal = useRuntimeStore((s) => s.setActiveModal);
 
   const [results, setResults] = useState<GachaReward[]>([]);
 
@@ -115,7 +116,13 @@ export function GachaModal() {
   const totalChairs = manifest?.chairs.length ?? 0;
 
   return (
-    <div className="ms-modal-backdrop" onClick={() => setActiveModal('none')}>
+    <div
+      className="ms-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="百宝箱扭蛋机"
+      onClick={() => setActiveModal('none')}
+    >
       <div
         className="ms-window"
         style={{ width: 'min(740px, 94vw)', maxHeight: '85vh' }}
@@ -169,8 +176,9 @@ export function GachaModal() {
           ) : (
             <div className="ms-gacha-grid">
               {results.map((r, idx) => (
-                <div
+                <button
                   key={`${r.id}_${idx}`}
+                  type="button"
                   className={`ms-item-card ms-rarity-${r.rarity}`}
                   onClick={() => applyReward(r)}
                   title="点击立刻装备"
@@ -193,13 +201,13 @@ export function GachaModal() {
                   </div>
                   <div className="ms-item-icon">
                     {r.iconPath ? (
-                      <img src={resolveAssetUrl(r.iconPath)} alt={r.name} />
+                      <img src={resolveAssetUrl(r.iconPath)} alt={r.name} loading="lazy" decoding="async" />
                     ) : (
                       <span>{r.kind === 'chair' ? '🪑' : '🎁'}</span>
                     )}
                   </div>
                   <div className="ms-item-name">{r.name}</div>
-                </div>
+                </button>
               ))}
             </div>
           )}

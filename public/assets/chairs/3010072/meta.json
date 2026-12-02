@@ -1,0 +1,33 @@
+{
+  "id": 3010072,
+  "name": "Miwok Chief's Chair",
+  "zhName": "Miwok Chief's Chair",
+  "description": "The chair in which the chiefs of the Miwok tribe sat. If you sit in this chair, you can receive the strength of the Miwok ancestors and recover 65MP in 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010072/frames/0.png",
+      "origin": {
+        "x": 56,
+        "y": 63
+      },
+      "delay": 150
+    },
+    {
+      "file": "chairs/3010072/frames/1.png",
+      "origin": {
+        "x": 54,
+        "y": 63
+      },
+      "delay": 150
+    },
+    {
+      "file": "chairs/3010072/frames/2.png",
+      "origin": {
+        "x": 55,
+        "y": 63
+      },
+      "delay": 150
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": 5000007,
+  "name": "Black Pig",
+  "zhName": "小黑猪",
+  "iconPath": "pets/5000007/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000007/frames/stand0_0.png",
+        "origin": {
+          "x": 27,
+          "y": 35
+        },
+        "width": 54,
+        "height": 35,
+        "delay": 2000
+      },
+      {
+        "file": "pets/5000007/frames/stand0_1.png",
+        "origin": {
+          "x": 27,
+          "y": 35
+        },
+        "width": 54,
+        "height": 35,
+        "delay": 100
+      },
+      {
+        "file": "pets/5000007/frames/stand0_2.png",
+        "origin": {
+          "x": 27,
+          "y": 35
+        },
+        "width": 54,
+        "height": 35,
+        "delay": 80
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000007/frames/move_0.png",
+        "origin": {
+          "x": 27,
+          "y": 34
+        },
+        "width": 54,
+        "height": 34,
+        "delay": 120
+      },
+      {
+        "file": "pets/5000007/frames/move_1.png",
+        "origin": {
+          "x": 29,
+          "y": 34
+        },
+        "width": 57,
+        "height": 34,
+        "delay": 120
+      },
+      {
+        "file": "pets/5000007/frames/move_2.png",
+        "origin": {
+          "x": 30,
+          "y": 33
+        },
+        "width": 54,
+        "height": 33,
+        "delay": 120
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000007/frames/jump_0.png",
+        "origin": {
+          "x": 27,
+          "y": 32
+        },
+        "width": 55,
+        "height": 32,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000007/frames/hang_0.png",
+        "origin": {
+          "x": 13,
+          "y": 60
+        },
+        "width": 28,
+        "height": 55,
+        "delay": 160
+      }
+    ]
+  }
+}

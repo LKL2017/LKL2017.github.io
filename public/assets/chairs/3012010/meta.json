@@ -1,0 +1,17 @@
+{
+  "id": 3012010,
+  "name": "Half-Heart Chocolate Cake Chair",
+  "zhName": "Half-Heart Chocolate Cake Chair",
+  "description": "Sink yourself into this heavenly cake chair next to someone else who owns it as well, and watch it create a scrumptious effect! Mmm, this chair is so delicious you'll recover 50 HP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3012010/frames/0.png",
+      "origin": {
+        "x": 18,
+        "y": 9
+      },
+      "delay": 180
+    }
+  ]
+}

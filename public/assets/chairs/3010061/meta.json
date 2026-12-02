@@ -1,0 +1,17 @@
+{
+  "id": 3010061,
+  "name": "Underneath the Maple Tree…",
+  "zhName": "Underneath the Maple Tree…",
+  "description": "A white chair created to celebrate Maple Story's 6th Anniversary. Sit on it to restore 35 HP and 10 MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010061/frames/0.png",
+      "origin": {
+        "x": 60,
+        "y": 170
+      },
+      "delay": 0
+    }
+  ]
+}

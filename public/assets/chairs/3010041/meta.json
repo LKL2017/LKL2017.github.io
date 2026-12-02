@@ -1,0 +1,17 @@
+{
+  "id": 3010041,
+  "name": "Skull Throne",
+  "zhName": "Skull Throne",
+  "description": "A chair crafted within the Phantom Forest, complete with...ornaments...from unlucky travelers. Recovers 50 HP and 50 MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010041/frames/0.png",
+      "origin": {
+        "x": 24,
+        "y": 70
+      },
+      "delay": 0
+    }
+  ]
+}

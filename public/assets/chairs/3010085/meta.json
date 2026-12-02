@@ -1,0 +1,33 @@
+{
+  "id": 3010085,
+  "name": "Olivia's Chair",
+  "zhName": "Olivia's Chair",
+  "description": "An eerie looking chair that resembles Olivia. Recovers 40 HP and 35 MP every 10 seconds",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010085/frames/0.png",
+      "origin": {
+        "x": 43,
+        "y": 114
+      },
+      "delay": 100
+    },
+    {
+      "file": "chairs/3010085/frames/1.png",
+      "origin": {
+        "x": 43,
+        "y": 114
+      },
+      "delay": 100
+    },
+    {
+      "file": "chairs/3010085/frames/2.png",
+      "origin": {
+        "x": 43,
+        "y": 114
+      },
+      "delay": 100
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": 1012097,
+  "name": "Purple Noisemaker",
+  "zhName": "Purple Noisemaker",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": true,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012097/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012097/frames/f0.png",
+            "origin": {
+              "x": 0,
+              "y": 0
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 15,
+                "y": -19
+              }
+            },
+            "z": "accessoryFace"
+          }
+        }
+      }
+    ]
+  }
+}

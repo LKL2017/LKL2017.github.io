@@ -1,0 +1,136 @@
+{
+  "id": 5000013,
+  "name": "Elephant",
+  "zhName": "迷你雪人",
+  "iconPath": "pets/5000013/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000013/frames/stand0_0.png",
+        "origin": {
+          "x": 27,
+          "y": 32
+        },
+        "width": 47,
+        "height": 34,
+        "delay": 450
+      },
+      {
+        "file": "pets/5000013/frames/stand0_1.png",
+        "origin": {
+          "x": 27,
+          "y": 32
+        },
+        "width": 47,
+        "height": 34,
+        "delay": 250
+      },
+      {
+        "file": "pets/5000013/frames/stand0_2.png",
+        "origin": {
+          "x": 27,
+          "y": 32
+        },
+        "width": 47,
+        "height": 34,
+        "delay": 250
+      },
+      {
+        "file": "pets/5000013/frames/stand0_3.png",
+        "origin": {
+          "x": 27,
+          "y": 32
+        },
+        "width": 47,
+        "height": 34,
+        "delay": 450
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000013/frames/move_0.png",
+        "origin": {
+          "x": 27,
+          "y": 32
+        },
+        "width": 47,
+        "height": 34,
+        "delay": 100
+      },
+      {
+        "file": "pets/5000013/frames/move_1.png",
+        "origin": {
+          "x": 27,
+          "y": 32
+        },
+        "width": 47,
+        "height": 34,
+        "delay": 100
+      },
+      {
+        "file": "pets/5000013/frames/move_2.png",
+        "origin": {
+          "x": 27,
+          "y": 31
+        },
+        "width": 47,
+        "height": 34,
+        "delay": 100
+      },
+      {
+        "file": "pets/5000013/frames/move_3.png",
+        "origin": {
+          "x": 27,
+          "y": 32
+        },
+        "width": 47,
+        "height": 34,
+        "delay": 100
+      },
+      {
+        "file": "pets/5000013/frames/move_4.png",
+        "origin": {
+          "x": 27,
+          "y": 32
+        },
+        "width": 47,
+        "height": 34,
+        "delay": 100
+      },
+      {
+        "file": "pets/5000013/frames/move_5.png",
+        "origin": {
+          "x": 27,
+          "y": 31
+        },
+        "width": 47,
+        "height": 34,
+        "delay": 100
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000013/frames/jump_0.png",
+        "origin": {
+          "x": 27,
+          "y": 35
+        },
+        "width": 48,
+        "height": 36,
+        "delay": 200
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000013/frames/hang_0.png",
+        "origin": {
+          "x": 20,
+          "y": 57
+        },
+        "width": 48,
+        "height": 46,
+        "delay": 160
+      }
+    ]
+  }
+}

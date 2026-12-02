@@ -1,0 +1,367 @@
+{
+  "id": 20812,
+  "name": "Male 10 (White)",
+  "zhName": "Male 10 (White)",
+  "category": "face",
+  "subCategory": "Face",
+  "isCash": true,
+  "vslots": [
+    "Fc"
+  ],
+  "islots": [
+    "Fc"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/face/20812/icon.png",
+  "frames": {
+    "angry": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f0.png",
+            "origin": {
+              "x": 12,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -13
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "bewildered": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f1.png",
+            "origin": {
+              "x": 12,
+              "y": 9
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -10
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "blink": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f2.png",
+            "origin": {
+              "x": 13,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -12
+              }
+            },
+            "z": "face"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f3.png",
+            "origin": {
+              "x": 12,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 1,
+                "y": -12
+              }
+            },
+            "z": "face"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f4.png",
+            "origin": {
+              "x": 13,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -12
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "cheers": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f5.png",
+            "origin": {
+              "x": 13,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -11
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "chu": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f6.png",
+            "origin": {
+              "x": 13,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -12
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "cry": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f7.png",
+            "origin": {
+              "x": 13,
+              "y": 6
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -10
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f2.png",
+            "origin": {
+              "x": 13,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -12
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "glitter": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f8.png",
+            "origin": {
+              "x": 13,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -9
+              }
+            },
+            "z": "face"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f9.png",
+            "origin": {
+              "x": 13,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -9
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "hum": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f10.png",
+            "origin": {
+              "x": 13,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -9
+              }
+            },
+            "z": "face"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f11.png",
+            "origin": {
+              "x": 13,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -9
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "smile": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f12.png",
+            "origin": {
+              "x": 12,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 1,
+                "y": -12
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "stunned": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f13.png",
+            "origin": {
+              "x": 12,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 1,
+                "y": -12
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "troubled": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f14.png",
+            "origin": {
+              "x": 13,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -12
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ],
+    "wink": [
+      {
+        "delay": 180,
+        "parts": {
+          "face": {
+            "file": "items/face/20812/frames/f15.png",
+            "origin": {
+              "x": 13,
+              "y": 8
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 0,
+                "y": -12
+              }
+            },
+            "z": "face"
+          }
+        }
+      }
+    ]
+  }
+}

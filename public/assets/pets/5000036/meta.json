@@ -1,0 +1,156 @@
+{
+  "id": 5000036,
+  "name": "Jr. Reaper",
+  "zhName": "小企鹅",
+  "iconPath": "pets/5000036/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000036/frames/stand0_0.png",
+        "origin": {
+          "x": 22,
+          "y": 42
+        },
+        "width": 49,
+        "height": 41,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000036/frames/stand0_1.png",
+        "origin": {
+          "x": 19,
+          "y": 43
+        },
+        "width": 40,
+        "height": 41,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000036/frames/stand0_2.png",
+        "origin": {
+          "x": 19,
+          "y": 42
+        },
+        "width": 40,
+        "height": 41,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000036/frames/stand0_3.png",
+        "origin": {
+          "x": 19,
+          "y": 41
+        },
+        "width": 40,
+        "height": 41,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000036/frames/stand0_4.png",
+        "origin": {
+          "x": 22,
+          "y": 42
+        },
+        "width": 49,
+        "height": 41,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000036/frames/stand0_5.png",
+        "origin": {
+          "x": 19,
+          "y": 43
+        },
+        "width": 40,
+        "height": 41,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000036/frames/stand0_6.png",
+        "origin": {
+          "x": 19,
+          "y": 42
+        },
+        "width": 42,
+        "height": 41,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000036/frames/stand0_7.png",
+        "origin": {
+          "x": 21,
+          "y": 41
+        },
+        "width": 46,
+        "height": 41,
+        "delay": 240
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000036/frames/move_0.png",
+        "origin": {
+          "x": 19,
+          "y": 42
+        },
+        "width": 40,
+        "height": 41,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000036/frames/move_1.png",
+        "origin": {
+          "x": 19,
+          "y": 43
+        },
+        "width": 40,
+        "height": 42,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000036/frames/move_2.png",
+        "origin": {
+          "x": 19,
+          "y": 43
+        },
+        "width": 40,
+        "height": 42,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000036/frames/move_3.png",
+        "origin": {
+          "x": 19,
+          "y": 42
+        },
+        "width": 40,
+        "height": 42,
+        "delay": 240
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000036/frames/jump_0.png",
+        "origin": {
+          "x": 23,
+          "y": 51
+        },
+        "width": 42,
+        "height": 44,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000036/frames/hang_0.png",
+        "origin": {
+          "x": 19,
+          "y": 45
+        },
+        "width": 40,
+        "height": 44,
+        "delay": 160
+      }
+    ]
+  }
+}

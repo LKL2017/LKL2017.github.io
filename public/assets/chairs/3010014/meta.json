@@ -1,0 +1,17 @@
+{
+  "id": 3010014,
+  "name": "Moon Star Chair",
+  "zhName": "满月之椅",
+  "description": "A light, stylish chair that seems to be sent from the heavens. Recover 30 HP and 30 MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010014/frames/0.png",
+      "origin": {
+        "x": 39,
+        "y": 23
+      },
+      "delay": 0
+    }
+  ]
+}

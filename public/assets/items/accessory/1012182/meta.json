@@ -1,0 +1,39 @@
+{
+  "id": 1012182,
+  "name": "Purple Mardi Gras Mask",
+  "zhName": "Purple Mardi Gras Mask",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": false,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012182/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012182/frames/f0.png",
+            "origin": {
+              "x": 16,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -14
+              }
+            },
+            "z": "accessoryFaceBelowFace"
+          }
+        }
+      }
+    ]
+  }
+}

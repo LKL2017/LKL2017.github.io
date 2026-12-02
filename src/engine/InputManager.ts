@@ -60,6 +60,8 @@ const EXPRESSION_BY_CODE: Record<string, FaceExpression> = {
 export class InputManager {
   private held = new Set<string>();
   private justPressed = new Set<string>();
+  private virtualHeld = new Set<string>();
+  private virtualJustPressed = new Set<string>();
   private onToggleHud?: () => void;
   private onToggleDebug?: () => void;
   private onToggleWorldMap?: () => void;
@@ -97,10 +99,46 @@ export class InputManager {
   private clearKeys(): void {
     this.held.clear();
     this.justPressed.clear();
+    this.virtualHeld.clear();
+    this.virtualJustPressed.clear();
+  }
+
+  setVirtualKey(code: string, pressed: boolean): void {
+    if (this.isBlocked()) {
+      this.virtualHeld.clear();
+      this.virtualJustPressed.clear();
+      return;
+    }
+    if (pressed) {
+      if (!this.virtualHeld.has(code)) {
+        this.virtualJustPressed.add(code);
+      }
+      this.virtualHeld.add(code);
+    } else {
+      this.virtualHeld.delete(code);
+    }
+  }
+
+  triggerVirtualKey(code: string): void {
+    if (this.isBlocked()) return;
+    this.virtualJustPressed.add(code);
+  }
+
+  clearVirtualKeys(): void {
+    this.virtualHeld.clear();
+    this.virtualJustPressed.clear();
+  }
+
+  private hasHeld(code: string): boolean {
+    return this.held.has(code) || this.virtualHeld.has(code);
+  }
+
+  private hasJustPressed(code: string): boolean {
+    return this.justPressed.has(code) || this.virtualJustPressed.has(code);
   }
 
   private isTypingInField(target: EventTarget | null): boolean {
-    if (!(target instanceof HTMLElement)) return false;
+    if (typeof HTMLElement === 'undefined' || !(target instanceof HTMLElement)) return false;
     if (target.isContentEditable) return true;
     const tag = target.tagName;
     if (tag === 'TEXTAREA') return true;
@@ -164,7 +202,8 @@ export class InputManager {
   };
 
   consumeSnapshot(): InputSnapshot {
-    if (this.isBlocked() || this.isTypingInField(document.activeElement)) {
+    const activeEl = typeof document !== 'undefined' ? document.activeElement : null;
+    if (this.isBlocked() || this.isTypingInField(activeEl)) {
       this.clearKeys();
       return {
         left: false,
@@ -185,38 +224,39 @@ export class InputManager {
 
     let expressionJustPressed: FaceExpression | null = null;
     for (const [code, expr] of Object.entries(EXPRESSION_BY_CODE)) {
-      if (this.justPressed.has(code)) {
+      if (this.hasJustPressed(code)) {
         expressionJustPressed = expr;
         break;
       }
     }
 
     const snap: InputSnapshot = {
-      left: this.held.has('ArrowLeft'),
-      right: this.held.has('ArrowRight'),
-      up: this.held.has('ArrowUp'),
-      down: this.held.has('ArrowDown'),
-      jumpHeld: this.held.has('Space') || this.held.has('AltLeft') || this.held.has('AltRight'),
+      left: this.hasHeld('ArrowLeft'),
+      right: this.hasHeld('ArrowRight'),
+      up: this.hasHeld('ArrowUp'),
+      down: this.hasHeld('ArrowDown'),
+      jumpHeld: this.hasHeld('Space') || this.hasHeld('AltLeft') || this.hasHeld('AltRight'),
       jumpJustPressed:
-        this.justPressed.has('Space') ||
-        this.justPressed.has('AltLeft') ||
-        this.justPressed.has('AltRight'),
+        this.hasJustPressed('Space') ||
+        this.hasJustPressed('AltLeft') ||
+        this.hasJustPressed('AltRight'),
       attackJustPressed:
-        this.justPressed.has('ControlLeft') ||
-        this.justPressed.has('ControlRight') ||
-        this.justPressed.has('KeyX'),
-      pickupHeld: this.held.has('KeyZ'),
+        this.hasJustPressed('ControlLeft') ||
+        this.hasJustPressed('ControlRight') ||
+        this.hasJustPressed('KeyX'),
+      pickupHeld: this.hasHeld('KeyZ'),
       skillJustPressed:
-        this.justPressed.has('KeyW') ||
-        this.justPressed.has('ShiftLeft') ||
-        this.justPressed.has('ShiftRight'),
-      teleportJustPressed: this.justPressed.has('KeyQ'),
-      sitJustPressed: this.justPressed.has('KeyC'),
-      portalJustPressed: this.justPressed.has('ArrowUp'),
+        this.hasJustPressed('KeyW') ||
+        this.hasJustPressed('ShiftLeft') ||
+        this.hasJustPressed('ShiftRight'),
+      teleportJustPressed: this.hasJustPressed('KeyQ'),
+      sitJustPressed: this.hasJustPressed('KeyC'),
+      portalJustPressed: this.hasJustPressed('ArrowUp'),
       expressionJustPressed,
     };
 
     this.justPressed.clear();
+    this.virtualJustPressed.clear();
     return snap;
   }
 }

@@ -1,0 +1,33 @@
+{
+  "id": 3010043,
+  "name": "Halloween Broomstick Chair",
+  "zhName": "Halloween Broomstick Chair",
+  "description": "When you sit on the Halloween Broomstick Chair, 50 MP is restored every 10 seconds",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010043/frames/0.png",
+      "origin": {
+        "x": 48,
+        "y": 55
+      },
+      "delay": 180
+    },
+    {
+      "file": "chairs/3010043/frames/1.png",
+      "origin": {
+        "x": 45,
+        "y": 46
+      },
+      "delay": 180
+    },
+    {
+      "file": "chairs/3010043/frames/2.png",
+      "origin": {
+        "x": 48,
+        "y": 45
+      },
+      "delay": 180
+    }
+  ]
+}

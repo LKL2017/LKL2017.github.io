@@ -1,0 +1,17 @@
+{
+  "id": 3010099,
+  "name": "Cuddly Polar Bear",
+  "zhName": "Cuddly Polar Bear",
+  "description": "Cuddling with the Polar Bear for some cozy, comfy rest will recover 50 HP and 50 MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010099/frames/0.png",
+      "origin": {
+        "x": 70,
+        "y": 22
+      },
+      "delay": 0
+    }
+  ]
+}

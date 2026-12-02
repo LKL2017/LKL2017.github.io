@@ -1,0 +1,39 @@
+{
+  "id": 1012165,
+  "name": "Clown Nose",
+  "zhName": "Clown Nose",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": true,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012165/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012165/frames/f0.png",
+            "origin": {
+              "x": 5,
+              "y": 5
+            },
+            "mapOffset": {
+              "brow": {
+                "x": 1,
+                "y": -15
+              }
+            },
+            "z": "accessoryFaceBelowFace"
+          }
+        }
+      }
+    ]
+  }
+}

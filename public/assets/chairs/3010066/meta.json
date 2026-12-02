@@ -1,0 +1,17 @@
+{
+  "id": 3010066,
+  "name": "Navy Velvet Sofa  ",
+  "zhName": "Navy Velvet Sofa  ",
+  "description": "A luxurious velvet sofa dyed with a beautiful shade of navy. Restores 60 HP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010066/frames/0.png",
+      "origin": {
+        "x": 29,
+        "y": 84
+      },
+      "delay": 0
+    }
+  ]
+}

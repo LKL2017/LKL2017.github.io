@@ -1,0 +1,39 @@
+{
+  "id": 1012039,
+  "name": "Taegeuk Paint (Korea)",
+  "zhName": "Taegeuk Paint (Korea)",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": true,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012039/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012039/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 20
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -17
+              }
+            },
+            "z": "accessoryFaceBelowFace"
+          }
+        }
+      }
+    ]
+  }
+}

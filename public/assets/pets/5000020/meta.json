@@ -1,0 +1,116 @@
+{
+  "id": 5000020,
+  "name": "Mini Yeti",
+  "zhName": "迷你白龙",
+  "iconPath": "pets/5000020/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000020/frames/stand0_0.png",
+        "origin": {
+          "x": 25,
+          "y": 49
+        },
+        "width": 49,
+        "height": 49,
+        "delay": 250
+      },
+      {
+        "file": "pets/5000020/frames/stand0_1.png",
+        "origin": {
+          "x": 25,
+          "y": 49
+        },
+        "width": 49,
+        "height": 49,
+        "delay": 120
+      },
+      {
+        "file": "pets/5000020/frames/stand0_2.png",
+        "origin": {
+          "x": 25,
+          "y": 49
+        },
+        "width": 49,
+        "height": 49,
+        "delay": 120
+      },
+      {
+        "file": "pets/5000020/frames/stand0_3.png",
+        "origin": {
+          "x": 25,
+          "y": 49
+        },
+        "width": 49,
+        "height": 49,
+        "delay": 250
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000020/frames/move_0.png",
+        "origin": {
+          "x": 27,
+          "y": 49
+        },
+        "width": 55,
+        "height": 49,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000020/frames/move_1.png",
+        "origin": {
+          "x": 27,
+          "y": 48
+        },
+        "width": 57,
+        "height": 48,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000020/frames/move_2.png",
+        "origin": {
+          "x": 27,
+          "y": 49
+        },
+        "width": 48,
+        "height": 49,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000020/frames/move_3.png",
+        "origin": {
+          "x": 29,
+          "y": 48
+        },
+        "width": 62,
+        "height": 48,
+        "delay": 150
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000020/frames/jump_0.png",
+        "origin": {
+          "x": 33,
+          "y": 58
+        },
+        "width": 61,
+        "height": 58,
+        "delay": 100
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000020/frames/hang_0.png",
+        "origin": {
+          "x": 25,
+          "y": 51
+        },
+        "width": 51,
+        "height": 52,
+        "delay": 160
+      }
+    ]
+  }
+}

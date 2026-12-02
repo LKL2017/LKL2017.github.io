@@ -1,0 +1,39 @@
+{
+  "id": 1012133,
+  "name": "accessory_1012133",
+  "zhName": "accessory_1012133",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": true,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012133/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012133/frames/f0.png",
+            "origin": {
+              "x": -6,
+              "y": 26
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -4,
+                "y": -39
+              }
+            },
+            "z": "accessoryFaceBelowFace"
+          }
+        }
+      }
+    ]
+  }
+}

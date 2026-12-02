@@ -1,0 +1,17 @@
+{
+  "id": 3010098,
+  "name": "TV Recliner",
+  "zhName": "TV Recliner",
+  "description": "A new chair to recline and relax in throughout the Thanksgiving holiday.\\nRecovers 60 HP and 30 MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010098/frames/0.png",
+      "origin": {
+        "x": 19,
+        "y": -1
+      },
+      "delay": 0
+    }
+  ]
+}

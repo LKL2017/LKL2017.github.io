@@ -1,0 +1,17 @@
+{
+  "id": 3010025,
+  "name": "Under the Maple Tree...",
+  "zhName": "枫叶王座",
+  "description": "A white chair commemorating the 4th anniversary of MapleStory. Sit on it to recover HP 35 and MP 10 every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010025/frames/0.png",
+      "origin": {
+        "x": 55,
+        "y": 122
+      },
+      "delay": 0
+    }
+  ]
+}

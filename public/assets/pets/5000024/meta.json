@@ -1,0 +1,106 @@
+{
+  "id": 5000024,
+  "name": "Jr. Balrog",
+  "zhName": "黑巴洛古",
+  "iconPath": "pets/5000024/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000024/frames/stand0_0.png",
+        "origin": {
+          "x": 32,
+          "y": 51
+        },
+        "width": 60,
+        "height": 51,
+        "delay": 1200
+      },
+      {
+        "file": "pets/5000024/frames/stand0_1.png",
+        "origin": {
+          "x": 32,
+          "y": 51
+        },
+        "width": 60,
+        "height": 51,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000024/frames/stand0_2.png",
+        "origin": {
+          "x": 32,
+          "y": 51
+        },
+        "width": 60,
+        "height": 51,
+        "delay": 120
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000024/frames/move_0.png",
+        "origin": {
+          "x": 29,
+          "y": 52
+        },
+        "width": 61,
+        "height": 52,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000024/frames/move_1.png",
+        "origin": {
+          "x": 28,
+          "y": 51
+        },
+        "width": 60,
+        "height": 51,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000024/frames/move_2.png",
+        "origin": {
+          "x": 28,
+          "y": 52
+        },
+        "width": 60,
+        "height": 52,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000024/frames/move_3.png",
+        "origin": {
+          "x": 29,
+          "y": 51
+        },
+        "width": 61,
+        "height": 51,
+        "delay": 150
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000024/frames/jump_0.png",
+        "origin": {
+          "x": 32,
+          "y": 65
+        },
+        "width": 66,
+        "height": 65,
+        "delay": 100
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000024/frames/hang_0.png",
+        "origin": {
+          "x": 34,
+          "y": 56
+        },
+        "width": 68,
+        "height": 56,
+        "delay": 160
+      }
+    ]
+  }
+}

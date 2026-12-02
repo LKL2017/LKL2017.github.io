@@ -1,0 +1,17 @@
+{
+  "id": 3012011,
+  "name": "Chocolate Fondue Chair",
+  "zhName": "Chocolate Fondue Chair",
+  "description": "Yummy! Use this chair next to someone else who's also using it, and a mouth-watering chocolate fondue appears. Smack your lips and dream about treats as you recover 50 HP every 10 seconds. ",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3012011/frames/0.png",
+      "origin": {
+        "x": 28,
+        "y": -9
+      },
+      "delay": 144
+    }
+  ]
+}

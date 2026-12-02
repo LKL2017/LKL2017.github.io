@@ -1,0 +1,33 @@
+{
+  "id": 3010058,
+  "name": "WorldEnd",
+  "zhName": "WorldEnd",
+  "description": "You will recover 50 HP every 10 seconds. Perhaps, as you recline, you will find the answer to many of life's questions.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010058/frames/0.png",
+      "origin": {
+        "x": 57,
+        "y": 84
+      },
+      "delay": 0
+    },
+    {
+      "file": "chairs/3010058/frames/1.png",
+      "origin": {
+        "x": 57,
+        "y": 80
+      },
+      "delay": 0
+    },
+    {
+      "file": "chairs/3010058/frames/2.png",
+      "origin": {
+        "x": 57,
+        "y": 75
+      },
+      "delay": 0
+    }
+  ]
+}

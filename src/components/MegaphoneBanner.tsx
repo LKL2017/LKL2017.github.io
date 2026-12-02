@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
-import { useGameStore } from '../store/useGameStore';
+import { useRuntimeStore } from '../store/useRuntimeStore';
 
 export function MegaphoneBanner() {
-  const megaphones = useGameStore((s) => s.megaphones);
-  const pruneMegaphones = useGameStore((s) => s.pruneMegaphones);
+  const megaphones = useRuntimeStore((s) => s.megaphones);
+  const pruneMegaphones = useRuntimeStore((s) => s.pruneMegaphones);
 
   useEffect(() => {
     if (megaphones.length === 0) return;

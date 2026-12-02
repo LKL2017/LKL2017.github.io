@@ -1,0 +1,1127 @@
+{
+  "id": 1082013,
+  "name": "Blue Diros",
+  "zhName": "Blue Diros",
+  "category": "glove",
+  "subCategory": "Glove",
+  "isCash": false,
+  "vslots": [
+    "Gl",
+    "Gw"
+  ],
+  "islots": [
+    "Gv"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/glove/1082013/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f0.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -11,
+                "y": -7
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f1.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -11,
+                "y": -8
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f1.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -11,
+                "y": -10
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f2.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -12,
+                "y": 2
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f3.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -14,
+                "y": 3
+              }
+            },
+            "z": "backGlove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f4.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": 3
+              }
+            },
+            "z": "backGlove"
+          }
+        }
+      }
+    ],
+    "prone": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f5.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 4,
+                "y": -3
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      }
+    ],
+    "proneStab": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f5.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 4,
+                "y": -3
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f6.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 19,
+                "y": -4
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      }
+    ],
+    "rope": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f7.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 9
+              }
+            },
+            "z": "backGlove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f8.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -8,
+                "y": 2
+              }
+            },
+            "z": "backGlove"
+          }
+        }
+      }
+    ],
+    "shoot1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f9.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 3,
+                "y": 6
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f10.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -11,
+                "y": 6
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f10.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -11,
+                "y": 6
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      }
+    ],
+    "shoot2": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f11.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -9,
+                "y": 0
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f12.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 5,
+                "y": 7
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f13.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -9,
+                "y": 7
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f11.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -9,
+                "y": 0
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f14.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -12,
+                "y": 1
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f15.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -10,
+                "y": -6
+              }
+            },
+            "z": "glove"
+          }
+        }
+      }
+    ],
+    "stabO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f16.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -21,
+                "y": -6
+              }
+            },
+            "z": "glove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f17.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 20,
+                "y": 2
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      }
+    ],
+    "stabT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f18.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -24,
+                "y": -1
+              }
+            },
+            "z": "glove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f19.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -23,
+                "y": -2
+              }
+            },
+            "z": "glove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f20.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -4,
+                "y": -1
+              }
+            },
+            "z": "glove"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f21.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -20,
+                "y": -9
+              }
+            },
+            "z": "glove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f21.png",
+            "origin": {
+              "x": 10,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -19,
+                "y": -8
+              }
+            },
+            "z": "glove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f22.png",
+            "origin": {
+              "x": 10,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -19,
+                "y": -9
+              }
+            },
+            "z": "glove"
+          }
+        }
+      }
+    ],
+    "stand2": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f23.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -12,
+                "y": -4
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f24.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -11,
+                "y": -3
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f24.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -11,
+                "y": -4
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f25.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": -4
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f26.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -21,
+                "y": 14
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      }
+    ],
+    "swingO2": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f27.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 10,
+                "y": 9
+              }
+            },
+            "z": "gloveBelowHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f28.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 14,
+                "y": 5
+              }
+            },
+            "z": "gloveBelowHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f29.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -23,
+                "y": -4
+              }
+            },
+            "z": "glove"
+          }
+        }
+      }
+    ],
+    "swingO3": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f30.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -22,
+                "y": 5
+              }
+            },
+            "z": "glove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f31.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 13,
+                "y": -1
+              }
+            },
+            "z": "gloveBelowHead"
+          }
+        }
+      }
+    ],
+    "swingP1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f32.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -21,
+                "y": 22
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f33.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 8,
+                "y": 16
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f34.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 9,
+                "y": -12
+              }
+            },
+            "z": "glove"
+          }
+        }
+      }
+    ],
+    "swingT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f35.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -22,
+                "y": 19
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f36.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 7,
+                "y": 15
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f37.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 9,
+                "y": -13
+              }
+            },
+            "z": "glove"
+          }
+        }
+      }
+    ],
+    "swingT2": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f38.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 9,
+                "y": -1
+              }
+            },
+            "z": "glove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "lGlove": {
+            "file": "items/glove/1082013/frames/f39.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -11,
+                "y": -1
+              }
+            },
+            "z": "glove"
+          }
+        }
+      }
+    ],
+    "swingT3": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f40.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -13,
+                "y": -4
+              }
+            },
+            "z": "gloveOverBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "lGlove": {
+            "file": "items/glove/1082013/frames/f41.png",
+            "origin": {
+              "x": 3,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -10,
+                "y": -5
+              }
+            },
+            "z": "gloveBelowHead"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f42.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -21,
+                "y": -5
+              }
+            },
+            "z": "glove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f43.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -11,
+                "y": -9
+              }
+            },
+            "z": "glove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f42.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -21,
+                "y": -5
+              }
+            },
+            "z": "glove"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f44.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -23,
+                "y": -3
+              }
+            },
+            "z": "glove"
+          }
+        }
+      }
+    ],
+    "walk2": [
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f45.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -13,
+                "y": -3
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f46.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -12,
+                "y": -4
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f45.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -13,
+                "y": -3
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "rGlove": {
+            "file": "items/glove/1082013/frames/f47.png",
+            "origin": {
+              "x": 11,
+              "y": 9
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -15,
+                "y": -2
+              }
+            },
+            "z": "gloveOverHair"
+          }
+        }
+      }
+    ]
+  }
+}

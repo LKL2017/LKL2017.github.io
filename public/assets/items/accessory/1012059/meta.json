@@ -1,0 +1,39 @@
+{
+  "id": 1012059,
+  "name": "Tree Branch Nose",
+  "zhName": "Tree Branch Nose",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": false,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012059/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012059/frames/f0.png",
+            "origin": {
+              "x": 31,
+              "y": 32
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -1,
+                "y": -38
+              }
+            },
+            "z": "accessoryFace"
+          }
+        }
+      }
+    ]
+  }
+}

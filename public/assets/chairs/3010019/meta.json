@@ -1,0 +1,17 @@
+{
+  "id": 3010019,
+  "name": "Kadomatsu",
+  "zhName": "Kadomatsu",
+  "description": "A specially-made chair that's only available in Mushroom Shrine. Recover 60 MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010019/frames/0.png",
+      "origin": {
+        "x": 43,
+        "y": 51
+      },
+      "delay": 0
+    }
+  ]
+}

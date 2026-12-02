@@ -1,0 +1,96 @@
+{
+  "id": 5000026,
+  "name": "Sun Wu Kong",
+  "zhName": "Sun Wu Kong",
+  "iconPath": "pets/5000026/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000026/frames/stand0_0.png",
+        "origin": {
+          "x": 22,
+          "y": 51
+        },
+        "width": 42,
+        "height": 51,
+        "delay": 600
+      },
+      {
+        "file": "pets/5000026/frames/stand0_1.png",
+        "origin": {
+          "x": 22,
+          "y": 51
+        },
+        "width": 42,
+        "height": 51,
+        "delay": 120
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000026/frames/move_0.png",
+        "origin": {
+          "x": 26,
+          "y": 61
+        },
+        "width": 51,
+        "height": 60,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000026/frames/move_1.png",
+        "origin": {
+          "x": 26,
+          "y": 62
+        },
+        "width": 54,
+        "height": 60,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000026/frames/move_2.png",
+        "origin": {
+          "x": 26,
+          "y": 61
+        },
+        "width": 55,
+        "height": 61,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000026/frames/move_3.png",
+        "origin": {
+          "x": 26,
+          "y": 60
+        },
+        "width": 54,
+        "height": 60,
+        "delay": 160
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000026/frames/jump_0.png",
+        "origin": {
+          "x": 26,
+          "y": 55
+        },
+        "width": 42,
+        "height": 55,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000026/frames/hang_0.png",
+        "origin": {
+          "x": 23,
+          "y": 61
+        },
+        "width": 43,
+        "height": 61,
+        "delay": 240
+      }
+    ]
+  }
+}

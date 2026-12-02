@@ -1,0 +1,2753 @@
+{
+  "id": 2002,
+  "name": "Dark",
+  "zhName": "古铜",
+  "body": {
+    "stand1": [
+      {
+        "delay": 500,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p1.png",
+            "origin": {
+              "x": 16,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -8,
+                "y": -21
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p0.png",
+            "origin": {
+              "x": 5,
+              "y": 9
+            },
+            "map": {
+              "navel": {
+                "x": -13,
+                "y": -1
+              },
+              "hand": {
+                "x": -1,
+                "y": 5
+              }
+            },
+            "z": "arm"
+          }
+        }
+      },
+      {
+        "delay": 500,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p3.png",
+            "origin": {
+              "x": 17,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -7,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p2.png",
+            "origin": {
+              "x": 5,
+              "y": 9
+            },
+            "map": {
+              "navel": {
+                "x": -13,
+                "y": 0
+              },
+              "hand": {
+                "x": -1,
+                "y": 5
+              }
+            },
+            "z": "arm"
+          }
+        }
+      },
+      {
+        "delay": 500,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p5.png",
+            "origin": {
+              "x": 18,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -6,
+                "y": -21
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p4.png",
+            "origin": {
+              "x": 6,
+              "y": 9
+            },
+            "map": {
+              "navel": {
+                "x": -13,
+                "y": -1
+              },
+              "hand": {
+                "x": -1,
+                "y": 5
+              }
+            },
+            "z": "arm"
+          }
+        }
+      }
+    ],
+    "stand2": [
+      {
+        "delay": 500,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/stand2_0_body.png",
+            "origin": {
+              "x": 15,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -8,
+                "y": -21
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/stand2_0_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -11,
+                "y": 1
+              },
+              "hand": {
+                "x": -6,
+                "y": 1
+              }
+            },
+            "z": "arm"
+          },
+          "hand": {
+            "file": "character/skins/2002/frames/stand2_0_hand.png",
+            "origin": {
+              "x": 4,
+              "y": 12
+            },
+            "map": {
+              "navel": {
+                "x": 6,
+                "y": -7
+              }
+            },
+            "z": "handOverHair"
+          }
+        }
+      },
+      {
+        "delay": 500,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/stand2_1_body.png",
+            "origin": {
+              "x": 15,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -7,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/stand2_1_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -11,
+                "y": 2
+              },
+              "hand": {
+                "x": -6,
+                "y": 1
+              }
+            },
+            "z": "arm"
+          },
+          "hand": {
+            "file": "character/skins/2002/frames/stand2_1_hand.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "map": {
+              "navel": {
+                "x": 6,
+                "y": 2
+              }
+            },
+            "z": "handOverHair"
+          }
+        }
+      },
+      {
+        "delay": 500,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/stand2_2_body.png",
+            "origin": {
+              "x": 15,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -6,
+                "y": -21
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/stand2_2_arm.png",
+            "origin": {
+              "x": 6,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -10,
+                "y": 1
+              },
+              "hand": {
+                "x": -5,
+                "y": 1
+              }
+            },
+            "z": "arm"
+          },
+          "hand": {
+            "file": "character/skins/2002/frames/stand2_2_hand.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "map": {
+              "navel": {
+                "x": 6,
+                "y": 1
+              }
+            },
+            "z": "handOverHair"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p7.png",
+            "origin": {
+              "x": 19,
+              "y": 32
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -6,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p6.png",
+            "origin": {
+              "x": 6,
+              "y": 8
+            },
+            "map": {
+              "navel": {
+                "x": -12,
+                "y": 2
+              },
+              "hand": {
+                "x": 1,
+                "y": 5
+              }
+            },
+            "z": "arm"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p9.png",
+            "origin": {
+              "x": 16,
+              "y": 32
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -31
+              },
+              "navel": {
+                "x": -6,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p8.png",
+            "origin": {
+              "x": 6,
+              "y": 9
+            },
+            "map": {
+              "navel": {
+                "x": -6,
+                "y": -1
+              },
+              "hand": {
+                "x": -2,
+                "y": 5
+              }
+            },
+            "z": "arm"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p10.png",
+            "origin": {
+              "x": 19,
+              "y": 32
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -6,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p6.png",
+            "origin": {
+              "x": 6,
+              "y": 8
+            },
+            "map": {
+              "navel": {
+                "x": -12,
+                "y": 2
+              },
+              "hand": {
+                "x": 1,
+                "y": 6
+              }
+            },
+            "z": "arm"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p12.png",
+            "origin": {
+              "x": 21,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -31
+              },
+              "navel": {
+                "x": -6,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p11.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -13,
+                "y": 4
+              },
+              "hand": {
+                "x": 3,
+                "y": 5
+              }
+            },
+            "z": "arm"
+          }
+        }
+      }
+    ],
+    "walk2": [
+      {
+        "delay": 180,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/walk2_0_body.png",
+            "origin": {
+              "x": 13,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -6,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/walk2_0_arm.png",
+            "origin": {
+              "x": 6,
+              "y": 6
+            },
+            "map": {
+              "navel": {
+                "x": -6,
+                "y": 3
+              },
+              "hand": {
+                "x": -2,
+                "y": 2
+              }
+            },
+            "z": "arm"
+          },
+          "hand": {
+            "file": "character/skins/2002/frames/walk2_0_hand.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "map": {
+              "navel": {
+                "x": 6,
+                "y": 2
+              }
+            },
+            "z": "handOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/walk2_1_body.png",
+            "origin": {
+              "x": 16,
+              "y": 30
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -31
+              },
+              "navel": {
+                "x": -6,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/walk2_1_arm.png",
+            "origin": {
+              "x": 6,
+              "y": 6
+            },
+            "map": {
+              "navel": {
+                "x": -5,
+                "y": 2
+              },
+              "hand": {
+                "x": -2,
+                "y": 2
+              }
+            },
+            "z": "arm"
+          },
+          "hand": {
+            "file": "character/skins/2002/frames/walk2_1_hand.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "map": {
+              "navel": {
+                "x": 7,
+                "y": 1
+              }
+            },
+            "z": "handOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/walk2_2_body.png",
+            "origin": {
+              "x": 13,
+              "y": 32
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -6,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/walk2_2_arm.png",
+            "origin": {
+              "x": 6,
+              "y": 6
+            },
+            "map": {
+              "navel": {
+                "x": -6,
+                "y": 3
+              },
+              "hand": {
+                "x": -2,
+                "y": 2
+              }
+            },
+            "z": "arm"
+          },
+          "hand": {
+            "file": "character/skins/2002/frames/walk2_2_hand.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "map": {
+              "navel": {
+                "x": 6,
+                "y": 2
+              }
+            },
+            "z": "handOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/walk2_3_body.png",
+            "origin": {
+              "x": 15,
+              "y": 30
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -31
+              },
+              "navel": {
+                "x": -6,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/walk2_3_arm.png",
+            "origin": {
+              "x": 5,
+              "y": 6
+            },
+            "map": {
+              "navel": {
+                "x": -6,
+                "y": 4
+              },
+              "hand": {
+                "x": -1,
+                "y": 4
+              }
+            },
+            "z": "arm"
+          },
+          "hand": {
+            "file": "character/skins/2002/frames/walk2_3_hand.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "map": {
+              "navel": {
+                "x": 5,
+                "y": 3
+              }
+            },
+            "z": "handOverHair"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 200,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p14.png",
+            "origin": {
+              "x": 22,
+              "y": 30
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -30
+              },
+              "navel": {
+                "x": -5,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p13.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -7,
+                "y": 5
+              },
+              "hand": {
+                "x": -3,
+                "y": -3
+              }
+            },
+            "z": "armOverHair"
+          },
+          "lHand": {
+            "file": "character/skins/2002/frames/p15.png",
+            "origin": {
+              "x": 13,
+              "y": 24
+            },
+            "map": {
+              "navel": {
+                "x": -2,
+                "y": -17
+              }
+            },
+            "z": "handBelowWeapon"
+          },
+          "rHand": {
+            "file": "character/skins/2002/frames/p16.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "map": {
+              "navel": {
+                "x": -4,
+                "y": 8
+              }
+            },
+            "z": "handOverHair"
+          }
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "delay": 250,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/ladder_0_body.png",
+            "origin": {
+              "x": 11,
+              "y": 43
+            },
+            "map": {
+              "neck": {
+                "x": -1,
+                "y": -30
+              },
+              "navel": {
+                "x": 0,
+                "y": -21
+              },
+              "hand": {
+                "x": -4,
+                "y": -39
+              }
+            },
+            "z": "backBody"
+          }
+        }
+      },
+      {
+        "delay": 250,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/ladder_1_body.png",
+            "origin": {
+              "x": 10,
+              "y": 41
+            },
+            "map": {
+              "neck": {
+                "x": 2,
+                "y": -28
+              },
+              "navel": {
+                "x": 2,
+                "y": -19
+              },
+              "hand": {
+                "x": 7,
+                "y": -38
+              }
+            },
+            "z": "backBody"
+          }
+        }
+      }
+    ],
+    "rope": [
+      {
+        "delay": 250,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/rope_0_body.png",
+            "origin": {
+              "x": 8,
+              "y": 43
+            },
+            "map": {
+              "neck": {
+                "x": 1,
+                "y": -33
+              },
+              "navel": {
+                "x": 2,
+                "y": -24
+              },
+              "hand": {
+                "x": 1,
+                "y": -39
+              }
+            },
+            "z": "backBody"
+          }
+        }
+      },
+      {
+        "delay": 250,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/rope_1_body.png",
+            "origin": {
+              "x": 8,
+              "y": 30
+            },
+            "map": {
+              "neck": {
+                "x": 1,
+                "y": -28
+              },
+              "navel": {
+                "x": 1,
+                "y": -18
+              },
+              "hand": {
+                "x": 1,
+                "y": -29
+              }
+            },
+            "z": "backBody"
+          }
+        }
+      }
+    ],
+    "sit": [
+      {
+        "delay": 200,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p17.png",
+            "origin": {
+              "x": 19,
+              "y": 28
+            },
+            "map": {
+              "neck": {
+                "x": -1,
+                "y": -28
+              },
+              "navel": {
+                "x": -2,
+                "y": -17
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/sit_0_arm.png",
+            "origin": {
+              "x": 5,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -4,
+                "y": 2
+              },
+              "hand": {
+                "x": -1,
+                "y": -7
+              }
+            },
+            "z": "arm"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 300,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p19.png",
+            "origin": {
+              "x": 11,
+              "y": 27
+            },
+            "map": {
+              "neck": {
+                "x": -9,
+                "y": -26
+              },
+              "navel": {
+                "x": -1,
+                "y": -16
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p18.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": 5,
+                "y": 2
+              },
+              "hand": {
+                "x": 0,
+                "y": 2
+              }
+            },
+            "z": "arm"
+          }
+        }
+      },
+      {
+        "delay": 150,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p21.png",
+            "origin": {
+              "x": 11,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -10,
+                "y": -31
+              },
+              "navel": {
+                "x": -8,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p20.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": 5,
+                "y": 4
+              },
+              "hand": {
+                "x": -3,
+                "y": 5
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 350,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p23.png",
+            "origin": {
+              "x": 38,
+              "y": 27
+            },
+            "map": {
+              "neck": {
+                "x": -37,
+                "y": -25
+              },
+              "navel": {
+                "x": -29,
+                "y": -17
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p22.png",
+            "origin": {
+              "x": 6,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -8,
+                "y": 18
+              },
+              "hand": {
+                "x": 11,
+                "y": -1
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      }
+    ],
+    "swingO2": [
+      {
+        "delay": 300,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingO2_0_body.png",
+            "origin": {
+              "x": 18,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -6,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingO2_0_arm.png",
+            "origin": {
+              "x": 11,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": 11,
+                "y": 12
+              },
+              "hand": {
+                "x": -6,
+                "y": -4
+              }
+            },
+            "z": "armBelowHead"
+          }
+        }
+      },
+      {
+        "delay": 150,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingO2_1_body.png",
+            "origin": {
+              "x": 21,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -13,
+                "y": -30
+              },
+              "navel": {
+                "x": -8,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingO2_1_arm.png",
+            "origin": {
+              "x": 12,
+              "y": 6
+            },
+            "map": {
+              "navel": {
+                "x": 13,
+                "y": 9
+              },
+              "hand": {
+                "x": -8,
+                "y": 8
+              }
+            },
+            "z": "armBelowHead"
+          }
+        }
+      },
+      {
+        "delay": 350,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingO2_2_body.png",
+            "origin": {
+              "x": 30,
+              "y": 29
+            },
+            "map": {
+              "neck": {
+                "x": -17,
+                "y": -27
+              },
+              "navel": {
+                "x": -11,
+                "y": -16
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingO2_2_arm.png",
+            "origin": {
+              "x": 10,
+              "y": 8
+            },
+            "map": {
+              "navel": {
+                "x": -14,
+                "y": 3
+              },
+              "hand": {
+                "x": 5,
+                "y": 4
+              }
+            },
+            "z": "arm"
+          }
+        }
+      }
+    ],
+    "swingO3": [
+      {
+        "delay": 300,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingO3_0_body.png",
+            "origin": {
+              "x": 36,
+              "y": 27
+            },
+            "map": {
+              "neck": {
+                "x": -11,
+                "y": -27
+              },
+              "navel": {
+                "x": -8,
+                "y": -16
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingO3_0_arm.png",
+            "origin": {
+              "x": 11,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -14,
+                "y": 10
+              },
+              "hand": {
+                "x": 6,
+                "y": -3
+              }
+            },
+            "z": "arm"
+          }
+        }
+      },
+      {
+        "delay": 150,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingO3_1_body.png",
+            "origin": {
+              "x": 28,
+              "y": 30
+            },
+            "map": {
+              "neck": {
+                "x": -31,
+                "y": -28
+              },
+              "navel": {
+                "x": -24,
+                "y": -17
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingO3_1_arm.png",
+            "origin": {
+              "x": 12,
+              "y": 6
+            },
+            "map": {
+              "navel": {
+                "x": 11,
+                "y": 5
+              },
+              "hand": {
+                "x": -9,
+                "y": 2
+              }
+            },
+            "z": "armBelowHead"
+          }
+        }
+      },
+      {
+        "delay": 350,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingO3_2_body.png",
+            "origin": {
+              "x": 36,
+              "y": 27
+            },
+            "map": {
+              "neck": {
+                "x": -34,
+                "y": -26
+              },
+              "navel": {
+                "x": -30,
+                "y": -16
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingO3_2_arm.png",
+            "origin": {
+              "x": 10,
+              "y": 8
+            },
+            "map": {
+              "navel": {
+                "x": -2,
+                "y": 1
+              },
+              "hand": {
+                "x": -9,
+                "y": 0
+              }
+            },
+            "z": "arm"
+          }
+        }
+      }
+    ],
+    "stabO1": [
+      {
+        "delay": 350,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/stabO1_0_body.png",
+            "origin": {
+              "x": 30,
+              "y": 29
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -29
+              },
+              "navel": {
+                "x": -5,
+                "y": -17
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/stabO1_0_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -12,
+                "y": 4
+              },
+              "hand": {
+                "x": 2,
+                "y": 7
+              }
+            },
+            "z": "arm"
+          }
+        }
+      },
+      {
+        "delay": 450,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/stabO1_1_body.png",
+            "origin": {
+              "x": 25,
+              "y": 27
+            },
+            "map": {
+              "neck": {
+                "x": -23,
+                "y": -26
+              },
+              "navel": {
+                "x": -14,
+                "y": -15
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/stabO1_1_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": 23,
+                "y": 5
+              },
+              "hand": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      }
+    ],
+    "swingT1": [
+      {
+        "delay": 300,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingT1_0_body.png",
+            "origin": {
+              "x": 19,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -8,
+                "y": -21
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingT1_0_arm.png",
+            "origin": {
+              "x": 5,
+              "y": 9
+            },
+            "map": {
+              "navel": {
+                "x": -3,
+                "y": 18
+              },
+              "hand": {
+                "x": 6,
+                "y": -5
+              }
+            },
+            "z": "armOverHairBelowWeapon"
+          },
+          "armOverHair": {
+            "file": "character/skins/2002/frames/swingT1_0_armOverHair.png",
+            "origin": {
+              "x": 9,
+              "y": 13
+            },
+            "map": {
+              "navel": {
+                "x": -15,
+                "y": 17
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 150,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingT1_1_body.png",
+            "origin": {
+              "x": 25,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -19,
+                "y": -30
+              },
+              "navel": {
+                "x": -13,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingT1_1_arm.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "map": {
+              "navel": {
+                "x": 13,
+                "y": 6
+              },
+              "hand": {
+                "x": -6,
+                "y": -6
+              }
+            },
+            "z": "armOverHairBelowWeapon"
+          },
+          "armOverHair": {
+            "file": "character/skins/2002/frames/swingT1_1_armOverHair.png",
+            "origin": {
+              "x": 9,
+              "y": 13
+            },
+            "map": {
+              "navel": {
+                "x": 10,
+                "y": 12
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 350,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingT1_2_body.png",
+            "origin": {
+              "x": 35,
+              "y": 28
+            },
+            "map": {
+              "neck": {
+                "x": -33,
+                "y": -25
+              },
+              "navel": {
+                "x": -23,
+                "y": -17
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingT1_2_arm.png",
+            "origin": {
+              "x": 10,
+              "y": 8
+            },
+            "map": {
+              "navel": {
+                "x": 10,
+                "y": -2
+              },
+              "hand": {
+                "x": -6,
+                "y": 10
+              }
+            },
+            "z": "arm"
+          }
+        }
+      }
+    ],
+    "swingT2": [
+      {
+        "delay": 300,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingT2_0_body.png",
+            "origin": {
+              "x": 23,
+              "y": 37
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -30
+              },
+              "navel": {
+                "x": -8,
+                "y": -18
+              },
+              "hand": {
+                "x": -9,
+                "y": -32
+              }
+            },
+            "z": "body"
+          }
+        }
+      },
+      {
+        "delay": 150,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingT2_1_body.png",
+            "origin": {
+              "x": 33,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -13,
+                "y": -30
+              },
+              "navel": {
+                "x": -12,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingT2_1_arm.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "map": {
+              "navel": {
+                "x": 9,
+                "y": -1
+              },
+              "hand": {
+                "x": -6,
+                "y": -6
+              }
+            },
+            "z": "arm"
+          }
+        }
+      },
+      {
+        "delay": 350,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingT2_2_body.png",
+            "origin": {
+              "x": 32,
+              "y": 28
+            },
+            "map": {
+              "neck": {
+                "x": -33,
+                "y": -24
+              },
+              "navel": {
+                "x": -21,
+                "y": -16
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingT2_2_arm.png",
+            "origin": {
+              "x": 10,
+              "y": 8
+            },
+            "map": {
+              "navel": {
+                "x": -1,
+                "y": 4
+              },
+              "hand": {
+                "x": 4,
+                "y": 10
+              }
+            },
+            "z": "armBelowHeadOverMailChest"
+          }
+        }
+      }
+    ],
+    "swingT3": [
+      {
+        "delay": 300,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingT3_0_body.png",
+            "origin": {
+              "x": 14,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -30
+              },
+              "navel": {
+                "x": -1,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingT3_0_arm.png",
+            "origin": {
+              "x": 10,
+              "y": 8
+            },
+            "map": {
+              "navel": {
+                "x": -5,
+                "y": 0
+              },
+              "hand": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "z": "arm"
+          }
+        }
+      },
+      {
+        "delay": 150,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingT3_1_body.png",
+            "origin": {
+              "x": 18,
+              "y": 25
+            },
+            "map": {
+              "neck": {
+                "x": -16,
+                "y": -24
+              },
+              "navel": {
+                "x": -10,
+                "y": -16
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingT3_1_arm.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "map": {
+              "navel": {
+                "x": -2,
+                "y": -2
+              },
+              "hand": {
+                "x": 10,
+                "y": 2
+              }
+            },
+            "z": "armBelowHeadOverMailChest"
+          }
+        }
+      },
+      {
+        "delay": 350,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingT3_2_body.png",
+            "origin": {
+              "x": 25,
+              "y": 40
+            },
+            "map": {
+              "neck": {
+                "x": -20,
+                "y": -27
+              },
+              "navel": {
+                "x": -13,
+                "y": -17
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingT3_2_arm.png",
+            "origin": {
+              "x": 10,
+              "y": 8
+            },
+            "map": {
+              "navel": {
+                "x": 9,
+                "y": 12
+              },
+              "hand": {
+                "x": -2,
+                "y": -4
+              }
+            },
+            "z": "armBelowHead"
+          }
+        }
+      }
+    ],
+    "shoot1": [
+      {
+        "delay": 300,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/shoot1_0_body.png",
+            "origin": {
+              "x": 31,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -4,
+                "y": -19
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/shoot1_0_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": 6,
+                "y": 9
+              },
+              "hand": {
+                "x": -3,
+                "y": -3
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 150,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/shoot1_0_body.png",
+            "origin": {
+              "x": 31,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -4,
+                "y": -19
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/shoot1_1_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -8,
+                "y": 9
+              },
+              "hand": {
+                "x": -3,
+                "y": -3
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 350,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/shoot1_0_body.png",
+            "origin": {
+              "x": 31,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -4,
+                "y": -19
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/shoot1_1_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -8,
+                "y": 9
+              },
+              "hand": {
+                "x": -3,
+                "y": -3
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      }
+    ],
+    "alert": [
+      {
+        "delay": 500,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/alert_0_body.png",
+            "origin": {
+              "x": 16,
+              "y": 29
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -29
+              },
+              "navel": {
+                "x": -3,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p24.png",
+            "origin": {
+              "x": 6,
+              "y": 8
+            },
+            "map": {
+              "navel": {
+                "x": -11,
+                "y": 1
+              },
+              "hand": {
+                "x": -5,
+                "y": 5
+              }
+            },
+            "z": "armOverHair"
+          },
+          "lHand": {
+            "file": "character/skins/2002/frames/p15.png",
+            "origin": {
+              "x": 15,
+              "y": 24
+            },
+            "map": {
+              "handMove": {
+                "x": -11,
+                "y": -20
+              }
+            },
+            "z": "handBelowWeapon"
+          },
+          "rHand": {
+            "file": "character/skins/2002/frames/p25.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "map": {
+              "navel": {
+                "x": -4,
+                "y": -2
+              }
+            },
+            "z": "handOverHair"
+          }
+        }
+      },
+      {
+        "delay": 500,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/p27.png",
+            "origin": {
+              "x": 16,
+              "y": 30
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -30
+              },
+              "navel": {
+                "x": -3,
+                "y": -19
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/p26.png",
+            "origin": {
+              "x": 7,
+              "y": 8
+            },
+            "map": {
+              "navel": {
+                "x": -11,
+                "y": 1
+              },
+              "hand": {
+                "x": -6,
+                "y": 6
+              }
+            },
+            "z": "armOverHair"
+          },
+          "lHand": {
+            "file": "character/skins/2002/frames/p15.png",
+            "origin": {
+              "x": 15,
+              "y": 23
+            },
+            "map": {
+              "handMove": {
+                "x": -13,
+                "y": -19
+              }
+            },
+            "z": "handBelowWeapon"
+          },
+          "rHand": {
+            "file": "character/skins/2002/frames/p25.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "map": {
+              "navel": {
+                "x": -4,
+                "y": -4
+              }
+            },
+            "z": "handOverHair"
+          }
+        }
+      },
+      {
+        "delay": 500,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/alert_2_body.png",
+            "origin": {
+              "x": 16,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -31
+              },
+              "navel": {
+                "x": -3,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/alert_2_arm.png",
+            "origin": {
+              "x": 6,
+              "y": 10
+            },
+            "map": {
+              "navel": {
+                "x": -11,
+                "y": -1
+              },
+              "hand": {
+                "x": -5,
+                "y": 5
+              }
+            },
+            "z": "armOverHair"
+          },
+          "lHand": {
+            "file": "character/skins/2002/frames/p15.png",
+            "origin": {
+              "x": 15,
+              "y": 22
+            },
+            "map": {
+              "handMove": {
+                "x": -15,
+                "y": -17
+              }
+            },
+            "z": "handBelowWeapon"
+          },
+          "rHand": {
+            "file": "character/skins/2002/frames/p25.png",
+            "origin": {
+              "x": 4,
+              "y": 4
+            },
+            "map": {
+              "navel": {
+                "x": -4,
+                "y": -6
+              }
+            },
+            "z": "handOverHair"
+          }
+        }
+      }
+    ],
+    "prone": [
+      {
+        "delay": 200,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/prone_0_body.png",
+            "origin": {
+              "x": 47,
+              "y": 15
+            },
+            "map": {
+              "neck": {
+                "x": -23,
+                "y": -4
+              },
+              "navel": {
+                "x": -7,
+                "y": -3
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/prone_0_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": 7,
+                "y": 0
+              },
+              "hand": {
+                "x": -2,
+                "y": -2
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      }
+    ],
+    "proneStab": [
+      {
+        "delay": 300,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/proneStab_0_body.png",
+            "origin": {
+              "x": 47,
+              "y": 15
+            },
+            "map": {
+              "neck": {
+                "x": -23,
+                "y": -4
+              },
+              "navel": {
+                "x": -7,
+                "y": -3
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/proneStab_0_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": 7,
+                "y": 0
+              },
+              "hand": {
+                "x": -2,
+                "y": -2
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 400,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/proneStab_1_body.png",
+            "origin": {
+              "x": 47,
+              "y": 15
+            },
+            "map": {
+              "neck": {
+                "x": -23,
+                "y": -4
+              },
+              "navel": {
+                "x": -7,
+                "y": -3
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/proneStab_1_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": 22,
+                "y": -1
+              },
+              "hand": {
+                "x": -3,
+                "y": -2
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      }
+    ],
+    "swingP1": [
+      {
+        "delay": 300,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingP1_0_body.png",
+            "origin": {
+              "x": 19,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -32
+              },
+              "navel": {
+                "x": -7,
+                "y": -20
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingP1_0_arm.png",
+            "origin": {
+              "x": 5,
+              "y": 9
+            },
+            "map": {
+              "navel": {
+                "x": 3,
+                "y": 21
+              },
+              "hand": {
+                "x": 5,
+                "y": -5
+              }
+            },
+            "z": "armOverHairBelowWeapon"
+          },
+          "armOverHair": {
+            "file": "character/skins/2002/frames/swingP1_0_armOverHair.png",
+            "origin": {
+              "x": 9,
+              "y": 13
+            },
+            "map": {
+              "navel": {
+                "x": -14,
+                "y": 19
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 150,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingP1_1_body.png",
+            "origin": {
+              "x": 38,
+              "y": 31
+            },
+            "map": {
+              "neck": {
+                "x": -19,
+                "y": -30
+              },
+              "navel": {
+                "x": -13,
+                "y": -17
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingP1_1_arm.png",
+            "origin": {
+              "x": 10,
+              "y": 10
+            },
+            "map": {
+              "navel": {
+                "x": 9,
+                "y": 16
+              },
+              "hand": {
+                "x": -6,
+                "y": -6
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 350,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/swingP1_2_body.png",
+            "origin": {
+              "x": 35,
+              "y": 28
+            },
+            "map": {
+              "neck": {
+                "x": -33,
+                "y": -25
+              },
+              "navel": {
+                "x": -23,
+                "y": -16
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/swingP1_2_arm.png",
+            "origin": {
+              "x": 10,
+              "y": 8
+            },
+            "map": {
+              "navel": {
+                "x": 10,
+                "y": -1
+              },
+              "hand": {
+                "x": -6,
+                "y": 10
+              }
+            },
+            "z": "arm"
+          }
+        }
+      }
+    ],
+    "stabT1": [
+      {
+        "delay": 300,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/stabT1_0_body.png",
+            "origin": {
+              "x": 25,
+              "y": 32
+            },
+            "map": {
+              "neck": {
+                "x": -18,
+                "y": -28
+              },
+              "navel": {
+                "x": -9,
+                "y": -19
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/stabT1_0_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -7,
+                "y": 6
+              },
+              "hand": {
+                "x": 13,
+                "y": 4
+              }
+            },
+            "z": "armBelowHead"
+          }
+        }
+      },
+      {
+        "delay": 100,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/stabT1_1_body.png",
+            "origin": {
+              "x": 32,
+              "y": 29
+            },
+            "map": {
+              "neck": {
+                "x": -31,
+                "y": -24
+              },
+              "navel": {
+                "x": -24,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/stabT1_1_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -9,
+                "y": 6
+              },
+              "hand": {
+                "x": 8,
+                "y": 5
+              }
+            },
+            "z": "armBelowHead"
+          }
+        }
+      },
+      {
+        "delay": 350,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/stabT1_2_body.png",
+            "origin": {
+              "x": 58,
+              "y": 25
+            },
+            "map": {
+              "neck": {
+                "x": -35,
+                "y": -23
+              },
+              "navel": {
+                "x": -29,
+                "y": -14
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/stabT1_2_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": 0,
+                "y": 4
+              },
+              "hand": {
+                "x": -3,
+                "y": 0
+              }
+            },
+            "z": "armBelowHead"
+          }
+        }
+      }
+    ],
+    "shoot2": [
+      {
+        "delay": 160,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/shoot2_0_body.png",
+            "origin": {
+              "x": 24,
+              "y": 30
+            },
+            "map": {
+              "neck": {
+                "x": -5,
+                "y": -31
+              },
+              "navel": {
+                "x": -6,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/shoot2_0_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -6,
+                "y": 5
+              },
+              "hand": {
+                "x": -2,
+                "y": 0
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 160,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/shoot2_0_body.png",
+            "origin": {
+              "x": 24,
+              "y": 30
+            },
+            "map": {
+              "neck": {
+                "x": -5,
+                "y": -31
+              },
+              "navel": {
+                "x": -6,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/shoot2_1_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": 8,
+                "y": 10
+              },
+              "hand": {
+                "x": 11,
+                "y": 5
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 250,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/shoot2_0_body.png",
+            "origin": {
+              "x": 24,
+              "y": 30
+            },
+            "map": {
+              "neck": {
+                "x": -5,
+                "y": -31
+              },
+              "navel": {
+                "x": -6,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/shoot2_2_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -5,
+                "y": 9
+              },
+              "hand": {
+                "x": -17,
+                "y": -2
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 100,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/shoot2_0_body.png",
+            "origin": {
+              "x": 24,
+              "y": 30
+            },
+            "map": {
+              "neck": {
+                "x": -5,
+                "y": -31
+              },
+              "navel": {
+                "x": -6,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/shoot2_3_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -6,
+                "y": 4
+              },
+              "hand": {
+                "x": -5,
+                "y": -8
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      },
+      {
+        "delay": 150,
+        "parts": {
+          "body": {
+            "file": "character/skins/2002/frames/shoot2_4_body.png",
+            "origin": {
+              "x": 22,
+              "y": 30
+            },
+            "map": {
+              "neck": {
+                "x": -4,
+                "y": -31
+              },
+              "navel": {
+                "x": -6,
+                "y": -18
+              }
+            },
+            "z": "body"
+          },
+          "arm": {
+            "file": "character/skins/2002/frames/shoot2_4_arm.png",
+            "origin": {
+              "x": 7,
+              "y": 7
+            },
+            "map": {
+              "navel": {
+                "x": -8,
+                "y": 5
+              },
+              "hand": {
+                "x": -8,
+                "y": -8
+              }
+            },
+            "z": "armOverHair"
+          }
+        }
+      }
+    ]
+  },
+  "head": {
+    "front": [
+      {
+        "delay": 200,
+        "parts": {
+          "head": {
+            "file": "character/skins/2002/frames/head_front.png",
+            "origin": {
+              "x": 19,
+              "y": 17
+            },
+            "map": {
+              "neck": {
+                "x": 0,
+                "y": 15
+              },
+              "earOverHead": {
+                "x": 15,
+                "y": 10
+              },
+              "earBelowHead": {
+                "x": -17,
+                "y": 9
+              },
+              "brow": {
+                "x": -4,
+                "y": -5
+              }
+            },
+            "z": "head"
+          }
+        }
+      }
+    ],
+    "back": [
+      {
+        "delay": 200,
+        "parts": {
+          "head": {
+            "file": "character/skins/2002/frames/head_back.png",
+            "origin": {
+              "x": 20,
+              "y": 17
+            },
+            "map": {
+              "neck": {
+                "x": 0,
+                "y": 15
+              },
+              "brow": {
+                "x": -4,
+                "y": -5
+              }
+            },
+            "z": "backHead"
+          }
+        }
+      }
+    ]
+  }
+}

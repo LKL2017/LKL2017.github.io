@@ -1,0 +1,17 @@
+{
+  "id": 3010060,
+  "name": "Noblesse Chair",
+  "zhName": "Noblesse Chair",
+  "description": "A chair makes you feel like you're sitting in the lap of luxury. Also recovers 50 HP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010060/frames/0.png",
+      "origin": {
+        "x": 26,
+        "y": 40
+      },
+      "delay": 0
+    }
+  ]
+}

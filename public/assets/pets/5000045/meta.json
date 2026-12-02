@@ -1,0 +1,96 @@
+{
+  "id": 5000045,
+  "name": "Skunk",
+  "zhName": "小蝙蝠",
+  "iconPath": "pets/5000045/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000045/frames/stand0_0.png",
+        "origin": {
+          "x": 22,
+          "y": 45
+        },
+        "width": 57,
+        "height": 45,
+        "delay": 600
+      },
+      {
+        "file": "pets/5000045/frames/stand0_1.png",
+        "origin": {
+          "x": 22,
+          "y": 45
+        },
+        "width": 57,
+        "height": 45,
+        "delay": 600
+      },
+      {
+        "file": "pets/5000045/frames/stand0_2.png",
+        "origin": {
+          "x": 22,
+          "y": 45
+        },
+        "width": 57,
+        "height": 45,
+        "delay": 600
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000045/frames/move_0.png",
+        "origin": {
+          "x": 20,
+          "y": 45
+        },
+        "width": 61,
+        "height": 44,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000045/frames/move_1.png",
+        "origin": {
+          "x": 20,
+          "y": 45
+        },
+        "width": 55,
+        "height": 47,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000045/frames/move_2.png",
+        "origin": {
+          "x": 20,
+          "y": 45
+        },
+        "width": 53,
+        "height": 45,
+        "delay": 200
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000045/frames/jump_0.png",
+        "origin": {
+          "x": 23,
+          "y": 46
+        },
+        "width": 61,
+        "height": 44,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000045/frames/hang_0.png",
+        "origin": {
+          "x": 16,
+          "y": 45
+        },
+        "width": 43,
+        "height": 45,
+        "delay": 160
+      }
+    ]
+  }
+}

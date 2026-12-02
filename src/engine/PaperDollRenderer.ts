@@ -1,5 +1,5 @@
 import { ColorMatrixFilter, Container, Graphics, Sprite, Texture } from 'pixi.js';
-import { assetLoader, resolveRelativeToJson } from './AssetLoader';
+import { assetLoader, resolveAssetUrl, resolveRelativeToJson } from './AssetLoader';
 import { buildPixelChatBalloon, buildPixelNameTag, prewarmUiAtlas } from './PixelUiFactory';
 import {
   canShowShield,
@@ -25,6 +25,8 @@ import type {
   HairColorKey,
 } from '../types/game';
 import { HAIR_COLORS } from '../types/game';
+
+export type PrewarmProfile = 'player' | 'bot' | 'preview' | 'mobile-showcase';
 
 export interface AttackStrikeEvent {
   pose: AttackPose;
@@ -210,8 +212,16 @@ export class PaperDollRenderer {
   private dirtyRender = true;
   private retryFrameMs = 0;
   private isLoaded = false;
+  private externalAttackActive = false;
+  private prewarmProfile: PrewarmProfile;
+  private activeAssetUrls = new Set<string>();
 
-  constructor(initialAppearance: AvatarAppearance, displayName?: string) {
+  constructor(
+    initialAppearance: AvatarAppearance,
+    displayName?: string,
+    prewarmProfile: PrewarmProfile = 'player',
+  ) {
+    this.prewarmProfile = prewarmProfile;
     prewarmUiAtlas();
     this.appearance = {
       ...initialAppearance,
@@ -305,11 +315,40 @@ export class PaperDollRenderer {
   }
 
   isAttackPlaying(): boolean {
-    return this.activeAttack !== null;
+    return this.activeAttack !== null || this.externalAttackActive;
+  }
+
+  hasPose(pose: CharacterPose): boolean {
+    return Boolean(this.skinBundle?.data.body[pose]?.length);
+  }
+
+  getBodyFrameDelays(pose: AttackPose): number[] {
+    const frames = this.skinBundle?.data.body[pose] ?? this.skinBundle?.data.body.swingO1 ?? [];
+    return frames.map((f) => f.delay ?? 200);
+  }
+
+  setExternalAttackFrame(pose: AttackPose | null, frameIdx: number): void {
+    if (pose === null) {
+      this.externalAttackActive = false;
+      return;
+    }
+    this.externalAttackActive = true;
+    this.activeAttack = null;
+    if (this.pose !== pose || this.poseFrameIdx !== frameIdx) {
+      this.pose = pose;
+      this.poseFrameIdx = frameIdx;
+      this.poseElapsedMs = 0;
+      this.dirtyRender = true;
+    }
+  }
+
+  triggerAfterimage(pose: AttackPose, speedScale: number): void {
+    this.spawnAfterimageForAttack(pose, speedScale);
   }
 
   cancelAttack(): void {
     this.activeAttack = null;
+    this.externalAttackActive = false;
     this.clearAfterimage();
   }
 
@@ -467,22 +506,53 @@ export class PaperDollRenderer {
     this.prewarmCorePoseTextures();
   }
 
+  setPrewarmProfile(profile: PrewarmProfile): void {
+    this.prewarmProfile = profile;
+  }
+
+  getActiveAssetUrls(): Set<string> {
+    return new Set(this.activeAssetUrls);
+  }
+
   private prewarmCorePoseTextures(): void {
     const urls = new Set<string>();
-    const warmPoses = Array.from(
-      new Set<CharacterPose>([
-        this.weaponProfile.standPose,
-        this.weaponProfile.walkPose,
-        'stand1',
-        'walk1',
-        'jump',
-        'ladder',
-        'rope',
-        'prone',
-        'proneStab',
-        ...this.weaponProfile.attackPoses,
-      ]),
-    );
+    const warmPoses: CharacterPose[] =
+      this.prewarmProfile === 'bot'
+        ? Array.from(
+            new Set<CharacterPose>([
+              this.weaponProfile.standPose,
+              this.weaponProfile.walkPose,
+              'stand1',
+              'walk1',
+              'jump',
+              'sit',
+            ]),
+          )
+        : this.prewarmProfile === 'preview'
+          ? [this.pose]
+          : this.prewarmProfile === 'mobile-showcase'
+            ? Array.from(
+                new Set<CharacterPose>(
+                  [
+                    this.weaponProfile.standPose,
+                    ...(this.weaponProfile.attackPoses[0] ? [this.weaponProfile.attackPoses[0]] : []),
+                  ],
+                ),
+              )
+            : Array.from(
+                new Set<CharacterPose>([
+                  this.weaponProfile.standPose,
+                  this.weaponProfile.walkPose,
+                  'stand1',
+                  'walk1',
+                  'jump',
+                  'ladder',
+                  'rope',
+                  'prone',
+                  'proneStab',
+                  ...this.weaponProfile.attackPoses,
+                ]),
+              );
 
     if (this.skinBundle) {
       const { data, basePath } = this.skinBundle;
@@ -523,16 +593,30 @@ export class PaperDollRenderer {
       }
     }
 
-    // Prewarm weapon slash afterimage textures so the very first attack shows immediately
-    if (this.weaponProfile.afterImageType) {
-      for (const pose of [...this.weaponProfile.attackPoses, 'proneStab' as const]) {
+    if (this.chairBundle && (this.prewarmProfile === 'bot' || this.pose === 'sit')) {
+      for (const cf of this.chairBundle.data.frames) {
+        if (cf.file) urls.add(resolveRelativeToJson(this.chairBundle.basePath, cf.file));
+      }
+    }
+
+    // Prewarm weapon slash afterimage textures only for active player
+    if (
+      (this.prewarmProfile === 'player' || this.prewarmProfile === 'mobile-showcase') &&
+      this.weaponProfile.afterImageType
+    ) {
+      const afterimagePoses =
+        this.prewarmProfile === 'mobile-showcase'
+          ? this.weaponProfile.attackPoses.slice(0, 1)
+          : [...this.weaponProfile.attackPoses, 'proneStab' as const];
+      for (const pose of afterimagePoses) {
         const ai = assetLoader.getAfterimageAction(this.weaponProfile.afterImageType, pose);
         for (const f of ai?.frames ?? []) {
-          if (f.file) urls.add(f.file);
+          if (f.file) urls.add(resolveAssetUrl(f.file));
         }
       }
     }
 
+    this.activeAssetUrls = new Set(urls);
     for (const url of urls) {
       if (url) void assetLoader.loadTexture(url);
     }
@@ -694,7 +778,7 @@ export class PaperDollRenderer {
       if (this.previewAttackPauseMs <= 0) {
         this.playAttack();
       }
-    } else if (advancePose && bodyFrames.length > 1) {
+    } else if (!this.externalAttackActive && advancePose && bodyFrames.length > 1) {
       const currentFrame = bodyFrames[this.poseFrameIdx % bodyFrames.length];
       const delay = Math.max(60, Math.abs(currentFrame?.delay ?? 200));
       this.poseElapsedMs += deltaMs;

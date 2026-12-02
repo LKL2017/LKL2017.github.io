@@ -1,0 +1,17 @@
+{
+  "id": 3010111,
+  "name": "Tiger Skin Chair",
+  "zhName": "Tiger Skin Chair",
+  "description": "Lean back on this imposing Tiger Skin Chair to restore 50 HP and 30 MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010111/frames/0.png",
+      "origin": {
+        "x": 42,
+        "y": 62
+      },
+      "delay": 0
+    }
+  ]
+}

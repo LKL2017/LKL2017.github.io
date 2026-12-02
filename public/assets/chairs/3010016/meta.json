@@ -1,0 +1,17 @@
+{
+  "id": 3010016,
+  "name": "Grey Seal Cushion",
+  "zhName": "Grey Seal Cushion",
+  "description": "An adorable grey cushion that resembles a seal.  Recovers HP 60 every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010016/frames/0.png",
+      "origin": {
+        "x": 25,
+        "y": -19
+      },
+      "delay": 0
+    }
+  ]
+}

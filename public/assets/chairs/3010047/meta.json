@@ -1,0 +1,33 @@
+{
+  "id": 3010047,
+  "name": "Dragon Chair(Abyss)",
+  "zhName": "Dragon Chair(Abyss)",
+  "description": "Abyss will comfort your mind. Recovers 60 MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010047/frames/0.png",
+      "origin": {
+        "x": 82,
+        "y": 55
+      },
+      "delay": 2400
+    },
+    {
+      "file": "chairs/3010047/frames/1.png",
+      "origin": {
+        "x": 82,
+        "y": 55
+      },
+      "delay": 96
+    },
+    {
+      "file": "chairs/3010047/frames/2.png",
+      "origin": {
+        "x": 82,
+        "y": 55
+      },
+      "delay": 120
+    }
+  ]
+}

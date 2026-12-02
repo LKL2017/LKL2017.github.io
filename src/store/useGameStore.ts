@@ -2,16 +2,14 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { AssetManifest, ItemCategory } from '../types/assets';
 import type {
-  ActiveModal,
   AvatarAppearance,
   AvatarEquips,
-  FaceExpression,
   HairColorKey,
   JobId,
-  MegaphoneMessage,
   OutfitPreset,
 } from '../types/game';
 import { HAIR_COLORS } from '../types/game';
+import { useRuntimeStore } from './useRuntimeStore';
 
 export const TRANSPARENT_IDS = {
   cap: 1002186,
@@ -23,12 +21,6 @@ export const TRANSPARENT_IDS = {
 } as const;
 
 export interface GameState {
-  // Boot & Manifest (not persisted)
-  manifest: AssetManifest | null;
-  assetsReady: boolean;
-  assetsError: string | null;
-  setManifest: (manifest: AssetManifest | null, error?: string | null) => void;
-
   // Player identity & appearance (persisted)
   playerName: string;
   job: JobId;
@@ -42,64 +34,20 @@ export interface GameState {
   unlockedItems: number[];
   gachaPullCount: number;
 
-  // World & UI state
+  // World & crowd preferences (persisted)
   currentMapId: number;
-  currentMapBounds: {
-    mapId: number;
-    originX: number;
-    originY: number;
-    imgWidth: number;
-    imgHeight: number;
-  } | null;
-  playerWorldPos: { x: number; y: number };
-  isSitting: boolean;
-  sitToggleSignal: number;
-  expression: FaceExpression;
-  expressionUntil: number;
-  activeModal: ActiveModal;
-  hudHidden: boolean;
-  debugFootholds: boolean;
-
-  // Crowd & Mob toggles
   botsEnabled: boolean;
-  mobSpawnSignal: number;
-  bossSpawnSignal: number;
-  mobClearSignal: number;
-  activeMobCount: number;
 
-  // Audio
+  // Audio (persisted)
   bgmVolume: number;
   sfxVolume: number;
   muted: boolean;
-
-  // Megaphones (not persisted)
-  megaphones: MegaphoneMessage[];
 
   // Actions
   setPlayerName: (name: string) => void;
   setJob: (job: JobId) => void;
   setCurrentMapId: (mapId: number) => void;
-  setCurrentMapBounds: (
-    bounds: {
-      mapId: number;
-      originX: number;
-      originY: number;
-      imgWidth: number;
-      imgHeight: number;
-    } | null,
-  ) => void;
-  setPlayerWorldPos: (x: number, y: number) => void;
-  setSitting: (sitting: boolean) => void;
-  toggleSitting: () => void;
-  triggerExpression: (expr: FaceExpression, durationMs?: number) => void;
-  setActiveModal: (modal: ActiveModal) => void;
-  toggleHudHidden: () => void;
-  toggleDebugFootholds: () => void;
   setBotsEnabled: (enabled: boolean) => void;
-  triggerMobSpawn: () => void;
-  triggerBossSpawn: () => void;
-  triggerMobClear: () => void;
-  setActiveMobCount: (count: number) => void;
 
   // Appearance actions
   setSkinId: (skinId: number) => void;
@@ -115,8 +63,6 @@ export interface GameState {
   deletePreset: (presetId: string) => void;
   unlockItem: (kind: 'hair' | 'face' | 'chair' | 'item', id: number) => boolean;
   incrementGachaPulls: (count: number) => void;
-  pushMegaphone: (text: string, style?: 'blue' | 'red' | 'gold') => void;
-  pruneMegaphones: () => void;
 
   // Audio actions
   setBgmVolume: (v: number) => void;
@@ -177,16 +123,6 @@ export function categoryToEquipSlot(
 export const useGameStore = create<GameState>()(
   persist(
     (set, get) => ({
-      manifest: null,
-      assetsReady: false,
-      assetsError: null,
-      setManifest: (manifest, error = null) =>
-        set({
-          manifest,
-          assetsReady: manifest !== null,
-          assetsError: error,
-        }),
-
       playerName: '枫叶旅人',
       job: 'thief',
       appearance: DEFAULT_APPEARANCE,
@@ -200,45 +136,19 @@ export const useGameStore = create<GameState>()(
       gachaPullCount: 0,
 
       currentMapId: 100000000,
-      currentMapBounds: null,
-      playerWorldPos: { x: 0, y: 0 },
-      isSitting: false,
-      sitToggleSignal: 0,
-      expression: 'default',
-      expressionUntil: 0,
-      activeModal: 'none',
-      hudHidden: false,
-      debugFootholds: false,
-
       botsEnabled: true,
-      mobSpawnSignal: 0,
-      bossSpawnSignal: 0,
-      mobClearSignal: 0,
-      activeMobCount: 0,
 
       bgmVolume: 0.45,
       sfxVolume: 0.65,
       muted: false,
 
-      megaphones: [],
-
       setPlayerName: (playerName) => set({ playerName: playerName.trim().slice(0, 14) || '枫叶旅人' }),
       setJob: (job) => set({ job }),
-      setCurrentMapId: (currentMapId) => set({ currentMapId, isSitting: false }),
-      setCurrentMapBounds: (currentMapBounds) => set({ currentMapBounds }),
-      setPlayerWorldPos: (x, y) => set({ playerWorldPos: { x, y } }),
-      setSitting: (isSitting) => set({ isSitting }),
-      toggleSitting: () => set((s) => ({ sitToggleSignal: s.sitToggleSignal + 1 })),
-      triggerExpression: (expression, durationMs = 3500) =>
-        set({ expression, expressionUntil: Date.now() + durationMs }),
-      setActiveModal: (activeModal) => set({ activeModal }),
-      toggleHudHidden: () => set((s) => ({ hudHidden: !s.hudHidden })),
-      toggleDebugFootholds: () => set((s) => ({ debugFootholds: !s.debugFootholds })),
+      setCurrentMapId: (currentMapId) => {
+        set({ currentMapId });
+        useRuntimeStore.getState().setSitting(false);
+      },
       setBotsEnabled: (botsEnabled) => set({ botsEnabled }),
-      triggerMobSpawn: () => set((s) => ({ mobSpawnSignal: s.mobSpawnSignal + 1 })),
-      triggerBossSpawn: () => set((s) => ({ bossSpawnSignal: s.bossSpawnSignal + 1 })),
-      triggerMobClear: () => set((s) => ({ mobClearSignal: s.mobClearSignal + 1 })),
-      setActiveMobCount: (activeMobCount) => set({ activeMobCount }),
 
       setSkinId: (skinId) =>
         set((s) => ({ appearance: { ...s.appearance, skinId } })),
@@ -280,9 +190,10 @@ export const useGameStore = create<GameState>()(
           const nextEquips: AvatarEquips = { ...s.appearance.equips };
           let nextLastCoat = s.lastCoatId ?? 1040002;
           let nextLastPants = s.lastPantsId ?? 1060002;
+          const manifest = useRuntimeStore.getState().manifest;
 
           const resolveValidFallback = (cat: 'coat' | 'pants', preferredId: number): number => {
-            const list = s.manifest?.items[cat];
+            const list = manifest?.items[cat];
             if (!list || list.length === 0) return preferredId;
             return list.some((it) => it.id === preferredId) ? preferredId : list[0].id;
           };
@@ -333,7 +244,7 @@ export const useGameStore = create<GameState>()(
         })),
 
       applyTransparentSet: () => {
-        const manifest = get().manifest;
+        const manifest = useRuntimeStore.getState().manifest;
         const hasItem = (cat: ItemCategory, id: number) =>
           !!manifest?.items[cat]?.some((x) => x.id === id);
 
@@ -421,24 +332,6 @@ export const useGameStore = create<GameState>()(
 
       incrementGachaPulls: (count) =>
         set((s) => ({ gachaPullCount: s.gachaPullCount + count })),
-
-      pushMegaphone: (text, style = 'blue') =>
-        set((s) => ({
-          megaphones: [
-            ...s.megaphones.slice(-4),
-            {
-              id: `mega_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-              text,
-              style,
-              createdAt: Date.now(),
-            },
-          ],
-        })),
-
-      pruneMegaphones: () =>
-        set((s) => ({
-          megaphones: s.megaphones.filter((m) => Date.now() - m.createdAt < 11000),
-        })),
 
       setBgmVolume: (bgmVolume) => set({ bgmVolume: Math.max(0, Math.min(1, bgmVolume)) }),
       setSfxVolume: (sfxVolume) => set({ sfxVolume: Math.max(0, Math.min(1, sfxVolume)) }),

@@ -1,0 +1,176 @@
+{
+  "id": 5000066,
+  "name": "Baby Tiger",
+  "zhName": "Baby Tiger",
+  "iconPath": "pets/5000066/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000066/frames/stand0_0.png",
+        "origin": {
+          "x": 28,
+          "y": 44
+        },
+        "width": 61,
+        "height": 47,
+        "delay": 210
+      },
+      {
+        "file": "pets/5000066/frames/stand0_1.png",
+        "origin": {
+          "x": 28,
+          "y": 44
+        },
+        "width": 59,
+        "height": 47,
+        "delay": 210
+      },
+      {
+        "file": "pets/5000066/frames/stand0_2.png",
+        "origin": {
+          "x": 28,
+          "y": 44
+        },
+        "width": 62,
+        "height": 47,
+        "delay": 210
+      },
+      {
+        "file": "pets/5000066/frames/stand0_3.png",
+        "origin": {
+          "x": 28,
+          "y": 44
+        },
+        "width": 67,
+        "height": 47,
+        "delay": 210
+      },
+      {
+        "file": "pets/5000066/frames/stand0_4.png",
+        "origin": {
+          "x": 28,
+          "y": 44
+        },
+        "width": 65,
+        "height": 47,
+        "delay": 210
+      },
+      {
+        "file": "pets/5000066/frames/stand0_5.png",
+        "origin": {
+          "x": 28,
+          "y": 44
+        },
+        "width": 61,
+        "height": 47,
+        "delay": 210
+      },
+      {
+        "file": "pets/5000066/frames/stand0_6.png",
+        "origin": {
+          "x": 28,
+          "y": 44
+        },
+        "width": 59,
+        "height": 47,
+        "delay": 210
+      },
+      {
+        "file": "pets/5000066/frames/stand0_7.png",
+        "origin": {
+          "x": 28,
+          "y": 44
+        },
+        "width": 62,
+        "height": 47,
+        "delay": 210
+      },
+      {
+        "file": "pets/5000066/frames/stand0_8.png",
+        "origin": {
+          "x": 28,
+          "y": 44
+        },
+        "width": 67,
+        "height": 47,
+        "delay": 210
+      },
+      {
+        "file": "pets/5000066/frames/stand0_9.png",
+        "origin": {
+          "x": 28,
+          "y": 44
+        },
+        "width": 65,
+        "height": 47,
+        "delay": 210
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000066/frames/move_0.png",
+        "origin": {
+          "x": 28,
+          "y": 46
+        },
+        "width": 59,
+        "height": 49,
+        "delay": 190
+      },
+      {
+        "file": "pets/5000066/frames/move_1.png",
+        "origin": {
+          "x": 32,
+          "y": 48
+        },
+        "width": 64,
+        "height": 47,
+        "delay": 190
+      },
+      {
+        "file": "pets/5000066/frames/move_2.png",
+        "origin": {
+          "x": 35,
+          "y": 45
+        },
+        "width": 67,
+        "height": 48,
+        "delay": 190
+      },
+      {
+        "file": "pets/5000066/frames/move_3.png",
+        "origin": {
+          "x": 32,
+          "y": 44
+        },
+        "width": 65,
+        "height": 47,
+        "delay": 190
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000066/frames/jump_0.png",
+        "origin": {
+          "x": 32,
+          "y": 57
+        },
+        "width": 59,
+        "height": 57,
+        "delay": 240
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000066/frames/hang_0.png",
+        "origin": {
+          "x": 23,
+          "y": 69
+        },
+        "width": 43,
+        "height": 69,
+        "delay": 240
+      }
+    ]
+  }
+}

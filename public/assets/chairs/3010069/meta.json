@@ -1,0 +1,17 @@
+{
+  "id": 3010069,
+  "name": "Yellow Robot Chair",
+  "zhName": "Yellow Robot Chair",
+  "description": "Perch yourself on the hand of this powerful yellow robot to recover 50 HP and 30 MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010069/frames/0.png",
+      "origin": {
+        "x": 111,
+        "y": 35
+      },
+      "delay": 0
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": 3010040,
+  "name": "The Stirge Seat",
+  "zhName": "The Stirge Seat",
+  "description": "A chair hand-crafted by Stirgeman for aspiring superheroes! Recovers 50 HP and 50 MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010040/frames/0.png",
+      "origin": {
+        "x": 24,
+        "y": 48
+      },
+      "delay": 0
+    }
+  ]
+}

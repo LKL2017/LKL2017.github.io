@@ -114,7 +114,6 @@ export class MobSpawnerSystem {
   constructor(onCountChange?: (count: number) => void) {
     this.onCountChange = onCountChange;
     this.layer.addChild(this.mobLayer, this.dropLayer, this.damageLayer);
-    this.ensureCombatTextures();
   }
 
   private ensureCombatTextures(): void {
@@ -730,8 +729,9 @@ export class MobSpawnerSystem {
       }
 
       if (drop.pickedByPlayer) {
-        drop.x += (playerX - drop.x) * Math.min(1, dt * 14);
-        drop.y += (playerY - 26 - drop.y) * Math.min(1, dt * 14);
+        const pullBlend = 1 - Math.exp(-14 * dt);
+        drop.x += (playerX - drop.x) * pullBlend;
+        drop.y += (playerY - 26 - drop.y) * pullBlend;
         drop.sprite.alpha = Math.max(0, drop.sprite.alpha - dt * 4);
         if (Math.hypot(drop.x - playerX, drop.y - (playerY - 26)) < 14 || drop.sprite.alpha <= 0.05) {
           this.destroyNode(drop.sprite);

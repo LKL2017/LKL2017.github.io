@@ -1,0 +1,296 @@
+{
+  "id": 5000060,
+  "name": "Pink Bean",
+  "zhName": "Pink Bean",
+  "iconPath": "pets/5000060/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000060/frames/stand0_0.png",
+        "origin": {
+          "x": 12,
+          "y": 34
+        },
+        "width": 34,
+        "height": 35,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_1.png",
+        "origin": {
+          "x": 12,
+          "y": 33
+        },
+        "width": 37,
+        "height": 34,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_2.png",
+        "origin": {
+          "x": 12,
+          "y": 34
+        },
+        "width": 41,
+        "height": 35,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_3.png",
+        "origin": {
+          "x": 12,
+          "y": 35
+        },
+        "width": 36,
+        "height": 36,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_4.png",
+        "origin": {
+          "x": 12,
+          "y": 34
+        },
+        "width": 34,
+        "height": 35,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_5.png",
+        "origin": {
+          "x": 12,
+          "y": 33
+        },
+        "width": 37,
+        "height": 34,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_6.png",
+        "origin": {
+          "x": 12,
+          "y": 34
+        },
+        "width": 41,
+        "height": 35,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_7.png",
+        "origin": {
+          "x": 12,
+          "y": 35
+        },
+        "width": 36,
+        "height": 36,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_8.png",
+        "origin": {
+          "x": 12,
+          "y": 34
+        },
+        "width": 34,
+        "height": 35,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_9.png",
+        "origin": {
+          "x": 12,
+          "y": 33
+        },
+        "width": 37,
+        "height": 34,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_10.png",
+        "origin": {
+          "x": 12,
+          "y": 34
+        },
+        "width": 41,
+        "height": 35,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_11.png",
+        "origin": {
+          "x": 12,
+          "y": 35
+        },
+        "width": 36,
+        "height": 36,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_12.png",
+        "origin": {
+          "x": 12,
+          "y": 34
+        },
+        "width": 34,
+        "height": 35,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_13.png",
+        "origin": {
+          "x": 12,
+          "y": 33
+        },
+        "width": 37,
+        "height": 34,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_14.png",
+        "origin": {
+          "x": 12,
+          "y": 34
+        },
+        "width": 41,
+        "height": 35,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/stand0_15.png",
+        "origin": {
+          "x": 12,
+          "y": 35
+        },
+        "width": 36,
+        "height": 36,
+        "delay": 200
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000060/frames/move_0.png",
+        "origin": {
+          "x": 14,
+          "y": 33
+        },
+        "width": 34,
+        "height": 34,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000060/frames/move_1.png",
+        "origin": {
+          "x": 13,
+          "y": 39
+        },
+        "width": 36,
+        "height": 36,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000060/frames/move_2.png",
+        "origin": {
+          "x": 14,
+          "y": 41
+        },
+        "width": 36,
+        "height": 36,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000060/frames/move_3.png",
+        "origin": {
+          "x": 16,
+          "y": 39
+        },
+        "width": 41,
+        "height": 35,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000060/frames/move_4.png",
+        "origin": {
+          "x": 15,
+          "y": 34
+        },
+        "width": 37,
+        "height": 35,
+        "delay": 200
+      },
+      {
+        "file": "pets/5000060/frames/move_5.png",
+        "origin": {
+          "x": 14,
+          "y": 33
+        },
+        "width": 34,
+        "height": 34,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000060/frames/move_6.png",
+        "origin": {
+          "x": 13,
+          "y": 39
+        },
+        "width": 36,
+        "height": 36,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000060/frames/move_7.png",
+        "origin": {
+          "x": 14,
+          "y": 41
+        },
+        "width": 36,
+        "height": 36,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000060/frames/move_8.png",
+        "origin": {
+          "x": 16,
+          "y": 39
+        },
+        "width": 41,
+        "height": 35,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000060/frames/move_9.png",
+        "origin": {
+          "x": 15,
+          "y": 34
+        },
+        "width": 37,
+        "height": 35,
+        "delay": 200
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000060/frames/jump_0.png",
+        "origin": {
+          "x": 23,
+          "y": 41
+        },
+        "width": 50,
+        "height": 36,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000060/frames/hang_0.png",
+        "origin": {
+          "x": 12,
+          "y": 33
+        },
+        "width": 28,
+        "height": 35,
+        "delay": 160
+      }
+    ]
+  }
+}

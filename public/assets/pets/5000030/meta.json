@@ -1,0 +1,136 @@
+{
+  "id": 5000030,
+  "name": "Green Dragon",
+  "zhName": "进化蓝龙",
+  "iconPath": "pets/5000030/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000030/frames/stand0_0.png",
+        "origin": {
+          "x": 31,
+          "y": 77
+        },
+        "width": 60,
+        "height": 60,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000030/frames/stand0_1.png",
+        "origin": {
+          "x": 31,
+          "y": 78
+        },
+        "width": 60,
+        "height": 60,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000030/frames/stand0_2.png",
+        "origin": {
+          "x": 32,
+          "y": 75
+        },
+        "width": 60,
+        "height": 59,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000030/frames/stand0_3.png",
+        "origin": {
+          "x": 33,
+          "y": 75
+        },
+        "width": 59,
+        "height": 58,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000030/frames/stand0_4.png",
+        "origin": {
+          "x": 32,
+          "y": 74
+        },
+        "width": 60,
+        "height": 56,
+        "delay": 160
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000030/frames/move_0.png",
+        "origin": {
+          "x": 31,
+          "y": 77
+        },
+        "width": 59,
+        "height": 59,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000030/frames/move_1.png",
+        "origin": {
+          "x": 31,
+          "y": 78
+        },
+        "width": 60,
+        "height": 59,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000030/frames/move_2.png",
+        "origin": {
+          "x": 32,
+          "y": 75
+        },
+        "width": 64,
+        "height": 59,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000030/frames/move_3.png",
+        "origin": {
+          "x": 33,
+          "y": 75
+        },
+        "width": 65,
+        "height": 58,
+        "delay": 150
+      },
+      {
+        "file": "pets/5000030/frames/move_4.png",
+        "origin": {
+          "x": 32,
+          "y": 74
+        },
+        "width": 63,
+        "height": 55,
+        "delay": 160
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000030/frames/jump_0.png",
+        "origin": {
+          "x": 34,
+          "y": 77
+        },
+        "width": 65,
+        "height": 58,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000030/frames/hang_0.png",
+        "origin": {
+          "x": 51,
+          "y": 63
+        },
+        "width": 4,
+        "height": 4,
+        "delay": 160
+      }
+    ]
+  }
+}

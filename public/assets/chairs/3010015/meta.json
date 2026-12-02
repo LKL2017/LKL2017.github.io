@@ -1,0 +1,17 @@
+{
+  "id": 3010015,
+  "name": "The Red Relaxer",
+  "zhName": "The Red Relaxer",
+  "description": "A chair with magical properties crafted in Ellinia. Restores 35 MP per 10 Seconds while sitting.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010015/frames/0.png",
+      "origin": {
+        "x": 21,
+        "y": -16
+      },
+      "delay": 0
+    }
+  ]
+}

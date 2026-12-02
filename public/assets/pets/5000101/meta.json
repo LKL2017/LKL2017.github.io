@@ -1,0 +1,106 @@
+{
+  "id": 5000101,
+  "name": "White Tiger",
+  "zhName": "White Tiger",
+  "iconPath": "pets/5000101/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000101/frames/stand0_0.png",
+        "origin": {
+          "x": 16,
+          "y": 38
+        },
+        "width": 48,
+        "height": 38,
+        "delay": 1200
+      },
+      {
+        "file": "pets/5000101/frames/stand0_1.png",
+        "origin": {
+          "x": 16,
+          "y": 38
+        },
+        "width": 51,
+        "height": 38,
+        "delay": 60
+      },
+      {
+        "file": "pets/5000101/frames/stand0_2.png",
+        "origin": {
+          "x": 16,
+          "y": 38
+        },
+        "width": 47,
+        "height": 38,
+        "delay": 60
+      },
+      {
+        "file": "pets/5000101/frames/stand0_3.png",
+        "origin": {
+          "x": 16,
+          "y": 38
+        },
+        "width": 51,
+        "height": 38,
+        "delay": 60
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000101/frames/move_0.png",
+        "origin": {
+          "x": 19,
+          "y": 40
+        },
+        "width": 49,
+        "height": 40,
+        "delay": 100
+      },
+      {
+        "file": "pets/5000101/frames/move_1.png",
+        "origin": {
+          "x": 20,
+          "y": 38
+        },
+        "width": 47,
+        "height": 38,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000101/frames/move_2.png",
+        "origin": {
+          "x": 20,
+          "y": 39
+        },
+        "width": 48,
+        "height": 39,
+        "delay": 150
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000101/frames/jump_0.png",
+        "origin": {
+          "x": 18,
+          "y": 40
+        },
+        "width": 55,
+        "height": 37,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000101/frames/hang_0.png",
+        "origin": {
+          "x": 16,
+          "y": 62
+        },
+        "width": 32,
+        "height": 56,
+        "delay": 160
+      }
+    ]
+  }
+}

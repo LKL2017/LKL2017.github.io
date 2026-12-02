@@ -36,6 +36,14 @@ interface FrameAnimInstance {
   elapsedMs: number;
 }
 
+const JOB_SKILL_KEYS: Record<JobId, string[]> = {
+  thief: ['flashJump', 'thief_effect', 'thief_hit'],
+  magician: ['teleport', 'magician_effect', 'magician_hit'],
+  bowman: ['bowman_effect', 'bowman_ball', 'bowman_hit'],
+  warrior: ['warrior_effect', 'warrior_hit'],
+  beginner: ['beginner_ball', 'beginner_hit'],
+};
+
 /**
  * Lightweight, high-nostalgia visual effects for the 5 classic 079 jobs
  * (Flash Jump trail, Teleport burst, Ice Burst, Shuriken fan, Arrow rain, Dragon Roar).
@@ -47,43 +55,49 @@ export class SkillEffectSystem {
   private projTexCache = new Map<string, Texture[]>();
   private skillTexCache = new Map<string, CachedSkillFrame[]>();
   private projWarmStarted = false;
-  private skillWarmStarted = false;
+  private warmedSkillKeys = new Set<string>();
   private screenShakeMs = 0;
 
   constructor() {
     this.prewarmCombatProjectiles();
-    this.prewarmSkillEffects();
   }
 
-  prewarmSkillEffects(): void {
-    if (this.skillWarmStarted) return;
+  private prewarmSkillKey(key: string): void {
+    if (this.warmedSkillKeys.has(key)) return;
     const atlas = assetLoader.getSkillEffects();
-    if (!atlas?.animations) return;
-    this.skillWarmStarted = true;
+    const frames = atlas?.animations?.[key];
+    if (!frames || frames.length === 0) return;
+    this.warmedSkillKeys.add(key);
 
-    for (const [key, frames] of Object.entries(atlas.animations)) {
-      if (!frames || frames.length === 0) continue;
-      void Promise.all(frames.map((f) => assetLoader.loadTexture(f.file))).then((loaded) => {
-        const valid: CachedSkillFrame[] = [];
-        frames.forEach((f, idx) => {
-          const tex = loaded[idx];
-          if (tex && !tex.destroyed) {
-            valid.push({
-              tex,
-              origin: f.origin ?? { x: Math.round(tex.width / 2), y: Math.round(tex.height / 2) },
-              delay: f.delay ?? 75,
-            });
-          }
-        });
-        if (valid.length > 0) {
-          this.skillTexCache.set(key, valid);
+    void Promise.all(frames.map((f) => assetLoader.loadTexture(f.file))).then((loaded) => {
+      const valid: CachedSkillFrame[] = [];
+      frames.forEach((f, idx) => {
+        const tex = loaded[idx];
+        if (tex && !tex.destroyed) {
+          valid.push({
+            tex,
+            origin: f.origin ?? { x: Math.round(tex.width / 2), y: Math.round(tex.height / 2) },
+            delay: f.delay ?? 75,
+          });
         }
       });
+      if (valid.length > 0) {
+        this.skillTexCache.set(key, valid);
+      }
+    });
+  }
+
+  prewarmSkillEffects(job?: JobId): void {
+    const atlas = assetLoader.getSkillEffects();
+    if (!atlas?.animations) return;
+    const keys = job ? JOB_SKILL_KEYS[job] : Object.keys(atlas.animations);
+    for (const key of keys) {
+      this.prewarmSkillKey(key);
     }
   }
 
   private spawnSkillAnim(key: string, px: number, py: number, facing: -1 | 1 = -1): boolean {
-    this.prewarmSkillEffects();
+    this.prewarmSkillKey(key);
     const cached = this.skillTexCache.get(key);
     if (!cached || cached.length === 0) return false;
     const valid = cached.filter((c) => !c.tex.destroyed);
@@ -281,7 +295,7 @@ export class SkillEffectSystem {
   }
 
   spawnJobSkill(job: JobId, px: number, py: number, facing: -1 | 1): void {
-    this.prewarmSkillEffects();
+    this.prewarmSkillEffects(job);
     this.prewarmCombatProjectiles();
 
     if (job === 'thief') {

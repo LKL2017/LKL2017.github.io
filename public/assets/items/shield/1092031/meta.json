@@ -1,0 +1,593 @@
+{
+  "id": 1092031,
+  "name": "Ladybug Shield",
+  "zhName": "Ladybug Shield",
+  "category": "shield",
+  "subCategory": "Shield",
+  "isCash": true,
+  "vslots": [
+    "Si"
+  ],
+  "islots": [
+    "Si"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/shield/1092031/icon.png",
+  "frames": {
+    "alert": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f0.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 13,
+                "y": 3
+              }
+            },
+            "z": "shieldOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f0.png",
+            "origin": {
+              "x": 10,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 13,
+                "y": 2
+              }
+            },
+            "z": "shieldOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f0.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 14,
+                "y": 2
+              }
+            },
+            "z": "shieldOverHair"
+          }
+        }
+      }
+    ],
+    "jump": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 13,
+                "y": 11
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      }
+    ],
+    "ladder": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f2.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": 9
+              }
+            },
+            "z": "backShield"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f2.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": 9
+              }
+            },
+            "z": "backShield"
+          }
+        }
+      }
+    ],
+    "prone": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f3.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 40,
+                "y": 17
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      }
+    ],
+    "proneStab": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f3.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 40,
+                "y": 17
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f3.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 40,
+                "y": 17
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      }
+    ],
+    "rope": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f2.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 3,
+                "y": 9
+              }
+            },
+            "z": "backShield"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f2.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 2,
+                "y": 10
+              }
+            },
+            "z": "backShield"
+          }
+        }
+      }
+    ],
+    "stabO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f0.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 24,
+                "y": 13
+              }
+            },
+            "z": "shieldOverHair"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 10,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 4,
+                "y": 11
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      }
+    ],
+    "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 9,
+                "y": 1
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 11,
+                "y": 2
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 13,
+                "y": 1
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      }
+    ],
+    "swingO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 5,
+                "y": 11
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 10,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -6,
+                "y": 11
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 14,
+                "y": 12
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      }
+    ],
+    "swingO2": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 13,
+                "y": 8
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 10,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 15,
+                "y": 17
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 23,
+                "y": 20
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      }
+    ],
+    "swingO3": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 10,
+              "y": 5
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 28,
+                "y": 14
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 10,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 4,
+                "y": 13
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f1.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": -1,
+                "y": 13
+              }
+            },
+            "z": "shieldBelowBody"
+          }
+        }
+      }
+    ],
+    "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f0.png",
+            "origin": {
+              "x": 9,
+              "y": 7
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 16,
+                "y": 4
+              }
+            },
+            "z": "shield"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f0.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 15,
+                "y": 4
+              }
+            },
+            "z": "shield"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f0.png",
+            "origin": {
+              "x": 9,
+              "y": 7
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 16,
+                "y": 4
+              }
+            },
+            "z": "shield"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "shield": {
+            "file": "items/shield/1092031/frames/f0.png",
+            "origin": {
+              "x": 9,
+              "y": 6
+            },
+            "mapOffset": {
+              "navel": {
+                "x": 15,
+                "y": 6
+              }
+            },
+            "z": "shield"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": 1012017,
+  "name": "Rudolph's Red Nose",
+  "zhName": "Rudolph's Red Nose",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": false,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012017/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012017/frames/f0.png",
+            "origin": {
+              "x": 15,
+              "y": 25
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -8,
+                "y": -35
+              }
+            },
+            "z": "accessoryFace"
+          }
+        }
+      }
+    ]
+  }
+}

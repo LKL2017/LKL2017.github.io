@@ -1,0 +1,146 @@
+{
+  "id": 5000041,
+  "name": "Snowman",
+  "zhName": "橘子蘑菇",
+  "iconPath": "pets/5000041/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000041/frames/stand0_0.png",
+        "origin": {
+          "x": 16,
+          "y": 42
+        },
+        "width": 34,
+        "height": 42,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000041/frames/stand0_1.png",
+        "origin": {
+          "x": 15,
+          "y": 42
+        },
+        "width": 33,
+        "height": 42,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000041/frames/stand0_2.png",
+        "origin": {
+          "x": 15,
+          "y": 42
+        },
+        "width": 34,
+        "height": 42,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000041/frames/stand0_3.png",
+        "origin": {
+          "x": 15,
+          "y": 42
+        },
+        "width": 33,
+        "height": 42,
+        "delay": 240
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000041/frames/move_0.png",
+        "origin": {
+          "x": 15,
+          "y": 44
+        },
+        "width": 34,
+        "height": 42,
+        "delay": 110
+      },
+      {
+        "file": "pets/5000041/frames/move_1.png",
+        "origin": {
+          "x": 19,
+          "y": 49
+        },
+        "width": 33,
+        "height": 45,
+        "delay": 160
+      },
+      {
+        "file": "pets/5000041/frames/move_2.png",
+        "origin": {
+          "x": 19,
+          "y": 48
+        },
+        "width": 35,
+        "height": 46,
+        "delay": 110
+      },
+      {
+        "file": "pets/5000041/frames/move_3.png",
+        "origin": {
+          "x": 18,
+          "y": 49
+        },
+        "width": 35,
+        "height": 48,
+        "delay": 110
+      },
+      {
+        "file": "pets/5000041/frames/move_4.png",
+        "origin": {
+          "x": 16,
+          "y": 50
+        },
+        "width": 38,
+        "height": 50,
+        "delay": 110
+      },
+      {
+        "file": "pets/5000041/frames/move_5.png",
+        "origin": {
+          "x": 13,
+          "y": 44
+        },
+        "width": 37,
+        "height": 44,
+        "delay": 110
+      },
+      {
+        "file": "pets/5000041/frames/move_6.png",
+        "origin": {
+          "x": 16,
+          "y": 41
+        },
+        "width": 43,
+        "height": 41,
+        "delay": 110
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000041/frames/jump_0.png",
+        "origin": {
+          "x": 28,
+          "y": 48
+        },
+        "width": 47,
+        "height": 48,
+        "delay": 240
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000041/frames/hang_0.png",
+        "origin": {
+          "x": 16,
+          "y": 41
+        },
+        "width": 33,
+        "height": 41,
+        "delay": 240
+      }
+    ]
+  }
+}

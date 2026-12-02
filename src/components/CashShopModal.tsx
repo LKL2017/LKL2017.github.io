@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { resolveAssetUrl } from '../engine/AssetLoader';
 import { audioManager } from '../engine/AudioManager';
+import { useChunkedList } from '../hooks/useChunkedList';
 import { categoryToEquipSlot, useGameStore } from '../store/useGameStore';
+import { useRuntimeStore } from '../store/useRuntimeStore';
 import type { ItemCategory } from '../types/assets';
 import { AvatarPreviewBox } from './AvatarPreviewBox';
 
@@ -24,7 +26,7 @@ const SHOP_TABS: { key: ShopTab; label: string }[] = [
 ];
 
 export function CashShopModal() {
-  const manifest = useGameStore((s) => s.manifest);
+  const manifest = useRuntimeStore((s) => s.manifest);
   const appearance = useGameStore((s) => s.appearance);
   const presets = useGameStore((s) => s.presets);
   const equipItem = useGameStore((s) => s.equipItem);
@@ -34,7 +36,7 @@ export function CashShopModal() {
   const applyAppearance = useGameStore((s) => s.applyAppearance);
   const savePreset = useGameStore((s) => s.savePreset);
   const deletePreset = useGameStore((s) => s.deletePreset);
-  const setActiveModal = useGameStore((s) => s.setActiveModal);
+  const setActiveModal = useRuntimeStore((s) => s.setActiveModal);
 
   const [tab, setTab] = useState<ShopTab>('longcoat');
   const [presetName, setPresetName] = useState('');
@@ -42,9 +44,18 @@ export function CashShopModal() {
   const items = tab !== 'chair' && tab !== 'pet' && tab !== 'presets' ? (manifest?.items[tab] ?? []) : [];
   const chairs = manifest?.chairs ?? [];
   const pets = manifest?.pets ?? [];
+  const chunkedItems = useChunkedList(items, `shop_${tab}`, 40);
+  const chunkedChairs = useChunkedList(chairs, `shop_${tab}`, 40);
+  const chunkedPets = useChunkedList(pets, `shop_${tab}`, 40);
 
   return (
-    <div className="ms-modal-backdrop" onClick={() => setActiveModal('none')}>
+    <div
+      className="ms-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="079 现金商城与试衣间"
+      onClick={() => setActiveModal('none')}
+    >
       <div className="ms-window ms-shop-window" onClick={(e) => e.stopPropagation()}>
         <div className="ms-window-header amber">
           <span>🛍️ 079 现金商城 & 零氪试衣间（点券：∞ 无限）</span>
@@ -60,11 +71,12 @@ export function CashShopModal() {
 
         <div className="ms-shop-body">
           <div className="ms-shop-left">
-            <div className="ms-tab-bar">
+            <div className="ms-tab-bar" aria-label="商城分类">
               {SHOP_TABS.map((t) => (
                 <button
                   key={t.key}
                   type="button"
+                  aria-pressed={tab === t.key}
                   className={`ms-btn ${tab === t.key ? 'primary' : ''}`}
                   style={{ padding: '4px 9px', fontSize: 11 }}
                   onClick={() => {
@@ -182,33 +194,45 @@ export function CashShopModal() {
                     离线椅子资源尚未合入 `public/assets/chairs/`。
                   </div>
                 ) : (
-                  chairs.map((c) => {
-                    const equipped = appearance.chairId === c.id;
-                    return (
-                      <div
-                        key={c.id}
-                        className={`ms-item-card ${equipped ? 'equipped' : ''}`}
-                        onClick={() => {
-                          audioManager.playSfx('bt_click');
-                          equipChair(c.id);
-                        }}
-                      >
-                        <div className="ms-item-icon">
-                          {c.iconPath ? (
-                            <img src={resolveAssetUrl(c.iconPath)} alt={c.zhName || c.name} />
-                          ) : (
-                            <span>🪑</span>
-                          )}
-                        </div>
-                        <div className="ms-item-name">{c.zhName || c.name}</div>
+                  <>
+                    {chunkedChairs.visibleItems.map((c) => {
+                      const equipped = appearance.chairId === c.id;
+                      return (
+                        <button
+                          key={c.id}
+                          type="button"
+                          aria-pressed={equipped}
+                          className={`ms-item-card ${equipped ? 'equipped' : ''}`}
+                          onClick={() => {
+                            audioManager.playSfx('bt_click');
+                            equipChair(c.id);
+                          }}
+                        >
+                          <div className="ms-item-icon">
+                            {c.iconPath ? (
+                              <img src={resolveAssetUrl(c.iconPath)} alt={c.zhName || c.name} loading="lazy" decoding="async" />
+                            ) : (
+                              <span>🪑</span>
+                            )}
+                          </div>
+                          <div className="ms-item-name">{c.zhName || c.name}</div>
+                        </button>
+                      );
+                    })}
+                    {chunkedChairs.hasMore && (
+                      <div ref={chunkedChairs.sentinelRef} style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 8 }}>
+                        <button type="button" className="ms-btn" onClick={chunkedChairs.showMore}>
+                          加载更多椅子 ({chunkedChairs.visibleItems.length}/{chunkedChairs.totalCount})
+                        </button>
                       </div>
-                    );
-                  })
+                    )}
+                  </>
                 )}
               </div>
             ) : tab === 'pet' ? (
               <div className="ms-item-grid">
-                <div
+                <button
+                  type="button"
                   className="ms-item-card"
                   onClick={() => {
                     audioManager.playSfx('bt_click');
@@ -217,12 +241,14 @@ export function CashShopModal() {
                 >
                   <div className="ms-item-icon">🚫</div>
                   <div className="ms-item-name">收回跟随宠物</div>
-                </div>
-                {pets.map((pet) => {
+                </button>
+                {chunkedPets.visibleItems.map((pet) => {
                   const equipped = appearance.petId === pet.id;
                   return (
-                    <div
+                    <button
                       key={pet.id}
+                      type="button"
+                      aria-pressed={equipped}
                       className={`ms-item-card ${equipped ? 'equipped' : ''}`}
                       onClick={() => {
                         audioManager.playSfx('bt_click');
@@ -231,20 +257,28 @@ export function CashShopModal() {
                     >
                       <div className="ms-item-icon">
                         {pet.iconPath ? (
-                          <img src={resolveAssetUrl(pet.iconPath)} alt={pet.zhName || pet.name} />
+                          <img src={resolveAssetUrl(pet.iconPath)} alt={pet.zhName || pet.name} loading="lazy" decoding="async" />
                         ) : (
                           <span>🐾</span>
                         )}
                       </div>
                       <div className="ms-item-name">{pet.zhName || pet.name}</div>
-                    </div>
+                    </button>
                   );
                 })}
+                {chunkedPets.hasMore && (
+                  <div ref={chunkedPets.sentinelRef} style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 8 }}>
+                    <button type="button" className="ms-btn" onClick={chunkedPets.showMore}>
+                      加载更多宠物 ({chunkedPets.visibleItems.length}/{chunkedPets.totalCount})
+                    </button>
+                  </div>
+                )}
               </div>
             ) : (
               <div className="ms-item-grid">
                 {/* Unequip slot card */}
-                <div
+                <button
+                  type="button"
                   className="ms-item-card"
                   onClick={() => {
                     if (tab === 'accessory') {
@@ -263,37 +297,48 @@ export function CashShopModal() {
                 >
                   <div className="ms-item-icon">🚫</div>
                   <div className="ms-item-name">卸下当前部位</div>
-                </div>
+                </button>
 
                 {items.length === 0 ? (
                   <div style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#64748b', padding: 24 }}>
                     该分类离线素材待合入 `public/assets/items/{tab}/`。
                   </div>
                 ) : (
-                  items.map((item) => {
-                    const slot = categoryToEquipSlot(tab, item.subCategory);
-                    const equipped = slot ? appearance.equips[slot] === item.id : false;
-                    return (
-                      <div
-                        key={item.id}
-                        className={`ms-item-card ${equipped ? 'equipped' : ''}`}
-                        onClick={() => {
-                          if (!slot) return;
-                          audioManager.playSfx('bt_click');
-                          equipItem(slot, equipped ? undefined : item.id);
-                        }}
-                      >
-                        <div className="ms-item-icon">
-                          {item.iconPath ? (
-                            <img src={resolveAssetUrl(item.iconPath)} alt={item.zhName || item.name} />
-                          ) : (
-                            <span>✨</span>
-                          )}
-                        </div>
-                        <div className="ms-item-name">{item.zhName || item.name}</div>
+                  <>
+                    {chunkedItems.visibleItems.map((item) => {
+                      const slot = categoryToEquipSlot(tab, item.subCategory);
+                      const equipped = slot ? appearance.equips[slot] === item.id : false;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          aria-pressed={equipped}
+                          className={`ms-item-card ${equipped ? 'equipped' : ''}`}
+                          onClick={() => {
+                            if (!slot) return;
+                            audioManager.playSfx('bt_click');
+                            equipItem(slot, equipped ? undefined : item.id);
+                          }}
+                        >
+                          <div className="ms-item-icon">
+                            {item.iconPath ? (
+                              <img src={resolveAssetUrl(item.iconPath)} alt={item.zhName || item.name} loading="lazy" decoding="async" />
+                            ) : (
+                              <span>✨</span>
+                            )}
+                          </div>
+                          <div className="ms-item-name">{item.zhName || item.name}</div>
+                        </button>
+                      );
+                    })}
+                    {chunkedItems.hasMore && (
+                      <div ref={chunkedItems.sentinelRef} style={{ gridColumn: '1 / -1', textAlign: 'center', padding: 8 }}>
+                        <button type="button" className="ms-btn" onClick={chunkedItems.showMore}>
+                          加载更多 ({chunkedItems.visibleItems.length}/{chunkedItems.totalCount})
+                        </button>
                       </div>
-                    );
-                  })
+                    )}
+                  </>
                 )}
               </div>
             )}

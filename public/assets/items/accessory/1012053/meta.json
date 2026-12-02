@@ -1,0 +1,39 @@
+{
+  "id": 1012053,
+  "name": "Unmanaged Anger",
+  "zhName": "Unmanaged Anger",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": true,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012053/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012053/frames/f0.png",
+            "origin": {
+              "x": 18,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -4,
+                "y": -4
+              }
+            },
+            "z": "accessoryFaceBelowFace"
+          }
+        }
+      }
+    ]
+  }
+}

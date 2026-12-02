@@ -1,0 +1,33 @@
+{
+  "id": 3012005,
+  "name": "Amorian Loveseat",
+  "zhName": "Amorian Loveseat",
+  "description": "A comfortable, stylish seat that only forms when true love exists between two people.  Recovers 45 HP, 45 MP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3012005/frames/0.png",
+      "origin": {
+        "x": 32,
+        "y": 66
+      },
+      "delay": 0
+    },
+    {
+      "file": "chairs/3012005/frames/1.png",
+      "origin": {
+        "x": 32,
+        "y": 65
+      },
+      "delay": 0
+    },
+    {
+      "file": "chairs/3012005/frames/2.png",
+      "origin": {
+        "x": 32,
+        "y": 64
+      },
+      "delay": 0
+    }
+  ]
+}

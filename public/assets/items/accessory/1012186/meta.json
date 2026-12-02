@@ -1,0 +1,39 @@
+{
+  "id": 1012186,
+  "name": "Royal Red Mardi Gras Mask",
+  "zhName": "Royal Red Mardi Gras Mask",
+  "category": "accessory",
+  "subCategory": "Face Accessory",
+  "isCash": false,
+  "vslots": [
+    "Af"
+  ],
+  "islots": [
+    "Af"
+  ],
+  "poseSchemaVersion": 2,
+  "icon": "items/accessory/1012186/icon.png",
+  "frames": {
+    "default": [
+      {
+        "delay": 180,
+        "parts": {
+          "default": {
+            "file": "items/accessory/1012186/frames/f0.png",
+            "origin": {
+              "x": 16,
+              "y": 19
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -2,
+                "y": -14
+              }
+            },
+            "z": "accessoryFaceBelowFace"
+          }
+        }
+      }
+    ]
+  }
+}

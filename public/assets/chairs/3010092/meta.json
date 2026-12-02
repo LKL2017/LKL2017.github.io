@@ -1,0 +1,33 @@
+{
+  "id": 3010092,
+  "name": "Witch's Broomstick",
+  "zhName": "Witch's Broomstick",
+  "description": "Hold onto the Broomstick so you don't fall off.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010092/frames/0.png",
+      "origin": {
+        "x": 48,
+        "y": 55
+      },
+      "delay": 180
+    },
+    {
+      "file": "chairs/3010092/frames/1.png",
+      "origin": {
+        "x": 45,
+        "y": 46
+      },
+      "delay": 180
+    },
+    {
+      "file": "chairs/3010092/frames/2.png",
+      "origin": {
+        "x": 48,
+        "y": 45
+      },
+      "delay": 180
+    }
+  ]
+}

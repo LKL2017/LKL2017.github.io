@@ -1,10 +1,14 @@
 import 'pixi.js/gif';
 import { Application, Container, Graphics, Sprite, Text, TextStyle, Texture } from 'pixi.js';
 import { GifSprite } from 'pixi.js/gif';
+import { detectReducedMotion } from '../hooks/useViewportMode';
 import { useGameStore } from '../store/useGameStore';
-import type { MapData } from '../types/assets';
+import { useRuntimeStore } from '../store/useRuntimeStore';
+import type { MapData, MapTilesMeta } from '../types/assets';
+import type { AttackPose } from '../types/game';
 import { assetLoader, resolveRelativeToJson } from './AssetLoader';
 import { audioManager } from './AudioManager';
+import { FixedStepController } from './FixedStepLoop';
 import { FootholdWorld, type PhysicsBody } from './FootholdPhysics';
 import { InputManager } from './InputManager';
 import { MapBackgroundRenderer } from './MapBackgroundLayer';
@@ -13,7 +17,20 @@ import { NostalgiaBotSystem } from './NostalgiaBotSystem';
 import { PaperDollRenderer } from './PaperDollRenderer';
 import { PetFollowerSystem } from './PetFollowerSystem';
 import { buildPixelChatBalloon, prewarmUiAtlas } from './PixelUiFactory';
+import { AttackTimeline, type AttackTimelineEvent } from './sim/AttackTimeline';
 import { SkillEffectSystem } from './SkillEffectSystem';
+import { canShowShield } from './WeaponFramework';
+
+const ARCHETYPE_LABELS: Record<string, string> = {
+  one_handed_melee: '单手近战',
+  magic_staff: '魔法杖类',
+  two_handed_melee: '双手重武',
+  polearm_spear: '长柄枪矛',
+  bow: '弓箭远程',
+  crossbow: '弩箭远程',
+  claw: '飞侠拳套',
+  unarmed: '徒手动作',
+};
 
 /**
  * Fallback sandbox map used ONLY when offline assets have not yet been merged
@@ -72,6 +89,9 @@ export class MapScene {
   private world: FootholdWorld | null = null;
   private currentMapData: MapData | null = null;
   private playerDoll: PaperDollRenderer | null = null;
+  private fixedLoop = new FixedStepController();
+  private attackTimeline = new AttackTimeline();
+  private prevPlayerPos = { x: 0, y: 0 };
   private playerBody: PhysicsBody = {
     x: 0,
     y: 0,
@@ -110,49 +130,84 @@ export class MapScene {
   private camX = 0;
   private camY = 0;
   private lastPosSyncMs = 0;
+  private lastSyncedWorldX = Number.NaN;
+  private lastSyncedWorldY = Number.NaN;
   private wildRespawnTimerMs = 0;
   private activeNpcBubbles: { node: Container; remainingMs: number }[] = [];
   private mapLoadVersion = 0;
   private destroyed = false;
   private unsubscribers: (() => void)[] = [];
+  private maxTextureSize = 4096;
+  private activeTilesMeta: MapTilesMeta | null = null;
+  private activeTileMapId = 0;
+  private tileSprites = new Map<string, Sprite>();
+  private tileLoading = new Set<string>();
+  private loadedTilePaths = new Set<string>();
+  private activeBgPaths: string[] = [];
+  private currentZoom = 1;
+  private autoDemoPauseMs = 0;
+  private lastSkillRatio = -1;
+  private lastWeaponSummaryKey = '';
+  private combatProjectilesWarmed = false;
+  private visibilityHandler: (() => void) | null = null;
 
   constructor(hostEl: HTMLElement) {
     this.hostEl = hostEl;
     this.app = new Application();
     this.mobs = new MobSpawnerSystem((count) => {
-      useGameStore.getState().setActiveMobCount(count);
+      useRuntimeStore.getState().setActiveMobCount(count);
     });
     this.input = new InputManager({
-      isBlocked: () => useGameStore.getState().activeModal !== 'none',
-      onToggleHud: () => useGameStore.getState().toggleHudHidden(),
-      onToggleDebug: () => useGameStore.getState().toggleDebugFootholds(),
+      isBlocked: () => {
+        const r = useRuntimeStore.getState();
+        return r.activeModal !== 'none' || r.mobileDrawer === 'more';
+      },
+      onToggleHud: () => useRuntimeStore.getState().toggleHudHidden(),
+      onToggleDebug: () => useRuntimeStore.getState().toggleDebugFootholds(),
       onToggleWorldMap: () => {
-        const s = useGameStore.getState();
-        if (s.activeModal === 'worldmap') {
+        const r = useRuntimeStore.getState();
+        if (r.activeModal === 'worldmap') {
           audioManager.playSfx('bt_click');
-          s.setActiveModal('none');
-        } else if (s.activeModal === 'none') {
+          r.setActiveModal('none');
+        } else if (r.activeModal === 'none') {
           audioManager.playSfx('bt_click');
-          s.setActiveModal('worldmap');
+          r.setActiveModal('worldmap');
         }
       },
       onEscapeModal: () => {
-        const s = useGameStore.getState();
-        if (s.activeModal !== 'none') {
+        const r = useRuntimeStore.getState();
+        if (r.activeModal !== 'none') {
           audioManager.playSfx('bt_click');
-          s.setActiveModal('none');
+          r.setActiveModal('none');
+        } else if (r.mobileDrawer !== 'none') {
+          audioManager.playSfx('bt_click');
+          r.setMobileDrawer('none');
         }
       },
     });
   }
 
+  setVirtualKey(code: string, pressed: boolean): void {
+    this.input.setVirtualKey(code, pressed);
+  }
+
+  triggerVirtualKey(code: string): void {
+    this.input.triggerVirtualKey(code);
+  }
+
   async init(): Promise<void> {
+    const runtimeInit = useRuntimeStore.getState();
+    const isMobile = runtimeInit.isMobileMode;
+    const dpr = window.devicePixelRatio || 1;
+    const devMem = (navigator as { deviceMemory?: number }).deviceMemory;
+    const maxRes = isMobile && typeof devMem === 'number' && devMem <= 4 ? 1.5 : 2;
+
     await this.app.init({
       resizeTo: this.hostEl,
       background: '#1a273a',
       antialias: false,
       autoDensity: true,
-      resolution: Math.min(window.devicePixelRatio || 1, 2),
+      resolution: Math.min(dpr, maxRes),
       preference: 'webgl',
     });
 
@@ -161,9 +216,23 @@ export class MapScene {
       return;
     }
 
+    const gl = (this.app.renderer as { gl?: WebGLRenderingContext | WebGL2RenderingContext } | undefined)?.gl;
+    if (gl) {
+      try {
+        const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+        if (typeof maxTex === 'number' && maxTex > 0) {
+          this.maxTextureSize = maxTex;
+        }
+      } catch {
+        // fallback 4096
+      }
+    }
+
     this.hostEl.appendChild(this.app.canvas);
-    this.app.renderer.events.cursorStyles.default = "url('/assets/ui/cursor_idle.png') 0 3, auto";
-    this.app.renderer.events.cursorStyles.pointer = "url('/assets/ui/cursor_hover.png') 3 6, pointer";
+    if (!isMobile) {
+      this.app.renderer.events.cursorStyles.default = "url('/assets/ui/cursor_idle.png') 0 3, auto";
+      this.app.renderer.events.cursorStyles.pointer = "url('/assets/ui/cursor_hover.png') 3 6, pointer";
+    }
 
     this.worldContainer.addChild(
       this.mapBgLayer,
@@ -187,22 +256,44 @@ export class MapScene {
 
     // Create main player doll
     const state = useGameStore.getState();
-    this.playerDoll = new PaperDollRenderer(state.appearance, state.playerName);
+    const runtime = useRuntimeStore.getState();
+    this.currentZoom = runtime.isMobileMode ? runtime.stageZoom : 1;
+    this.playerDoll = new PaperDollRenderer(
+      state.appearance,
+      state.playerName,
+      runtime.isMobileMode ? 'mobile-showcase' : 'player',
+    );
     this.playerLayer.addChild(this.playerDoll.root);
 
     // Sync initial volumes & bot visibility
     audioManager.setVolumes(state.bgmVolume, state.sfxVolume, state.muted);
-    this.bots.setEnabled(state.botsEnabled);
-    this.debugLayer.visible = state.debugFootholds;
+    const effectiveBots = runtime.isMobileMode ? runtime.mobileBotsEnabled : state.botsEnabled;
+    this.bots.setEnabled(effectiveBots);
+    this.debugLayer.visible = runtime.debugFootholds;
 
-    // Bind Zustand store subscriptions & preload portal / projectile / skill / UI / pet assets
+    // Bind Zustand store subscriptions & preload essential assets without blocking map boot
     prewarmUiAtlas();
-    this.skills.prewarmCombatProjectiles();
-    this.skills.prewarmSkillEffects();
+    if (!runtime.isMobileMode) {
+      this.skills.prewarmCombatProjectiles();
+      this.combatProjectilesWarmed = true;
+    }
+    this.skills.prewarmSkillEffects(state.job);
     void this.pet.setPet(state.appearance.petId);
-    await this.prewarmPortalFrames();
+    void this.prewarmPortalFrames();
     this.bindStoreSubscriptions();
     this.input.attach();
+
+    this.visibilityHandler = () => {
+      if (!this.app.renderer) return;
+      if (document.hidden) {
+        this.app.ticker.stop();
+        audioManager.pauseBgm();
+      } else {
+        this.app.ticker.start();
+        audioManager.resumeBgm();
+      }
+    };
+    document.addEventListener('visibilitychange', this.visibilityHandler);
 
     // Load initial map
     await this.loadMap(state.currentMapId);
@@ -211,31 +302,52 @@ export class MapScene {
     this.app.ticker.add(this.onTick);
   }
 
-  private bindStoreSubscriptions(): void {
-    let prevMapId = useGameStore.getState().currentMapId;
-    let prevAppearance = useGameStore.getState().appearance;
-    let prevName = useGameStore.getState().playerName;
-    let prevBotsEnabled = useGameStore.getState().botsEnabled;
-    let prevDebug = useGameStore.getState().debugFootholds;
-    let prevModal = useGameStore.getState().activeModal;
-    let prevSitSig = useGameStore.getState().sitToggleSignal;
-    let prevMobSig = useGameStore.getState().mobSpawnSignal;
-    let prevBossSig = useGameStore.getState().bossSpawnSignal;
-    let prevClearSig = useGameStore.getState().mobClearSignal;
-    let prevBgmVol = useGameStore.getState().bgmVolume;
-    let prevSfxVol = useGameStore.getState().sfxVolume;
-    let prevMuted = useGameStore.getState().muted;
+  private syncPlayerWorldPos(x: number, y: number, force = false): void {
+    if (
+      !force &&
+      Math.abs(x - this.lastSyncedWorldX) <= 0.5 &&
+      Math.abs(y - this.lastSyncedWorldY) <= 0.5
+    ) {
+      return;
+    }
+    this.lastSyncedWorldX = x;
+    this.lastSyncedWorldY = y;
+    useRuntimeStore.getState().setPlayerWorldPos(x, y);
+  }
 
-    const unsub = useGameStore.subscribe((s) => {
+  private bindStoreSubscriptions(): void {
+    const initGame = useGameStore.getState();
+    let prevMapId = initGame.currentMapId;
+    let prevJob = initGame.job;
+    let prevAppearance = initGame.appearance;
+    let prevName = initGame.playerName;
+    let prevBotsEnabled = initGame.botsEnabled;
+    let prevBgmVol = initGame.bgmVolume;
+    let prevSfxVol = initGame.sfxVolume;
+    let prevMuted = initGame.muted;
+
+    const unsubGame = useGameStore.subscribe((s) => {
       if (s.currentMapId !== prevMapId) {
         prevMapId = s.currentMapId;
         void this.loadMap(s.currentMapId);
       }
 
+      if (s.job !== prevJob) {
+        prevJob = s.job;
+        this.skills.prewarmSkillEffects(s.job);
+      }
+
       if (s.appearance !== prevAppearance) {
         const prevPetId = prevAppearance.petId;
+        const prevWeaponId = prevAppearance.equips.weapon;
         prevAppearance = s.appearance;
+        if (s.appearance.equips.weapon !== prevWeaponId) {
+          this.attackTimeline.resetCycle();
+        }
         this.playerDoll?.setAppearance(s.appearance);
+        if (useRuntimeStore.getState().isMobileMode) {
+          void assetLoader.evictOldItemTextures(220, this.playerDoll?.getActiveAssetUrls());
+        }
         if (s.appearance.petId !== prevPetId) {
           void this.pet.setPet(s.appearance.petId);
           if (this.world && s.appearance.petId) {
@@ -256,62 +368,10 @@ export class MapScene {
 
       if (s.botsEnabled !== prevBotsEnabled) {
         prevBotsEnabled = s.botsEnabled;
-        this.bots.setEnabled(s.botsEnabled);
-      }
-
-      if (s.debugFootholds !== prevDebug) {
-        prevDebug = s.debugFootholds;
-        this.debugLayer.visible = s.debugFootholds;
-      }
-
-      // Switch to Cash Shop BGM when opening Cash Shop!
-      if (s.activeModal !== prevModal) {
-        const wasShop = prevModal === 'cashshop';
-        const isShop = s.activeModal === 'cashshop';
-        prevModal = s.activeModal;
-        if (isShop && !wasShop) {
-          const shopBgm = s.manifest?.audio?.bgm?.cashshop;
-          if (shopBgm) void audioManager.playBgm(shopBgm);
-        } else if (wasShop && !isShop) {
-          const mapEntry = s.manifest?.maps.find((m) => m.id === s.currentMapId);
-          if (mapEntry?.bgmPath) void audioManager.playBgm(mapEntry.bgmPath);
+        const r = useRuntimeStore.getState();
+        if (!r.isMobileMode) {
+          this.bots.setEnabled(s.botsEnabled);
         }
-      }
-
-      if (s.sitToggleSignal !== prevSitSig) {
-        prevSitSig = s.sitToggleSignal;
-        this.tryToggleSitting();
-      }
-
-      if (s.mobSpawnSignal !== prevMobSig) {
-        prevMobSig = s.mobSpawnSignal;
-        if (this.world) {
-          void this.mobs.spawnPack(
-            this.world,
-            s.manifest,
-            this.playerBody.x,
-            this.playerBody.y,
-            false,
-          );
-        }
-      }
-
-      if (s.bossSpawnSignal !== prevBossSig) {
-        prevBossSig = s.bossSpawnSignal;
-        if (this.world) {
-          void this.mobs.spawnPack(
-            this.world,
-            s.manifest,
-            this.playerBody.x,
-            this.playerBody.y,
-            true,
-          );
-        }
-      }
-
-      if (s.mobClearSignal !== prevClearSig) {
-        prevClearSig = s.mobClearSignal;
-        this.mobs.clear();
       }
 
       if (s.bgmVolume !== prevBgmVol || s.sfxVolume !== prevSfxVol || s.muted !== prevMuted) {
@@ -322,7 +382,99 @@ export class MapScene {
       }
     });
 
-    this.unsubscribers.push(unsub);
+    const initRuntime = useRuntimeStore.getState();
+    let prevDebug = initRuntime.debugFootholds;
+    let prevModal = initRuntime.activeModal;
+    let prevDrawer = initRuntime.mobileDrawer;
+    let prevSitSig = initRuntime.sitToggleSignal;
+    let prevMobSig = initRuntime.mobSpawnSignal;
+    let prevBossSig = initRuntime.bossSpawnSignal;
+    let prevClearSig = initRuntime.mobClearSignal;
+    let prevMobileMode = initRuntime.isMobileMode;
+    let prevMobileBots = initRuntime.mobileBotsEnabled;
+    let prevDpadVisible = initRuntime.mobileDpadVisible;
+    let prevStageActionSeq = initRuntime.stageAction?.seq ?? 0;
+
+    const unsubRuntime = useRuntimeStore.subscribe((r) => {
+      if (r.debugFootholds !== prevDebug) {
+        prevDebug = r.debugFootholds;
+        this.debugLayer.visible = r.debugFootholds;
+      }
+
+      if (r.isMobileMode !== prevMobileMode || r.mobileBotsEnabled !== prevMobileBots) {
+        prevMobileMode = r.isMobileMode;
+        prevMobileBots = r.mobileBotsEnabled;
+        const effectiveBots = r.isMobileMode ? r.mobileBotsEnabled : useGameStore.getState().botsEnabled;
+        this.bots.setEnabled(effectiveBots);
+        this.playerDoll?.setPrewarmProfile(r.isMobileMode ? 'mobile-showcase' : 'player');
+      }
+
+      if (r.mobileDpadVisible !== prevDpadVisible) {
+        prevDpadVisible = r.mobileDpadVisible;
+        if (!r.mobileDpadVisible) {
+          this.input.clearVirtualKeys();
+        }
+      }
+
+      // Switch to Cash Shop BGM when opening Cash Shop or Mobile Wardrobe
+      if (r.activeModal !== prevModal || r.mobileDrawer !== prevDrawer) {
+        const wasShop = prevModal === 'cashshop' || prevDrawer === 'wardrobe';
+        const isShop = r.activeModal === 'cashshop' || r.mobileDrawer === 'wardrobe';
+        prevModal = r.activeModal;
+        prevDrawer = r.mobileDrawer;
+        if (isShop && !wasShop) {
+          const shopBgm = r.manifest?.audio?.bgm?.cashshop;
+          if (shopBgm) void audioManager.playBgm(shopBgm);
+        } else if (wasShop && !isShop) {
+          const curMapId = useGameStore.getState().currentMapId;
+          const mapEntry = r.manifest?.maps.find((m) => m.id === curMapId);
+          if (mapEntry?.bgmPath) void audioManager.playBgm(mapEntry.bgmPath);
+        }
+      }
+
+      if (r.stageAction && r.stageAction.seq !== prevStageActionSeq) {
+        prevStageActionSeq = r.stageAction.seq;
+        this.handleStageAction(r.stageAction.kind, r.stageAction.pose);
+      }
+
+      if (r.sitToggleSignal !== prevSitSig) {
+        prevSitSig = r.sitToggleSignal;
+        this.tryToggleSitting();
+      }
+
+      if (r.mobSpawnSignal !== prevMobSig) {
+        prevMobSig = r.mobSpawnSignal;
+        if (this.world) {
+          void this.mobs.spawnPack(
+            this.world,
+            r.manifest,
+            this.playerBody.x,
+            this.playerBody.y,
+            false,
+          );
+        }
+      }
+
+      if (r.bossSpawnSignal !== prevBossSig) {
+        prevBossSig = r.bossSpawnSignal;
+        if (this.world) {
+          void this.mobs.spawnPack(
+            this.world,
+            r.manifest,
+            this.playerBody.x,
+            this.playerBody.y,
+            true,
+          );
+        }
+      }
+
+      if (r.mobClearSignal !== prevClearSig) {
+        prevClearSig = r.mobClearSignal;
+        this.mobs.clear();
+      }
+    });
+
+    this.unsubscribers.push(unsubGame, unsubRuntime);
   }
 
   private clearNpcLayer(): void {
@@ -397,6 +549,130 @@ export class MapScene {
     });
   }
 
+  private handleStageAction(
+    kind: 'attack' | 'skill' | 'teleport' | 'flip' | 'pose',
+    pose?: AttackPose,
+  ): void {
+    if (this.destroyed || !this.world || !this.playerDoll) return;
+    const runtime = useRuntimeStore.getState();
+    const state = useGameStore.getState();
+
+    if (kind === 'flip') {
+      this.playerBody.facing = this.playerBody.facing === -1 ? 1 : -1;
+      this.playerDoll.setFacing(this.playerBody.facing);
+      return;
+    }
+
+    if (runtime.isSitting) {
+      runtime.setSitting(false);
+    }
+
+    if (kind === 'attack') {
+      this.input.triggerVirtualKey('KeyX');
+    } else if (kind === 'skill') {
+      this.input.triggerVirtualKey('KeyW');
+    } else if (kind === 'teleport') {
+      this.input.triggerVirtualKey('KeyQ');
+    } else if (kind === 'pose' && pose) {
+      if (this.playerBody.onLadder || this.isWarping) return;
+      const weaponProfile = this.playerDoll.getWeaponProfile();
+      this.alertUntilMs = this.fixedLoop.simTimeMs + 3500;
+      const startEvents = this.attackTimeline.startAttack({
+        profile: weaponProfile,
+        job: state.job,
+        pose,
+        isProne: pose === 'proneStab',
+        force: true,
+        resolveFrameDelays: (p) => this.playerDoll!.getBodyFrameDelays(p),
+      });
+      this.handleAttackTimelineEvents(startEvents);
+    }
+  }
+
+  private syncWeaponSummary(): void {
+    if (!this.playerDoll) return;
+    const wp = this.playerDoll.getWeaponProfile();
+    const shieldVisible = canShowShield(wp);
+    const key = `${wp.archetype}:${wp.attackSpeed}:${wp.attackPoses.join(',')}:${shieldVisible}`;
+    if (key === this.lastWeaponSummaryKey) return;
+    this.lastWeaponSummaryKey = key;
+    useRuntimeStore.getState().setWeaponProfileSummary({
+      archetype: wp.archetype,
+      label: ARCHETYPE_LABELS[wp.archetype] ?? wp.archetype,
+      attackPoses: [...wp.attackPoses],
+      attackSpeed: wp.attackSpeed,
+      shieldVisible,
+    });
+  }
+
+  private async updateVisibleMapTiles(loadVersion: number): Promise<void> {
+    if (
+      this.destroyed ||
+      loadVersion !== this.mapLoadVersion ||
+      !this.activeTilesMeta ||
+      !this.world ||
+      !this.app.renderer
+    ) {
+      return;
+    }
+    const meta = this.activeTilesMeta;
+    const mapId = this.activeTileMapId;
+    const zoom = Math.max(0.5, this.currentZoom);
+    const viewW = Math.max(1, this.app.screen.width);
+    const viewH = Math.max(1, this.app.screen.height);
+
+    // Visible rectangle in map pixel coordinates + 256px margin
+    const margin = 256;
+    const left = -this.worldContainer.x / zoom - margin;
+    const top = -this.worldContainer.y / zoom - margin;
+    const right = left + viewW / zoom + margin * 2;
+    const bottom = top + viewH / zoom + margin * 2;
+
+    const toLoad = meta.tiles.filter((tile) => {
+      if (this.tileSprites.has(tile.file) || this.tileLoading.has(tile.file)) return false;
+      return (
+        tile.x < right &&
+        tile.x + tile.w > left &&
+        tile.y < bottom &&
+        tile.y + tile.h > top
+      );
+    });
+
+    if (toLoad.length === 0) return;
+
+    await Promise.all(
+      toLoad.map(async (tile) => {
+        this.tileLoading.add(tile.file);
+        const tex = await assetLoader.loadTexture(tile.file);
+        this.tileLoading.delete(tile.file);
+        if (
+          this.destroyed ||
+          loadVersion !== this.mapLoadVersion ||
+          this.activeTileMapId !== mapId ||
+          !tex
+        ) {
+          return;
+        }
+        if (this.tileSprites.has(tile.file)) return;
+        const sp = new Sprite(tex);
+        sp.x = tile.x;
+        sp.y = tile.y;
+        this.mapBgLayer.addChild(sp);
+        this.tileSprites.set(tile.file, sp);
+        this.loadedTilePaths.add(tile.file);
+      }),
+    );
+
+    if (!this.destroyed && loadVersion === this.mapLoadVersion && this.activeTileMapId === mapId) {
+      const keepLimit = useRuntimeStore.getState().isMobileMode ? 1 : 2;
+      await assetLoader.registerMapTextures(
+        mapId,
+        [...this.loadedTilePaths, ...this.activeBgPaths],
+        keepLimit,
+      );
+    }
+  }
+
   async loadMap(mapId: number): Promise<void> {
     const loadVersion = ++this.mapLoadVersion;
     const hadPrevMap = this.currentMapData !== null;
@@ -404,24 +680,44 @@ export class MapScene {
     this.ladderVisualOffsetX = 0;
     this.wildRespawnTimerMs = 0;
     this.isWarping = false;
+    this.autoDemoPauseMs = 0;
+    this.attackTimeline.cancel();
     this.playerDoll?.cancelAttack();
 
-    const state = useGameStore.getState();
-    const manifest = state.manifest;
+    const runtime = useRuntimeStore.getState();
+    const isMobile = runtime.isMobileMode;
+    runtime.setSitting(false);
+    runtime.setAutoAttackDemo(false);
+    runtime.setLoadingLabel('正在加载地图场景…');
+    const manifest = runtime.manifest;
     const mapEntry = manifest?.maps.find((m) => m.id === mapId);
+    const shouldUseTiles = Boolean(mapEntry?.tilesPath) && (isMobile || this.maxTextureSize < 8192);
 
-    // Fetch next map data while optionally fading out the old map
-    const [loaded] = await Promise.all([
-      manifest ? assetLoader.loadMapData(mapId) : Promise.resolve(null),
+    // Fetch next map metadata (and either tiled JSON or monolithic map.png) while fading out
+    const [loadedMono, loadedDataOnly, loadedTiles] = await Promise.all([
+      manifest && !shouldUseTiles ? assetLoader.loadMapData(mapId) : Promise.resolve(null),
+      manifest && shouldUseTiles ? assetLoader.loadMapDataOnly(mapId) : Promise.resolve(null),
+      manifest && shouldUseTiles ? assetLoader.loadMapTilesMeta(mapId) : Promise.resolve(null),
       hadPrevMap ? this.fadeTo(1, 170) : Promise.resolve(),
     ]);
     if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
 
     this.parallaxBack.clear();
-    this.mapBgLayer.removeChildren();
+    this.activeTilesMeta = null;
+    this.activeTileMapId = mapId;
+    this.tileSprites.clear();
+    this.tileLoading.clear();
+    this.loadedTilePaths.clear();
+    this.activeBgPaths = [];
+
+    for (const child of this.mapBgLayer.removeChildren()) {
+      child.destroy({ children: true, texture: false, textureSource: false });
+    }
     this.clearPortalLayer();
     this.clearNpcLayer();
-    this.debugLayer.removeChildren();
+    for (const child of this.debugLayer.removeChildren()) {
+      child.destroy({ children: true, texture: false, textureSource: false });
+    }
     this.mobs.clear();
     this.skills.clear();
     this.bots.clear();
@@ -430,12 +726,17 @@ export class MapScene {
     let imgWidth = 1800;
     let imgHeight = 820;
 
-    if (loaded?.data) {
-      mapData = loaded.data;
-      if (loaded.texture) {
-        const bg = new Sprite(loaded.texture);
-        imgWidth = loaded.texture.width;
-        imgHeight = loaded.texture.height;
+    if (shouldUseTiles && loadedDataOnly && loadedTiles && loadedTiles.width > 0 && loadedTiles.height > 0) {
+      mapData = loadedDataOnly;
+      imgWidth = loadedTiles.width;
+      imgHeight = loadedTiles.height;
+      this.activeTilesMeta = loadedTiles;
+    } else if (loadedMono?.data) {
+      mapData = loadedMono.data;
+      if (loadedMono.texture) {
+        const bg = new Sprite(loadedMono.texture);
+        imgWidth = loadedMono.texture.width;
+        imgHeight = loadedMono.texture.height;
         this.mapBgLayer.addChild(bg);
       }
     } else {
@@ -463,15 +764,18 @@ export class MapScene {
       airborneMs: 0,
       jumpedAirborne: false,
     };
+    this.prevPlayerPos = { x: spawn.x, y: spawn.y };
+    this.fixedLoop.clearPendingEdges();
+    this.lastPosSyncMs = this.fixedLoop.simTimeMs;
 
-    state.setCurrentMapBounds({
+    useRuntimeStore.getState().setCurrentMapBounds({
       mapId,
       originX: this.world.bounds.originX,
       originY: this.world.bounds.originY,
       imgWidth: this.world.bounds.imgWidth,
       imgHeight: this.world.bounds.imgHeight,
     });
-    state.setPlayerWorldPos(spawn.x, spawn.y);
+    this.syncPlayerWorldPos(spawn.x, spawn.y, true);
 
     // Load authentic parallax background & foreground overlay layers
     if (mapData.backgrounds?.length) {
@@ -479,27 +783,40 @@ export class MapScene {
       if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
     }
 
-    // Snap camera immediately to player
+    // Snap camera immediately to player before loading visible tiles
     const px = this.world.worldToPixel(spawn.x, spawn.y);
     this.camX = px.x;
     this.camY = px.y;
     this.syncCameraAndBackground(0);
 
+    this.activeBgPaths = (mapData.backgrounds ?? []).map((b) => b.file).filter(Boolean);
+    if (this.activeTilesMeta) {
+      await this.updateVisibleMapTiles(loadVersion);
+      if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
+    } else {
+      // Register active map textures and evict stale map textures (> 2 retained maps on desktop, > 1 on mobile)
+      const mapTexPaths = [mapEntry?.imagePath, ...this.activeBgPaths].filter((p): p is string => Boolean(p));
+      await assetLoader.registerMapTextures(mapId, mapTexPaths, isMobile ? 1 : 2);
+      if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
+    }
+
+    useRuntimeStore.getState().setLoadingLabel(null);
+
     // Render debug footholds / ladders / portals
     this.buildDebugOverlay();
     this.buildTownPortals();
-    void this.buildTownNpcs(mapData, loadVersion);
+    void this.buildTownNpcs(mapData, loadVersion, spawn);
 
     // Snap pet to player & spawn bots (town) or wild field mobs (hunting grounds)
     this.pet.snapToPlayer(this.world, spawn.x, spawn.y, this.playerBody.facing);
     if (this.isWildMap(mapId)) {
-      void this.mobs.spawnWildField(this.world, manifest, mapId, 10);
+      void this.mobs.spawnWildField(this.world, manifest, mapId, isMobile ? 6 : 10);
     } else {
-      this.bots.spawnForMap(this.world, manifest);
+      this.bots.spawnForMap(this.world, manifest, isMobile ? 2 : 5);
     }
 
     // Play town BGM (unless Cash Shop modal is currently open)
-    if (mapEntry?.bgmPath && useGameStore.getState().activeModal !== 'cashshop') {
+    if (mapEntry?.bgmPath && useRuntimeStore.getState().activeModal !== 'cashshop') {
       void audioManager.playBgm(mapEntry.bgmPath);
     }
 
@@ -529,12 +846,14 @@ export class MapScene {
     this.playerBody.airborneMs = 0;
     this.playerBody.jumpedAirborne = false;
     this.ladderVisualOffsetX = 0;
+    this.prevPlayerPos = { x: this.playerBody.x, y: this.playerBody.y };
+    this.fixedLoop.clearPendingEdges();
     this.pet.snapToPlayer(this.world, this.playerBody.x, this.playerBody.y, this.playerBody.facing);
     const destPx = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
     this.camX = destPx.x;
     this.camY = destPx.y;
     this.syncCameraAndBackground(0);
-    useGameStore.getState().setPlayerWorldPos(this.playerBody.x, this.playerBody.y);
+    this.syncPlayerWorldPos(this.playerBody.x, this.playerBody.y, true);
     await this.fadeTo(0, 180);
     this.isWarping = false;
   }
@@ -638,7 +957,7 @@ export class MapScene {
   private buildTownPortals(): void {
     this.clearPortalLayer();
     if (!this.world || !this.currentMapData) return;
-    const manifest = useGameStore.getState().manifest;
+    const manifest = useRuntimeStore.getState().manifest;
     const mapById = new Map((manifest?.maps ?? []).map((m) => [m.id, m]));
     const portals = this.currentMapData.portals ?? [];
 
@@ -708,7 +1027,7 @@ export class MapScene {
   }
 
   private isWildMap(mapId: number): boolean {
-    const entry = useGameStore.getState().manifest?.maps.find((m) => m.id === mapId);
+    const entry = useRuntimeStore.getState().manifest?.maps.find((m) => m.id === mapId);
     return Boolean(entry?.isWild) || mapId === 104040000 || mapId === 104010001;
   }
 
@@ -727,93 +1046,203 @@ export class MapScene {
     this.activeNpcBubbles.push({ node: bubble, remainingMs: 4200 });
   }
 
-  private async buildTownNpcs(mapData: MapData, loadVersion: number): Promise<void> {
+  private async buildTownNpcs(
+    mapData: MapData,
+    loadVersion: number,
+    spawnPos?: { x: number; y: number },
+  ): Promise<void> {
     if (!this.world || this.destroyed || loadVersion !== this.mapLoadVersion) return;
-    const manifest = useGameStore.getState().manifest;
+    const manifest = useRuntimeStore.getState().manifest;
     if (!manifest?.npcs?.length) return;
     const availableNpcIds = new Set(manifest.npcs.map((n) => n.id));
     const seen = new Set<number>();
+    let placements = (mapData.npcs ?? []).filter((p) => {
+      if (p.hidden || !availableNpcIds.has(p.id) || seen.has(p.id)) return false;
+      seen.add(p.id);
+      return true;
+    });
+    if (useRuntimeStore.getState().isMobileMode && spawnPos && placements.length > 0) {
+      placements = placements
+        .map((p) => ({
+          p,
+          dist: Math.hypot(p.x - spawnPos.x, p.y - spawnPos.y),
+        }))
+        .filter((entry) => entry.dist <= 680)
+        .sort((a, b) => a.dist - b.dist)
+        .slice(0, 6)
+        .map((entry) => entry.p);
+    }
+    if (placements.length === 0) return;
 
-    for (const placement of mapData.npcs ?? []) {
-      if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
-      if (placement.hidden || !availableNpcIds.has(placement.id) || seen.has(placement.id)) continue;
-      seen.add(placement.id);
-      const meta = await assetLoader.loadNpcMeta(placement.id);
-      if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
-      if (!meta?.data.stand) continue;
-      const gifSource = await assetLoader.loadGif(
-        resolveRelativeToJson(meta.basePath, meta.data.stand),
-      );
-      if (this.destroyed || loadVersion !== this.mapLoadVersion) return;
-      if (!gifSource) continue;
+    const concurrency = Math.min(5, placements.length);
+    let cursor = 0;
 
-      const holder = new Container();
-      const gif = new GifSprite({ source: gifSource, autoPlay: true, loop: true });
-      gif.anchor.set(0.5, 1);
-      if (placement.flip) gif.scale.x = -1;
+    const worker = async () => {
+      while (cursor < placements.length) {
+        if (this.destroyed || loadVersion !== this.mapLoadVersion || !this.world) return;
+        const placement = placements[cursor++];
+        const meta = await assetLoader.loadNpcMeta(placement.id);
+        if (this.destroyed || loadVersion !== this.mapLoadVersion || !this.world) return;
+        if (!meta?.data.stand) continue;
+        const gifSource = await assetLoader.loadGif(
+          resolveRelativeToJson(meta.basePath, meta.data.stand),
+        );
+        if (this.destroyed || loadVersion !== this.mapLoadVersion || !this.world) return;
+        if (!gifSource) continue;
 
-      const npcName = meta.data.zhName || meta.data.name || placement.name || '';
-      const label = new Text({
-        text: npcName,
-        style: new TextStyle({
-          fontSize: 11,
-          fontWeight: '700',
-          fill: '#fef08a',
-          stroke: { color: '#111827', width: 3 },
-        }),
-      });
-      label.anchor.set(0.5, 0);
-      label.y = 4;
+        const holder = new Container();
+        const gif = new GifSprite({ source: gifSource, autoPlay: true, loop: true });
+        gif.anchor.set(0.5, 1);
+        if (placement.flip) gif.scale.x = -1;
 
-      holder.addChild(gif, label);
-      holder.eventMode = 'static';
-      holder.cursor = 'pointer';
-      holder.on('pointerover', () => {
-        gif.tint = 0xfff7cc;
-        label.scale.set(1.06);
-      });
-      holder.on('pointerout', () => {
-        gif.tint = 0xffffff;
-        label.scale.set(1);
-      });
-      holder.on('pointertap', () => {
-        if (useGameStore.getState().activeModal !== 'none') return;
-        audioManager.playSfx('bt_click');
-        const lower = npcName.toLowerCase();
-        if (lower.includes('gacha')) {
-          this.showNpcBubble(holder, '来试试手气吧！本期百宝箱塞满绝版椅子~');
-          useGameStore.getState().setActiveModal('gacha');
-        } else if (lower.includes('cody') || lower.includes('nana')) {
-          this.showNpcBubble(holder, '想换个经典 079 发型还是染色？交给我吧！');
-          useGameStore.getState().setActiveModal('salon');
-        } else if (lower.includes('spinel') || lower.includes('cassandra') || lower.includes('gaga')) {
-          this.showNpcBubble(holder, '免费试衣间全场点装随便挑，随时保存穿搭！');
-          useGameStore.getState().setActiveModal('cashshop');
+        const npcName = meta.data.zhName || meta.data.name || placement.name || '';
+        const label = new Text({
+          text: npcName,
+          style: new TextStyle({
+            fontSize: 11,
+            fontWeight: '700',
+            fill: '#fef08a',
+            stroke: { color: '#111827', width: 3 },
+          }),
+        });
+        label.anchor.set(0.5, 0);
+        label.y = 4;
+
+        holder.addChild(gif, label);
+        holder.eventMode = 'static';
+        holder.cursor = 'pointer';
+        holder.on('pointerover', () => {
+          gif.tint = 0xfff7cc;
+          label.scale.set(1.06);
+        });
+        holder.on('pointerout', () => {
+          gif.tint = 0xffffff;
+          label.scale.set(1);
+        });
+        holder.on('pointertap', () => {
+          const runtime = useRuntimeStore.getState();
+          if (runtime.activeModal !== 'none') return;
+          audioManager.playSfx('bt_click');
+          const lower = npcName.toLowerCase();
+          if (lower.includes('gacha')) {
+            this.showNpcBubble(holder, '来试试手气吧！本期百宝箱塞满绝版椅子~');
+            if (runtime.isMobileMode) {
+              runtime.setWardrobeSection('gacha');
+              runtime.setMobileDrawer('wardrobe');
+            } else {
+              runtime.setActiveModal('gacha');
+            }
+          } else if (lower.includes('cody') || lower.includes('nana')) {
+            this.showNpcBubble(holder, '想换个经典 079 发型还是染色？交给我吧！');
+            if (runtime.isMobileMode) {
+              runtime.setWardrobeSection('salon');
+              runtime.setMobileDrawer('wardrobe');
+            } else {
+              runtime.setActiveModal('salon');
+            }
+          } else if (lower.includes('spinel') || lower.includes('cassandra') || lower.includes('gaga')) {
+            this.showNpcBubble(holder, '免费试衣间全场点装随便挑，随时保存穿搭！');
+            if (runtime.isMobileMode) {
+              runtime.setWardrobeSection('outfit');
+              runtime.setMobileDrawer('wardrobe');
+            } else {
+              runtime.setActiveModal('cashshop');
+            }
+          } else {
+            this.showNpcBubble(holder, '欢迎回到 079 冒险岛！听歌逛街或去训练场刷怪都可以哦~');
+            runtime.pushMegaphone(`[${npcName}] 欢迎回到 079 冒险岛！逛街听歌累了就坐下休息吧~`, 'blue');
+          }
+        });
+
+        const px = this.world.worldToPixel(placement.x, placement.y);
+        holder.x = Math.round(px.x);
+        holder.y = Math.round(px.y);
+        this.npcLayer.addChild(holder);
+      }
+    };
+
+    await Promise.all(Array.from({ length: concurrency }, () => worker()));
+  }
+
+  private handleAttackTimelineEvents(events: AttackTimelineEvent[]): void {
+    if (this.destroyed || !this.world || !this.playerDoll) return;
+    for (const ev of events) {
+      if (ev.type === 'attackStart') {
+        this.playerDoll.setExternalAttackFrame(ev.pose, ev.frameIdx);
+      } else if (ev.type === 'strike') {
+        this.playerDoll.triggerAfterimage(ev.pose, ev.speedScale);
+        if (ev.isSkill) {
+          const skillSfx = `skill_${ev.job}`;
+          if (audioManager.hasSfx(skillSfx)) {
+            audioManager.playSfx(skillSfx);
+          }
+          const p = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
+          this.skills.spawnJobSkill(ev.job, p.x, p.y, this.playerBody.facing);
+          const isAoe = ev.job === 'magician' || ev.job === 'warrior';
+          this.mobs.damageArea(
+            this.world,
+            isAoe ? this.playerBody.x : this.playerBody.x + this.playerBody.facing * 140,
+            this.playerBody.y - 24,
+            isAoe ? 240 : 170,
+            isAoe ? 140 : 80,
+            920,
+            ev.job === 'thief' || ev.job === 'bowman' ? 3 : 2,
+            `${ev.job}_hit`,
+          );
+        } else if (ev.isProne) {
+          const swingSfx = audioManager.hasSfx(ev.profile.sfxKey)
+            ? ev.profile.sfxKey
+            : ev.profile.archetype === 'crossbow'
+              ? 'weapon_bow'
+              : 'weapon_swordS';
+          audioManager.playSfx(swingSfx);
+          this.mobs.damageArea(
+            this.world,
+            this.playerBody.x + this.playerBody.facing * 48,
+            this.playerBody.y - 12,
+            48,
+            22,
+            420,
+            1,
+          );
         } else {
-          this.showNpcBubble(holder, '欢迎回到 079 冒险岛！听歌逛街或去训练场刷怪都可以哦~');
-          useGameStore
-            .getState()
-            .pushMegaphone(`[${npcName}] 欢迎回到 079 冒险岛！逛街听歌累了就坐下休息吧~`, 'blue');
+          const swingSfx = audioManager.hasSfx(ev.profile.sfxKey)
+            ? ev.profile.sfxKey
+            : ev.profile.archetype === 'crossbow'
+              ? 'weapon_bow'
+              : 'weapon_swordL';
+          audioManager.playSfx(swingSfx);
+          if (ev.profile.projectile) {
+            const p = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
+            this.skills.spawnBasicProjectile(ev.profile.projectile, p.x, p.y, this.playerBody.facing);
+          }
+          const hb = ev.profile.hitbox;
+          this.mobs.damageArea(
+            this.world,
+            this.playerBody.x + this.playerBody.facing * hb.offsetX,
+            this.playerBody.y + hb.offsetY,
+            hb.halfW,
+            hb.halfH,
+            480,
+            1,
+          );
         }
-      });
-
-      const px = this.world.worldToPixel(placement.x, placement.y);
-      holder.x = Math.round(px.x);
-      holder.y = Math.round(px.y);
-      this.npcLayer.addChild(holder);
+      } else if (ev.type === 'attackEnd') {
+        this.playerDoll.setExternalAttackFrame(null, 0);
+      }
     }
   }
 
   private tryToggleSitting(): void {
-    const state = useGameStore.getState();
-    if (state.isSitting) {
-      state.setSitting(false);
+    const runtime = useRuntimeStore.getState();
+    if (runtime.isSitting) {
+      runtime.setSitting(false);
       return;
     }
     if (!this.playerBody.onGround || this.playerBody.onLadder) {
       return;
     }
-    state.setSitting(true);
+    runtime.setSitting(true);
     this.playerBody.vx = 0;
     this.bots.reactToPlayer('sit', this.playerBody.x, this.playerBody.y);
   }
@@ -822,332 +1251,374 @@ export class MapScene {
     if (this.destroyed || !this.world || !this.playerDoll) return;
     const deltaMs = Math.min(50, ticker.deltaMS);
     const dt = deltaMs / 1000;
-    const nowMs = performance.now();
     const state = useGameStore.getState();
+    const runtime = useRuntimeStore.getState();
     const snap = this.input.consumeSnapshot();
+    this.syncWeaponSummary();
 
-    // Update cooldowns & fade overlay
+    // Update fade overlay per render frame
     this.stepFade(deltaMs);
-    if (this.skillCooldownMs > 0) this.skillCooldownMs = Math.max(0, this.skillCooldownMs - deltaMs);
-    if (this.teleportCooldownMs > 0) {
-      this.teleportCooldownMs = Math.max(0, this.teleportCooldownMs - deltaMs);
-    }
-    if (this.portalCooldownMs > 0) {
-      this.portalCooldownMs = Math.max(0, this.portalCooldownMs - deltaMs);
+
+    if (runtime.activeModal !== 'none' || runtime.mobileDrawer === 'more') {
+      this.fixedLoop.clearPendingEdges();
+    } else {
+      this.fixedLoop.pushEdges({
+        jumpJustPressed: snap.jumpJustPressed,
+        attackJustPressed: snap.attackJustPressed,
+        skillJustPressed: snap.skillJustPressed,
+        teleportJustPressed: snap.teleportJustPressed,
+        portalJustPressed: snap.portalJustPressed,
+        sitJustPressed: snap.sitJustPressed,
+        expressionJustPressed: snap.expressionJustPressed,
+      });
     }
 
-    // Expressions (F1~F7 or 1~7)
-    if (snap.expressionJustPressed) {
-      state.triggerExpression(snap.expressionJustPressed, 3500);
-    }
+    let portalTriggered = false;
+    const { alpha, simTimeMs } = this.fixedLoop.advance(deltaMs, (fixedDt, fixedMs, nowSimMs, edges) => {
+      if (!this.world || !this.playerDoll) return false;
+      this.prevPlayerPos.x = this.playerBody.x;
+      this.prevPlayerPos.y = this.playerBody.y;
+
+      if (this.skillCooldownMs > 0) this.skillCooldownMs = Math.max(0, this.skillCooldownMs - fixedMs);
+      if (this.teleportCooldownMs > 0) {
+        this.teleportCooldownMs = Math.max(0, this.teleportCooldownMs - fixedMs);
+      }
+      if (this.portalCooldownMs > 0) {
+        this.portalCooldownMs = Math.max(0, this.portalCooldownMs - fixedMs);
+      }
+
+      // Expressions (F1~F7 or 1~7)
+      if (edges.expressionJustPressed) {
+        runtime.triggerExpression(edges.expressionJustPressed, 3500);
+      }
+
+      // Toggle sitting on chair (C)
+      if (edges.sitJustPressed) {
+        this.tryToggleSitting();
+      }
+
+      // Stand up automatically if player moves, jumps, attacks, casts skills, or teleports while sitting
+      let isSitting = useRuntimeStore.getState().isSitting;
+      if (
+        isSitting &&
+        (snap.left ||
+          snap.right ||
+          edges.jumpJustPressed ||
+          edges.attackJustPressed ||
+          edges.skillJustPressed ||
+          (state.job === 'magician' && edges.teleportJustPressed))
+      ) {
+        runtime.setSitting(false);
+        isSitting = false;
+      }
+
+      // Magician Teleport (Q)
+      if (
+        !isSitting &&
+        state.job === 'magician' &&
+        edges.teleportJustPressed &&
+        this.teleportCooldownMs <= 0
+      ) {
+        this.teleportCooldownMs = 360;
+        const oldPx = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
+        this.skills.spawnTeleport(oldPx.x, oldPx.y);
+
+        const wasOnLadder = this.playerBody.onLadder !== null;
+        const dirX = snap.left ? -1 : snap.right ? 1 : this.playerBody.facing;
+        const dirY = snap.up ? -1 : snap.down ? 1 : 0;
+        if (snap.left && !snap.right) this.playerBody.facing = -1;
+        else if (snap.right && !snap.left) this.playerBody.facing = 1;
+
+        const teleportDist = runtime.isMobileMode ? 72 : 150;
+        const targetX = Math.max(
+          this.world.bounds.minX + 30,
+          Math.min(this.world.bounds.maxX - 30, this.playerBody.x + (dirY === 0 ? dirX * teleportDist : 0)),
+        );
+
+        if (dirY === -1) {
+          // Upward teleport: snap to nearest reachable upper platform if one exists
+          const upper = this.world.findFootholdAbove(targetX, this.playerBody.y, 230);
+          if (upper) {
+            this.playerBody.x = targetX;
+            this.playerBody.y = upper.y;
+            this.playerBody.footholdId = upper.fh.id;
+            this.playerBody.onGround = true;
+            this.playerBody.vx = 0;
+            this.playerBody.vy = 0;
+            this.playerBody.onLadder = null;
+            this.playerBody.airJumpsUsed = 0;
+            this.playerBody.ladderCooldownUntil = nowSimMs + 220;
+          } else if (wasOnLadder) {
+            // Detach cleanly from ladder even when no upper platform exists
+            this.playerBody.onLadder = null;
+            this.playerBody.onGround = false;
+            this.playerBody.footholdId = null;
+            this.playerBody.vy = 0;
+            this.playerBody.ladderCooldownUntil = nowSimMs + 220;
+          }
+        } else if (dirY === 1) {
+          // Downward teleport: snap to nearest reachable lower platform below
+          const lower = this.world.findFootholdBelow(
+            targetX,
+            this.playerBody.y + 12,
+            this.playerBody.footholdId,
+          );
+          if (lower && lower.y <= this.playerBody.y + 280) {
+            this.playerBody.x = targetX;
+            this.playerBody.y = lower.y;
+            this.playerBody.footholdId = lower.fh.id;
+            this.playerBody.onGround = true;
+            this.playerBody.vx = 0;
+            this.playerBody.vy = 0;
+            this.playerBody.onLadder = null;
+            this.playerBody.airJumpsUsed = 0;
+            this.playerBody.ladderCooldownUntil = nowSimMs + 220;
+          } else if (wasOnLadder) {
+            this.playerBody.onLadder = null;
+            this.playerBody.onGround = false;
+            this.playerBody.footholdId = null;
+            this.playerBody.vy = 0;
+            this.playerBody.ladderCooldownUntil = nowSimMs + 220;
+          }
+        } else {
+          // Horizontal teleport: land on nearby elevation platform, or enter free-fall over cliffs
+          const land = this.world.findFootholdBelow(targetX, this.playerBody.y - 60);
+          if (land && land.y <= this.playerBody.y + 110) {
+            this.playerBody.x = targetX;
+            this.playerBody.y = land.y;
+            this.playerBody.footholdId = land.fh.id;
+            this.playerBody.onGround = true;
+            this.playerBody.vx = 0;
+            this.playerBody.vy = 0;
+            this.playerBody.onLadder = null;
+            this.playerBody.airJumpsUsed = 0;
+            this.playerBody.ladderCooldownUntil = nowSimMs + 220;
+          } else {
+            this.playerBody.x = targetX;
+            this.playerBody.onGround = false;
+            this.playerBody.footholdId = null;
+            this.playerBody.onLadder = null;
+            this.playerBody.vx = 0;
+            this.playerBody.vy = 0;
+            this.playerBody.ladderCooldownUntil = nowSimMs + 220;
+          }
+        }
+
+        // Prevent render interpolation smear after instant teleport
+        this.prevPlayerPos.x = this.playerBody.x;
+        this.prevPlayerPos.y = this.playerBody.y;
+
+        const newPx = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
+        this.skills.spawnTeleport(newPx.x, newPx.y);
+        audioManager.playSfx(audioManager.hasSfx('skill_teleport') ? 'skill_teleport' : 'jump');
+      }
+
+      // Step player physics (lock ground horizontal/jump inputs while ground attack animates)
+      if (!isSitting && !this.isWarping) {
+        const prevWorldX = this.playerBody.x;
+        const groundAttackLocked = this.playerBody.onGround && this.attackTimeline.isPlaying();
+        const stepRes = this.world.stepBody(
+          this.playerBody,
+          groundAttackLocked
+            ? {
+                left: false,
+                right: false,
+                up: false,
+                down: false,
+                jumpJustPressed: false,
+                canDoubleJump: false,
+              }
+            : {
+                left: snap.left,
+                right: snap.right,
+                up: snap.up,
+                down: snap.down,
+                jumpJustPressed: edges.jumpJustPressed,
+                canDoubleJump: state.job === 'thief',
+              },
+          fixedDt,
+          nowSimMs,
+        );
+
+        if (stepRes.ladderAttached) {
+          this.ladderVisualOffsetX = prevWorldX - this.playerBody.x;
+        } else if (this.ladderVisualOffsetX !== 0) {
+          this.ladderVisualOffsetX *= Math.exp(-22 * fixedDt);
+          if (Math.abs(this.ladderVisualOffsetX) < 0.5) {
+            this.ladderVisualOffsetX = 0;
+          }
+        }
+
+        if (stepRes.jumped) {
+          audioManager.playSfx('jump');
+        }
+        if (stepRes.doubleJumped) {
+          audioManager.playSfx(audioManager.hasSfx('skill_flash_jump') ? 'skill_flash_jump' : 'jump');
+          const p = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
+          this.skills.spawnFlashJump(p.x, p.y, this.playerBody.facing);
+        }
+      }
+
+      // Basic Attack (Ctrl / X) & Signature Job Skill (W / Shift) driven by pure TS AttackTimeline
+      if (isSitting || this.playerBody.onLadder) {
+        if (this.attackTimeline.isPlaying()) {
+          this.attackTimeline.cancel();
+          this.playerDoll.setExternalAttackFrame(null, 0);
+        }
+      } else if (!this.isWarping) {
+        const weaponProfile = this.playerDoll.getWeaponProfile();
+        if (
+          !this.combatProjectilesWarmed &&
+          (edges.attackJustPressed || edges.skillJustPressed || runtime.autoAttackDemo)
+        ) {
+          this.skills.prewarmCombatProjectiles();
+          this.combatProjectilesWarmed = true;
+        }
+        if (edges.attackJustPressed && !this.attackTimeline.isPlaying()) {
+          const isProne =
+            this.playerBody.onGround &&
+            snap.down &&
+            !snap.up &&
+            this.playerDoll.hasPose('proneStab');
+          if (!isProne) {
+            if (snap.left && !snap.right) this.playerBody.facing = -1;
+            else if (snap.right && !snap.left) this.playerBody.facing = 1;
+          }
+          this.alertUntilMs = nowSimMs + 3500;
+          const startEvents = this.attackTimeline.startAttack({
+            profile: weaponProfile,
+            job: state.job,
+            pose: isProne ? 'proneStab' : undefined,
+            isProne,
+            resolveFrameDelays: (pose) => this.playerDoll!.getBodyFrameDelays(pose),
+          });
+          this.handleAttackTimelineEvents(startEvents);
+        } else if (
+          runtime.autoAttackDemo &&
+          !this.attackTimeline.isPlaying() &&
+          runtime.activeModal === 'none'
+        ) {
+          this.autoDemoPauseMs -= fixedMs;
+          if (this.autoDemoPauseMs <= 0) {
+            this.autoDemoPauseMs = 260;
+            this.alertUntilMs = nowSimMs + 3500;
+            const startEvents = this.attackTimeline.startAttack({
+              profile: weaponProfile,
+              job: state.job,
+              resolveFrameDelays: (pose) => this.playerDoll!.getBodyFrameDelays(pose),
+            });
+            this.handleAttackTimelineEvents(startEvents);
+          }
+        }
+
+        if (edges.skillJustPressed && this.skillCooldownMs <= 0) {
+          if (snap.left && !snap.right) this.playerBody.facing = -1;
+          else if (snap.right && !snap.left) this.playerBody.facing = 1;
+          this.skillCooldownMs = 560;
+          this.alertUntilMs = nowSimMs + 3500;
+          const startEvents = this.attackTimeline.startAttack({
+            profile: weaponProfile,
+            job: state.job,
+            speedMultiplier: 0.85,
+            isSkill: true,
+            force: true,
+            resolveFrameDelays: (pose) => this.playerDoll!.getBodyFrameDelays(pose),
+          });
+          this.handleAttackTimelineEvents(startEvents);
+        }
+      }
+
+      if (this.attackTimeline.isPlaying()) {
+        const stepEvents = this.attackTimeline.step(fixedMs);
+        this.handleAttackTimelineEvents(stepEvents);
+        if (this.attackTimeline.isPlaying()) {
+          this.playerDoll.setExternalAttackFrame(
+            this.attackTimeline.getActivePose(),
+            this.attackTimeline.getFrameIdx(),
+          );
+        }
+      }
+
+      // Pickup drops with Z
+      if (snap.pickupHeld) {
+        this.mobs.tryPickup(this.playerBody.x, this.playerBody.y);
+      }
+
+      // Portal warp check (Up key near a linked town portal)
+      if (
+        !isSitting &&
+        !this.isWarping &&
+        !this.playerBody.onLadder &&
+        edges.portalJustPressed &&
+        this.portalCooldownMs <= 0 &&
+        this.currentMapData
+      ) {
+        const latestManifest = useRuntimeStore.getState().manifest;
+        const validIds = new Set((latestManifest?.maps ?? []).map((m) => m.id));
+        const portals = this.currentMapData.portals ?? [];
+        for (const portal of portals) {
+          if (portal.portalName === 'sp' || !validIds.has(portal.toMap)) continue;
+          if (Math.hypot(portal.x - this.playerBody.x, portal.y - this.playerBody.y) < 52) {
+            if (portal.toMap === this.currentMapData.id) {
+              const dest = portals.find((p) => p.portalName === portal.toName);
+              if (!dest) continue;
+              this.portalCooldownMs = 800;
+              audioManager.playSfx('portal');
+              void this.warpWithinMap(dest.x, dest.y);
+              portalTriggered = true;
+              return false;
+            }
+            this.portalCooldownMs = 800;
+            audioManager.playSfx('portal');
+            state.setCurrentMapId(portal.toMap);
+            portalTriggered = true;
+            return false;
+          }
+        }
+      }
+
+      // Step autonomous world entities in fixed 60Hz substeps
+      this.bots.update(this.world, fixedMs, nowSimMs);
+      this.mobs.update(this.world, this.playerBody.x, this.playerBody.y, fixedMs, nowSimMs);
+      this.pet.update(this.world, this.playerBody, fixedMs, (wx, wy) => this.mobs.tryPickup(wx, wy));
+
+      if (this.currentMapData && this.isWildMap(this.currentMapData.id)) {
+        this.wildRespawnTimerMs += fixedMs;
+        if (this.wildRespawnTimerMs >= 10000) {
+          this.wildRespawnTimerMs = 0;
+          const rt = useRuntimeStore.getState();
+          if (rt.activeMobCount < 6) {
+            void this.mobs.spawnWildField(this.world, rt.manifest, this.currentMapData.id, 10);
+          }
+        }
+      }
+
+      return true;
+    });
+
+    if (portalTriggered) return;
+
+    const latestRuntime = useRuntimeStore.getState();
+    const isSitting = latestRuntime.isSitting;
     const activeExpr =
-      state.expression !== 'default' && Date.now() < state.expressionUntil
-        ? state.expression
+      latestRuntime.expression !== 'default' && Date.now() < latestRuntime.expressionUntil
+        ? latestRuntime.expression
         : 'default';
     this.playerDoll.setExpression(activeExpr);
 
-    // Toggle sitting on chair (C)
-    if (snap.sitJustPressed) {
-      this.tryToggleSitting();
-    }
-
-    // Stand up automatically if player moves, jumps, attacks, casts skills, or teleports while sitting
-    let isSitting = useGameStore.getState().isSitting;
-    if (
-      isSitting &&
-      (snap.left ||
-        snap.right ||
-        snap.jumpJustPressed ||
-        snap.attackJustPressed ||
-        snap.skillJustPressed ||
-        (state.job === 'magician' && snap.teleportJustPressed))
-    ) {
-      state.setSitting(false);
-      isSitting = false;
-    }
-
-    // Magician Teleport (Q)
-    if (
-      !isSitting &&
-      state.job === 'magician' &&
-      snap.teleportJustPressed &&
-      this.teleportCooldownMs <= 0
-    ) {
-      this.teleportCooldownMs = 360;
-      const oldPx = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
-      this.skills.spawnTeleport(oldPx.x, oldPx.y);
-
-      const wasOnLadder = this.playerBody.onLadder !== null;
-      const dirX = snap.left ? -1 : snap.right ? 1 : this.playerBody.facing;
-      const dirY = snap.up ? -1 : snap.down ? 1 : 0;
-      if (snap.left && !snap.right) this.playerBody.facing = -1;
-      else if (snap.right && !snap.left) this.playerBody.facing = 1;
-
-      const targetX = Math.max(
-        this.world.bounds.minX + 30,
-        Math.min(this.world.bounds.maxX - 30, this.playerBody.x + (dirY === 0 ? dirX * 150 : 0)),
-      );
-
-      if (dirY === -1) {
-        // Upward teleport: snap to nearest reachable upper platform if one exists
-        const upper = this.world.findFootholdAbove(targetX, this.playerBody.y, 230);
-        if (upper) {
-          this.playerBody.x = targetX;
-          this.playerBody.y = upper.y;
-          this.playerBody.footholdId = upper.fh.id;
-          this.playerBody.onGround = true;
-          this.playerBody.vx = 0;
-          this.playerBody.vy = 0;
-          this.playerBody.onLadder = null;
-          this.playerBody.airJumpsUsed = 0;
-          this.playerBody.ladderCooldownUntil = nowMs + 220;
-        } else if (wasOnLadder) {
-          // Detach cleanly from ladder even when no upper platform exists
-          this.playerBody.onLadder = null;
-          this.playerBody.onGround = false;
-          this.playerBody.footholdId = null;
-          this.playerBody.vy = 0;
-          this.playerBody.ladderCooldownUntil = nowMs + 220;
-        }
-      } else if (dirY === 1) {
-        // Downward teleport: snap to nearest reachable lower platform below
-        const lower = this.world.findFootholdBelow(
-          targetX,
-          this.playerBody.y + 12,
-          this.playerBody.footholdId,
-        );
-        if (lower && lower.y <= this.playerBody.y + 280) {
-          this.playerBody.x = targetX;
-          this.playerBody.y = lower.y;
-          this.playerBody.footholdId = lower.fh.id;
-          this.playerBody.onGround = true;
-          this.playerBody.vx = 0;
-          this.playerBody.vy = 0;
-          this.playerBody.onLadder = null;
-          this.playerBody.airJumpsUsed = 0;
-          this.playerBody.ladderCooldownUntil = nowMs + 220;
-        } else if (wasOnLadder) {
-          this.playerBody.onLadder = null;
-          this.playerBody.onGround = false;
-          this.playerBody.footholdId = null;
-          this.playerBody.vy = 0;
-          this.playerBody.ladderCooldownUntil = nowMs + 220;
-        }
-      } else {
-        // Horizontal teleport: land on nearby elevation platform, or enter free-fall over cliffs
-        const land = this.world.findFootholdBelow(targetX, this.playerBody.y - 60);
-        if (land && land.y <= this.playerBody.y + 110) {
-          this.playerBody.x = targetX;
-          this.playerBody.y = land.y;
-          this.playerBody.footholdId = land.fh.id;
-          this.playerBody.onGround = true;
-          this.playerBody.vx = 0;
-          this.playerBody.vy = 0;
-          this.playerBody.onLadder = null;
-          this.playerBody.airJumpsUsed = 0;
-          this.playerBody.ladderCooldownUntil = nowMs + 220;
-        } else {
-          this.playerBody.x = targetX;
-          this.playerBody.onGround = false;
-          this.playerBody.footholdId = null;
-          this.playerBody.onLadder = null;
-          this.playerBody.vx = 0;
-          this.playerBody.vy = 0;
-          this.playerBody.ladderCooldownUntil = nowMs + 220;
-        }
-      }
-
-      const newPx = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
-      this.skills.spawnTeleport(newPx.x, newPx.y);
-      audioManager.playSfx(audioManager.hasSfx('skill_teleport') ? 'skill_teleport' : 'jump');
-    }
-
-    // Step player physics (lock ground horizontal/jump inputs while ground attack animates)
-    if (!isSitting && !this.isWarping) {
-      const prevWorldX = this.playerBody.x;
-      const groundAttackLocked = this.playerBody.onGround && this.playerDoll.isAttackPlaying();
-      const stepRes = this.world.stepBody(
-        this.playerBody,
-        groundAttackLocked
-          ? {
-              left: false,
-              right: false,
-              up: false,
-              down: false,
-              jumpJustPressed: false,
-              canDoubleJump: false,
-            }
-          : {
-              left: snap.left,
-              right: snap.right,
-              up: snap.up,
-              down: snap.down,
-              jumpJustPressed: snap.jumpJustPressed,
-              canDoubleJump: state.job === 'thief',
-            },
-        dt,
-        nowMs,
-      );
-
-      if (stepRes.ladderAttached) {
-        this.ladderVisualOffsetX = prevWorldX - this.playerBody.x;
-      } else if (this.ladderVisualOffsetX !== 0) {
-        this.ladderVisualOffsetX *= Math.max(0, 1 - dt * 22);
-        if (Math.abs(this.ladderVisualOffsetX) < 0.5) {
-          this.ladderVisualOffsetX = 0;
-        }
-      }
-
-      if (stepRes.jumped) {
-        audioManager.playSfx('jump');
-      }
-      if (stepRes.doubleJumped) {
-        audioManager.playSfx(audioManager.hasSfx('skill_flash_jump') ? 'skill_flash_jump' : 'jump');
-        const p = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
-        this.skills.spawnFlashJump(p.x, p.y, this.playerBody.facing);
-      }
-    }
-
-    // Basic Attack (Ctrl / X) & Signature Job Skill (W / Shift)
-    if (!isSitting && !this.playerBody.onLadder && !this.isWarping) {
-      if (snap.attackJustPressed && !this.playerDoll.isAttackPlaying()) {
-        const isProne = this.playerBody.onGround && snap.down && !snap.up;
-        if (!isProne) {
-          if (snap.left && !snap.right) this.playerBody.facing = -1;
-          else if (snap.right && !snap.left) this.playerBody.facing = 1;
-        }
-        this.alertUntilMs = nowMs + 3500;
-        const worldRef = this.world;
-        if (isProne) {
-          this.playerDoll.playAttack({
-            pose: 'proneStab',
-            onStrike: ({ profile }) => {
-              if (this.destroyed || this.world !== worldRef) return;
-              const swingSfx = audioManager.hasSfx(profile.sfxKey)
-                ? profile.sfxKey
-                : profile.archetype === 'crossbow'
-                  ? 'weapon_bow'
-                  : 'weapon_swordS';
-              audioManager.playSfx(swingSfx);
-              this.mobs.damageArea(
-                worldRef,
-                this.playerBody.x + this.playerBody.facing * 48,
-                this.playerBody.y - 12,
-                48,
-                22,
-                420,
-                1,
-              );
-            },
-          });
-        } else {
-          this.playerDoll.playAttack({
-            onStrike: ({ profile }) => {
-              if (this.destroyed || this.world !== worldRef) return;
-              const swingSfx = audioManager.hasSfx(profile.sfxKey)
-                ? profile.sfxKey
-                : profile.archetype === 'crossbow'
-                  ? 'weapon_bow'
-                  : 'weapon_swordL';
-              audioManager.playSfx(swingSfx);
-              if (profile.projectile) {
-                const p = worldRef.worldToPixel(this.playerBody.x, this.playerBody.y);
-                this.skills.spawnBasicProjectile(profile.projectile, p.x, p.y, this.playerBody.facing);
-              }
-              const hb = profile.hitbox;
-              this.mobs.damageArea(
-                worldRef,
-                this.playerBody.x + this.playerBody.facing * hb.offsetX,
-                this.playerBody.y + hb.offsetY,
-                hb.halfW,
-                hb.halfH,
-                480,
-                1,
-              );
-            },
-          });
-        }
-      }
-
-      if (snap.skillJustPressed && this.skillCooldownMs <= 0) {
-        if (snap.left && !snap.right) this.playerBody.facing = -1;
-        else if (snap.right && !snap.left) this.playerBody.facing = 1;
-        this.skillCooldownMs = 560;
-        this.alertUntilMs = nowMs + 3500;
-        const worldRef = this.world;
-        const activeJob = state.job;
-        this.playerDoll.playAttack({
-          speedMultiplier: 0.85,
-          onStrike: () => {
-            if (this.destroyed || this.world !== worldRef) return;
-            const skillSfx = `skill_${activeJob}`;
-            if (audioManager.hasSfx(skillSfx)) {
-              audioManager.playSfx(skillSfx);
-            }
-            const p = worldRef.worldToPixel(this.playerBody.x, this.playerBody.y);
-            this.skills.spawnJobSkill(activeJob, p.x, p.y, this.playerBody.facing);
-            const isAoe = activeJob === 'magician' || activeJob === 'warrior';
-            this.mobs.damageArea(
-              worldRef,
-              isAoe ? this.playerBody.x : this.playerBody.x + this.playerBody.facing * 140,
-              this.playerBody.y - 24,
-              isAoe ? 240 : 170,
-              isAoe ? 140 : 80,
-              920,
-              activeJob === 'thief' || activeJob === 'bowman' ? 3 : 2,
-              `${activeJob}_hit`,
-            );
-          },
-        });
-      }
-    }
-
-    // Pickup drops with Z
-    if (snap.pickupHeld) {
-      this.mobs.tryPickup(this.playerBody.x, this.playerBody.y);
-    }
-
-    // Portal warp check (Up key near a linked town portal)
-    if (
-      !isSitting &&
-      !this.isWarping &&
-      !this.playerBody.onLadder &&
-      snap.portalJustPressed &&
-      this.portalCooldownMs <= 0 &&
-      this.currentMapData
-    ) {
-      const validIds = new Set((state.manifest?.maps ?? []).map((m) => m.id));
-      const portals = this.currentMapData.portals ?? [];
-      for (const portal of portals) {
-        if (portal.portalName === 'sp' || !validIds.has(portal.toMap)) continue;
-        if (Math.hypot(portal.x - this.playerBody.x, portal.y - this.playerBody.y) < 52) {
-          if (portal.toMap === this.currentMapData.id) {
-            const dest = portals.find((p) => p.portalName === portal.toName);
-            if (!dest) continue;
-            this.portalCooldownMs = 800;
-            audioManager.playSfx('portal');
-            void this.warpWithinMap(dest.x, dest.y);
-            return;
-          }
-          this.portalCooldownMs = 800;
-          audioManager.playSfx('portal');
-          state.setCurrentMapId(portal.toMap);
-          return;
-        }
-      }
-    }
-
-    // Update Player Paper-Doll Pose & Position
+    // Update Player Paper-Doll Pose & Render-Interpolated Position
     this.playerDoll.setFacing(this.playerBody.facing);
     if (isSitting) {
       this.alertUntilMs = 0;
+      this.attackTimeline.cancel();
       this.playerDoll.cancelAttack();
       this.playerDoll.setPose('sit');
     } else if (this.playerBody.onLadder) {
       this.alertUntilMs = 0;
+      this.attackTimeline.cancel();
       this.playerDoll.cancelAttack();
       this.playerDoll.setPose(this.playerBody.onLadder.isLadder ? 'ladder' : 'rope');
-    } else if (!this.playerDoll.isAttackPlaying()) {
+    } else if (!this.attackTimeline.isPlaying()) {
       const showJumpPose =
         !this.playerBody.onGround &&
         (this.playerBody.jumpedAirborne ||
@@ -1159,14 +1630,16 @@ export class MapScene {
         this.playerDoll.setPose('prone');
       } else if (Math.abs(this.playerBody.vx) > 8) {
         this.playerDoll.setPose(this.playerDoll.getWalkPose());
-      } else if (nowMs < this.alertUntilMs) {
+      } else if (simTimeMs < this.alertUntilMs) {
         this.playerDoll.setPose('alert');
       } else {
         this.playerDoll.setPose(this.playerDoll.getStandPose());
       }
     }
 
-    const playerPx = this.world.worldToPixel(this.playerBody.x, this.playerBody.y);
+    const renderX = this.prevPlayerPos.x + (this.playerBody.x - this.prevPlayerPos.x) * alpha;
+    const renderY = this.prevPlayerPos.y + (this.playerBody.y - this.prevPlayerPos.y) * alpha;
+    const playerPx = this.world.worldToPixel(renderX, renderY);
     this.playerDoll.root.x = Math.round(
       playerPx.x + (this.playerBody.onLadder ? this.ladderVisualOffsetX : 0),
     );
@@ -1186,6 +1659,7 @@ export class MapScene {
         }
       }
       const curFrame = this.portalFrames[this.portalFrameIdx % Math.max(1, this.portalFrames.length)];
+      const hintBlend = 1 - Math.exp(-10 * dt);
       for (const p of this.activePortals) {
         if (frameChanged && curFrame && p.sprite) {
           const px = this.world.worldToPixel(p.wx, p.wy);
@@ -1195,11 +1669,11 @@ export class MapScene {
         }
         const near = Math.hypot(p.wx - this.playerBody.x, p.wy - this.playerBody.y) < 68;
         const targetAlpha = near ? 1 : 0;
-        p.hint.alpha += (targetAlpha - p.hint.alpha) * Math.min(1, dt * 10);
+        p.hint.alpha += (targetAlpha - p.hint.alpha) * hintBlend;
       }
     }
 
-    // Update NPC speech bubbles, Bots, Mobs, Pet & Skill Particles
+    // Update NPC speech bubbles & Skill Particles
     for (let i = this.activeNpcBubbles.length - 1; i >= 0; i--) {
       const b = this.activeNpcBubbles[i];
       b.remainingMs -= deltaMs;
@@ -1209,67 +1683,111 @@ export class MapScene {
         this.activeNpcBubbles.splice(i, 1);
       }
     }
-    if (this.currentMapData && this.isWildMap(this.currentMapData.id)) {
-      this.wildRespawnTimerMs += deltaMs;
-      if (this.wildRespawnTimerMs >= 10000) {
-        this.wildRespawnTimerMs = 0;
-        if (state.activeMobCount < 6) {
-          void this.mobs.spawnWildField(this.world, state.manifest, this.currentMapData.id, 10);
-        }
-      }
-    }
-    this.bots.update(this.world, deltaMs, nowMs);
-    this.mobs.update(this.world, this.playerBody.x, this.playerBody.y, deltaMs, nowMs);
-    this.pet.update(this.world, this.playerBody, deltaMs, (wx, wy) => this.mobs.tryPickup(wx, wy));
     this.skills.update(deltaMs);
 
-    // Smooth camera follow clamped to map bounds
-    this.camX += (playerPx.x - this.camX) * Math.min(1, dt * 7.5);
-    this.camY += (playerPx.y - 45 - this.camY) * Math.min(1, dt * 6.5);
+    // Frame-rate independent exponential camera follow clamped to map bounds
+    this.camX += (playerPx.x - this.camX) * (1 - Math.exp(-7.5 * dt));
+    this.camY += (playerPx.y - 45 - this.camY) * (1 - Math.exp(-6.5 * dt));
     this.syncCameraAndBackground(dt);
 
-    // Periodically push player position to store for MiniMap dot (10Hz)
-    if (nowMs - this.lastPosSyncMs > 100) {
-      this.lastPosSyncMs = nowMs;
-      state.setPlayerWorldPos(this.playerBody.x, this.playerBody.y);
+    // Periodically push player position to runtime store for MiniMap dot (10Hz, guarded by displacement)
+    if (simTimeMs - this.lastPosSyncMs >= 100) {
+      this.lastPosSyncMs = simTimeMs;
+      this.syncPlayerWorldPos(this.playerBody.x, this.playerBody.y, false);
+    }
+
+    const rawCdRatio = this.skillCooldownMs > 0 ? Math.min(1, this.skillCooldownMs / 560) : 0;
+    const quantCd = rawCdRatio === 0 ? 0 : Math.round(rawCdRatio * 20) / 20;
+    if (quantCd !== this.lastSkillRatio) {
+      this.lastSkillRatio = quantCd;
+      latestRuntime.setSkillCooldownRatio(quantCd);
     }
   };
 
   private syncCameraAndBackground(dt: number): void {
     if (!this.world) return;
+    const runtime = useRuntimeStore.getState();
+    const isMobile = runtime.isMobileMode;
+    const targetZoom =
+      isMobile && runtime.mobileDrawer === 'wardrobe'
+        ? (runtime.wardrobeFocusZoom ?? runtime.stageZoom)
+        : isMobile
+          ? runtime.stageZoom
+          : 1;
+
+    if (dt <= 0) {
+      this.currentZoom = targetZoom;
+    } else {
+      this.currentZoom += (targetZoom - this.currentZoom) * (1 - Math.exp(-8 * dt));
+      if (Math.abs(targetZoom - this.currentZoom) < 0.002) {
+        this.currentZoom = targetZoom;
+      }
+    }
+
+    const zoom = this.currentZoom;
+    this.worldContainer.scale.set(zoom);
+    this.parallaxBack.backContainer.scale.set(zoom);
+    this.parallaxBack.frontContainer.scale.set(zoom);
+
     const viewW = this.app.screen.width;
     const viewH = this.app.screen.height;
     const imgW = this.world.bounds.imgWidth;
     const imgH = this.world.bounds.imgHeight;
-    let offsetX = viewW / 2 - this.camX;
-    let offsetY = viewH / 2 - this.camY;
+    const scaledW = imgW * zoom;
+    const scaledH = imgH * zoom;
+    const isLandscape = runtime.isMobileLandscape;
+    const isWardrobeOpen = isMobile && runtime.mobileDrawer === 'wardrobe';
+    const anchorX =
+      isWardrobeOpen && isLandscape
+        ? Math.max(80, (viewW - Math.min(440, viewW * 0.54)) / 2)
+        : viewW / 2;
+    const anchorY = isWardrobeOpen
+      ? isLandscape
+        ? viewH * 0.56
+        : viewH * 0.23
+      : isMobile
+        ? isLandscape
+          ? viewH * 0.54
+          : viewH * 0.43
+        : viewH * 0.5;
 
-    if (imgW > viewW) {
-      offsetX = Math.min(0, Math.max(viewW - imgW, offsetX));
+    let offsetX = anchorX - this.camX * zoom;
+    let offsetY = anchorY - this.camY * zoom;
+
+    if (scaledW > viewW) {
+      offsetX = Math.min(0, Math.max(viewW - scaledW, offsetX));
     } else {
-      offsetX = (viewW - imgW) / 2;
+      offsetX = (viewW - scaledW) / 2;
     }
 
-    if (imgH > viewH) {
-      offsetY = Math.min(0, Math.max(viewH - imgH, offsetY));
+    if (scaledH > viewH) {
+      offsetY = Math.min(0, Math.max(viewH - scaledH, offsetY));
     } else {
-      offsetY = (viewH - imgH) / 2;
+      offsetY = (viewH - scaledH) / 2;
     }
 
-    const shake = this.skills.getShakeOffset();
+    const shake = detectReducedMotion() ? { x: 0, y: 0 } : this.skills.getShakeOffset();
     const worldScreenX = offsetX + shake.x;
     const worldScreenY = offsetY + shake.y;
     this.worldContainer.x = Math.round(worldScreenX);
     this.worldContainer.y = Math.round(worldScreenY);
 
-    const camWorldX = viewW / 2 - worldScreenX - this.world.bounds.originX;
-    const camWorldY = viewH / 2 - worldScreenY - this.world.bounds.originY;
-    this.parallaxBack.update(camWorldX, camWorldY, viewW, viewH, dt);
+    const camWorldX = (viewW / 2 - worldScreenX) / zoom - this.world.bounds.originX;
+    const camWorldY = (viewH / 2 - worldScreenY) / zoom - this.world.bounds.originY;
+    this.parallaxBack.update(camWorldX, camWorldY, viewW / zoom, viewH / zoom, dt);
+
+    if (this.activeTilesMeta && dt > 0) {
+      void this.updateVisibleMapTiles(this.mapLoadVersion);
+    }
   }
 
   destroy(): void {
     this.destroyed = true;
     this.flushFadeResolvers();
+    if (this.visibilityHandler) {
+      document.removeEventListener('visibilitychange', this.visibilityHandler);
+      this.visibilityHandler = null;
+    }
     this.input.detach();
     for (const unsub of this.unsubscribers) unsub();
     this.unsubscribers = [];

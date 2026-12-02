@@ -1,0 +1,166 @@
+{
+  "id": 5000025,
+  "name": "Golden Pig",
+  "zhName": "黄金猪",
+  "iconPath": "pets/5000025/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000025/frames/stand0_0.png",
+        "origin": {
+          "x": 27,
+          "y": 50
+        },
+        "width": 58,
+        "height": 55,
+        "delay": 600
+      },
+      {
+        "file": "pets/5000025/frames/stand0_1.png",
+        "origin": {
+          "x": 27,
+          "y": 50
+        },
+        "width": 58,
+        "height": 55,
+        "delay": 120
+      },
+      {
+        "file": "pets/5000025/frames/stand0_2.png",
+        "origin": {
+          "x": 27,
+          "y": 50
+        },
+        "width": 58,
+        "height": 55,
+        "delay": 120
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000025/frames/move_0.png",
+        "origin": {
+          "x": 27,
+          "y": 51
+        },
+        "width": 59,
+        "height": 56,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000025/frames/move_1.png",
+        "origin": {
+          "x": 27,
+          "y": 49
+        },
+        "width": 58,
+        "height": 54,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000025/frames/move_2.png",
+        "origin": {
+          "x": 27,
+          "y": 47
+        },
+        "width": 57,
+        "height": 52,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000025/frames/move_3.png",
+        "origin": {
+          "x": 27,
+          "y": 51
+        },
+        "width": 59,
+        "height": 56,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000025/frames/move_4.png",
+        "origin": {
+          "x": 27,
+          "y": 49
+        },
+        "width": 58,
+        "height": 54,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000025/frames/move_5.png",
+        "origin": {
+          "x": 27,
+          "y": 47
+        },
+        "width": 57,
+        "height": 52,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000025/frames/move_6.png",
+        "origin": {
+          "x": 27,
+          "y": 51
+        },
+        "width": 59,
+        "height": 56,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000025/frames/move_7.png",
+        "origin": {
+          "x": 27,
+          "y": 52
+        },
+        "width": 59,
+        "height": 57,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000025/frames/move_8.png",
+        "origin": {
+          "x": 27,
+          "y": 53
+        },
+        "width": 59,
+        "height": 58,
+        "delay": 180
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000025/frames/jump_0.png",
+        "origin": {
+          "x": 27,
+          "y": 51
+        },
+        "width": 59,
+        "height": 47,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000025/frames/hang_0.png",
+        "origin": {
+          "x": -21,
+          "y": 58
+        },
+        "width": 39,
+        "height": 42,
+        "delay": 240
+      },
+      {
+        "file": "pets/5000025/frames/hang_1.png",
+        "origin": {
+          "x": -21,
+          "y": 59
+        },
+        "width": 39,
+        "height": 41,
+        "delay": 240
+      }
+    ]
+  }
+}

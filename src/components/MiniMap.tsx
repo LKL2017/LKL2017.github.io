@@ -1,6 +1,7 @@
 import { resolveAssetUrl } from '../engine/AssetLoader';
 import { audioManager } from '../engine/AudioManager';
 import { useGameStore } from '../store/useGameStore';
+import { useRuntimeStore } from '../store/useRuntimeStore';
 
 const FALLBACK_MAPS = [
   { id: 100000000, zhName: '射手村', name: 'Henesys' },
@@ -12,27 +13,10 @@ const FALLBACK_MAPS = [
   { id: 104010001, zhName: '猪的海岸', name: 'The Pig Beach' },
 ];
 
-export function MiniMap() {
-  const manifest = useGameStore((s) => s.manifest);
+function MiniMapDot() {
   const currentMapId = useGameStore((s) => s.currentMapId);
-  const currentMapBounds = useGameStore((s) => s.currentMapBounds);
-  const setCurrentMapId = useGameStore((s) => s.setCurrentMapId);
-  const setActiveModal = useGameStore((s) => s.setActiveModal);
-  const playerWorldPos = useGameStore((s) => s.playerWorldPos);
-  const botsEnabled = useGameStore((s) => s.botsEnabled);
-  const setBotsEnabled = useGameStore((s) => s.setBotsEnabled);
-  const triggerMobSpawn = useGameStore((s) => s.triggerMobSpawn);
-  const triggerBossSpawn = useGameStore((s) => s.triggerBossSpawn);
-  const triggerMobClear = useGameStore((s) => s.triggerMobClear);
-  const activeMobCount = useGameStore((s) => s.activeMobCount);
-  const muted = useGameStore((s) => s.muted);
-  const toggleMuted = useGameStore((s) => s.toggleMuted);
-  const bgmVolume = useGameStore((s) => s.bgmVolume);
-  const setBgmVolume = useGameStore((s) => s.setBgmVolume);
-
-  const maps = manifest?.maps?.length ? manifest.maps : FALLBACK_MAPS;
-  const activeMap = maps.find((m) => m.id === currentMapId) ?? maps[0];
-  const minimapPath = manifest?.maps.find((m) => m.id === currentMapId)?.minimapPath;
+  const currentMapBounds = useRuntimeStore((s) => s.currentMapBounds);
+  const playerWorldPos = useRuntimeStore((s) => s.playerWorldPos);
 
   let dotLeft = Math.max(8, Math.min(92, 50 + playerWorldPos.x / 90));
   let dotTop = Math.max(14, Math.min(86, 55 + playerWorldPos.y / 25));
@@ -47,6 +31,29 @@ export function MiniMap() {
     dotLeft = Math.max(2, Math.min(98, (px / currentMapBounds.imgWidth) * 100));
     dotTop = Math.max(3, Math.min(97, (py / currentMapBounds.imgHeight) * 100));
   }
+
+  return <div className="ms-minimap-dot" style={{ left: `${dotLeft}%`, top: `${dotTop}%` }} />;
+}
+
+export function MiniMap() {
+  const manifest = useRuntimeStore((s) => s.manifest);
+  const currentMapId = useGameStore((s) => s.currentMapId);
+  const setCurrentMapId = useGameStore((s) => s.setCurrentMapId);
+  const setActiveModal = useRuntimeStore((s) => s.setActiveModal);
+  const botsEnabled = useGameStore((s) => s.botsEnabled);
+  const setBotsEnabled = useGameStore((s) => s.setBotsEnabled);
+  const triggerMobSpawn = useRuntimeStore((s) => s.triggerMobSpawn);
+  const triggerBossSpawn = useRuntimeStore((s) => s.triggerBossSpawn);
+  const triggerMobClear = useRuntimeStore((s) => s.triggerMobClear);
+  const activeMobCount = useRuntimeStore((s) => s.activeMobCount);
+  const muted = useGameStore((s) => s.muted);
+  const toggleMuted = useGameStore((s) => s.toggleMuted);
+  const bgmVolume = useGameStore((s) => s.bgmVolume);
+  const setBgmVolume = useGameStore((s) => s.setBgmVolume);
+
+  const maps = manifest?.maps?.length ? manifest.maps : FALLBACK_MAPS;
+  const activeMap = maps.find((m) => m.id === currentMapId) ?? maps[0];
+  const minimapPath = manifest?.maps.find((m) => m.id === currentMapId)?.minimapPath;
 
   return (
     <>
@@ -70,12 +77,12 @@ export function MiniMap() {
           {minimapPath ? (
             <div className="ms-minimap-img-wrap">
               <img src={resolveAssetUrl(minimapPath)} alt={activeMap?.zhName} />
-              <div className="ms-minimap-dot" style={{ left: `${dotLeft}%`, top: `${dotTop}%` }} />
+              <MiniMapDot />
             </div>
           ) : (
             <>
               <span style={{ fontSize: 11, color: '#94a3b8' }}>小地图就绪中…</span>
-              <div className="ms-minimap-dot" style={{ left: `${dotLeft}%`, top: `${dotTop}%` }} />
+              <MiniMapDot />
             </>
           )}
         </div>

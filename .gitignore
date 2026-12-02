@@ -5,3 +5,6 @@ dist/
 .worktrees/
 *.tmp
 *.tsbuildinfo
+playwright-report/
+test-results/
+

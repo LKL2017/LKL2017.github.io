@@ -1,0 +1,96 @@
+{
+  "id": 5000037,
+  "name": "Husky",
+  "zhName": "Husky",
+  "iconPath": "pets/5000037/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000037/frames/stand0_0.png",
+        "origin": {
+          "x": 20,
+          "y": 37
+        },
+        "width": 41,
+        "height": 37,
+        "delay": 120
+      },
+      {
+        "file": "pets/5000037/frames/stand0_1.png",
+        "origin": {
+          "x": 20,
+          "y": 37
+        },
+        "width": 44,
+        "height": 37,
+        "delay": 60
+      },
+      {
+        "file": "pets/5000037/frames/stand0_2.png",
+        "origin": {
+          "x": 20,
+          "y": 37
+        },
+        "width": 46,
+        "height": 37,
+        "delay": 120
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000037/frames/move_0.png",
+        "origin": {
+          "x": 20,
+          "y": 40
+        },
+        "width": 47,
+        "height": 40,
+        "delay": 120
+      },
+      {
+        "file": "pets/5000037/frames/move_1.png",
+        "origin": {
+          "x": 20,
+          "y": 39
+        },
+        "width": 45,
+        "height": 39,
+        "delay": 100
+      },
+      {
+        "file": "pets/5000037/frames/move_2.png",
+        "origin": {
+          "x": 20,
+          "y": 38
+        },
+        "width": 44,
+        "height": 38,
+        "delay": 120
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000037/frames/jump_0.png",
+        "origin": {
+          "x": 20,
+          "y": 39
+        },
+        "width": 45,
+        "height": 36,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000037/frames/hang_0.png",
+        "origin": {
+          "x": 13,
+          "y": 60
+        },
+        "width": 28,
+        "height": 48,
+        "delay": 160
+      }
+    ]
+  }
+}

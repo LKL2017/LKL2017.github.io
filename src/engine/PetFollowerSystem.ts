@@ -126,8 +126,9 @@ export class PetFollowerSystem {
 
     let desiredAction: PetAnimAction = 'stand0';
     if (playerBody.onLadder) {
-      this.x += (playerBody.x - this.x) * Math.min(1, dt * 14);
-      this.y += (playerBody.y + 12 - this.y) * Math.min(1, dt * 14);
+      const followBlend = 1 - Math.exp(-14 * dt);
+      this.x += (playerBody.x - this.x) * followBlend;
+      this.y += (playerBody.y + 12 - this.y) * followBlend;
       this.vx = 0;
       this.vy = 0;
       this.onGround = false;

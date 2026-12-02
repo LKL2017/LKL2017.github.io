@@ -74,15 +74,28 @@ export class NostalgiaBotSystem {
   readonly layer = new Container();
   private bots: BotAgent[] = [];
   private enabled = true;
+  private lastWorld: FootholdWorld | null = null;
+  private lastManifest: AssetManifest | null = null;
+  private maxBots = 5;
 
   setEnabled(enabled: boolean): void {
     this.enabled = enabled;
     this.layer.visible = enabled;
+    if (enabled && this.bots.length === 0 && this.lastWorld) {
+      this.spawnForMap(this.lastWorld, this.lastManifest, this.maxBots);
+    }
   }
 
-  spawnForMap(world: FootholdWorld, manifest: AssetManifest | null): void {
+  spawnForMap(world: FootholdWorld, manifest: AssetManifest | null, maxBots = 5): void {
+    this.lastWorld = world;
+    this.lastManifest = manifest;
+    this.maxBots = maxBots;
     this.clear();
-    const count = 5;
+    if (!this.enabled) {
+      this.layer.visible = false;
+      return;
+    }
+    const count = maxBots;
     const spots = world.sampleFlatSpots(count);
     if (spots.length === 0) return;
 
@@ -100,7 +113,7 @@ export class NostalgiaBotSystem {
       usedNames.add(name);
 
       const appearance = this.generateRandomAppearance(manifest);
-      const doll = new PaperDollRenderer(appearance);
+      const doll = new PaperDollRenderer(appearance, undefined, 'bot');
       doll.setDisplayName(name, true);
 
       const archetype: 'sitter' | 'stroller' = idx < 3 ? 'sitter' : 'stroller';
@@ -301,6 +314,8 @@ export class NostalgiaBotSystem {
   }
 
   destroy(): void {
+    this.lastWorld = null;
+    this.lastManifest = null;
     this.clear();
     this.layer.destroy({ children: true });
   }

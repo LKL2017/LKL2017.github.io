@@ -1,0 +1,17 @@
+{
+  "id": 3010063,
+  "name": "Moon and Star Cushion",
+  "zhName": "Moon and Star Cushion",
+  "description": "A pretty cushion shaped like a moon. Recovers 60 HP every 10 seconds.",
+  "z": -1,
+  "frames": [
+    {
+      "file": "chairs/3010063/frames/0.png",
+      "origin": {
+        "x": 36,
+        "y": 71
+      },
+      "delay": 0
+    }
+  ]
+}

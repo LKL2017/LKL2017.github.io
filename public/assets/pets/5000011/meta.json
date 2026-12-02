@@ -1,0 +1,106 @@
+{
+  "id": 5000011,
+  "name": "Monkey",
+  "zhName": "小白虎",
+  "iconPath": "pets/5000011/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000011/frames/stand0_0.png",
+        "origin": {
+          "x": 18,
+          "y": 37
+        },
+        "width": 42,
+        "height": 38,
+        "delay": 250
+      },
+      {
+        "file": "pets/5000011/frames/stand0_1.png",
+        "origin": {
+          "x": 18,
+          "y": 37
+        },
+        "width": 42,
+        "height": 38,
+        "delay": 120
+      },
+      {
+        "file": "pets/5000011/frames/stand0_2.png",
+        "origin": {
+          "x": 18,
+          "y": 37
+        },
+        "width": 42,
+        "height": 38,
+        "delay": 120
+      },
+      {
+        "file": "pets/5000011/frames/stand0_3.png",
+        "origin": {
+          "x": 18,
+          "y": 37
+        },
+        "width": 42,
+        "height": 38,
+        "delay": 250
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000011/frames/move_0.png",
+        "origin": {
+          "x": 21,
+          "y": 36
+        },
+        "width": 45,
+        "height": 37,
+        "delay": 80
+      },
+      {
+        "file": "pets/5000011/frames/move_1.png",
+        "origin": {
+          "x": 19,
+          "y": 33
+        },
+        "width": 42,
+        "height": 34,
+        "delay": 80
+      },
+      {
+        "file": "pets/5000011/frames/move_2.png",
+        "origin": {
+          "x": 20,
+          "y": 36
+        },
+        "width": 42,
+        "height": 36,
+        "delay": 80
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000011/frames/jump_0.png",
+        "origin": {
+          "x": 22,
+          "y": 37
+        },
+        "width": 44,
+        "height": 37,
+        "delay": 100
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000011/frames/hang_0.png",
+        "origin": {
+          "x": 19,
+          "y": 62
+        },
+        "width": 41,
+        "height": 54,
+        "delay": 160
+      }
+    ]
+  }
+}
