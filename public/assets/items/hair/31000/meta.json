@@ -19,6 +19,7 @@
   "islots": [
     "Hr"
   ],
+  "poseSchemaVersion": 2,
   "icon": "items/hair/31000/icon.png",
   "frames": {
     "alert": [
@@ -295,6 +296,109 @@
         }
       }
     ],
+    "prone": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
+    "proneStab": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
     "rope": [
       {
         "delay": 180,
@@ -363,6 +467,274 @@
         }
       }
     ],
+    "shoot1": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
+    "shoot2": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
     "sit": [
       {
         "delay": 180,
@@ -398,7 +770,277 @@
         }
       }
     ],
+    "stabO1": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
+    "stabT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
     "stand1": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
+    "stand2": [
       {
         "delay": 180,
         "parts": {
@@ -600,7 +1242,747 @@
         }
       }
     ],
+    "swingO2": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
+    "swingO3": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
+    "swingP1": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
+    "swingT1": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
+    "swingT2": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
+    "swingT3": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
     "walk1": [
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      },
+      {
+        "delay": 180,
+        "parts": {
+          "hair": {
+            "file": "items/hair/31000/frames/f0.png",
+            "origin": {
+              "x": 17,
+              "y": 11
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -3,
+                "y": 1
+              }
+            },
+            "z": "hair"
+          },
+          "hairOverHead": {
+            "file": "items/hair/31000/frames/f1.png",
+            "origin": {
+              "x": 24,
+              "y": 15
+            },
+            "mapOffset": {
+              "brow": {
+                "x": -5,
+                "y": -2
+              }
+            },
+            "z": "hairOverHead"
+          }
+        }
+      }
+    ],
+    "walk2": [
       {
         "delay": 180,
         "parts": {

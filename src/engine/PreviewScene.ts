@@ -1,6 +1,7 @@
 import { Application, Graphics } from 'pixi.js';
 import type { AvatarAppearance, CharacterPose, FaceExpression } from '../types/game';
 import { PaperDollRenderer } from './PaperDollRenderer';
+import { isAttackPose } from './WeaponFramework';
 
 /**
  * Dedicated mini PixiJS stage for the Cash Shop & Salon live dressing room.
@@ -14,6 +15,7 @@ export class PreviewScene {
   private shadow: Graphics | null = null;
   private lastAppearance: AvatarAppearance | null = null;
   private currentPose: CharacterPose = 'stand1';
+  private currentFacing: -1 | 1 = -1;
   private destroyed = false;
   private initialized = false;
 
@@ -56,7 +58,7 @@ export class PreviewScene {
     this.app.stage.addChild(shadow);
 
     this.doll = new PaperDollRenderer(appearance);
-    this.doll.setPose(pose);
+    this.applyPreviewPose(pose);
     this.doll.setExpression(expression);
     this.doll.root.x = 110;
     this.doll.root.y = 160;
@@ -66,6 +68,22 @@ export class PreviewScene {
     this.app.ticker.add(this.onTick);
   }
 
+  private applyPreviewPose(pose: CharacterPose): void {
+    if (!this.doll) return;
+    if (isAttackPose(pose)) {
+      this.doll.setPreviewAttackCycle(true);
+      return;
+    }
+    this.doll.setPreviewAttackCycle(false);
+    if (pose === 'stand1') {
+      this.doll.setPose(this.doll.getStandPose());
+    } else if (pose === 'walk1') {
+      this.doll.setPose(this.doll.getWalkPose());
+    } else {
+      this.doll.setPose(pose);
+    }
+  }
+
   updatePreview(
     appearance: AvatarAppearance,
     pose: CharacterPose,
@@ -73,31 +91,44 @@ export class PreviewScene {
     facing: -1 | 1,
   ): void {
     this.currentPose = pose;
+    this.currentFacing = facing;
     if (!this.doll) return;
     if (appearance !== this.lastAppearance) {
       this.lastAppearance = appearance;
       this.doll.setAppearance(appearance);
     }
-    this.doll.setPose(pose);
+    this.applyPreviewPose(pose);
     this.doll.setExpression(expression);
     this.doll.setFacing(facing);
   }
 
   private onTick = (ticker: { deltaMS: number }): void => {
     if (!this.doll) return;
+    // Keep stand1/walk1 synced once a newly selected 2H weapon finishes async loading
+    if (this.currentPose === 'stand1') {
+      this.doll.setPose(this.doll.getStandPose());
+    } else if (this.currentPose === 'walk1') {
+      this.doll.setPose(this.doll.getWalkPose());
+    }
+    const isAttackPreview = isAttackPose(this.currentPose);
     const isTallChair =
       this.currentPose === 'sit' && this.doll.getActiveChairOriginY() > 85;
-    const targetScale = isTallChair ? 1.2 : 1.65;
-    const targetY = isTallChair ? 186 : 160;
+    const targetScale = isTallChair ? 1.2 : isAttackPreview ? 1.32 : 1.65;
+    const targetX = isAttackPreview ? (this.currentFacing === -1 ? 132 : 88) : 110;
+    const targetY = isTallChair ? 186 : isAttackPreview ? 164 : 160;
     if (this.doll.root.scale.x !== targetScale) {
       this.doll.root.scale.set(targetScale);
+    }
+    if (this.doll.root.x !== targetX) {
+      this.doll.root.x = targetX;
     }
     if (this.doll.root.y !== targetY) {
       this.doll.root.y = targetY;
     }
     if (this.shadow) {
+      this.shadow.x = targetX;
       this.shadow.y = targetY + 2;
-      this.shadow.scale.set(isTallChair ? 0.85 : 1);
+      this.shadow.scale.set(isTallChair ? 0.85 : isAttackPreview ? 0.82 : 1);
     }
     this.doll.update(Math.min(50, ticker.deltaMS));
   };

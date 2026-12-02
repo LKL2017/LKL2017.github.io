@@ -20,7 +20,8 @@ export type ItemCategory =
   | 'shoes'
   | 'glove'
   | 'accessory'
-  | 'weapon';
+  | 'weapon'
+  | 'shield';
 
 export type ChairRarity = 'common' | 'rare' | 'epic' | 'legendary';
 
@@ -33,6 +34,7 @@ export interface ManifestMapEntry {
   imagePath: string;
   minimapPath?: string;
   bgmPath?: string;
+  isWild?: boolean;
 }
 
 export interface ManifestSkinEntry {
@@ -76,10 +78,25 @@ export interface ManifestNpcEntry {
   metaPath: string;
 }
 
+export interface ManifestPetEntry {
+  id: number;
+  name: string;
+  zhName?: string;
+  iconPath?: string;
+  metaPath: string;
+}
+
 export interface AssetManifest {
   version: string;
   generatedAt?: string;
   zmap?: string;
+  afterimages?: string;
+  effects?: string;
+  portal?: string;
+  combatItems?: string;
+  skills?: string;
+  ui?: string;
+  worldMaps?: string;
   maps: ManifestMapEntry[];
   audio?: {
     bgm?: Record<string, string>;
@@ -88,6 +105,7 @@ export interface AssetManifest {
   skins: ManifestSkinEntry[];
   items: Partial<Record<ItemCategory, ManifestItemEntry[]>>;
   chairs: ManifestChairEntry[];
+  pets?: ManifestPetEntry[];
   mobs?: ManifestMobEntry[];
   npcs?: ManifestNpcEntry[];
 }
@@ -212,6 +230,111 @@ export interface SkinData {
   head: Record<string, ActionFrame | ActionFrame[] | Record<string, SpritePartFrame>>;
 }
 
+export interface AfterimageFrame {
+  file: string;
+  origin: Vec2;
+  delay: number;
+  a0?: number;
+  a1?: number;
+}
+
+export interface AfterimageAction {
+  strikeFrame: number;
+  lt?: Vec2;
+  rb?: Vec2;
+  frames: AfterimageFrame[];
+}
+
+export interface AfterimageAtlas {
+  version?: string;
+  types: Record<string, Record<string, AfterimageAction>>;
+}
+
+export interface EffectSpriteFrame {
+  file: string;
+  origin: Vec2;
+  width?: number;
+  height?: number;
+  delay?: number;
+}
+
+export interface BasicEffectsAtlas {
+  version?: string;
+  digits: {
+    noRed0: EffectSpriteFrame[];
+    noRed1: EffectSpriteFrame[];
+    noCri0: EffectSpriteFrame[];
+    noCri1: EffectSpriteFrame[];
+  };
+  critBadge?: EffectSpriteFrame;
+  hitSparks?: Record<string, EffectSpriteFrame[]>;
+}
+
+export interface PortalAnimAtlas {
+  version?: string;
+  frames: EffectSpriteFrame[];
+}
+
+export interface CombatDropEntry extends EffectSpriteFrame {
+  name?: string;
+}
+
+export interface CombatItemsAtlas {
+  version?: string;
+  mesos: EffectSpriteFrame[][];
+  drops: Record<string, CombatDropEntry>;
+  projectiles: Record<string, EffectSpriteFrame[]>;
+}
+
+export interface SkillEffectsAtlas {
+  version?: string;
+  animations: Record<string, EffectSpriteFrame[]>;
+}
+
+export interface UiAtlas {
+  version?: string;
+  cursors: {
+    idle: EffectSpriteFrame;
+    hover: EffectSpriteFrame;
+    active: EffectSpriteFrame;
+  };
+  chatBalloon: Record<
+    'nw' | 'n' | 'ne' | 'w' | 'c' | 'e' | 'sw' | 's' | 'se' | 'arrow',
+    EffectSpriteFrame
+  >;
+  nameTag: Record<'w' | 'c' | 'e', EffectSpriteFrame>;
+}
+
+export interface WorldMapSpot {
+  mapId: number;
+  zhName: string;
+  type: 'town' | 'field';
+  x: number;
+  y: number;
+}
+
+export interface WorldMapRegion {
+  key: string;
+  zhName: string;
+  imagePath: string;
+  width: number;
+  height: number;
+  spots: WorldMapSpot[];
+}
+
+export interface WorldMapAtlas {
+  version?: string;
+  regions: WorldMapRegion[];
+}
+
+export interface PetMetaData {
+  id: number;
+  name?: string;
+  zhName?: string;
+  iconPath?: string;
+  actions: Partial<Record<'stand0' | 'move' | 'jump' | 'hang', EffectSpriteFrame[]>>;
+}
+
 export interface ItemMetaData {
   id: number;
   name?: string;
@@ -219,8 +342,14 @@ export interface ItemMetaData {
   category?: ItemCategory;
   subCategory?: string;
   isCash?: boolean;
-  vslots?: string;
-  islots?: string;
+  vslots?: string | string[];
+  islots?: string | string[];
+  weaponType?: number;
+  stand?: 1 | 2;
+  walk?: 1 | 2;
+  attackSpeed?: number;
+  afterImage?: string;
+  sfx?: string;
   icon?: string;
   frames?: Record<string, ActionFrame[]>;
   frameBooks?: Record<string, { frames: ActionFrame[] }>;

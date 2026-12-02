@@ -23,14 +23,31 @@ export type FaceExpression =
   | 'cheers'
   | 'chu';
 
+export type AttackPose =
+  | 'swingO1'
+  | 'swingO2'
+  | 'swingO3'
+  | 'stabO1'
+  | 'swingT1'
+  | 'swingT2'
+  | 'swingT3'
+  | 'swingP1'
+  | 'stabT1'
+  | 'shoot1'
+  | 'shoot2'
+  | 'proneStab';
+
 export type CharacterPose =
   | 'stand1'
+  | 'stand2'
   | 'walk1'
+  | 'walk2'
   | 'jump'
   | 'ladder'
   | 'rope'
   | 'sit'
-  | 'swingO1'
+  | 'prone'
+  | AttackPose
   | 'alert';
 
 export interface AvatarEquips {
@@ -45,6 +62,7 @@ export interface AvatarEquips {
   eyeAcc?: number;
   earring?: number;
   weapon?: number;
+  shield?: number;
 }
 
 export interface AvatarAppearance {
@@ -54,6 +72,7 @@ export interface AvatarAppearance {
   faceId: number;
   equips: AvatarEquips;
   chairId?: number;
+  petId?: number;
 }
 
 export interface OutfitPreset {

@@ -62,16 +62,22 @@ export class InputManager {
   private justPressed = new Set<string>();
   private onToggleHud?: () => void;
   private onToggleDebug?: () => void;
+  private onToggleWorldMap?: () => void;
+  private onEscapeModal?: () => void;
   private isBlocked: () => boolean;
 
   constructor(opts: {
     isBlocked: () => boolean;
     onToggleHud?: () => void;
     onToggleDebug?: () => void;
+    onToggleWorldMap?: () => void;
+    onEscapeModal?: () => void;
   }) {
     this.isBlocked = opts.isBlocked;
     this.onToggleHud = opts.onToggleHud;
     this.onToggleDebug = opts.onToggleDebug;
+    this.onToggleWorldMap = opts.onToggleWorldMap;
+    this.onEscapeModal = opts.onEscapeModal;
   }
 
   attach(): void {
@@ -117,6 +123,14 @@ export class InputManager {
     }
     if (e.code === 'Backslash' && !e.repeat && !e.ctrlKey && !e.altKey && !this.isBlocked()) {
       this.onToggleDebug?.();
+      return;
+    }
+    if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.altKey) {
+      this.onToggleWorldMap?.();
+      return;
+    }
+    if (e.code === 'Escape' && !e.repeat && this.isBlocked()) {
+      this.onEscapeModal?.();
       return;
     }
 

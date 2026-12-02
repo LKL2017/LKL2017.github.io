@@ -13,6 +13,7 @@ class AudioManagerService {
   private unlocked = false;
   private pendingBgmUrl: string | null = null;
   private sfxPaths: Record<string, string> = {};
+  private lastSfxPlayedAt = new Map<string, number>();
   private fadeTimer: number | null = null;
   private bgmRequestId = 0;
   private fadingFrom: HTMLAudioElement | null = null;
@@ -127,14 +128,28 @@ class AudioManagerService {
     }, 30);
   }
 
-  playSfx(key: string): void {
+  hasSfx(key: string): boolean {
+    return Boolean(this.sfxPaths[key]);
+  }
+
+  playSfx(
+    key: string,
+    options?: { minIntervalMs?: number; volumeScale?: number },
+  ): void {
     if (this.muted || this.sfxVolume <= 0) return;
     const path = this.sfxPaths[key];
     if (!path) return;
+    const minInterval = options?.minIntervalMs ?? 45;
+    const now = performance.now();
+    const prev = this.lastSfxPlayedAt.get(key) ?? 0;
+    if (minInterval > 0 && now - prev < minInterval) return;
+    this.lastSfxPlayedAt.set(key, now);
+
     const url = resolveAssetUrl(path);
     try {
       const audio = new Audio(url);
-      audio.volume = this.sfxVolume;
+      const scale = options?.volumeScale ?? 1;
+      audio.volume = Math.max(0, Math.min(1, this.sfxVolume * scale));
       void audio.play().catch(() => {
         // Ignore missing audio or autoplay errors
       });

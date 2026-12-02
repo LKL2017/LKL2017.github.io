@@ -23,6 +23,8 @@ export interface PhysicsBody {
   dropThroughUntil: number;
   ladderCooldownUntil?: number;
   airJumpsUsed: number;
+  airborneMs?: number;
+  jumpedAirborne?: boolean;
 }
 
 export interface StepInput {
@@ -38,9 +40,12 @@ export interface StepResult {
   jumped: boolean;
   doubleJumped: boolean;
   landed: boolean;
+  ladderAttached?: boolean;
 }
 
 const WALK_SPEED = 165; // px/sec (classic 079 Maple feel)
+const GROUND_ACCEL = 1600; // px/sec^2
+const GROUND_DECEL = 1900; // px/sec^2
 const GRAVITY = 1380; // px/sec^2
 const JUMP_VELOCITY = -545;
 const DOUBLE_JUMP_VX = 330;
@@ -235,6 +240,9 @@ export class FootholdWorld {
         body.onGround = false;
         body.footholdId = null;
         body.airJumpsUsed = 0;
+        body.airborneMs = 0;
+        body.jumpedAirborne = false;
+        res.ladderAttached = true;
       }
     }
 
@@ -247,6 +255,8 @@ export class FootholdWorld {
         body.vx = body.facing * WALK_SPEED;
         body.vy = JUMP_VELOCITY * 0.85;
         body.ladderCooldownUntil = nowMs + 220;
+        body.airborneMs = 0;
+        body.jumpedAirborne = true;
         res.jumped = true;
         return res;
       }
@@ -264,26 +274,45 @@ export class FootholdWorld {
           body.onGround = true;
           body.footholdId = landing.fh.id;
           body.airJumpsUsed = 0;
+          body.airborneMs = 0;
+          body.jumpedAirborne = false;
         }
       } else if (input.down && body.y >= lr.y2) {
         body.y = lr.y2;
         body.onLadder = null;
         body.vy = 0;
         body.ladderCooldownUntil = nowMs + 180;
+        body.airborneMs = 0;
+        body.jumpedAirborne = false;
       }
       return res;
     }
 
     // 3. Horizontal movement
     if (body.onGround) {
-      if (input.left && !input.right) {
-        body.vx = -WALK_SPEED;
+      if (input.down && !input.up) {
+        // Crouching (prone): stay planted instead of walking sideways, while still allowing Down+Jump drop-through
+        const decel = GROUND_DECEL * clampedDt;
+        if (Math.abs(body.vx) <= decel) {
+          body.vx = 0;
+        } else {
+          body.vx -= Math.sign(body.vx) * decel;
+        }
+      } else if (input.left && !input.right) {
         body.facing = -1;
+        const step = (body.vx > 0 ? GROUND_DECEL * 1.4 : GROUND_ACCEL) * clampedDt;
+        body.vx = Math.max(-WALK_SPEED, body.vx - step);
       } else if (input.right && !input.left) {
-        body.vx = WALK_SPEED;
         body.facing = 1;
+        const step = (body.vx < 0 ? GROUND_DECEL * 1.4 : GROUND_ACCEL) * clampedDt;
+        body.vx = Math.min(WALK_SPEED, body.vx + step);
       } else {
-        body.vx = 0;
+        const decel = GROUND_DECEL * clampedDt;
+        if (Math.abs(body.vx) <= decel) {
+          body.vx = 0;
+        } else {
+          body.vx -= Math.sign(body.vx) * decel;
+        }
       }
     } else {
       // Gentle air control (authentic Maple inertia)
@@ -308,6 +337,8 @@ export class FootholdWorld {
             body.dropThroughUntil = nowMs + 190;
             body.y += 4;
             body.vy = 80;
+            body.airborneMs = 0;
+            body.jumpedAirborne = true;
             res.jumped = true;
           }
         } else {
@@ -315,6 +346,8 @@ export class FootholdWorld {
           body.footholdId = null;
           body.vy = JUMP_VELOCITY;
           body.airJumpsUsed = 0;
+          body.airborneMs = 0;
+          body.jumpedAirborne = true;
           res.jumped = true;
         }
       } else if (input.canDoubleJump && body.airJumpsUsed === 0) {
@@ -322,6 +355,7 @@ export class FootholdWorld {
         body.vx = body.facing * DOUBLE_JUMP_VX;
         body.vy = Math.min(body.vy, 0) + DOUBLE_JUMP_VY;
         if (body.vy < -460) body.vy = -460;
+        body.jumpedAirborne = true;
         res.doubleJumped = true;
       }
     }
@@ -336,6 +370,7 @@ export class FootholdWorld {
       if (!currentFh) {
         body.onGround = false;
         body.footholdId = null;
+        body.airborneMs = 0;
       } else {
         // Follow foothold chain left or right
         let guard = 0;
@@ -372,6 +407,8 @@ export class FootholdWorld {
           body.footholdId = currentFh.id;
           body.y = this.getFootholdY(currentFh, nextX);
           body.vy = 0;
+          body.airborneMs = 0;
+          body.jumpedAirborne = false;
         } else {
           // Try snapping to an adjacent foothold within 10px before falling
           const snap = this.findFootholdBelow(nextX, body.y - 8);
@@ -379,14 +416,18 @@ export class FootholdWorld {
             body.footholdId = snap.fh.id;
             body.y = snap.y;
             body.vy = 0;
+            body.airborneMs = 0;
+            body.jumpedAirborne = false;
           } else {
             body.onGround = false;
             body.footholdId = null;
+            body.airborneMs = 0;
           }
         }
       }
     } else {
       // Airborne gravity & landing detection
+      body.airborneMs = (body.airborneMs ?? 0) + clampedDt * 1000;
       body.vy = Math.min(MAX_FALL_SPEED, body.vy + GRAVITY * clampedDt);
       body.x = nextX;
       const nextY = body.y + body.vy * clampedDt;
@@ -408,6 +449,8 @@ export class FootholdWorld {
           body.onGround = true;
           body.footholdId = landedFh.id;
           body.airJumpsUsed = 0;
+          body.airborneMs = 0;
+          body.jumpedAirborne = false;
           res.landed = true;
         } else {
           body.y = nextY;
@@ -424,10 +467,14 @@ export class FootholdWorld {
           body.footholdId = rescue.fh.id;
           body.onGround = true;
           body.vy = 0;
+          body.airborneMs = 0;
+          body.jumpedAirborne = false;
         } else {
           body.y = this.bounds.maxY;
           body.vy = 0;
           body.onGround = true;
+          body.airborneMs = 0;
+          body.jumpedAirborne = false;
         }
       }
     }

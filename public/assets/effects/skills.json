@@ -1,0 +1,951 @@
+{
+  "version": "GMS-83",
+  "animations": {
+    "flashJump": [
+      {
+        "file": "effects/skills/flashJump_0.png",
+        "origin": {
+          "x": 7,
+          "y": 72
+        },
+        "width": 101,
+        "height": 85,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/flashJump_1.png",
+        "origin": {
+          "x": 2,
+          "y": 70
+        },
+        "width": 96,
+        "height": 82,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/flashJump_2.png",
+        "origin": {
+          "x": -1,
+          "y": 77
+        },
+        "width": 93,
+        "height": 93,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/flashJump_3.png",
+        "origin": {
+          "x": -10,
+          "y": 85
+        },
+        "width": 81,
+        "height": 103,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/flashJump_4.png",
+        "origin": {
+          "x": -14,
+          "y": 81
+        },
+        "width": 82,
+        "height": 98,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/flashJump_5.png",
+        "origin": {
+          "x": -17,
+          "y": 50
+        },
+        "width": 48,
+        "height": 43,
+        "delay": 120
+      }
+    ],
+    "teleport": [
+      {
+        "file": "effects/skills/teleport_0.png",
+        "origin": {
+          "x": 34,
+          "y": 122
+        },
+        "width": 62,
+        "height": 172,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/teleport_1.png",
+        "origin": {
+          "x": 25,
+          "y": 105
+        },
+        "width": 45,
+        "height": 143,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/teleport_2.png",
+        "origin": {
+          "x": 20,
+          "y": 94
+        },
+        "width": 36,
+        "height": 116,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/teleport_3.png",
+        "origin": {
+          "x": 17,
+          "y": 61
+        },
+        "width": 33,
+        "height": 57,
+        "delay": 80
+      }
+    ],
+    "beginner_ball": [
+      {
+        "file": "effects/skills/beginner_ball_0.png",
+        "origin": {
+          "x": 17,
+          "y": 17
+        },
+        "width": 32,
+        "height": 35,
+        "delay": 90
+      },
+      {
+        "file": "effects/skills/beginner_ball_1.png",
+        "origin": {
+          "x": 19,
+          "y": 13
+        },
+        "width": 33,
+        "height": 31,
+        "delay": 90
+      },
+      {
+        "file": "effects/skills/beginner_ball_2.png",
+        "origin": {
+          "x": 19,
+          "y": 16
+        },
+        "width": 34,
+        "height": 30,
+        "delay": 90
+      }
+    ],
+    "beginner_hit": [
+      {
+        "file": "effects/skills/beginner_hit_0.png",
+        "origin": {
+          "x": 37,
+          "y": 70
+        },
+        "width": 76,
+        "height": 79,
+        "delay": 90
+      },
+      {
+        "file": "effects/skills/beginner_hit_1.png",
+        "origin": {
+          "x": 33,
+          "y": 68
+        },
+        "width": 71,
+        "height": 75,
+        "delay": 90
+      },
+      {
+        "file": "effects/skills/beginner_hit_2.png",
+        "origin": {
+          "x": 33,
+          "y": 67
+        },
+        "width": 70,
+        "height": 71,
+        "delay": 90
+      },
+      {
+        "file": "effects/skills/beginner_hit_3.png",
+        "origin": {
+          "x": 34,
+          "y": 65
+        },
+        "width": 70,
+        "height": 68,
+        "delay": 90
+      },
+      {
+        "file": "effects/skills/beginner_hit_4.png",
+        "origin": {
+          "x": 39,
+          "y": 60
+        },
+        "width": 71,
+        "height": 61,
+        "delay": 90
+      },
+      {
+        "file": "effects/skills/beginner_hit_5.png",
+        "origin": {
+          "x": 42,
+          "y": 61
+        },
+        "width": 73,
+        "height": 62,
+        "delay": 90
+      }
+    ],
+    "thief_effect": [
+      {
+        "file": "effects/skills/thief_effect_0.png",
+        "origin": {
+          "x": 0,
+          "y": 0
+        },
+        "width": 1,
+        "height": 1,
+        "delay": 360
+      },
+      {
+        "file": "effects/skills/thief_effect_1.png",
+        "origin": {
+          "x": 105,
+          "y": 51
+        },
+        "width": 38,
+        "height": 52,
+        "delay": 150
+      },
+      {
+        "file": "effects/skills/thief_effect_2.png",
+        "origin": {
+          "x": 104,
+          "y": 47
+        },
+        "width": 35,
+        "height": 47,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/thief_effect_3.png",
+        "origin": {
+          "x": 111,
+          "y": 45
+        },
+        "width": 60,
+        "height": 44,
+        "delay": 150
+      },
+      {
+        "file": "effects/skills/thief_effect_4.png",
+        "origin": {
+          "x": 109,
+          "y": 36
+        },
+        "width": 46,
+        "height": 28,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/thief_effect_5.png",
+        "origin": {
+          "x": 108,
+          "y": 35
+        },
+        "width": 32,
+        "height": 25,
+        "delay": 100
+      }
+    ],
+    "thief_hit": [
+      {
+        "file": "effects/skills/thief_hit_0.png",
+        "origin": {
+          "x": 22,
+          "y": 21
+        },
+        "width": 44,
+        "height": 42,
+        "delay": 75
+      },
+      {
+        "file": "effects/skills/thief_hit_1.png",
+        "origin": {
+          "x": 23,
+          "y": 21
+        },
+        "width": 44,
+        "height": 42,
+        "delay": 75
+      },
+      {
+        "file": "effects/skills/thief_hit_2.png",
+        "origin": {
+          "x": 27,
+          "y": 24
+        },
+        "width": 50,
+        "height": 51,
+        "delay": 75
+      },
+      {
+        "file": "effects/skills/thief_hit_3.png",
+        "origin": {
+          "x": 26,
+          "y": 22
+        },
+        "width": 44,
+        "height": 44,
+        "delay": 75
+      }
+    ],
+    "magician_effect": [
+      {
+        "file": "effects/skills/magician_effect_0.png",
+        "origin": {
+          "x": 61,
+          "y": 136
+        },
+        "width": 110,
+        "height": 140,
+        "delay": 95
+      },
+      {
+        "file": "effects/skills/magician_effect_1.png",
+        "origin": {
+          "x": 69,
+          "y": 136
+        },
+        "width": 124,
+        "height": 144,
+        "delay": 95
+      },
+      {
+        "file": "effects/skills/magician_effect_2.png",
+        "origin": {
+          "x": 72,
+          "y": 138
+        },
+        "width": 132,
+        "height": 146,
+        "delay": 95
+      },
+      {
+        "file": "effects/skills/magician_effect_3.png",
+        "origin": {
+          "x": 72,
+          "y": 138
+        },
+        "width": 132,
+        "height": 142,
+        "delay": 95
+      },
+      {
+        "file": "effects/skills/magician_effect_4.png",
+        "origin": {
+          "x": 72,
+          "y": 138
+        },
+        "width": 132,
+        "height": 142,
+        "delay": 95
+      },
+      {
+        "file": "effects/skills/magician_effect_5.png",
+        "origin": {
+          "x": 72,
+          "y": 138
+        },
+        "width": 132,
+        "height": 142,
+        "delay": 95
+      },
+      {
+        "file": "effects/skills/magician_effect_6.png",
+        "origin": {
+          "x": 73,
+          "y": 139
+        },
+        "width": 134,
+        "height": 143,
+        "delay": 95
+      },
+      {
+        "file": "effects/skills/magician_effect_7.png",
+        "origin": {
+          "x": 72,
+          "y": 138
+        },
+        "width": 132,
+        "height": 142,
+        "delay": 95
+      },
+      {
+        "file": "effects/skills/magician_effect_8.png",
+        "origin": {
+          "x": 60,
+          "y": 127
+        },
+        "width": 114,
+        "height": 125,
+        "delay": 95
+      },
+      {
+        "file": "effects/skills/magician_effect_9.png",
+        "origin": {
+          "x": 17,
+          "y": 118
+        },
+        "width": 21,
+        "height": 113,
+        "delay": 95
+      },
+      {
+        "file": "effects/skills/magician_effect_10.png",
+        "origin": {
+          "x": 8,
+          "y": 99
+        },
+        "width": 3,
+        "height": 53,
+        "delay": 95
+      }
+    ],
+    "magician_hit": [
+      {
+        "file": "effects/skills/magician_hit_0.png",
+        "origin": {
+          "x": 10,
+          "y": 209
+        },
+        "width": 48,
+        "height": 81,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/magician_hit_1.png",
+        "origin": {
+          "x": 8,
+          "y": 89
+        },
+        "width": 54,
+        "height": 57,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/magician_hit_2.png",
+        "origin": {
+          "x": 26,
+          "y": 70
+        },
+        "width": 73,
+        "height": 72,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/magician_hit_3.png",
+        "origin": {
+          "x": 30,
+          "y": 58
+        },
+        "width": 79,
+        "height": 78,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/magician_hit_4.png",
+        "origin": {
+          "x": 38,
+          "y": 46
+        },
+        "width": 80,
+        "height": 79,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/magician_hit_5.png",
+        "origin": {
+          "x": 38,
+          "y": 37
+        },
+        "width": 76,
+        "height": 75,
+        "delay": 80
+      }
+    ],
+    "bowman_effect": [
+      {
+        "file": "effects/skills/bowman_effect_0.png",
+        "origin": {
+          "x": 94,
+          "y": 99
+        },
+        "width": 129,
+        "height": 138,
+        "delay": 65
+      },
+      {
+        "file": "effects/skills/bowman_effect_1.png",
+        "origin": {
+          "x": 94,
+          "y": 99
+        },
+        "width": 129,
+        "height": 137,
+        "delay": 65
+      },
+      {
+        "file": "effects/skills/bowman_effect_2.png",
+        "origin": {
+          "x": 84,
+          "y": 93
+        },
+        "width": 110,
+        "height": 131,
+        "delay": 65
+      },
+      {
+        "file": "effects/skills/bowman_effect_3.png",
+        "origin": {
+          "x": 77,
+          "y": 86
+        },
+        "width": 100,
+        "height": 112,
+        "delay": 65
+      },
+      {
+        "file": "effects/skills/bowman_effect_4.png",
+        "origin": {
+          "x": 77,
+          "y": 81
+        },
+        "width": 94,
+        "height": 106,
+        "delay": 65
+      },
+      {
+        "file": "effects/skills/bowman_effect_5.png",
+        "origin": {
+          "x": 61,
+          "y": 50
+        },
+        "width": 47,
+        "height": 45,
+        "delay": 65
+      },
+      {
+        "file": "effects/skills/bowman_effect_6.png",
+        "origin": {
+          "x": 70,
+          "y": 50
+        },
+        "width": 44,
+        "height": 45,
+        "delay": 65
+      },
+      {
+        "file": "effects/skills/bowman_effect_7.png",
+        "origin": {
+          "x": 75,
+          "y": 50
+        },
+        "width": 44,
+        "height": 45,
+        "delay": 65
+      },
+      {
+        "file": "effects/skills/bowman_effect_8.png",
+        "origin": {
+          "x": 76,
+          "y": 50
+        },
+        "width": 44,
+        "height": 45,
+        "delay": 65
+      },
+      {
+        "file": "effects/skills/bowman_effect_9.png",
+        "origin": {
+          "x": 76,
+          "y": 64
+        },
+        "width": 44,
+        "height": 70,
+        "delay": 65
+      },
+      {
+        "file": "effects/skills/bowman_effect_10.png",
+        "origin": {
+          "x": 65,
+          "y": 117
+        },
+        "width": 22,
+        "height": 143,
+        "delay": 65
+      },
+      {
+        "file": "effects/skills/bowman_effect_11.png",
+        "origin": {
+          "x": 61,
+          "y": 158
+        },
+        "width": 13,
+        "height": 73,
+        "delay": 65
+      }
+    ],
+    "bowman_ball": [
+      {
+        "file": "effects/skills/bowman_ball_0.png",
+        "origin": {
+          "x": 33,
+          "y": 0
+        },
+        "width": 68,
+        "height": 19,
+        "delay": 30
+      },
+      {
+        "file": "effects/skills/bowman_ball_1.png",
+        "origin": {
+          "x": 33,
+          "y": 5
+        },
+        "width": 68,
+        "height": 21,
+        "delay": 30
+      },
+      {
+        "file": "effects/skills/bowman_ball_2.png",
+        "origin": {
+          "x": 33,
+          "y": 7
+        },
+        "width": 68,
+        "height": 17,
+        "delay": 30
+      },
+      {
+        "file": "effects/skills/bowman_ball_3.png",
+        "origin": {
+          "x": 33,
+          "y": 11
+        },
+        "width": 68,
+        "height": 17,
+        "delay": 30
+      },
+      {
+        "file": "effects/skills/bowman_ball_4.png",
+        "origin": {
+          "x": 33,
+          "y": 16
+        },
+        "width": 68,
+        "height": 19,
+        "delay": 30
+      },
+      {
+        "file": "effects/skills/bowman_ball_5.png",
+        "origin": {
+          "x": 33,
+          "y": 20
+        },
+        "width": 68,
+        "height": 19,
+        "delay": 30
+      },
+      {
+        "file": "effects/skills/bowman_ball_6.png",
+        "origin": {
+          "x": 33,
+          "y": 17
+        },
+        "width": 68,
+        "height": 21,
+        "delay": 30
+      },
+      {
+        "file": "effects/skills/bowman_ball_7.png",
+        "origin": {
+          "x": 33,
+          "y": 12
+        },
+        "width": 68,
+        "height": 19,
+        "delay": 30
+      },
+      {
+        "file": "effects/skills/bowman_ball_8.png",
+        "origin": {
+          "x": 33,
+          "y": 7
+        },
+        "width": 68,
+        "height": 17,
+        "delay": 30
+      },
+      {
+        "file": "effects/skills/bowman_ball_9.png",
+        "origin": {
+          "x": 33,
+          "y": 3
+        },
+        "width": 68,
+        "height": 17,
+        "delay": 30
+      }
+    ],
+    "bowman_hit": [
+      {
+        "file": "effects/skills/bowman_hit_0.png",
+        "origin": {
+          "x": 35,
+          "y": 110
+        },
+        "width": 96,
+        "height": 133,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/bowman_hit_1.png",
+        "origin": {
+          "x": 40,
+          "y": 72
+        },
+        "width": 100,
+        "height": 94,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/bowman_hit_2.png",
+        "origin": {
+          "x": 38,
+          "y": 35
+        },
+        "width": 71,
+        "height": 54,
+        "delay": 120
+      }
+    ],
+    "warrior_effect": [
+      {
+        "file": "effects/skills/warrior_effect_0.png",
+        "origin": {
+          "x": 89,
+          "y": 136
+        },
+        "width": 178,
+        "height": 181,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_1.png",
+        "origin": {
+          "x": 83,
+          "y": 130
+        },
+        "width": 167,
+        "height": 167,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_2.png",
+        "origin": {
+          "x": 109,
+          "y": 154
+        },
+        "width": 218,
+        "height": 216,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_3.png",
+        "origin": {
+          "x": 105,
+          "y": 152
+        },
+        "width": 212,
+        "height": 210,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_4.png",
+        "origin": {
+          "x": 99,
+          "y": 151
+        },
+        "width": 202,
+        "height": 206,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_5.png",
+        "origin": {
+          "x": 100,
+          "y": 141
+        },
+        "width": 200,
+        "height": 200,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_6.png",
+        "origin": {
+          "x": 101,
+          "y": 131
+        },
+        "width": 203,
+        "height": 235,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_7.png",
+        "origin": {
+          "x": 105,
+          "y": 131
+        },
+        "width": 211,
+        "height": 215,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_8.png",
+        "origin": {
+          "x": 108,
+          "y": 131
+        },
+        "width": 217,
+        "height": 187,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_9.png",
+        "origin": {
+          "x": 109,
+          "y": 143
+        },
+        "width": 219,
+        "height": 182,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_10.png",
+        "origin": {
+          "x": 107,
+          "y": 131
+        },
+        "width": 215,
+        "height": 170,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_11.png",
+        "origin": {
+          "x": 107,
+          "y": 138
+        },
+        "width": 215,
+        "height": 182,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_12.png",
+        "origin": {
+          "x": 107,
+          "y": 151
+        },
+        "width": 215,
+        "height": 206,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_13.png",
+        "origin": {
+          "x": 110,
+          "y": 156
+        },
+        "width": 220,
+        "height": 220,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_14.png",
+        "origin": {
+          "x": 120,
+          "y": 172
+        },
+        "width": 241,
+        "height": 252,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_15.png",
+        "origin": {
+          "x": 104,
+          "y": 140
+        },
+        "width": 209,
+        "height": 190,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_16.png",
+        "origin": {
+          "x": 100,
+          "y": 147
+        },
+        "width": 201,
+        "height": 204,
+        "delay": 80
+      },
+      {
+        "file": "effects/skills/warrior_effect_17.png",
+        "origin": {
+          "x": 108,
+          "y": 155
+        },
+        "width": 216,
+        "height": 221,
+        "delay": 80
+      }
+    ],
+    "warrior_hit": [
+      {
+        "file": "effects/skills/warrior_hit_0.png",
+        "origin": {
+          "x": 31,
+          "y": 32
+        },
+        "width": 62,
+        "height": 64,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/warrior_hit_1.png",
+        "origin": {
+          "x": 46,
+          "y": 46
+        },
+        "width": 94,
+        "height": 94,
+        "delay": 120
+      },
+      {
+        "file": "effects/skills/warrior_hit_2.png",
+        "origin": {
+          "x": 53,
+          "y": 52
+        },
+        "width": 104,
+        "height": 105,
+        "delay": 120
+      }
+    ]
+  }
+}

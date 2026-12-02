@@ -2,14 +2,23 @@ import 'pixi.js/gif';
 import { Assets, Texture } from 'pixi.js';
 import type { GifSource } from 'pixi.js/gif';
 import type {
+  AfterimageAction,
+  AfterimageAtlas,
   AssetManifest,
+  BasicEffectsAtlas,
   ChairMetaData,
+  CombatItemsAtlas,
   ItemCategory,
   ItemMetaData,
   MapData,
   MobMetaData,
   NpcMetaData,
+  PetMetaData,
+  PortalAnimAtlas,
+  SkillEffectsAtlas,
   SkinData,
+  UiAtlas,
+  WorldMapAtlas,
 } from '../types/assets';
 
 const ASSETS_BASE = '/assets';
@@ -39,6 +48,8 @@ export function resolveRelativeToJson(jsonRelPath: string, filePath: string): st
     filePath.startsWith('maps/') ||
     filePath.startsWith('mobs/') ||
     filePath.startsWith('npcs/') ||
+    filePath.startsWith('pets/') ||
+    filePath.startsWith('ui/') ||
     filePath.startsWith('audio/')
   ) {
     return resolveAssetUrl(filePath);
@@ -50,6 +61,13 @@ export function resolveRelativeToJson(jsonRelPath: string, filePath: string): st
 class AssetLoaderService {
   private manifest: AssetManifest | null = null;
   private zmapOrder = new Map<string, number>();
+  private afterimageAtlas: AfterimageAtlas | null = null;
+  private basicEffects: BasicEffectsAtlas | null = null;
+  private portalAnim: PortalAnimAtlas | null = null;
+  private combatItems: CombatItemsAtlas | null = null;
+  private skillEffects: SkillEffectsAtlas | null = null;
+  private uiAtlas: UiAtlas | null = null;
+  private worldMapAtlas: WorldMapAtlas | null = null;
   private jsonCache = new Map<string, unknown>();
   private pendingJson = new Map<string, Promise<unknown>>();
   private textureCache = new Map<string, Texture>();
@@ -63,6 +81,7 @@ class AssetLoaderService {
   private skinPathById = new Map<number, string>();
   private mobPathById = new Map<number, string>();
   private npcPathById = new Map<number, string>();
+  private petPathById = new Map<number, string>();
 
   async loadManifest(): Promise<AssetManifest> {
     if (this.manifest) return this.manifest;
@@ -91,6 +110,10 @@ class AssetLoaderService {
     this.npcPathById.clear();
     for (const npc of data.npcs ?? []) {
       this.npcPathById.set(npc.id, npc.metaPath);
+    }
+    this.petPathById.clear();
+    for (const pet of data.pets ?? []) {
+      this.petPathById.set(pet.id, pet.metaPath);
     }
 
     // Load zmap.json for authentic paper-doll layer sorting
@@ -124,7 +147,122 @@ class AssetLoaderService {
       fallback.forEach((name, idx) => this.zmapOrder.set(name, idx + 1));
     }
 
+    // Load authentic weapon slash afterimages & P0 visual atlases in parallel
+    await Promise.all([
+      data.afterimages
+        ? this.fetchJson<AfterimageAtlas>(data.afterimages)
+            .then((res) => {
+              this.afterimageAtlas = res;
+            })
+            .catch(() => {
+              this.afterimageAtlas = null;
+            })
+        : Promise.resolve(),
+      data.effects
+        ? this.fetchJson<BasicEffectsAtlas>(data.effects)
+            .then((res) => {
+              this.basicEffects = res;
+            })
+            .catch(() => {
+              this.basicEffects = null;
+            })
+        : Promise.resolve(),
+      data.portal
+        ? this.fetchJson<PortalAnimAtlas>(data.portal)
+            .then((res) => {
+              this.portalAnim = res;
+            })
+            .catch(() => {
+              this.portalAnim = null;
+            })
+        : Promise.resolve(),
+      data.combatItems
+        ? this.fetchJson<CombatItemsAtlas>(data.combatItems)
+            .then((res) => {
+              this.combatItems = res;
+            })
+            .catch(() => {
+              this.combatItems = null;
+            })
+        : Promise.resolve(),
+      data.skills
+        ? this.fetchJson<SkillEffectsAtlas>(data.skills)
+            .then((res) => {
+              this.skillEffects = res;
+            })
+            .catch(() => {
+              this.skillEffects = null;
+            })
+        : Promise.resolve(),
+      data.ui
+        ? this.fetchJson<UiAtlas>(data.ui)
+            .then((res) => {
+              this.uiAtlas = res;
+            })
+            .catch(() => {
+              this.uiAtlas = null;
+            })
+        : Promise.resolve(),
+      data.worldMaps
+        ? this.fetchJson<WorldMapAtlas>(data.worldMaps)
+            .then((res) => {
+              this.worldMapAtlas = res;
+            })
+            .catch(() => {
+              this.worldMapAtlas = null;
+            })
+        : Promise.resolve(),
+    ]);
+
     return data;
+  }
+
+  getBasicEffects(): BasicEffectsAtlas | null {
+    return this.basicEffects;
+  }
+
+  getPortalAnim(): PortalAnimAtlas | null {
+    return this.portalAnim;
+  }
+
+  getCombatItems(): CombatItemsAtlas | null {
+    return this.combatItems;
+  }
+
+  getSkillEffects(): SkillEffectsAtlas | null {
+    return this.skillEffects;
+  }
+
+  getUiAtlas(): UiAtlas | null {
+    return this.uiAtlas;
+  }
+
+  getWorldMapAtlas(): WorldMapAtlas | null {
+    return this.worldMapAtlas;
+  }
+
+  getAfterimageAction(afterImageType: string | null | undefined, action: string): AfterimageAction | null {
+    if (!afterImageType || !this.afterimageAtlas?.types) return null;
+    const direct = this.afterimageAtlas.types[afterImageType]?.[action];
+    if (direct) return direct;
+    // Graceful fallback across equivalent weapon afterimage families
+    const fallbacks: Record<string, string[]> = {
+      swordOL: ['swordOS', 'mace'],
+      swordOS: ['swordOL', 'mace'],
+      swordTL: ['swordTS', 'swordOL'],
+      swordTS: ['swordTL', 'swordOL'],
+      axe: ['swordOL', 'swordTS', 'mace'],
+      mace: ['swordOS', 'swordOL'],
+      spear: ['swordTS', 'swordOL'],
+      poleArm: ['swordTS', 'swordOL'],
+      crossBow: ['bow'],
+      barehands: ['swordOS'],
+    };
+    for (const alt of fallbacks[afterImageType] ?? []) {
+      const found = this.afterimageAtlas.types[alt]?.[action];
+      if (found) return found;
+    }
+    return null;
   }
 
   getManifest(): AssetManifest | null {
@@ -276,6 +414,17 @@ class AssetLoaderService {
     if (!path) return null;
     try {
       const data = await this.fetchJson<NpcMetaData>(path);
+      return { data, basePath: path };
+    } catch {
+      return null;
+    }
+  }
+
+  async loadPetMeta(petId: number): Promise<{ data: PetMetaData; basePath: string } | null> {
+    const path = this.petPathById.get(petId);
+    if (!path) return null;
+    try {
+      const data = await this.fetchJson<PetMetaData>(path);
       return { data, basePath: path };
     } catch {
       return null;

@@ -5,16 +5,25 @@ const root = new URL('../public/assets/', import.meta.url);
 const maps = new Map([
   [100000000, 'henesys'], [101000000, 'ellinia'], [104000000, 'lith_harbor'],
   [200000000, 'orbis'], [220000000, 'ludibrium'],
+  [104040000, 'henesys_hg1'], [104010001, 'pig_beach'],
 ]);
 const itemMinimums = {
   hair: 20, face: 14, cap: 12, longcoat: 12, coat: 6, pants: 6,
-  cape: 10, shoes: 8, glove: 4, accessory: 8, weapon: 10,
+  cape: 10, shoes: 8, glove: 4, accessory: 8, weapon: 15, shield: 5,
 };
 const requiredItems = {
   cap: [1002186], coat: [1040002], pants: [1060002], cape: [1102039],
   shoes: [1072153], glove: [1082102], accessory: [1022048, 1032024],
+  weapon: [1332025, 1402014, 1432000, 1442024, 1462019],
+  shield: [1092008, 1092030],
 };
-const bodyActions = ['stand1', 'walk1', 'jump', 'ladder', 'rope', 'sit', 'swingO1', 'alert'];
+const attackActions = [
+  'swingO1', 'swingO2', 'swingO3', 'stabO1', 'swingT1', 'swingT2', 'swingT3',
+  'swingP1', 'stabT1', 'shoot1', 'shoot2', 'proneStab',
+];
+const bodyActions = [
+  'stand1', 'stand2', 'walk1', 'walk2', 'jump', 'ladder', 'rope', 'sit', 'prone', ...attackActions, 'alert',
+];
 const expressions = [
   'default', 'blink', 'smile', 'cry', 'angry', 'stunned', 'wink', 'cheers',
   'chu', 'bewildered', 'glitter', 'hum', 'troubled',
@@ -206,7 +215,8 @@ async function scan(directory = root, prefix = '') {
       case '.wav':
       case '.ogg': {
         const validate = { '.mp3': mp3Valid, '.wav': wavValid, '.ogg': oggValid }[extname(path)];
-        check(bytes.length > 1024 && validate(bytes), path + ' 的音频结构无效或体积未超过 1 KiB');
+        const minBytes = path.startsWith('audio/sfx/') ? 256 : 1024;
+        check(bytes.length > minBytes && validate(bytes), path + ' 的音频结构无效或体积过小');
         break;
       }
       default:
@@ -309,6 +319,115 @@ function inspectManifest(manifest) {
   check(Array.isArray(zmap) && layers.size > 0 && layers.size === zmap.length
     && zmap.every(isText), 'zmap.json 应为非空且不重复的图层名称数组');
 
+  if (manifest.afterimages) {
+    const { json: afterimages } = reference(manifest.afterimages, 'afterimages', {
+      exact: 'character/afterimages/afterimages.json',
+    });
+    if (check(isObject(afterimages?.types), 'afterimages.json 缺少 types 对象')) {
+      for (const [typeName, actions] of Object.entries(afterimages.types)) {
+        if (!check(isObject(actions) && Object.keys(actions).length > 0, `afterimages/${typeName} 缺少动作定义`)) {
+          continue;
+        }
+        for (const [actName, spec] of Object.entries(actions)) {
+          const ctx = `afterimages/${typeName}/${actName}`;
+          check(attackActions.includes(actName), ctx + ' 不在受支持的攻击动作列表中');
+          check(Number.isInteger(spec?.strikeFrame) && spec.strikeFrame >= 0, ctx + ' 缺少有效的 strikeFrame');
+          check(Array.isArray(spec?.frames) && spec.frames.length > 0, ctx + ' 缺少残影帧');
+          inspectFrames(spec?.frames, 'character/afterimages/' + typeName, (frame) => {
+            check(Number.isFinite(frame.delay) && frame.delay > 0, String(frame.file) + ' 缺少有效 delay');
+          });
+        }
+      }
+    }
+  }
+
+  if (manifest.effects) {
+    const { json: effects } = reference(manifest.effects, 'effects', {
+      exact: 'effects/basic.json',
+    });
+    if (check(isObject(effects?.digits), 'effects/basic.json 缺少 digits')) {
+      for (const key of ['noRed0', 'noRed1', 'noCri0', 'noCri1']) {
+        const arr = effects.digits[key];
+        check(Array.isArray(arr) && arr.length === 10, `effects/digits/${key} 应包含 0~9 共 10 个数字`);
+        inspectFrames(arr, 'effects/basic', () => {});
+      }
+    }
+    if (effects?.critBadge) {
+      inspectFrames(effects.critBadge, 'effects/basic', () => {});
+    }
+    if (isObject(effects?.hitSparks)) {
+      inspectFrames(effects.hitSparks, 'effects/basic', () => {});
+    }
+  }
+
+  if (manifest.portal) {
+    const { json: portal } = reference(manifest.portal, 'portal', {
+      exact: 'maps/portal/pv.json',
+    });
+    check(Array.isArray(portal?.frames) && portal.frames.length > 0, 'maps/portal/pv.json 缺少传送门帧');
+    inspectFrames(portal?.frames, 'maps/portal', () => {});
+  }
+
+  if (manifest.combatItems) {
+    const { json: combat } = reference(manifest.combatItems, 'combatItems', {
+      exact: 'effects/combat_items.json',
+    });
+    check(Array.isArray(combat?.mesos) && combat.mesos.length > 0, 'combat_items.json 缺少 mesos');
+    inspectFrames(combat?.mesos, 'effects/combat_items', () => {});
+    check(isObject(combat?.drops) && Object.keys(combat.drops).length > 0, 'combat_items.json 缺少 drops');
+    inspectFrames(combat?.drops, 'effects/combat_items', () => {});
+    check(isObject(combat?.projectiles) && Object.keys(combat.projectiles).length > 0, 'combat_items.json 缺少 projectiles');
+    inspectFrames(combat?.projectiles, 'effects/combat_items', () => {});
+  }
+
+  if (manifest.skills) {
+    const { json: skills } = reference(manifest.skills, 'skills', {
+      exact: 'effects/skills.json',
+    });
+    check(
+      isObject(skills?.animations) && Object.keys(skills.animations).length >= 10,
+      'effects/skills.json 缺少技能动画 animations',
+    );
+    if (isObject(skills?.animations)) {
+      for (const [animKey, frames] of Object.entries(skills.animations)) {
+        check(Array.isArray(frames) && frames.length > 0, `effects/skills/${animKey} 缺少技能动画帧`);
+        inspectFrames(frames, 'effects/skills', (frame) => {
+          check(Number.isFinite(frame.delay) && frame.delay > 0, String(frame.file) + ' 缺少有效 delay');
+        });
+      }
+    }
+  }
+
+  if (manifest.ui) {
+    const { json: ui } = reference(manifest.ui, 'ui', { exact: 'ui/ui.json' });
+    check(isObject(ui?.cursors), 'ui/ui.json 缺少 cursors');
+    for (const k of ['idle', 'hover', 'active']) {
+      check(inspectFrames(ui?.cursors?.[k], 'ui', () => {}) === 1, `ui/cursors/${k} 缺失`);
+    }
+    check(isObject(ui?.chatBalloon), 'ui/ui.json 缺少 chatBalloon');
+    for (const k of ['nw', 'n', 'ne', 'w', 'c', 'e', 'sw', 's', 'se', 'arrow']) {
+      check(inspectFrames(ui?.chatBalloon?.[k], 'ui', () => {}) === 1, `ui/chatBalloon/${k} 缺失`);
+    }
+    check(isObject(ui?.nameTag), 'ui/ui.json 缺少 nameTag');
+    for (const k of ['w', 'c', 'e']) {
+      check(inspectFrames(ui?.nameTag?.[k], 'ui', () => {}) === 1, `ui/nameTag/${k} 缺失`);
+    }
+  }
+
+  if (manifest.worldMaps) {
+    const { json: wm } = reference(manifest.worldMaps, 'worldMaps', {
+      exact: 'maps/worldmap/worldmap.json',
+    });
+    check(Array.isArray(wm?.regions) && wm.regions.length >= 3, 'worldmap.json 缺少大区底图 regions');
+    for (const region of wm?.regions ?? []) {
+      const img = reference(region?.imagePath, 'maps/worldmap', {
+        folder: 'maps/worldmap',
+        extensions: ['.png'],
+      }).dimensions;
+      check(Boolean(img) && Array.isArray(region?.spots) && region.spots.length > 0, `worldmap/${region?.key} 底图或点位无效`);
+    }
+  }
+
   const mapEntries = entries(manifest.maps, maps.size, '地图');
   check(mapEntries.size === maps.size, '地图清单应包含五座指定主城');
   const bgm = new Set();
@@ -359,7 +478,7 @@ function inspectManifest(manifest) {
       if (!['cashshop', 'title'].includes(key)) reference(path, key, { folder: 'audio/bgm', extensions: ['.mp3'] });
     }
   }
-  check(bgm.size === 7, '五座主城及商城、登录页面需要 7 个独立 BGM 文件');
+  check(bgm.size === 9, '七张地图及商城、登录页面需要 9 个独立 BGM 文件');
   const sfx = isObject(manifest.audio?.sfx) ? Object.entries(manifest.audio.sfx) : [];
   const coreSounds = new Set(sfx.filter(([key]) => sfxKeys.includes(key)).map(([, path]) => path));
   check(coreSounds.size >= 5, '核心音效至少需要 5 个独立文件');
@@ -399,6 +518,13 @@ function inspectManifest(manifest) {
         });
         if (count > 0) validActions++;
       }
+      if (category === 'weapon') {
+        check(Number.isFinite(meta.weaponType), folder + ' 缺少 weaponType 武器框架类型');
+        const hasAttackPose = attackActions.some(
+          (act) => Array.isArray(meta.frames?.[act]) && meta.frames[act].length > 0,
+        );
+        check(hasAttackPose, folder + ' 缺少任何可用攻击姿态帧');
+      }
       if (category === 'face') check(validActions >= 2, folder + ' 缺少多表情帧');
       else check(validActions > 0, folder + ' 缺少可渲染的动作');
     }
@@ -430,6 +556,22 @@ function inspectManifest(manifest) {
     const folder = 'npcs/' + entry.id;
     readMeta(entry.metaPath, folder + '/meta.json', entry.id, ['name', 'zhName']);
     reference(folder + '/stand.gif', folder);
+  }
+  if (manifest.pets) {
+    for (const entry of entries(manifest.pets, 4, '宠物').values()) {
+      const folder = 'pets/' + entry.id;
+      const meta = readMeta(entry.metaPath, folder + '/meta.json', entry.id, [
+        'name', 'zhName', 'iconPath', 'actions',
+      ]);
+      reference(entry.iconPath, folder, { exact: folder + '/icon.png' });
+      for (const act of ['stand0', 'move', 'jump', 'hang']) {
+        const frames = meta.actions?.[act];
+        check(Array.isArray(frames) && frames.length > 0, `${folder}/${act} 缺少宠物动作帧`);
+        inspectFrames(frames, folder + '/frames', (frame) => {
+          check(Number.isFinite(frame.delay) && frame.delay > 0, String(frame.file) + ' 缺少有效 delay');
+        });
+      }
+    }
   }
 }
 

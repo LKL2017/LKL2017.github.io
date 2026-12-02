@@ -5,7 +5,7 @@ import { categoryToEquipSlot, useGameStore } from '../store/useGameStore';
 import type { ItemCategory } from '../types/assets';
 import { AvatarPreviewBox } from './AvatarPreviewBox';
 
-type ShopTab = Exclude<ItemCategory, 'hair' | 'face'> | 'chair' | 'presets';
+type ShopTab = Exclude<ItemCategory, 'hair' | 'face'> | 'chair' | 'pet' | 'presets';
 
 const SHOP_TABS: { key: ShopTab; label: string }[] = [
   { key: 'cap', label: '帽子' },
@@ -17,7 +17,9 @@ const SHOP_TABS: { key: ShopTab; label: string }[] = [
   { key: 'glove', label: '手套' },
   { key: 'accessory', label: '饰品' },
   { key: 'weapon', label: '武器' },
+  { key: 'shield', label: '盾牌' },
   { key: 'chair', label: '🪑 椅子' },
+  { key: 'pet', label: '🐾 宠物' },
   { key: 'presets', label: '👗 衣柜预设' },
 ];
 
@@ -27,6 +29,7 @@ export function CashShopModal() {
   const presets = useGameStore((s) => s.presets);
   const equipItem = useGameStore((s) => s.equipItem);
   const equipChair = useGameStore((s) => s.equipChair);
+  const equipPet = useGameStore((s) => s.equipPet);
   const applyTransparentSet = useGameStore((s) => s.applyTransparentSet);
   const applyAppearance = useGameStore((s) => s.applyAppearance);
   const savePreset = useGameStore((s) => s.savePreset);
@@ -36,8 +39,9 @@ export function CashShopModal() {
   const [tab, setTab] = useState<ShopTab>('longcoat');
   const [presetName, setPresetName] = useState('');
 
-  const items = tab !== 'chair' && tab !== 'presets' ? (manifest?.items[tab] ?? []) : [];
+  const items = tab !== 'chair' && tab !== 'pet' && tab !== 'presets' ? (manifest?.items[tab] ?? []) : [];
   const chairs = manifest?.chairs ?? [];
+  const pets = manifest?.pets ?? [];
 
   return (
     <div className="ms-modal-backdrop" onClick={() => setActiveModal('none')}>
@@ -202,6 +206,41 @@ export function CashShopModal() {
                   })
                 )}
               </div>
+            ) : tab === 'pet' ? (
+              <div className="ms-item-grid">
+                <div
+                  className="ms-item-card"
+                  onClick={() => {
+                    audioManager.playSfx('bt_click');
+                    equipPet(undefined);
+                  }}
+                >
+                  <div className="ms-item-icon">🚫</div>
+                  <div className="ms-item-name">收回跟随宠物</div>
+                </div>
+                {pets.map((pet) => {
+                  const equipped = appearance.petId === pet.id;
+                  return (
+                    <div
+                      key={pet.id}
+                      className={`ms-item-card ${equipped ? 'equipped' : ''}`}
+                      onClick={() => {
+                        audioManager.playSfx('bt_click');
+                        equipPet(equipped ? undefined : pet.id);
+                      }}
+                    >
+                      <div className="ms-item-icon">
+                        {pet.iconPath ? (
+                          <img src={resolveAssetUrl(pet.iconPath)} alt={pet.zhName || pet.name} />
+                        ) : (
+                          <span>🐾</span>
+                        )}
+                      </div>
+                      <div className="ms-item-name">{pet.zhName || pet.name}</div>
+                    </div>
+                  );
+                })}
+              </div>
             ) : (
               <div className="ms-item-grid">
                 {/* Unequip slot card */}
@@ -288,6 +327,11 @@ export function CashShopModal() {
             <div style={{ fontSize: 11, color: '#64748b', lineHeight: 1.5 }}>
               提示：点击任意单品即刻试穿并实时同步到主城角色，无需结算付款。按 <b>C</b> 即可坐上所选椅子！
             </div>
+            {tab === 'shield' && (
+              <div style={{ fontSize: 11, color: '#0369a1', lineHeight: 1.45, background: '#f0f9ff', padding: '6px 8px', borderRadius: 6, border: '1px solid #bae6fd' }}>
+                盾牌会在装备双手武器、弓、弩或拳套时自动隐藏，切换单手剑/短刀/法杖后即刻显现。
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -279,9 +279,9 @@ export class NostalgiaBotSystem {
         if (!bot.body.onGround) {
           bot.doll.setPose('jump');
         } else if (bot.moveDir !== 0) {
-          bot.doll.setPose('walk1');
+          bot.doll.setPose(bot.doll.getWalkPose());
         } else {
-          bot.doll.setPose('stand1');
+          bot.doll.setPose(bot.doll.getStandPose());
         }
       }
 

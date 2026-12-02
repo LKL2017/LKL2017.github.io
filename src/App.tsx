@@ -5,6 +5,7 @@ import { GachaModal } from './components/GachaModal';
 import { MegaphoneBanner } from './components/MegaphoneBanner';
 import { MiniMap } from './components/MiniMap';
 import { SalonModal } from './components/SalonModal';
+import { WorldMapModal } from './components/WorldMapModal';
 import { assetLoader } from './engine/AssetLoader';
 import { audioManager } from './engine/AudioManager';
 import { MapScene } from './engine/MapScene';
@@ -47,6 +48,7 @@ function HelpModal({ onClose }: { onClose: () => void }) {
           <div><b>Q</b>：法师专属瞬间移动</div>
           <div><b>Z</b>：拾取地上掉落的金币与枫叶</div>
           <div><b>C</b>：坐下经典椅子挂机 / 起身</div>
+          <div><b>M</b>：打开 / 关闭原版世界地图（<b>ESC</b> 关闭当前弹窗）</div>
           <div><b>1~7 或 F1~F7</b>：切换经典面部表情（笑/哭/气/晕/眨眼/开心/亲亲）</div>
           <div><b>H</b>：纯净拍照模式（隐藏/恢复所有 UI） · <b>\</b>：显示/隐藏 Foothold 调试线</div>
         </div>
@@ -127,6 +129,7 @@ export function App() {
       {activeModal === 'cashshop' && <CashShopModal />}
       {activeModal === 'salon' && <SalonModal />}
       {activeModal === 'gacha' && <GachaModal />}
+      {activeModal === 'worldmap' && <WorldMapModal />}
       {activeModal === 'help' && <HelpModal onClose={() => setActiveModal('none')} />}
     </div>
   );

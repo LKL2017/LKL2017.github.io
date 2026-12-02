@@ -1,0 +1,81 @@
+{
+  "version": "GMS-83",
+  "regions": [
+    {
+      "key": "victoria",
+      "zhName": "金银岛",
+      "imagePath": "maps/worldmap/victoria.png",
+      "width": 640,
+      "height": 470,
+      "spots": [
+        {
+          "mapId": 100000000,
+          "zhName": "射手村",
+          "type": "town",
+          "x": 292,
+          "y": 377
+        },
+        {
+          "mapId": 101000000,
+          "zhName": "魔法密林",
+          "type": "town",
+          "x": 444,
+          "y": 255
+        },
+        {
+          "mapId": 104000000,
+          "zhName": "明珠港",
+          "type": "town",
+          "x": 101,
+          "y": 375
+        },
+        {
+          "mapId": 104040000,
+          "zhName": "射手村训练场 I",
+          "type": "field",
+          "x": 240,
+          "y": 374
+        },
+        {
+          "mapId": 104010001,
+          "zhName": "猪的海岸",
+          "type": "field",
+          "x": 156,
+          "y": 387
+        }
+      ]
+    },
+    {
+      "key": "ossyria",
+      "zhName": "天空之城",
+      "imagePath": "maps/worldmap/ossyria.png",
+      "width": 640,
+      "height": 470,
+      "spots": [
+        {
+          "mapId": 200000000,
+          "zhName": "天空之城",
+          "type": "town",
+          "x": 127,
+          "y": 94
+        }
+      ]
+    },
+    {
+      "key": "ludus",
+      "zhName": "玩具城",
+      "imagePath": "maps/worldmap/ludus.png",
+      "width": 640,
+      "height": 470,
+      "spots": [
+        {
+          "mapId": 220000000,
+          "zhName": "玩具城",
+          "type": "town",
+          "x": 319,
+          "y": 121
+        }
+      ]
+    }
+  ]
+}

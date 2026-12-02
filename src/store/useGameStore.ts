@@ -33,6 +33,8 @@ export interface GameState {
   playerName: string;
   job: JobId;
   appearance: AvatarAppearance;
+  lastCoatId: number;
+  lastPantsId: number;
   presets: OutfitPreset[];
   unlockedHairs: number[];
   unlockedFaces: number[];
@@ -106,6 +108,7 @@ export interface GameState {
   setFace: (faceId: number, unlock?: boolean) => void;
   equipItem: (slot: keyof AvatarEquips, itemId: number | undefined) => void;
   equipChair: (chairId: number | undefined) => void;
+  equipPet: (petId: number | undefined) => void;
   applyTransparentSet: () => void;
   applyAppearance: (appearance: AvatarAppearance) => void;
   savePreset: (name: string) => void;
@@ -134,6 +137,7 @@ const DEFAULT_APPEARANCE: AvatarAppearance = {
     pants: 1060002,
   },
   chairId: 3010000,
+  petId: 5000054,
 };
 
 export function categoryToEquipSlot(
@@ -157,6 +161,8 @@ export function categoryToEquipSlot(
       return 'glove';
     case 'weapon':
       return 'weapon';
+    case 'shield':
+      return 'shield';
     case 'accessory': {
       const sub = (subCategory || '').toLowerCase();
       if (sub.includes('ear')) return 'earring';
@@ -184,6 +190,8 @@ export const useGameStore = create<GameState>()(
       playerName: '枫叶旅人',
       job: 'thief',
       appearance: DEFAULT_APPEARANCE,
+      lastCoatId: 1040002,
+      lastPantsId: 1060002,
       presets: [],
       unlockedHairs: [30000],
       unlockedFaces: [20000],
@@ -270,19 +278,42 @@ export const useGameStore = create<GameState>()(
       equipItem: (slot, itemId) =>
         set((s) => {
           const nextEquips: AvatarEquips = { ...s.appearance.equips };
+          let nextLastCoat = s.lastCoatId ?? 1040002;
+          let nextLastPants = s.lastPantsId ?? 1060002;
+
+          const resolveValidFallback = (cat: 'coat' | 'pants', preferredId: number): number => {
+            const list = s.manifest?.items[cat];
+            if (!list || list.length === 0) return preferredId;
+            return list.some((it) => it.id === preferredId) ? preferredId : list[0].id;
+          };
+
           if (itemId === undefined) {
             delete nextEquips[slot];
           } else {
             nextEquips[slot] = itemId;
-            // Overall (longcoat) visually replaces coat + pants
+            // Overall (longcoat) visually replaces coat + pants; remember them so switching back never leaves the avatar half-dressed
             if (slot === 'longcoat') {
+              if (nextEquips.coat !== undefined) nextLastCoat = nextEquips.coat;
+              if (nextEquips.pants !== undefined) nextLastPants = nextEquips.pants;
               delete nextEquips.coat;
               delete nextEquips.pants;
-            } else if (slot === 'coat' || slot === 'pants') {
+            } else if (slot === 'coat') {
+              nextLastCoat = itemId;
               delete nextEquips.longcoat;
+              if (nextEquips.pants === undefined) {
+                nextEquips.pants = resolveValidFallback('pants', nextLastPants);
+              }
+            } else if (slot === 'pants') {
+              nextLastPants = itemId;
+              delete nextEquips.longcoat;
+              if (nextEquips.coat === undefined) {
+                nextEquips.coat = resolveValidFallback('coat', nextLastCoat);
+              }
             }
           }
           return {
+            lastCoatId: nextLastCoat,
+            lastPantsId: nextLastPants,
             appearance: { ...s.appearance, equips: nextEquips },
           };
         }),
@@ -294,6 +325,11 @@ export const useGameStore = create<GameState>()(
             chairId && !s.unlockedChairs.includes(chairId)
               ? [...s.unlockedChairs, chairId]
               : s.unlockedChairs,
+        })),
+
+      equipPet: (petId) =>
+        set((s) => ({
+          appearance: { ...s.appearance, petId },
         })),
 
       applyTransparentSet: () => {
@@ -432,6 +468,13 @@ export const useGameStore = create<GameState>()(
         ) {
           nextApp.chairId = manifest.chairs[0].id;
         }
+        if (
+          manifest.pets?.length &&
+          nextApp.petId !== undefined &&
+          !manifest.pets.some((p) => p.id === nextApp.petId)
+        ) {
+          nextApp.petId = manifest.pets[0].id;
+        }
         let mapId = s.currentMapId;
         if (manifest.maps.length > 0 && !manifest.maps.some((m) => m.id === mapId)) {
           mapId = manifest.maps[0].id;
@@ -446,6 +489,8 @@ export const useGameStore = create<GameState>()(
         playerName: state.playerName,
         job: state.job,
         appearance: state.appearance,
+        lastCoatId: state.lastCoatId,
+        lastPantsId: state.lastPantsId,
         presets: state.presets,
         unlockedHairs: state.unlockedHairs,
         unlockedFaces: state.unlockedFaces,

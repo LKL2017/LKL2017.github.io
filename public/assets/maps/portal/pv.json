@@ -1,0 +1,85 @@
+{
+  "version": "GMS-83",
+  "frames": [
+    {
+      "file": "maps/portal/pv_0.png",
+      "origin": {
+        "x": 43,
+        "y": 173
+      },
+      "width": 87,
+      "height": 182,
+      "delay": 100
+    },
+    {
+      "file": "maps/portal/pv_1.png",
+      "origin": {
+        "x": 43,
+        "y": 173
+      },
+      "width": 85,
+      "height": 182,
+      "delay": 100
+    },
+    {
+      "file": "maps/portal/pv_2.png",
+      "origin": {
+        "x": 44,
+        "y": 193
+      },
+      "width": 87,
+      "height": 201,
+      "delay": 100
+    },
+    {
+      "file": "maps/portal/pv_3.png",
+      "origin": {
+        "x": 43,
+        "y": 193
+      },
+      "width": 88,
+      "height": 201,
+      "delay": 100
+    },
+    {
+      "file": "maps/portal/pv_4.png",
+      "origin": {
+        "x": 42,
+        "y": 209
+      },
+      "width": 87,
+      "height": 217,
+      "delay": 100
+    },
+    {
+      "file": "maps/portal/pv_5.png",
+      "origin": {
+        "x": 42,
+        "y": 209
+      },
+      "width": 86,
+      "height": 217,
+      "delay": 100
+    },
+    {
+      "file": "maps/portal/pv_6.png",
+      "origin": {
+        "x": 41,
+        "y": 248
+      },
+      "width": 85,
+      "height": 256,
+      "delay": 100
+    },
+    {
+      "file": "maps/portal/pv_7.png",
+      "origin": {
+        "x": 42,
+        "y": 246
+      },
+      "width": 84,
+      "height": 255,
+      "delay": 100
+    }
+  ]
+}

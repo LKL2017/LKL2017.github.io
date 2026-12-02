@@ -32,7 +32,7 @@ export function ClassicHud() {
     setNameDraft(normalized);
   };
 
-  const openModal = (modal: 'cashshop' | 'salon' | 'gacha' | 'help') => {
+  const openModal = (modal: 'cashshop' | 'salon' | 'gacha' | 'worldmap' | 'help') => {
     audioManager.playSfx('bt_click');
     setActiveModal(modal);
   };
@@ -120,6 +120,9 @@ export function ClassicHud() {
           >
             🪑 {isSitting ? '起身 (C)' : '坐椅子 (C)'}
           </button>
+          <button type="button" className="ms-btn primary" onClick={() => openModal('worldmap')} title="快捷键 M">
+            🗺️ 世界地图
+          </button>
           <button type="button" className="ms-btn" onClick={toggleHudHidden} title="快捷键 H">
             📷 纯净拍照
           </button>
@@ -149,7 +152,7 @@ export function ClassicHud() {
         <div className="ms-key-hint">
           方向键移动/爬梯 · <b>Space/Alt</b> 跳 · <b>↓+跳</b> 下跳 · <b>X/Ctrl</b> 普攻 ·{' '}
           <b>W/Shift</b> {JOB_META[job].skillName}
-          {job === 'magician' ? ' · Q 瞬移' : ''} · <b>Z</b> 拾取
+          {job === 'magician' ? ' · Q 瞬移' : ''} · <b>Z</b> 拾取 · <b>M</b> 世界地图
         </div>
       </div>
     </div>

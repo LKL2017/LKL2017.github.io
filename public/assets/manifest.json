@@ -1,7 +1,14 @@
 {
   "version": "GMS-83-079-nostalgia",
-  "generatedAt": "2026-12-01T07:41:36.787Z",
+  "generatedAt": "2026-12-02T03:23:12.192Z",
   "zmap": "zmap.json",
+  "afterimages": "character/afterimages/afterimages.json",
+  "effects": "effects/basic.json",
+  "portal": "maps/portal/pv.json",
+  "combatItems": "effects/combat_items.json",
+  "skills": "effects/skills.json",
+  "ui": "ui/ui.json",
+  "worldMaps": "maps/worldmap/worldmap.json",
   "maps": [
     {
       "id": 100000000,
@@ -52,6 +59,28 @@
       "imagePath": "maps/220000000/map.png",
       "minimapPath": "maps/220000000/minimap.png",
       "bgmPath": "audio/bgm/ludibrium.mp3"
+    },
+    {
+      "id": 104040000,
+      "key": "henesys_hg1",
+      "name": "Henesys Hunting Ground I",
+      "zhName": "射手村训练场 I",
+      "dataPath": "maps/104040000/data.json",
+      "imagePath": "maps/104040000/map.png",
+      "minimapPath": "maps/104040000/minimap.png",
+      "bgmPath": "audio/bgm/henesys_hg1.mp3",
+      "isWild": true
+    },
+    {
+      "id": 104010001,
+      "key": "pig_beach",
+      "name": "The Pig Beach",
+      "zhName": "猪的海岸",
+      "dataPath": "maps/104010001/data.json",
+      "imagePath": "maps/104010001/map.png",
+      "minimapPath": "maps/104010001/minimap.png",
+      "bgmPath": "audio/bgm/pig_beach.mp3",
+      "isWild": true
     }
   ],
   "audio": {
@@ -60,14 +89,47 @@
       "title": "audio/bgm/title.mp3"
     },
     "sfx": {
-      "gacha_open": "audio/sfx/gacha_open.mp3",
       "bt_click": "audio/sfx/bt_click.mp3",
       "tab_switch": "audio/sfx/tab_switch.mp3",
+      "gacha_open": "audio/sfx/gacha_open.mp3",
       "portal": "audio/sfx/portal.mp3",
       "pick_up": "audio/sfx/pick_up.mp3",
       "drop_item": "audio/sfx/drop_item.mp3",
       "jump": "audio/sfx/jump.mp3",
-      "hit_mob": "audio/sfx/hit_mob.mp3"
+      "hit_mob": "audio/sfx/hit_mob.mp3",
+      "weapon_swordL": "audio/sfx/weapon_swordL.mp3",
+      "weapon_mace": "audio/sfx/weapon_mace.mp3",
+      "weapon_tGlove": "audio/sfx/weapon_tGlove.mp3",
+      "skill_beginner": "audio/sfx/skill_beginner.mp3",
+      "skill_thief": "audio/sfx/skill_thief.mp3",
+      "skill_flash_jump": "audio/sfx/skill_flash_jump.mp3",
+      "skill_teleport": "audio/sfx/skill_teleport.mp3",
+      "skill_magician": "audio/sfx/skill_magician.mp3",
+      "skill_bowman": "audio/sfx/skill_bowman.mp3",
+      "skill_warrior": "audio/sfx/skill_warrior.mp3",
+      "mob_100100_hit": "audio/sfx/mob_100100_hit.mp3",
+      "mob_100100_die": "audio/sfx/mob_100100_die.mp3",
+      "mob_100101_hit": "audio/sfx/mob_100101_hit.mp3",
+      "mob_100101_die": "audio/sfx/mob_100101_die.mp3",
+      "mob_210100_hit": "audio/sfx/mob_210100_hit.mp3",
+      "mob_210100_die": "audio/sfx/mob_210100_die.mp3",
+      "weapon_barehands": "audio/sfx/weapon_barehands.mp3",
+      "mob_1110100_die": "audio/sfx/mob_1110100_die.mp3",
+      "mob_1210100_hit": "audio/sfx/mob_1210100_hit.mp3",
+      "mob_1210100_die": "audio/sfx/mob_1210100_die.mp3",
+      "weapon_swordS": "audio/sfx/weapon_swordS.mp3",
+      "mob_1210101_die": "audio/sfx/mob_1210101_die.mp3",
+      "mob_1210101_hit": "audio/sfx/mob_1210101_hit.mp3",
+      "mob_1110100_hit": "audio/sfx/mob_1110100_hit.mp3",
+      "mob_1210102_hit": "audio/sfx/mob_1210102_hit.mp3",
+      "mob_1210102_die": "audio/sfx/mob_1210102_die.mp3",
+      "mob_2230101_hit": "audio/sfx/mob_2230101_hit.mp3",
+      "mob_2110200_die": "audio/sfx/mob_2110200_die.mp3",
+      "mob_2110200_hit": "audio/sfx/mob_2110200_hit.mp3",
+      "mob_6130101_die": "audio/sfx/mob_6130101_die.mp3",
+      "mob_2230101_die": "audio/sfx/mob_2230101_die.mp3",
+      "mob_6130101_hit": "audio/sfx/mob_6130101_hit.mp3",
+      "weapon_bow": "audio/sfx/weapon_bow.mp3"
     }
   },
   "skins": [
@@ -1146,42 +1208,6 @@
         "metaPath": "items/accessory/1012000/meta.json"
       },
       {
-        "id": 1012077,
-        "name": "Crying Mask",
-        "zhName": "Crying Mask",
-        "subCategory": "Face Accessory",
-        "isCash": false,
-        "iconPath": "items/accessory/1012077/icon.png",
-        "metaPath": "items/accessory/1012077/meta.json"
-      },
-      {
-        "id": 1022048,
-        "name": "Transparent Glasses",
-        "zhName": "透明眼镜",
-        "subCategory": "Eye Decoration",
-        "isCash": true,
-        "iconPath": "items/accessory/1022048/icon.png",
-        "metaPath": "items/accessory/1022048/meta.json"
-      },
-      {
-        "id": 1032020,
-        "name": "Gold Drop Earrings",
-        "zhName": "Gold Drop Earrings",
-        "subCategory": "Earrings",
-        "isCash": false,
-        "iconPath": "items/accessory/1032020/icon.png",
-        "metaPath": "items/accessory/1032020/meta.json"
-      },
-      {
-        "id": 1032024,
-        "name": "Transparent Earrings",
-        "zhName": "透明耳环",
-        "subCategory": "Earrings",
-        "isCash": true,
-        "iconPath": "items/accessory/1032024/icon.png",
-        "metaPath": "items/accessory/1032024/meta.json"
-      },
-      {
         "id": 1012011,
         "name": "Rudolph's Red Nose",
         "zhName": "Rudolph's Red Nose",
@@ -1209,6 +1235,15 @@
         "metaPath": "items/accessory/1012070/meta.json"
       },
       {
+        "id": 1012077,
+        "name": "Crying Mask",
+        "zhName": "Crying Mask",
+        "subCategory": "Face Accessory",
+        "isCash": false,
+        "iconPath": "items/accessory/1012077/icon.png",
+        "metaPath": "items/accessory/1012077/meta.json"
+      },
+      {
         "id": 1022000,
         "name": "Orange Shades",
         "zhName": "Orange Shades",
@@ -1218,6 +1253,15 @@
         "metaPath": "items/accessory/1022000/meta.json"
       },
       {
+        "id": 1022048,
+        "name": "Transparent Glasses",
+        "zhName": "透明眼镜",
+        "subCategory": "Eye Decoration",
+        "isCash": true,
+        "iconPath": "items/accessory/1022048/icon.png",
+        "metaPath": "items/accessory/1022048/meta.json"
+      },
+      {
         "id": 1022058,
         "name": "Raccoon Mask",
         "zhName": "Raccoon Mask",
@@ -1225,6 +1269,24 @@
         "isCash": false,
         "iconPath": "items/accessory/1022058/icon.png",
         "metaPath": "items/accessory/1022058/meta.json"
+      },
+      {
+        "id": 1032020,
+        "name": "Gold Drop Earrings",
+        "zhName": "Gold Drop Earrings",
+        "subCategory": "Earrings",
+        "isCash": false,
+        "iconPath": "items/accessory/1032020/icon.png",
+        "metaPath": "items/accessory/1032020/meta.json"
+      },
+      {
+        "id": 1032024,
+        "name": "Transparent Earrings",
+        "zhName": "透明耳环",
+        "subCategory": "Earrings",
+        "isCash": true,
+        "iconPath": "items/accessory/1032024/icon.png",
+        "metaPath": "items/accessory/1032024/meta.json"
       }
     ],
     "weapon": [
@@ -1335,6 +1397,116 @@
         "isCash": true,
         "iconPath": "items/weapon/1702010/icon.png",
         "metaPath": "items/weapon/1702010/meta.json"
+      },
+      {
+        "id": 1332025,
+        "name": "Maple Wagner",
+        "zhName": "枫叶短刀",
+        "subCategory": "Dagger",
+        "isCash": false,
+        "iconPath": "items/weapon/1332025/icon.png",
+        "metaPath": "items/weapon/1332025/meta.json"
+      },
+      {
+        "id": 1402014,
+        "name": "Thermometer",
+        "zhName": "体温计大剑",
+        "subCategory": "Two-Handed Sword",
+        "isCash": false,
+        "iconPath": "items/weapon/1402014/icon.png",
+        "metaPath": "items/weapon/1402014/meta.json"
+      },
+      {
+        "id": 1432000,
+        "name": "Spear",
+        "zhName": "长枪",
+        "subCategory": "Spear",
+        "isCash": false,
+        "iconPath": "items/weapon/1432000/icon.png",
+        "metaPath": "items/weapon/1432000/meta.json"
+      },
+      {
+        "id": 1442024,
+        "name": "Maple Scorpio",
+        "zhName": "枫叶天蝎戟",
+        "subCategory": "Pole Arm",
+        "isCash": false,
+        "iconPath": "items/weapon/1442024/icon.png",
+        "metaPath": "items/weapon/1442024/meta.json"
+      },
+      {
+        "id": 1462019,
+        "name": "Maple Crossbow",
+        "zhName": "枫叶弩",
+        "subCategory": "Crossbow",
+        "isCash": false,
+        "iconPath": "items/weapon/1462019/icon.png",
+        "metaPath": "items/weapon/1462019/meta.json"
+      },
+      {
+        "id": 1332000,
+        "name": "Triangular Zamadar",
+        "zhName": "三角短刃",
+        "subCategory": "Dagger",
+        "isCash": false,
+        "iconPath": "items/weapon/1332000/icon.png",
+        "metaPath": "items/weapon/1332000/meta.json"
+      }
+    ],
+    "shield": [
+      {
+        "id": 1092008,
+        "name": "Pan Lid",
+        "zhName": "锅盖",
+        "subCategory": "Shield",
+        "isCash": false,
+        "iconPath": "items/shield/1092008/icon.png",
+        "metaPath": "items/shield/1092008/meta.json"
+      },
+      {
+        "id": 1092030,
+        "name": "Maple Shield",
+        "zhName": "枫叶盾",
+        "subCategory": "Shield",
+        "isCash": false,
+        "iconPath": "items/shield/1092030/icon.png",
+        "metaPath": "items/shield/1092030/meta.json"
+      },
+      {
+        "id": 1092000,
+        "name": "Steel Shield",
+        "zhName": "钢铁盾牌",
+        "subCategory": "Shield",
+        "isCash": false,
+        "iconPath": "items/shield/1092000/icon.png",
+        "metaPath": "items/shield/1092000/meta.json"
+      },
+      {
+        "id": 1092003,
+        "name": "Stolen Fence",
+        "zhName": "木栅盾",
+        "subCategory": "Shield",
+        "isCash": false,
+        "iconPath": "items/shield/1092003/icon.png",
+        "metaPath": "items/shield/1092003/meta.json"
+      },
+      {
+        "id": 1092018,
+        "name": "Seclusion Wristguard",
+        "zhName": "隐士护腕",
+        "subCategory": "Shield",
+        "isCash": false,
+        "iconPath": "items/shield/1092018/icon.png",
+        "metaPath": "items/shield/1092018/meta.json"
+      },
+      {
+        "id": 1092020,
+        "name": "Jurgen Wristguard",
+        "zhName": "尤根护腕",
+        "subCategory": "Shield",
+        "isCash": false,
+        "iconPath": "items/shield/1092020/icon.png",
+        "metaPath": "items/shield/1092020/meta.json"
       }
     ]
   },
@@ -1530,6 +1702,36 @@
       "rarity": "legendary",
       "iconPath": "chairs/3010013/icon.png",
       "metaPath": "chairs/3010013/meta.json"
+    }
+  ],
+  "pets": [
+    {
+      "id": 5000054,
+      "name": "Snail",
+      "zhName": "迷你蜗牛",
+      "iconPath": "pets/5000054/icon.png",
+      "metaPath": "pets/5000054/meta.json"
+    },
+    {
+      "id": 5000000,
+      "name": "Brown Kitty",
+      "zhName": "小棕猫",
+      "iconPath": "pets/5000000/icon.png",
+      "metaPath": "pets/5000000/meta.json"
+    },
+    {
+      "id": 5000001,
+      "name": "Brown Puppy",
+      "zhName": "小棕狗",
+      "iconPath": "pets/5000001/icon.png",
+      "metaPath": "pets/5000001/meta.json"
+    },
+    {
+      "id": 5000006,
+      "name": "Husky",
+      "zhName": "哈士奇",
+      "iconPath": "pets/5000006/icon.png",
+      "metaPath": "pets/5000006/meta.json"
     }
   ],
   "mobs": [

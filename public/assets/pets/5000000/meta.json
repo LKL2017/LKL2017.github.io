@@ -1,0 +1,96 @@
+{
+  "id": 5000000,
+  "name": "Brown Kitty",
+  "zhName": "小棕猫",
+  "iconPath": "pets/5000000/icon.png",
+  "actions": {
+    "stand0": [
+      {
+        "file": "pets/5000000/frames/stand0_0.png",
+        "origin": {
+          "x": 19,
+          "y": 39
+        },
+        "width": 38,
+        "height": 39,
+        "delay": 1200
+      },
+      {
+        "file": "pets/5000000/frames/stand0_1.png",
+        "origin": {
+          "x": 19,
+          "y": 39
+        },
+        "width": 38,
+        "height": 39,
+        "delay": 60
+      },
+      {
+        "file": "pets/5000000/frames/stand0_2.png",
+        "origin": {
+          "x": 19,
+          "y": 39
+        },
+        "width": 38,
+        "height": 39,
+        "delay": 60
+      }
+    ],
+    "move": [
+      {
+        "file": "pets/5000000/frames/move_0.png",
+        "origin": {
+          "x": 19,
+          "y": 37
+        },
+        "width": 38,
+        "height": 37,
+        "delay": 100
+      },
+      {
+        "file": "pets/5000000/frames/move_1.png",
+        "origin": {
+          "x": 19,
+          "y": 40
+        },
+        "width": 39,
+        "height": 37,
+        "delay": 180
+      },
+      {
+        "file": "pets/5000000/frames/move_2.png",
+        "origin": {
+          "x": 20,
+          "y": 39
+        },
+        "width": 41,
+        "height": 39,
+        "delay": 150
+      }
+    ],
+    "jump": [
+      {
+        "file": "pets/5000000/frames/jump_0.png",
+        "origin": {
+          "x": 19,
+          "y": 35
+        },
+        "width": 38,
+        "height": 35,
+        "delay": 160
+      }
+    ],
+    "hang": [
+      {
+        "file": "pets/5000000/frames/hang_0.png",
+        "origin": {
+          "x": 13,
+          "y": 60
+        },
+        "width": 29,
+        "height": 56,
+        "delay": 160
+      }
+    ]
+  }
+}

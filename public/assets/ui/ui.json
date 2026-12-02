@@ -1,0 +1,169 @@
+{
+  "version": "GMS-83",
+  "cursors": {
+    "idle": {
+      "file": "ui/cursor_idle.png",
+      "origin": {
+        "x": 0,
+        "y": 3
+      },
+      "width": 24,
+      "height": 28,
+      "delay": 100
+    },
+    "hover": {
+      "file": "ui/cursor_hover.png",
+      "origin": {
+        "x": 3,
+        "y": 6
+      },
+      "width": 29,
+      "height": 30,
+      "delay": 500
+    },
+    "active": {
+      "file": "ui/cursor_active.png",
+      "origin": {
+        "x": 4,
+        "y": 1
+      },
+      "width": 25,
+      "height": 23,
+      "delay": 100
+    }
+  },
+  "chatBalloon": {
+    "nw": {
+      "file": "ui/chat_nw.png",
+      "origin": {
+        "x": 6,
+        "y": 6
+      },
+      "width": 6,
+      "height": 6,
+      "delay": 100
+    },
+    "n": {
+      "file": "ui/chat_n.png",
+      "origin": {
+        "x": 0,
+        "y": 6
+      },
+      "width": 12,
+      "height": 6,
+      "delay": 100
+    },
+    "ne": {
+      "file": "ui/chat_ne.png",
+      "origin": {
+        "x": 0,
+        "y": 6
+      },
+      "width": 6,
+      "height": 6,
+      "delay": 100
+    },
+    "w": {
+      "file": "ui/chat_w.png",
+      "origin": {
+        "x": 6,
+        "y": 0
+      },
+      "width": 6,
+      "height": 14,
+      "delay": 100
+    },
+    "c": {
+      "file": "ui/chat_c.png",
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 12,
+      "height": 14,
+      "delay": 100
+    },
+    "e": {
+      "file": "ui/chat_e.png",
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 6,
+      "height": 14,
+      "delay": 100
+    },
+    "sw": {
+      "file": "ui/chat_sw.png",
+      "origin": {
+        "x": 6,
+        "y": 0
+      },
+      "width": 6,
+      "height": 6,
+      "delay": 100
+    },
+    "s": {
+      "file": "ui/chat_s.png",
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 12,
+      "height": 6,
+      "delay": 100
+    },
+    "se": {
+      "file": "ui/chat_se.png",
+      "origin": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 6,
+      "height": 6,
+      "delay": 100
+    },
+    "arrow": {
+      "file": "ui/chat_arrow.png",
+      "origin": {
+        "x": 1,
+        "y": 0
+      },
+      "width": 13,
+      "height": 13,
+      "delay": 100
+    }
+  },
+  "nameTag": {
+    "w": {
+      "file": "ui/nametag_w.png",
+      "origin": {
+        "x": 7,
+        "y": 4
+      },
+      "width": 7,
+      "height": 18,
+      "delay": 100
+    },
+    "c": {
+      "file": "ui/nametag_c.png",
+      "origin": {
+        "x": 0,
+        "y": 4
+      },
+      "width": 4,
+      "height": 18,
+      "delay": 100
+    },
+    "e": {
+      "file": "ui/nametag_e.png",
+      "origin": {
+        "x": 0,
+        "y": 4
+      },
+      "width": 7,
+      "height": 18,
+      "delay": 100
+    }
+  }
+}

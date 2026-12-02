@@ -1,0 +1,311 @@
+{
+  "version": "GMS-83",
+  "mesos": [
+    [
+      {
+        "file": "effects/combat_items/meso_0_0.png",
+        "origin": {
+          "x": -5,
+          "y": 28
+        },
+        "width": 23,
+        "height": 24,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_0_1.png",
+        "origin": {
+          "x": -4,
+          "y": 28
+        },
+        "width": 25,
+        "height": 24,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_0_2.png",
+        "origin": {
+          "x": -5,
+          "y": 28
+        },
+        "width": 23,
+        "height": 24,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_0_3.png",
+        "origin": {
+          "x": -14,
+          "y": 28
+        },
+        "width": 5,
+        "height": 24,
+        "delay": 110
+      }
+    ],
+    [
+      {
+        "file": "effects/combat_items/meso_1_0.png",
+        "origin": {
+          "x": -5,
+          "y": 28
+        },
+        "width": 23,
+        "height": 24,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_1_1.png",
+        "origin": {
+          "x": -4,
+          "y": 28
+        },
+        "width": 25,
+        "height": 24,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_1_2.png",
+        "origin": {
+          "x": -5,
+          "y": 28
+        },
+        "width": 23,
+        "height": 24,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_1_3.png",
+        "origin": {
+          "x": -14,
+          "y": 28
+        },
+        "width": 5,
+        "height": 24,
+        "delay": 110
+      }
+    ],
+    [
+      {
+        "file": "effects/combat_items/meso_2_0.png",
+        "origin": {
+          "x": -1,
+          "y": 32
+        },
+        "width": 31,
+        "height": 30,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_2_1.png",
+        "origin": {
+          "x": -1,
+          "y": 31
+        },
+        "width": 32,
+        "height": 30,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_2_2.png",
+        "origin": {
+          "x": -1,
+          "y": 29
+        },
+        "width": 33,
+        "height": 30,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_2_3.png",
+        "origin": {
+          "x": -1,
+          "y": 31
+        },
+        "width": 32,
+        "height": 30,
+        "delay": 110
+      }
+    ],
+    [
+      {
+        "file": "effects/combat_items/meso_3_0.png",
+        "origin": {
+          "x": 0,
+          "y": 32
+        },
+        "width": 32,
+        "height": 31,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_3_1.png",
+        "origin": {
+          "x": 0,
+          "y": 32
+        },
+        "width": 32,
+        "height": 31,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_3_2.png",
+        "origin": {
+          "x": 0,
+          "y": 32
+        },
+        "width": 32,
+        "height": 31,
+        "delay": 110
+      },
+      {
+        "file": "effects/combat_items/meso_3_3.png",
+        "origin": {
+          "x": 0,
+          "y": 32
+        },
+        "width": 32,
+        "height": 31,
+        "delay": 110
+      }
+    ]
+  ],
+  "drops": {
+    "4000000": {
+      "file": "effects/combat_items/drop_4000000.png",
+      "origin": {
+        "x": -4,
+        "y": 27
+      },
+      "width": 25,
+      "height": 25,
+      "delay": 200,
+      "name": "蓝蜗牛壳"
+    },
+    "4000001": {
+      "file": "effects/combat_items/drop_4000001.png",
+      "origin": {
+        "x": -1,
+        "y": 28
+      },
+      "width": 30,
+      "height": 26,
+      "delay": 200,
+      "name": "橙蘑菇盖"
+    },
+    "4000002": {
+      "file": "effects/combat_items/drop_4000002.png",
+      "origin": {
+        "x": -1,
+        "y": 31
+      },
+      "width": 30,
+      "height": 31,
+      "delay": 200,
+      "name": "蝴蝶结"
+    },
+    "4000004": {
+      "file": "effects/combat_items/drop_4000004.png",
+      "origin": {
+        "x": -5,
+        "y": 25
+      },
+      "width": 24,
+      "height": 21,
+      "delay": 200,
+      "name": "绿水灵珠"
+    },
+    "4000012": {
+      "file": "effects/combat_items/drop_4000012.png",
+      "origin": {
+        "x": -1,
+        "y": 29
+      },
+      "width": 30,
+      "height": 25,
+      "delay": 200,
+      "name": "僵尸蘑菇盖"
+    },
+    "4000015": {
+      "file": "effects/combat_items/drop_4000015.png",
+      "origin": {
+        "x": -1,
+        "y": 30
+      },
+      "width": 30,
+      "height": 27,
+      "delay": 200,
+      "name": "刺蘑菇盖"
+    },
+    "4000019": {
+      "file": "effects/combat_items/drop_4000019.png",
+      "origin": {
+        "x": -4,
+        "y": 27
+      },
+      "width": 25,
+      "height": 25,
+      "delay": 200,
+      "name": "绿蜗牛壳"
+    },
+    "4001126": {
+      "file": "effects/combat_items/drop_4001126.png",
+      "origin": {
+        "x": -3,
+        "y": 30
+      },
+      "width": 28,
+      "height": 28,
+      "delay": 200,
+      "name": "枫叶"
+    }
+  },
+  "projectiles": {
+    "arrow": [
+      {
+        "file": "effects/combat_items/proj_arrow_0.png",
+        "origin": {
+          "x": 14,
+          "y": 1
+        },
+        "width": 29,
+        "height": 3,
+        "delay": 75
+      }
+    ],
+    "bolt": [
+      {
+        "file": "effects/combat_items/proj_bolt_0.png",
+        "origin": {
+          "x": 18,
+          "y": 3
+        },
+        "width": 37,
+        "height": 7,
+        "delay": 75
+      }
+    ],
+    "shuriken": [
+      {
+        "file": "effects/combat_items/proj_shuriken_0.png",
+        "origin": {
+          "x": 13,
+          "y": 13
+        },
+        "width": 27,
+        "height": 27,
+        "delay": 75
+      },
+      {
+        "file": "effects/combat_items/proj_shuriken_1.png",
+        "origin": {
+          "x": 13,
+          "y": 13
+        },
+        "width": 27,
+        "height": 27,
+        "delay": 75
+      }
+    ]
+  }
+}

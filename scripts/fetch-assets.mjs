@@ -44,6 +44,8 @@ const TARGET_MAPS = [
   { id: 104000000, key: 'lith_harbor', originX: 842, zhName: '明珠港' },
   { id: 200000000, key: 'orbis', originX: 1624, zhName: '天空之城' },
   { id: 220000000, key: 'ludibrium', originX: 3605, zhName: '玩具城' },
+  { id: 104040000, key: 'henesys_hg1', originX: 491, zhName: '射手村训练场 I', isWild: true },
+  { id: 104010001, key: 'pig_beach', originX: 1738, zhName: '猪的海岸', isWild: true },
 ];
 
 const TARGET_SKINS = [
@@ -52,7 +54,55 @@ const TARGET_SKINS = [
   { id: 2003, name: 'Dark', zhName: '小麦' },
 ];
 
-const BODY_ACTIONS = ['stand1', 'walk1', 'jump', 'ladder', 'rope', 'sit', 'swingO1', 'alert'];
+const BODY_ACTIONS = [
+  'stand1',
+  'stand2',
+  'walk1',
+  'walk2',
+  'jump',
+  'ladder',
+  'rope',
+  'sit',
+  'prone',
+  'proneStab',
+  'swingO1',
+  'swingO2',
+  'swingO3',
+  'stabO1',
+  'swingT1',
+  'swingT2',
+  'swingT3',
+  'swingP1',
+  'stabT1',
+  'shoot1',
+  'shoot2',
+  'alert',
+];
+const ATTACK_ACTIONS = [
+  'swingO1',
+  'swingO2',
+  'swingO3',
+  'stabO1',
+  'swingT1',
+  'swingT2',
+  'swingT3',
+  'swingP1',
+  'stabT1',
+  'shoot1',
+  'shoot2',
+  'proneStab',
+];
+const AFTERIMAGE_TYPES = [
+  'swordOL',
+  'swordOS',
+  'swordTS',
+  'mace',
+  'bow',
+  'barehands',
+  'spear',
+  'poleArm',
+  'crossBow',
+];
 const ITEM_ALLOWED_ACTIONS = new Set([...BODY_ACTIONS, 'default', 'backDefault']);
 const FACE_ALLOWED_ACTIONS = new Set([
   'default', 'blink', 'smile', 'cry', 'angry', 'stunned', 'wink',
@@ -179,14 +229,23 @@ const ITEM_CONFIGS = [
   {
     category: 'weapon',
     wzDir: 'Weapon',
-    target: 12,
-    min: 10,
-    required: [],
+    target: 18,
+    min: 15,
+    required: [1332025, 1402014, 1432000, 1442024, 1462019],
     priority: [
+      1332025, 1332000, 1402014, 1402000, 1432000, 1442024, 1442000, 1462019, 1462000,
       1302000, 1302020, 1302030, 1302056, 1302064, 1372005, 1372017, 1382000,
       1382009, 1452000, 1452016, 1472000, 1472030, 1702001, 1702010, 1702025,
       1702042, 1702060, 1702085, 1702100, 1702120, 1702145, 1702170,
     ],
+  },
+  {
+    category: 'shield',
+    wzDir: 'Shield',
+    target: 6,
+    min: 5,
+    required: [1092008, 1092030],
+    priority: [1092008, 1092030, 1092000, 1092003, 1092018, 1092020, 1092045],
   },
 ];
 
@@ -244,6 +303,20 @@ const ZH_ITEM_OVERRIDES = new Map([
   [1032024, '透明耳环'],
   [1040002, '经典白色T恤'],
   [1060002, '经典牛仔短裤'],
+  [1092008, '锅盖'],
+  [1092030, '枫叶盾'],
+  [1092000, '钢铁盾牌'],
+  [1092003, '木栅盾'],
+  [1092018, '隐士护腕'],
+  [1092020, '尤根护腕'],
+  [1092045, '枫叶法师盾'],
+  [1332025, '枫叶短刀'],
+  [1332000, '三角短刃'],
+  [1402014, '体温计大剑'],
+  [1402000, '双手大剑'],
+  [1432000, '长枪'],
+  [1442024, '枫叶天蝎戟'],
+  [1462019, '枫叶弩'],
   [3010000, '休闲木椅'],
   [3010001, '蓝木椅'],
   [3010002, '绿色海豹靠垫'],
@@ -268,6 +341,31 @@ const SFX_SPECS = [
   { key: 'drop_item', paths: ['Sound/Game.img/LevelUp', 'Sound/UI.img/CashGachaponNormal'] },
   { key: 'jump', paths: ['Sound/Game.img/ItemLevelUp', 'Sound/UI.img/CharSelect'] },
   { key: 'hit_mob', paths: ['Sound/Game.img/Buff', 'Sound/Game.img/ElectrickDam'] },
+  // P0-1 Weapon swing / attack SFX
+  { key: 'weapon_barehands', paths: ['Sound/Weapon.img/barehands/Attack'] },
+  { key: 'weapon_swordL', paths: ['Sound/Weapon.img/swordL/Attack'] },
+  { key: 'weapon_swordS', paths: ['Sound/Weapon.img/swordS/Attack'] },
+  { key: 'weapon_mace', paths: ['Sound/Weapon.img/mace/Attack'] },
+  { key: 'weapon_bow', paths: ['Sound/Weapon.img/bow/Attack'] },
+  { key: 'weapon_tGlove', paths: ['Sound/Weapon.img/tGlove/Attack'] },
+  // P0-1 Job skill & movement SFX
+  { key: 'skill_beginner', paths: ['Sound/Skill.img/0001000/Use'] },
+  { key: 'skill_thief', paths: ['Sound/Skill.img/4001344/Use', 'Sound/Skill.img/4121007/Use'] },
+  { key: 'skill_flash_jump', paths: ['Sound/Skill.img/4111006/Use'] },
+  { key: 'skill_teleport', paths: ['Sound/Skill.img/2101002/Use'] },
+  { key: 'skill_magician', paths: ['Sound/Skill.img/2211002/Use'] },
+  { key: 'skill_bowman', paths: ['Sound/Skill.img/3121004/Use'] },
+  { key: 'skill_warrior', paths: ['Sound/Skill.img/1311006/Use'] },
+  // P0-1 Mob hit & die SFX (7-digit padded in Sound/Mob.img)
+  ...[100100, 100101, 210100, 1110100, 1210100, 1210101, 1210102, 2110200, 2230101, 6130101].flatMap(
+    (id) => {
+      const pad = String(id).padStart(7, '0');
+      return [
+        { key: `mob_${id}_hit`, paths: [`Sound/Mob.img/${pad}/Damage`] },
+        { key: `mob_${id}_die`, paths: [`Sound/Mob.img/${pad}/Die`] },
+      ];
+    },
+  ),
 ];
 
 const CASHSHOP_BGM_CANDIDATES = [
@@ -472,7 +570,7 @@ function mp3FrameLength(bytes, offset) {
 }
 
 function isMp3Valid(bytes) {
-  if (!Buffer.isBuffer(bytes) || bytes.length <= 1024) return false;
+  if (!Buffer.isBuffer(bytes) || bytes.length <= 256) return false;
   let offset = 0;
   if (bytes.toString('ascii', 0, 3) === 'ID3') {
     const tagSize = bytes.subarray(6, 10);
@@ -570,7 +668,7 @@ function decodeWzAudio(rawBuf) {
           lastGoodEnd = offset;
           frames++;
         }
-        if (frames >= 2 && lastGoodEnd > 1024) {
+        if (frames >= 2 && lastGoodEnd > 256) {
           const clean = slice.subarray(0, lastGoodEnd);
           if (isMp3Valid(clean)) {
             return { ext: '.mp3', data: clean };
@@ -839,6 +937,7 @@ async function fetchMaps() {
           imagePath,
           minimapPath,
           bgmPath,
+          ...(m.isWild ? { isWild: true } : {}),
         });
         continue;
       }
@@ -959,6 +1058,7 @@ async function fetchMaps() {
       imagePath,
       minimapPath,
       bgmPath,
+      ...(m.isWild ? { isWild: true } : {}),
     });
     console.log(`[maps] ok ${m.zhName} (${mapDims.width}x${mapDims.height}, ${footholds.length} footholds, ${backgrounds.length} bg layers)`);
   }
@@ -1007,38 +1107,42 @@ async function fetchExtraAudio() {
   }
   if (!shopOk) throw new Error('Failed to fetch cashshop.mp3');
 
-  // Core SFX
+  // Core + Battle SFX (fetched with bounded concurrency)
   const sfxMap = {};
-  for (const spec of SFX_SPECS) {
-    // Check if already cached (.mp3 or .wav)
-    let foundCached = null;
-    for (const ext of ['.mp3', '.wav']) {
-      const rel = `audio/sfx/${spec.key}${ext}`;
-      if (await existsNonEmpty(rel)) {
-        foundCached = rel;
-        break;
+  await runPool(
+    SFX_SPECS,
+    async (spec) => {
+      let foundCached = null;
+      for (const ext of ['.mp3', '.wav']) {
+        const rel = `audio/sfx/${spec.key}${ext}`;
+        if (await existsNonEmpty(rel)) {
+          foundCached = rel;
+          break;
+        }
       }
-    }
-    if (foundCached) {
-      sfxMap[spec.key] = foundCached;
-      console.log(`[sfx] cached ${foundCached}`);
-      continue;
-    }
+      if (foundCached) {
+        sfxMap[spec.key] = foundCached;
+        console.log(`[sfx] cached ${foundCached}`);
+        return;
+      }
 
-    for (const wzPath of spec.paths) {
-      const url = `${API_BASE}/wz/audio/${REGION}/${VERSION}/${wzPath}`;
-      const res = await fetchWithRetry(url, 'buffer');
-      if (!res.ok || !res.data) continue;
-      const decoded = decodeWzAudio(res.data);
-      if (decoded && decoded.data.length > 1024) {
-        const rel = `audio/sfx/${spec.key}${decoded.ext}`;
-        await atomicWrite(rel, decoded.data);
-        sfxMap[spec.key] = rel;
-        console.log(`[sfx] saved ${rel} (${(decoded.data.length / 1024).toFixed(1)} KB from ${wzPath})`);
-        break;
+      for (const wzPath of spec.paths) {
+        const url = `${API_BASE}/wz/audio/${REGION}/${VERSION}/${wzPath}`;
+        const res = await fetchWithRetry(url, 'buffer');
+        if (!res.ok || !res.data) continue;
+        const decoded = decodeWzAudio(res.data);
+        if (decoded && decoded.data.length > 256) {
+          const rel = `audio/sfx/${spec.key}${decoded.ext}`;
+          await atomicWrite(rel, decoded.data);
+          sfxMap[spec.key] = rel;
+          console.log(`[sfx] saved ${rel} (${(decoded.data.length / 1024).toFixed(1)} KB from ${wzPath})`);
+          return;
+        }
       }
-    }
-  }
+      console.warn(`[sfx] skipped ${spec.key} (missing or <= 1KB)`);
+    },
+    4,
+  );
 
   return {
     bgm: {
@@ -1055,12 +1159,19 @@ async function fetchSkins() {
   // These WZ origin/map/z values are shared by all three GMS 83 palettes.
   // Keep frame order and geometry available even when individual WZ metadata nodes time out.
   const geometry = JSON.parse(await readFile(join(__dirname, 'gms83-skin-geometry.json'), 'utf8'));
+  const requiredBodyActions = Object.keys(geometry.body);
   const skinEntries = [];
   for (const sk of TARGET_SKINS) {
     const folder = `character/skins/${sk.id}`;
     const dataPath = `${folder}/skin.json`;
 
-    if (await existsNonEmpty(dataPath)) {
+    const existingSkin = await readExistingJson(dataPath);
+    const hasAllActions =
+      existingSkin &&
+      requiredBodyActions.every(
+        (act) => Array.isArray(existingSkin.body?.[act]) && existingSkin.body[act].length > 0,
+      );
+    if (hasAllActions && !FORCE) {
       console.log(`[skins] cached skin ${sk.id} (${sk.zhName})`);
       skinEntries.push({ id: sk.id, name: sk.name, zhName: sk.zhName, dataPath });
       continue;
@@ -1082,12 +1193,27 @@ async function fetchSkins() {
           for (const [name, { sprite, ...placement }] of Object.entries(frame.parts)) {
             const file = `${folder}/frames/${sprite}`;
             if (!images.has(file)) {
-              const path = `${prefix}/${framePath}/${name}`;
-              let node = await wzGet(path);
-              if (node?.type === 14) node = await wzGet(resolveUol(path, node.value));
-              const png = node?.type === 12 && sanitizePng(Buffer.from(node.value, 'base64'));
-              if (!png) throw new Error(`Missing skin frame: ${path}`);
-              images.set(file, png.data);
+              const diskPath = join(ASSETS_DIR, file);
+              let existingBuf = null;
+              if (!FORCE) {
+                try {
+                  const buf = await readFile(diskPath);
+                  if (buf.length > 0 && getPngDimensions(buf)) existingBuf = buf;
+                } catch {
+                  // Not on disk yet
+                }
+              }
+              if (existingBuf) {
+                images.set(file, existingBuf);
+              } else {
+                const path = `${prefix}/${framePath}/${name}`;
+                let node = await wzGet(path);
+                if (node?.type === 14) node = await wzGet(resolveUol(path, node.value));
+                const png = node?.type === 12 && sanitizePng(Buffer.from(node.value, 'base64'));
+                if (!png) throw new Error(`Missing skin frame: ${path}`);
+                images.set(file, png.data);
+                await atomicWrite(file, png.data);
+              }
             }
             parts[name] = { file, ...placement };
           }
@@ -1097,13 +1223,607 @@ async function fetchSkins() {
       }
     }
 
-    for (const [file, png] of images) await atomicWrite(file, png);
     await atomicWriteJson(dataPath, skinJson);
     skinEntries.push({ id: sk.id, name: sk.name, zhName: sk.zhName, dataPath });
     console.log(`[skins] saved skin ${sk.id} (${images.size} unique PNGs)`);
   }
 
   return skinEntries;
+}
+
+/* ==================== Step 4b: Weapon Afterimages ==================== */
+
+async function fetchAfterimages() {
+  const outPath = 'character/afterimages/afterimages.json';
+  const existing = !FORCE ? await readExistingJson(outPath) : null;
+  if (
+    existing &&
+    AFTERIMAGE_TYPES.every((t) => existing.types?.[t] && Object.keys(existing.types[t]).length > 0) &&
+    existing.types?.swordOL?.proneStab
+  ) {
+    console.log(`[afterimages] cached (${AFTERIMAGE_TYPES.length} types)`);
+    return outPath;
+  }
+
+  console.log('[afterimages] fetching GMS v83 Character/Afterimage sprites...');
+  const typesOut = {};
+
+  for (const typeName of AFTERIMAGE_TYPES) {
+    const baseWz = `Character/Afterimage/${typeName}.img/0`;
+    const rootNode = await wzGet(baseWz);
+    const available = new Set(rootNode?.children ?? []);
+    const actionsOut = {};
+
+    for (const action of ATTACK_ACTIONS) {
+      if (!available.has(action)) continue;
+      const actPath = `${baseWz}/${action}`;
+      const actNode = await wzGet(actPath);
+      const actChildren = actNode?.children ?? [];
+
+      let lt = null;
+      let rb = null;
+      if (actChildren.includes('lt')) {
+        const n = await wzGet(`${actPath}/lt`);
+        if (n?.value && Number.isFinite(n.value.x) && Number.isFinite(n.value.y)) {
+          lt = { x: n.value.x, y: n.value.y };
+        }
+      }
+      if (actChildren.includes('rb')) {
+        const n = await wzGet(`${actPath}/rb`);
+        if (n?.value && Number.isFinite(n.value.x) && Number.isFinite(n.value.y)) {
+          rb = { x: n.value.x, y: n.value.y };
+        }
+      }
+
+      const triggerKeys = actChildren.filter((c) => /^\d+$/.test(c)).sort((a, b) => Number(a) - Number(b));
+      for (const triggerKey of triggerKeys) {
+        const trigPath = `${actPath}/${triggerKey}`;
+        const trigNode = await wzGet(trigPath);
+        const frameKeys = (trigNode?.children ?? [])
+          .filter((c) => /^\d+$/.test(c))
+          .sort((a, b) => Number(a) - Number(b));
+        const frames = [];
+
+        for (const fk of frameKeys) {
+          const fPath = `${trigPath}/${fk}`;
+          let fNode = await wzGet(fPath);
+          if (fNode?.type === 14 && typeof fNode.value === 'string') {
+            fNode = await wzGet(resolveUol(fPath, fNode.value));
+          }
+          if (fNode?.type !== 12 || typeof fNode.value !== 'string') continue;
+          const clean = sanitizePng(Buffer.from(fNode.value, 'base64'));
+          if (!clean) continue;
+
+          const fChildren = new Set(fNode.children ?? []);
+          const [originNode, delayNode, a0Node, a1Node] = await Promise.all([
+            fChildren.has('origin') ? wzGet(`${fPath}/origin`) : Promise.resolve(null),
+            fChildren.has('delay') ? wzGet(`${fPath}/delay`) : Promise.resolve(null),
+            fChildren.has('a0') ? wzGet(`${fPath}/a0`) : Promise.resolve(null),
+            fChildren.has('a1') ? wzGet(`${fPath}/a1`) : Promise.resolve(null),
+          ]);
+          const ov = originNode?.value;
+          const origin =
+            ov && Number.isFinite(ov.x) && Number.isFinite(ov.y)
+              ? { x: Number(ov.x), y: Number(ov.y) }
+              : { x: Math.round(clean.width / 2), y: Math.round(clean.height / 2) };
+          const delay = Number.isFinite(Number(delayNode?.value)) ? Math.abs(Number(delayNode.value)) : 160;
+          const a0 = Number.isFinite(Number(a0Node?.value)) ? Number(a0Node.value) : 255;
+          const a1 = Number.isFinite(Number(a1Node?.value)) ? Number(a1Node.value) : 0;
+
+          const file = `character/afterimages/${typeName}/${action}_${triggerKey}_${fk}.png`;
+          await atomicWrite(file, clean.data);
+          frames.push({ file, origin, delay, a0, a1 });
+        }
+
+        if (frames.length > 0) {
+          actionsOut[action] = {
+            strikeFrame: Number(triggerKey),
+            ...(lt ? { lt } : {}),
+            ...(rb ? { rb } : {}),
+            frames,
+          };
+          break;
+        }
+      }
+    }
+
+    typesOut[typeName] = actionsOut;
+    console.log(`  [afterimages] ${typeName}: ${Object.keys(actionsOut).join(', ')}`);
+  }
+
+  await atomicWriteJson(outPath, { version: 'GMS-83', types: typesOut });
+  return outPath;
+}
+
+/* ==================== Step 4c: P0 Basic Effects, Portal, Combat Items ==================== */
+
+async function fetchWzCanvasFrame(wzPath, outRelFile, defaultDelay = 100) {
+  let targetPath = wzPath;
+  let node = await wzGet(targetPath);
+  let hops = 0;
+  while (node?.type === 14 && typeof node.value === 'string' && hops++ < 4) {
+    targetPath = resolveUol(targetPath, node.value);
+    node = await wzGet(targetPath);
+  }
+  if (node?.type !== 12 || typeof node.value !== 'string') return null;
+  const clean = sanitizePng(Buffer.from(node.value, 'base64'));
+  if (!clean) return null;
+
+  const children = new Set(node.children ?? []);
+  const [originNode, delayNode] = await Promise.all([
+    children.has('origin') ? wzGet(`${targetPath}/origin`) : Promise.resolve(null),
+    children.has('delay') ? wzGet(`${targetPath}/delay`) : Promise.resolve(null),
+  ]);
+  const ov = originNode?.value;
+  const origin =
+    ov && Number.isFinite(ov.x) && Number.isFinite(ov.y)
+      ? { x: Number(ov.x), y: Number(ov.y) }
+      : { x: Math.round(clean.width / 2), y: Math.round(clean.height / 2) };
+  const dv = delayNode?.value;
+  const delay = Number.isFinite(Number(dv)) ? Math.max(30, Math.abs(Number(dv))) : defaultDelay;
+
+  await atomicWrite(outRelFile, clean.data);
+  return {
+    file: outRelFile,
+    origin,
+    width: clean.width,
+    height: clean.height,
+    delay,
+  };
+}
+
+async function fetchEffects() {
+  const outPath = 'effects/basic.json';
+  const existing = !FORCE ? await readExistingJson(outPath) : null;
+  if (
+    existing?.digits?.noRed0?.length === 10 &&
+    existing?.digits?.noRed1?.length === 10 &&
+    existing?.digits?.noCri0?.length === 10 &&
+    existing?.digits?.noCri1?.length === 10 &&
+    existing?.critBadge?.file &&
+    existing?.hitSparks?.sword1?.length > 0
+  ) {
+    console.log('[effects] cached effects/basic.json');
+    return outPath;
+  }
+
+  console.log('[effects] fetching GMS v83 damage digits & hit sparks...');
+  const digits = {};
+  for (const [key, wzFolder] of [
+    ['noRed0', 'NoRed0'],
+    ['noRed1', 'NoRed1'],
+    ['noCri0', 'NoCri0'],
+    ['noCri1', 'NoCri1'],
+  ]) {
+    const arr = await runPool(
+      Array.from({ length: 10 }, (_, d) => d),
+      async (d) => {
+        const frame = await fetchWzCanvasFrame(
+          `Effect/BasicEff.img/${wzFolder}/${d}`,
+          `effects/basic/${key}_${d}.png`,
+          100,
+        );
+        if (!frame) throw new Error(`Missing digit ${wzFolder}/${d}`);
+        return frame;
+      },
+      4,
+    );
+    digits[key] = arr;
+  }
+
+  const critBadge = await fetchWzCanvasFrame(
+    'Effect/BasicEff.img/NoCri1/effect',
+    'effects/basic/crit_badge.png',
+    100,
+  );
+
+  const hitSparks = {};
+  for (const sparkKey of ['sword1', 'mace1']) {
+    const rootNode = await wzGet(`Character/Afterimage/hit.img/${sparkKey}`);
+    const frameKeys = (rootNode?.children ?? [])
+      .filter((c) => /^\d+$/.test(c))
+      .sort((a, b) => Number(a) - Number(b));
+    const frames = [];
+    for (const fk of frameKeys) {
+      const f = await fetchWzCanvasFrame(
+        `Character/Afterimage/hit.img/${sparkKey}/${fk}`,
+        `effects/basic/hit_${sparkKey}_${fk}.png`,
+        75,
+      );
+      if (f) frames.push(f);
+    }
+    if (frames.length > 0) hitSparks[sparkKey] = frames;
+  }
+
+  await atomicWriteJson(outPath, {
+    version: 'GMS-83',
+    digits,
+    ...(critBadge ? { critBadge } : {}),
+    hitSparks,
+  });
+  console.log(`[effects] saved ${outPath}`);
+  return outPath;
+}
+
+async function fetchPortal() {
+  const outPath = 'maps/portal/pv.json';
+  const existing = !FORCE ? await readExistingJson(outPath) : null;
+  if (existing?.frames?.length >= 6) {
+    console.log(`[portal] cached ${outPath} (${existing.frames.length} frames)`);
+    return outPath;
+  }
+
+  console.log('[portal] fetching Map/MapHelper.img/portal/game/pv...');
+  const rootNode = await wzGet('Map/MapHelper.img/portal/game/pv');
+  const keys = (rootNode?.children ?? [])
+    .filter((c) => /^\d+$/.test(c))
+    .sort((a, b) => Number(a) - Number(b));
+  const frames = [];
+  for (const fk of keys) {
+    const f = await fetchWzCanvasFrame(
+      `Map/MapHelper.img/portal/game/pv/${fk}`,
+      `maps/portal/pv_${fk}.png`,
+      100,
+    );
+    if (f) frames.push(f);
+  }
+  if (frames.length === 0) throw new Error('Failed to fetch portal pv frames');
+  await atomicWriteJson(outPath, { version: 'GMS-83', frames });
+  console.log(`[portal] saved ${outPath} (${frames.length} frames)`);
+  return outPath;
+}
+
+async function fetchCombatItems() {
+  const outPath = 'effects/combat_items.json';
+  const existing = !FORCE ? await readExistingJson(outPath) : null;
+  if (
+    existing?.mesos?.length === 4 &&
+    existing?.drops &&
+    Object.keys(existing.drops).length >= 8 &&
+    existing?.projectiles?.arrow?.length > 0 &&
+    existing?.projectiles?.shuriken?.length > 0
+  ) {
+    console.log(`[combatItems] cached ${outPath}`);
+    return outPath;
+  }
+
+  console.log('[combatItems] fetching mesos, classic drops, and projectiles...');
+  const mesos = [];
+  for (let tier = 0; tier < 4; tier++) {
+    const pad = String(9000000 + tier).padStart(8, '0');
+    const frames = [];
+    for (let f = 0; f < 4; f++) {
+      const frame = await fetchWzCanvasFrame(
+        `Item/Special/0900.img/${pad}/iconRaw/${f}`,
+        `effects/combat_items/meso_${tier}_${f}.png`,
+        110,
+      );
+      if (frame) frames.push(frame);
+    }
+    if (frames.length > 0) mesos.push(frames);
+  }
+
+  const dropSpecs = [
+    { id: 4000019, name: '绿蜗牛壳' },
+    { id: 4000000, name: '蓝蜗牛壳' },
+    { id: 4000004, name: '绿水灵珠' },
+    { id: 4000002, name: '蝴蝶结' },
+    { id: 4000001, name: '橙蘑菇盖' },
+    { id: 4000015, name: '刺蘑菇盖' },
+    { id: 4000012, name: '僵尸蘑菇盖' },
+    { id: 4001126, name: '枫叶' },
+  ];
+  const drops = {};
+  for (const spec of dropSpecs) {
+    const pad = String(spec.id).padStart(8, '0');
+    let frame = await fetchWzCanvasFrame(
+      `Item/Etc/0400.img/${pad}/info/iconRaw`,
+      `effects/combat_items/drop_${spec.id}.png`,
+      200,
+    );
+    if (!frame) {
+      frame = await fetchWzCanvasFrame(
+        `Item/Etc/0400.img/${pad}/info/icon`,
+        `effects/combat_items/drop_${spec.id}.png`,
+        200,
+      );
+    }
+    if (frame) {
+      drops[String(spec.id)] = { ...frame, name: spec.name };
+    }
+  }
+
+  const projectiles = {};
+  const projSpecs = [
+    { key: 'arrow', wzPath: 'Item/Consume/0206.img/02060000/bullet' },
+    { key: 'bolt', wzPath: 'Item/Consume/0206.img/02061000/bullet' },
+    { key: 'shuriken', wzPath: 'Item/Consume/0207.img/02070006/bullet' },
+  ];
+  for (const spec of projSpecs) {
+    const node = await wzGet(spec.wzPath);
+    const keys = (node?.children ?? [])
+      .filter((c) => /^\d+$/.test(c))
+      .sort((a, b) => Number(a) - Number(b));
+    const frames = [];
+    for (const fk of keys) {
+      const f = await fetchWzCanvasFrame(
+        `${spec.wzPath}/${fk}`,
+        `effects/combat_items/proj_${spec.key}_${fk}.png`,
+        75,
+      );
+      if (f) frames.push(f);
+    }
+    if (frames.length > 0) projectiles[spec.key] = frames;
+  }
+
+  await atomicWriteJson(outPath, { version: 'GMS-83', mesos, drops, projectiles });
+  console.log(`[combatItems] saved ${outPath}`);
+  return outPath;
+}
+
+const SKILL_ANIM_SPECS = [
+  { key: 'flashJump', wzPath: 'Effect/BasicEff.img/SoulRush', defaultDelay: 65 },
+  { key: 'teleport', wzPath: 'Effect/BasicEff.img/Teleport', defaultDelay: 80 },
+  { key: 'beginner_ball', wzPath: 'Skill/000.img/skill/0001000/level/3/ball', defaultDelay: 90 },
+  { key: 'beginner_hit', wzPath: 'Skill/000.img/skill/0001000/level/3/hit/0', defaultDelay: 75 },
+  { key: 'thief_effect', wzPath: 'Skill/400.img/skill/4001344/effect', defaultDelay: 70 },
+  { key: 'thief_hit', wzPath: 'Skill/400.img/skill/4001344/hit/0', defaultDelay: 75 },
+  { key: 'magician_effect', wzPath: 'Skill/221.img/skill/2211002/effect', defaultDelay: 80 },
+  { key: 'magician_hit', wzPath: 'Skill/221.img/skill/2211002/hit/0', defaultDelay: 75 },
+  { key: 'bowman_effect', wzPath: 'Skill/311.img/skill/3111004/effect', defaultDelay: 75 },
+  { key: 'bowman_ball', wzPath: 'Skill/312.img/skill/3121004/ball', defaultDelay: 65 },
+  { key: 'bowman_hit', wzPath: 'Skill/311.img/skill/3111004/hit/0', defaultDelay: 75 },
+  { key: 'warrior_effect', wzPath: 'Skill/131.img/skill/1311006/effect', defaultDelay: 80 },
+  { key: 'warrior_hit', wzPath: 'Skill/131.img/skill/1311006/hit/0', defaultDelay: 75 },
+];
+
+async function fetchSkills() {
+  const outPath = 'effects/skills.json';
+  const existing = !FORCE ? await readExistingJson(outPath) : null;
+  if (
+    existing?.animations &&
+    SKILL_ANIM_SPECS.every((s) => Array.isArray(existing.animations[s.key]) && existing.animations[s.key].length > 0)
+  ) {
+    console.log(`[skills] cached ${outPath} (${Object.keys(existing.animations).length} animations)`);
+    return outPath;
+  }
+
+  console.log('[skills] fetching GMS v83 skill & mobility pixel animations...');
+  const animations = {};
+  for (const spec of SKILL_ANIM_SPECS) {
+    const rootNode = await wzGet(spec.wzPath);
+    const frameKeys = (rootNode?.children ?? [])
+      .filter((c) => /^\d+$/.test(c))
+      .sort((a, b) => Number(a) - Number(b));
+    const frames = [];
+    for (const fk of frameKeys) {
+      const f = await fetchWzCanvasFrame(
+        `${spec.wzPath}/${fk}`,
+        `effects/skills/${spec.key}_${fk}.png`,
+        spec.defaultDelay,
+      );
+      if (f) frames.push(f);
+    }
+    if (frames.length === 0) {
+      throw new Error(`Missing skill animation frames for ${spec.key} (${spec.wzPath})`);
+    }
+    animations[spec.key] = frames;
+    console.log(`  [skills] ${spec.key}: ${frames.length} frames`);
+  }
+
+  await atomicWriteJson(outPath, { version: 'GMS-83', animations });
+  console.log(`[skills] saved ${outPath}`);
+  return outPath;
+}
+
+/* ==================== Step 4d: P2 UI, WorldMap & Pets ==================== */
+
+async function fetchUiAssets() {
+  const outPath = 'ui/ui.json';
+  const existing = !FORCE ? await readExistingJson(outPath) : null;
+  if (
+    existing?.cursors?.idle?.file &&
+    existing?.cursors?.hover?.file &&
+    existing?.cursors?.active?.file &&
+    existing?.chatBalloon?.nw?.file &&
+    existing?.chatBalloon?.arrow?.file &&
+    existing?.nameTag?.w?.file &&
+    existing?.nameTag?.e?.file
+  ) {
+    console.log(`[ui] cached ${outPath}`);
+    return outPath;
+  }
+
+  console.log('[ui] fetching GMS v83 pixel cursors, ChatBalloon 9-slice, and NameTag 3-slice...');
+  const [idle, hover, active] = await Promise.all([
+    fetchWzCanvasFrame('UI/Basic.img/Cursor/0/0', 'ui/cursor_idle.png', 100),
+    fetchWzCanvasFrame('UI/Basic.img/Cursor/1/0', 'ui/cursor_hover.png', 100),
+    fetchWzCanvasFrame('UI/Basic.img/Cursor/12/0', 'ui/cursor_active.png', 100),
+  ]);
+  if (!idle || !hover || !active) {
+    throw new Error('Failed to fetch UI.wz cursor frames');
+  }
+
+  const chatParts = ['nw', 'n', 'ne', 'w', 'c', 'e', 'sw', 's', 'se', 'arrow'];
+  const chatBalloon = {};
+  for (const part of chatParts) {
+    const frame = await fetchWzCanvasFrame(`UI/ChatBalloon.img/0/${part}`, `ui/chat_${part}.png`, 100);
+    if (!frame) throw new Error(`Failed to fetch UI/ChatBalloon.img/0/${part}`);
+    chatBalloon[part] = frame;
+  }
+
+  const nameTag = {};
+  for (const part of ['w', 'c', 'e']) {
+    const frame = await fetchWzCanvasFrame(`UI/NameTag.img/3/${part}`, `ui/nametag_${part}.png`, 100);
+    if (!frame) throw new Error(`Failed to fetch UI/NameTag.img/3/${part}`);
+    nameTag[part] = frame;
+  }
+
+  await atomicWriteJson(outPath, {
+    version: 'GMS-83',
+    cursors: { idle, hover, active },
+    chatBalloon,
+    nameTag,
+  });
+  console.log(`[ui] saved ${outPath}`);
+  return outPath;
+}
+
+const WORLDMAP_SPECS = [
+  {
+    key: 'victoria',
+    zhName: '金银岛',
+    wzImg: 'WorldMap010.img',
+    spots: [
+      { mapId: 100000000, zhName: '射手村', type: 'town', x: 292, y: 377 },
+      { mapId: 101000000, zhName: '魔法密林', type: 'town', x: 444, y: 255 },
+      { mapId: 104000000, zhName: '明珠港', type: 'town', x: 101, y: 375 },
+      { mapId: 104040000, zhName: '射手村训练场 I', type: 'field', x: 240, y: 374 },
+      { mapId: 104010001, zhName: '猪的海岸', type: 'field', x: 156, y: 387 },
+    ],
+  },
+  {
+    key: 'ossyria',
+    zhName: '天空之城',
+    wzImg: 'WorldMap020.img',
+    spots: [
+      { mapId: 200000000, zhName: '天空之城', type: 'town', x: 127, y: 94 },
+    ],
+  },
+  {
+    key: 'ludus',
+    zhName: '玩具城',
+    wzImg: 'WorldMap030.img',
+    spots: [
+      { mapId: 220000000, zhName: '玩具城', type: 'town', x: 319, y: 121 },
+    ],
+  },
+];
+
+async function fetchWorldMaps() {
+  const outPath = 'maps/worldmap/worldmap.json';
+  const existing = !FORCE ? await readExistingJson(outPath) : null;
+  if (
+    Array.isArray(existing?.regions) &&
+    existing.regions.length >= WORLDMAP_SPECS.length &&
+    existing.regions.every((r) => r.imagePath)
+  ) {
+    let allExist = true;
+    for (const r of existing.regions) {
+      if (!(await existsNonEmpty(r.imagePath))) allExist = false;
+    }
+    if (allExist) {
+      console.log(`[worldmap] cached ${outPath} (${existing.regions.length} regions)`);
+      return outPath;
+    }
+  }
+
+  console.log('[worldmap] fetching GMS v83 WorldMap BaseImg backdrops...');
+  const regions = [];
+  for (const spec of WORLDMAP_SPECS) {
+    const imgRel = `maps/worldmap/${spec.key}.png`;
+    const frame = await fetchWzCanvasFrame(`Map/WorldMap/${spec.wzImg}/BaseImg/0`, imgRel, 200);
+    if (!frame) throw new Error(`Failed to fetch WorldMap BaseImg for ${spec.wzImg}`);
+    regions.push({
+      key: spec.key,
+      zhName: spec.zhName,
+      imagePath: frame.file,
+      width: frame.width || 640,
+      height: frame.height || 470,
+      spots: spec.spots,
+    });
+    console.log(`  [worldmap] ${spec.zhName} (${frame.width}x${frame.height}, ${spec.spots.length} spots)`);
+  }
+
+  await atomicWriteJson(outPath, { version: 'GMS-83', regions });
+  console.log(`[worldmap] saved ${outPath}`);
+  return outPath;
+}
+
+const PET_SPECS = [
+  { id: 5000054, name: 'Snail', zhName: '迷你蜗牛' },
+  { id: 5000000, name: 'Brown Kitty', zhName: '小棕猫' },
+  { id: 5000001, name: 'Brown Puppy', zhName: '小棕狗' },
+  { id: 5000006, name: 'Husky', zhName: '哈士奇' },
+];
+
+async function fetchPets() {
+  console.log('[pets] fetching classic 079 following pets...');
+  const collected = [];
+  const petActions = ['stand0', 'move', 'jump', 'hang'];
+
+  for (const spec of PET_SPECS) {
+    const folder = `pets/${spec.id}`;
+    const metaPath = `${folder}/meta.json`;
+    const iconPath = `${folder}/icon.png`;
+
+    const existing = !FORCE ? await readExistingJson(metaPath) : null;
+    if (
+      existing &&
+      (await existsNonEmpty(iconPath)) &&
+      petActions.every((a) => Array.isArray(existing.actions?.[a]) && existing.actions[a].length > 0)
+    ) {
+      collected.push({
+        id: spec.id,
+        name: existing.name || spec.name,
+        zhName: existing.zhName || spec.zhName,
+        iconPath,
+        metaPath,
+      });
+      console.log(`  [pets] cached ${spec.id} (${spec.zhName})`);
+      continue;
+    }
+
+    const iconRaw = await wzGet(`Item/Pet/${spec.id}.img/info/iconRaw`);
+    const iconNode =
+      iconRaw?.type === 12 ? iconRaw : await wzGet(`Item/Pet/${spec.id}.img/info/icon`);
+    const cleanIcon =
+      iconNode?.type === 12 && typeof iconNode.value === 'string'
+        ? sanitizePng(Buffer.from(iconNode.value, 'base64'))
+        : null;
+    if (!cleanIcon) throw new Error(`Missing icon for pet ${spec.id}`);
+    await atomicWrite(iconPath, cleanIcon.data);
+
+    const actions = {};
+    for (const act of petActions) {
+      const actNode = await wzGet(`Item/Pet/${spec.id}.img/${act}`);
+      const frameKeys = (actNode?.children ?? [])
+        .filter((c) => /^\d+$/.test(c))
+        .sort((a, b) => Number(a) - Number(b));
+      const frames = [];
+      for (const fk of frameKeys) {
+        const f = await fetchWzCanvasFrame(
+          `Item/Pet/${spec.id}.img/${act}/${fk}`,
+          `${folder}/frames/${act}_${fk}.png`,
+          160,
+        );
+        if (f) frames.push(f);
+      }
+      if (frames.length === 0) {
+        throw new Error(`Missing frames for pet ${spec.id} action ${act}`);
+      }
+      actions[act] = frames;
+    }
+
+    const meta = {
+      id: spec.id,
+      name: spec.name,
+      zhName: spec.zhName,
+      iconPath,
+      actions,
+    };
+    await atomicWriteJson(metaPath, meta);
+    collected.push({
+      id: spec.id,
+      name: spec.name,
+      zhName: spec.zhName,
+      iconPath,
+      metaPath,
+    });
+    console.log(`  [pets] saved ${spec.id} (${spec.zhName})`);
+  }
+
+  return collected;
 }
 
 /* ==================== Step 5: Paper-Doll Items ==================== */
@@ -1123,7 +1843,12 @@ const FALLBACK_ID_RANGES = {
   shoes: [[1072000, 1072380]],
   glove: [[1082000, 1082250]],
   accessory: [[1012000, 1012120], [1022000, 1022090], [1032000, 1032070]],
-  weapon: [[1302000, 1302080], [1372000, 1372045], [1382000, 1382045], [1452000, 1452055], [1472000, 1472065], [1702000, 1702190]],
+  weapon: [
+    [1302000, 1302080], [1332000, 1332040], [1372000, 1372045], [1382000, 1382045],
+    [1402000, 1402030], [1432000, 1432030], [1442000, 1442030], [1452000, 1452055],
+    [1462000, 1462030], [1472000, 1472065], [1702000, 1702190],
+  ],
+  shield: [[1092000, 1092060]],
 };
 
 const TRANSPARENT_META_FALLBACK = {
@@ -1135,14 +1860,77 @@ const TRANSPARENT_META_FALLBACK = {
   1032024: { name: 'Transparent Earrings', zhName: '透明耳环', subCategory: 'Earrings', z: 'accessoryEar', anchor: 'brow' },
 };
 
-async function processSingleItem(category, id, isRequired = false) {
+async function fetchWeaponWzInfo(id) {
+  const pad = String(id).padStart(8, '0');
+  const infoPath = `Character/Weapon/${pad}.img/info`;
+  const infoNode = await wzGet(infoPath, { timeoutMs: 7000, maxRetries: 1, logFail: false });
+  const children = new Set(infoNode?.children ?? []);
+  const out = {};
+  const keys = ['afterImage', 'attackSpeed', 'stand', 'walk', 'attack', 'sfx'];
+  await Promise.all(
+    keys.map(async (k) => {
+      if (!children.has(k)) return;
+      const n = await wzGet(`${infoPath}/${k}`, { timeoutMs: 5000, maxRetries: 0, logFail: false });
+      if (n && n.value !== undefined && n.value !== null) {
+        out[k] = n.value;
+      }
+    }),
+  );
+  return out;
+}
+
+function needsPoseRefresh(category, meta) {
+  if (!meta || !meta.frames) return true;
+  if (TRANSPARENT_IDS.has(meta.id)) return false;
+  if (category === 'weapon') {
+    if (meta.weaponType === undefined) return true;
+    const hasAttack = ATTACK_ACTIONS.some((a) => Array.isArray(meta.frames[a]) && meta.frames[a].length > 0);
+    if (!hasAttack) return true;
+    if ((meta.poseSchemaVersion ?? 0) < 2) return true;
+    const hasMulti = ['swingO2', 'swingO3', 'stabO1', 'swingT1', 'swingP1', 'stabT1', 'shoot1', 'shoot2'].some(
+      (a) => Array.isArray(meta.frames[a]) && meta.frames[a].length > 0,
+    );
+    return !hasMulti;
+  }
+  if (['coat', 'longcoat', 'pants', 'glove', 'cape', 'shoes'].includes(category)) {
+    if ((meta.poseSchemaVersion ?? 0) < 2) return true;
+    return !meta.frames.swingO2 || !meta.frames.swingT1 || !meta.frames.shoot1 || !meta.frames.stand2 || !meta.frames.prone;
+  }
+  if (['cap', 'hair'].includes(category)) {
+    // Only refresh if item has explicit per-pose frames (not default-only) and needs updated pose schema
+    if (meta.frames.swingO1 && ((meta.poseSchemaVersion ?? 0) < 2 || !meta.frames.swingO2 || !meta.frames.swingT1 || !meta.frames.shoot1)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+async function processSingleItem(category, id, isRequired = false, refreshExisting = false) {
   const folder = `items/${category}/${id}`;
   const metaPath = `${folder}/meta.json`;
   const iconPath = `${folder}/icon.png`;
 
-  if ((await existsNonEmpty(metaPath)) && (await existsNonEmpty(iconPath))) {
-    const existing = await readExistingJson(metaPath);
-    if (existing) {
+  const existing = (await existsNonEmpty(metaPath)) ? await readExistingJson(metaPath) : null;
+  if (existing && (await existsNonEmpty(iconPath)) && !refreshExisting && !FORCE) {
+    return {
+      id,
+      name: existing.name,
+      zhName: existing.zhName,
+      subCategory: existing.subCategory,
+      isCash: existing.isCash,
+      iconPath,
+      metaPath,
+    };
+  }
+
+  const res = await fetchWithRetry(`${API_BASE}/${REGION}/${VERSION}/item/${id}`, 'json', {
+    timeoutMs: isRequired || refreshExisting ? 12000 : 4500,
+    maxRetries: isRequired || refreshExisting ? 2 : 0,
+    logFail: isRequired || refreshExisting,
+  });
+
+  if (!res.ok || !res.data) {
+    if (refreshExisting && existing) {
       return {
         id,
         name: existing.name,
@@ -1153,15 +1941,6 @@ async function processSingleItem(category, id, isRequired = false) {
         metaPath,
       };
     }
-  }
-
-  const res = await fetchWithRetry(`${API_BASE}/${REGION}/${VERSION}/item/${id}`, 'json', {
-    timeoutMs: isRequired ? 10000 : 4500,
-    maxRetries: isRequired ? 1 : 0,
-    logFail: isRequired,
-  });
-
-  if (!res.ok || !res.data) {
     // Graceful fallback for transparent cash equips when upstream uncached ID times out
     const fb = TRANSPARENT_META_FALLBACK[id];
     if (fb) {
@@ -1221,15 +2000,22 @@ async function processSingleItem(category, id, isRequired = false) {
 
   const allowed = category === 'face' ? FACE_ALLOWED_ACTIONS : ITEM_ALLOWED_ACTIONS;
   let rawFrameBooks = raw.frameBooks ?? {};
-  if (
-    Object.keys(rawFrameBooks).length === 0 &&
-    raw.frameBooksPerWeaponType &&
-    typeof raw.frameBooksPerWeaponType === 'object'
-  ) {
-    const firstWeaponBook = Object.values(raw.frameBooksPerWeaponType).find(
-      (b) => b && typeof b === 'object' && Object.keys(b).length > 0,
+  let detectedCashWeaponType = null;
+  if (raw.frameBooksPerWeaponType && typeof raw.frameBooksPerWeaponType === 'object') {
+    const entries = Object.entries(raw.frameBooksPerWeaponType).filter(
+      ([, b]) => b && typeof b === 'object' && Object.keys(b).length > 0,
     );
-    if (firstWeaponBook) rawFrameBooks = firstWeaponBook;
+    if (entries.length > 0) {
+      // Prefer 1H sword (30) if Cash weapon supports multiple types, otherwise first declared type (e.g. 40 for 2H Hammer)
+      const preferred =
+        entries.find(([k]) => k === '30') ??
+        entries.find(([k]) => ['31', '32', '33', '37', '38'].includes(k)) ??
+        entries[0];
+      detectedCashWeaponType = Number(preferred[0]);
+      if (Object.keys(rawFrameBooks).length === 0) {
+        rawFrameBooks = preferred[1];
+      }
+    }
   }
 
   const isTransparentEquip =
@@ -1241,12 +2027,17 @@ async function processSingleItem(category, id, isRequired = false) {
   if (candidateActions.length === 0 && !isTransparentEquip) return null;
   if (category === 'face' && candidateActions.length < 2) return null;
 
-  // Extract icon PNG (hair & face in GMS/83 don't have separate /icon; use first frame PNG directly!)
+  // Preserve existing icon if refreshing, otherwise extract icon PNG
   let iconBuf = null;
-  const iconB64 = raw.metaInfo?.icon || raw.metaInfo?.iconRaw;
-  if (typeof iconB64 === 'string' && iconB64.length > 20) {
-    const clean = sanitizePng(Buffer.from(iconB64, 'base64'));
-    if (clean) iconBuf = clean.data;
+  if (refreshExisting && (await existsNonEmpty(iconPath))) {
+    iconBuf = await readFile(join(ASSETS_DIR, iconPath)).catch(() => null);
+  }
+  if (!iconBuf) {
+    const iconB64 = raw.metaInfo?.icon || raw.metaInfo?.iconRaw;
+    if (typeof iconB64 === 'string' && iconB64.length > 20) {
+      const clean = sanitizePng(Buffer.from(iconB64, 'base64'));
+      if (clean) iconBuf = clean.data;
+    }
   }
   if (!iconBuf && category !== 'hair' && category !== 'face') {
     const iconRes = await fetchWithRetry(`${API_BASE}/${REGION}/${VERSION}/item/${id}/icon`, 'buffer', {
@@ -1258,8 +2049,9 @@ async function processSingleItem(category, id, isRequired = false) {
     if (clean) iconBuf = clean.data;
   }
 
-  // Extract frames and deduplicate PNGs
+  // Extract frames and deduplicate PNGs (buffer first, then replace frames dir cleanly so no orphan PNGs remain)
   const savedByHash = new Map();
+  const pendingPngs = [];
   let frameCounter = 0;
   const framesOut = {};
   let validActions = 0;
@@ -1271,7 +2063,7 @@ async function processSingleItem(category, id, isRequired = false) {
     const hash = createHash('sha1').update(clean.data).digest('hex');
     if (savedByHash.has(hash)) return savedByHash.get(hash);
     const rel = `${folder}/frames/f${frameCounter++}.png`;
-    await atomicWrite(rel, clean.data);
+    pendingPngs.push({ rel, data: clean.data });
     savedByHash.set(hash, rel);
     return rel;
   };
@@ -1281,7 +2073,7 @@ async function processSingleItem(category, id, isRequired = false) {
     const rawFrames = Array.isArray(book?.frames) ? book.frames : [];
     const cleanedFrames = [];
 
-    for (const rf of rawFrames.slice(0, 4)) {
+    for (const rf of rawFrames.slice(0, action === 'shoot2' ? 5 : 4)) {
       const effects = rf?.effects ?? {};
       const parts = {};
       for (const [partName, eff] of Object.entries(effects)) {
@@ -1323,7 +2115,7 @@ async function processSingleItem(category, id, isRequired = false) {
 
   if (validActions === 0 && isTransparentEquip) {
     const rel = `${folder}/frames/transparent.png`;
-    await atomicWrite(rel, TRANSPARENT_PNG_1X1);
+    pendingPngs.push({ rel, data: TRANSPARENT_PNG_1X1 });
     const zSlot =
       category === 'cap'
         ? 'cap'
@@ -1351,9 +2143,16 @@ async function processSingleItem(category, id, isRequired = false) {
   }
 
   if (validActions === 0 || (category === 'face' && validActions < 2)) {
-    // Cleanup any partial files so no orphans remain
-    await rm(join(ASSETS_DIR, folder), { recursive: true, force: true });
+    if (!refreshExisting) {
+      await rm(join(ASSETS_DIR, folder), { recursive: true, force: true });
+    }
     return null;
+  }
+
+  // Replace frames folder cleanly so zero orphan PNGs remain when refreshing poses
+  await rm(join(ASSETS_DIR, folder, 'frames'), { recursive: true, force: true });
+  for (const { rel, data } of pendingPngs) {
+    await atomicWrite(rel, data);
   }
 
   // Fallback icon: if item had no icon (common for hair/face in v83), use first valid frame PNG!
@@ -1369,10 +2168,43 @@ async function processSingleItem(category, id, isRequired = false) {
   }
   await atomicWrite(iconPath, iconBuf);
 
-  const enName = raw.description?.name || `${category}_${id}`;
-  let zhName = ZH_ITEM_OVERRIDES.get(id) ?? null;
+  const enName = existing?.name || raw.description?.name || `${category}_${id}`;
+  let zhName = existing?.zhName || ZH_ITEM_OVERRIDES.get(id) || null;
   if (!zhName) {
     zhName = (await fetchChineseName(id)) || enName;
+  }
+
+  let weaponExtras = {};
+  if (category === 'weapon') {
+    const wzInfo = await fetchWeaponWzInfo(id);
+    const derivedWeaponType =
+      detectedCashWeaponType ??
+      (id >= 1300000 && id < 1700000 ? Math.floor((id - 1000000) / 10000) : 30);
+    const inferredStand =
+      Number.isFinite(Number(wzInfo.stand))
+        ? Number(wzInfo.stand)
+        : framesOut.stand2 && !framesOut.stand1
+          ? 2
+          : 1;
+    const inferredWalk =
+      Number.isFinite(Number(wzInfo.walk))
+        ? Number(wzInfo.walk)
+        : framesOut.walk2 && !framesOut.walk1
+          ? 2
+          : 1;
+    const inferredSpeed = Number.isFinite(Number(wzInfo.attackSpeed))
+      ? Number(wzInfo.attackSpeed)
+      : Number.isFinite(Number(raw.metaInfo?.attackSpeed))
+        ? Number(raw.metaInfo.attackSpeed)
+        : 6;
+    weaponExtras = {
+      weaponType: derivedWeaponType,
+      stand: inferredStand,
+      walk: inferredWalk,
+      attackSpeed: inferredSpeed,
+      ...(wzInfo.afterImage ? { afterImage: String(wzInfo.afterImage) } : {}),
+      ...(wzInfo.sfx ? { sfx: String(wzInfo.sfx) } : {}),
+    };
   }
 
   const meta = {
@@ -1380,10 +2212,12 @@ async function processSingleItem(category, id, isRequired = false) {
     name: enName,
     zhName,
     category,
-    subCategory: raw.typeInfo?.subCategory || category,
+    subCategory: raw.typeInfo?.subCategory || existing?.subCategory || category,
     isCash: Boolean(raw.metaInfo?.cash),
     vslots: raw.metaInfo?.vslots || '',
     islots: raw.metaInfo?.islots || '',
+    poseSchemaVersion: 2,
+    ...weaponExtras,
     icon: iconPath,
     frames: framesOut,
   };
@@ -1407,7 +2241,8 @@ async function fetchItems() {
     const collected = [];
     const collectedIds = new Set();
 
-    // Load any already-cached items in this category first (zero network!)
+    // Load any already-cached items in this category first (zero network unless pose refresh needed)
+    const toRefresh = [];
     try {
       const catDir = join(ASSETS_DIR, 'items', cfg.category);
       const subdirs = await readdir(catDir);
@@ -1416,6 +2251,9 @@ async function fetchItems() {
         if (!Number.isSafeInteger(id) || id <= 0) continue;
         const meta = await readExistingJson(`items/${cfg.category}/${id}/meta.json`);
         if (meta && (await existsNonEmpty(`items/${cfg.category}/${id}/icon.png`))) {
+          if (needsPoseRefresh(cfg.category, meta)) {
+            toRefresh.push(id);
+          }
           collected.push({
             id,
             name: meta.name,
@@ -1430,6 +2268,21 @@ async function fetchItems() {
       }
     } catch {
       // Directory doesn't exist yet
+    }
+
+    if (toRefresh.length > 0) {
+      console.log(`[items:${cfg.category}] refreshing poses/metadata for ${toRefresh.length} cached items...`);
+      await runPool(
+        toRefresh,
+        async (id) => {
+          const updated = await processSingleItem(cfg.category, id, true, true);
+          if (updated) {
+            const idx = collected.findIndex((c) => c.id === id);
+            if (idx >= 0) collected[idx] = updated;
+          }
+        },
+        6,
+      );
     }
 
     const hasAllRequired = cfg.required.every((r) => collectedIds.has(r));
@@ -1923,6 +2776,46 @@ async function main() {
     skins = await fetchSkins();
   }
 
+  let afterimages = existingManifest.afterimages ?? 'character/afterimages/afterimages.json';
+  if (shouldRun('afterimages')) {
+    afterimages = await fetchAfterimages();
+  }
+
+  let effects = existingManifest.effects ?? 'effects/basic.json';
+  if (shouldRun('effects')) {
+    effects = await fetchEffects();
+  }
+
+  let portal = existingManifest.portal ?? 'maps/portal/pv.json';
+  if (shouldRun('portal')) {
+    portal = await fetchPortal();
+  }
+
+  let combatItems = existingManifest.combatItems ?? 'effects/combat_items.json';
+  if (shouldRun('combat_items')) {
+    combatItems = await fetchCombatItems();
+  }
+
+  let skills = existingManifest.skills ?? 'effects/skills.json';
+  if (shouldRun('skills')) {
+    skills = await fetchSkills();
+  }
+
+  let ui = existingManifest.ui ?? 'ui/ui.json';
+  if (shouldRun('ui')) {
+    ui = await fetchUiAssets();
+  }
+
+  let worldMaps = existingManifest.worldMaps ?? 'maps/worldmap/worldmap.json';
+  if (shouldRun('worldmap')) {
+    worldMaps = await fetchWorldMaps();
+  }
+
+  let pets = existingManifest.pets ?? [];
+  if (shouldRun('pets')) {
+    pets = await fetchPets();
+  }
+
   let chairs = existingManifest.chairs ?? [];
   if (shouldRun('chairs')) {
     chairs = await fetchChairs();
@@ -1947,11 +2840,19 @@ async function main() {
     version: 'GMS-83-079-nostalgia',
     generatedAt: new Date().toISOString(),
     zmap: 'zmap.json',
+    afterimages,
+    effects,
+    portal,
+    combatItems,
+    skills,
+    ui,
+    worldMaps,
     maps: mapEntries,
     audio,
     skins,
     items,
     chairs,
+    pets,
     mobs,
     npcs,
   };
@@ -1967,6 +2868,7 @@ async function main() {
         sfx: Object.keys(audio.sfx || {}).length,
         skins: skins.length,
         chairs: chairs.length,
+        pets: pets.length,
         items: Object.fromEntries(Object.entries(items).map(([k, v]) => [k, v.length])),
         mobs: mobs.length,
         npcs: npcs.length,

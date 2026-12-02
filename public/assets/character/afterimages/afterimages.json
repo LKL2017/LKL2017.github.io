@@ -1,0 +1,1066 @@
+{
+  "version": "GMS-83",
+  "types": {
+    "swordOL": {
+      "swingO1": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -88,
+          "y": -62
+        },
+        "rb": {
+          "x": -18,
+          "y": -6
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordOL/swingO1_2_0.png",
+            "origin": {
+              "x": 97,
+              "y": 69
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingO2": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -73,
+          "y": -50
+        },
+        "rb": {
+          "x": 5,
+          "y": 17
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordOL/swingO2_2_0.png",
+            "origin": {
+              "x": 80,
+              "y": 59
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingO3": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -102,
+          "y": -50
+        },
+        "rb": {
+          "x": -22,
+          "y": -10
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordOL/swingO3_2_0.png",
+            "origin": {
+              "x": 110,
+              "y": 56
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "stabO1": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -84,
+          "y": -30
+        },
+        "rb": {
+          "x": -20,
+          "y": -15
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordOL/stabO1_1_0.png",
+            "origin": {
+              "x": 60,
+              "y": 37
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/swordOL/stabO1_1_1.png",
+            "origin": {
+              "x": 84,
+              "y": 37
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "proneStab": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -74,
+          "y": -11
+        },
+        "rb": {
+          "x": -15,
+          "y": 1
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordOL/proneStab_1_0.png",
+            "origin": {
+              "x": 53,
+              "y": 19
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/swordOL/proneStab_1_1.png",
+            "origin": {
+              "x": 75,
+              "y": 19
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      }
+    },
+    "swordOS": {
+      "swingO1": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -85,
+          "y": -51
+        },
+        "rb": {
+          "x": -11,
+          "y": -11
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordOS/swingO1_2_0.png",
+            "origin": {
+              "x": 92,
+              "y": 56
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingO2": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -64,
+          "y": -50
+        },
+        "rb": {
+          "x": 5,
+          "y": 2
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordOS/swingO2_2_0.png",
+            "origin": {
+              "x": 70,
+              "y": 56
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingO3": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -78,
+          "y": -41
+        },
+        "rb": {
+          "x": -18,
+          "y": -14
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordOS/swingO3_2_0.png",
+            "origin": {
+              "x": 84,
+              "y": 49
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "stabO1": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -74,
+          "y": -28
+        },
+        "rb": {
+          "x": -27,
+          "y": -18
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordOS/stabO1_1_0.png",
+            "origin": {
+              "x": 55,
+              "y": 33
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/swordOS/stabO1_1_1.png",
+            "origin": {
+              "x": 74,
+              "y": 33
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "proneStab": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -66,
+          "y": -12
+        },
+        "rb": {
+          "x": -12,
+          "y": 0
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordOS/proneStab_1_0.png",
+            "origin": {
+              "x": 50,
+              "y": 20
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/swordOS/proneStab_1_1.png",
+            "origin": {
+              "x": 66,
+              "y": 20
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      }
+    },
+    "swordTS": {
+      "stabO1": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -98,
+          "y": -30
+        },
+        "rb": {
+          "x": -30,
+          "y": -16
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordTS/stabO1_1_0.png",
+            "origin": {
+              "x": 69,
+              "y": 38
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/swordTS/stabO1_1_1.png",
+            "origin": {
+              "x": 99,
+              "y": 38
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingT1": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -86,
+          "y": -81
+        },
+        "rb": {
+          "x": -47,
+          "y": 5
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordTS/swingT1_2_0.png",
+            "origin": {
+              "x": 92,
+              "y": 87
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingT2": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -75,
+          "y": -75
+        },
+        "rb": {
+          "x": -35,
+          "y": 5
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordTS/swingT2_2_0.png",
+            "origin": {
+              "x": 83,
+              "y": 80
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingT3": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -78,
+          "y": -73
+        },
+        "rb": {
+          "x": -30,
+          "y": 14
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordTS/swingT3_2_0.png",
+            "origin": {
+              "x": 84,
+              "y": 71
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "shoot1": {
+        "strikeFrame": 2,
+        "frames": [
+          {
+            "file": "character/afterimages/swordTS/shoot1_2_0.png",
+            "origin": {
+              "x": 103,
+              "y": 32
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "proneStab": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -92,
+          "y": -11
+        },
+        "rb": {
+          "x": -24,
+          "y": 2
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/swordTS/proneStab_1_0.png",
+            "origin": {
+              "x": 62,
+              "y": 18
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/swordTS/proneStab_1_1.png",
+            "origin": {
+              "x": 93,
+              "y": 18
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      }
+    },
+    "mace": {
+      "swingO1": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -77,
+          "y": -61
+        },
+        "rb": {
+          "x": 0,
+          "y": -9
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/mace/swingO1_2_0.png",
+            "origin": {
+              "x": 85,
+              "y": 68
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingO2": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -69,
+          "y": -55
+        },
+        "rb": {
+          "x": 12,
+          "y": 11
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/mace/swingO2_2_0.png",
+            "origin": {
+              "x": 77,
+              "y": 66
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingO3": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -94,
+          "y": -50
+        },
+        "rb": {
+          "x": -20,
+          "y": -14
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/mace/swingO3_2_0.png",
+            "origin": {
+              "x": 102,
+              "y": 60
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "stabO1": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -82,
+          "y": -30
+        },
+        "rb": {
+          "x": -17,
+          "y": -14
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/mace/stabO1_1_0.png",
+            "origin": {
+              "x": 60,
+              "y": 36
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/mace/stabO1_1_1.png",
+            "origin": {
+              "x": 86,
+              "y": 36
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "proneStab": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -72,
+          "y": -14
+        },
+        "rb": {
+          "x": -9,
+          "y": 5
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/mace/proneStab_1_0.png",
+            "origin": {
+              "x": 53,
+              "y": 19
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/mace/proneStab_1_1.png",
+            "origin": {
+              "x": 75,
+              "y": 19
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      }
+    },
+    "bow": {
+      "swingT1": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -30,
+          "y": -81
+        },
+        "rb": {
+          "x": 0,
+          "y": 5
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/bow/swingT1_2_0.png",
+            "origin": {
+              "x": 92,
+              "y": 87
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingT3": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -30,
+          "y": -73
+        },
+        "rb": {
+          "x": 0,
+          "y": 14
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/bow/swingT3_2_0.png",
+            "origin": {
+              "x": 84,
+              "y": 71
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "shoot1": {
+        "strikeFrame": 2,
+        "frames": [
+          {
+            "file": "character/afterimages/bow/shoot1_2_0.png",
+            "origin": {
+              "x": 103,
+              "y": 32
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "proneStab": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -92,
+          "y": -11
+        },
+        "rb": {
+          "x": -24,
+          "y": 2
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/bow/proneStab_1_0.png",
+            "origin": {
+              "x": 62,
+              "y": 18
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/bow/proneStab_1_1.png",
+            "origin": {
+              "x": 93,
+              "y": 18
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      }
+    },
+    "barehands": {
+      "stabO1": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -64,
+          "y": -33
+        },
+        "rb": {
+          "x": -27,
+          "y": -18
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/barehands/stabO1_1_0.png",
+            "origin": {
+              "x": 69,
+              "y": 38
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/barehands/stabO1_1_1.png",
+            "origin": {
+              "x": 76,
+              "y": 33
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "proneStab": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -56,
+          "y": -12
+        },
+        "rb": {
+          "x": -12,
+          "y": 0
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/barehands/proneStab_1_0.png",
+            "origin": {
+              "x": 62,
+              "y": 18
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/barehands/proneStab_1_1.png",
+            "origin": {
+              "x": 69,
+              "y": 13
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      }
+    },
+    "spear": {
+      "swingT2": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -120,
+          "y": -125
+        },
+        "rb": {
+          "x": -52,
+          "y": 20
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/spear/swingT2_2_0.png",
+            "origin": {
+              "x": 130,
+              "y": 135
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingP1": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -133,
+          "y": -120
+        },
+        "rb": {
+          "x": -51,
+          "y": 24
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/spear/swingP1_2_0.png",
+            "origin": {
+              "x": 144,
+              "y": 129
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "stabT1": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -130,
+          "y": -33
+        },
+        "rb": {
+          "x": -36,
+          "y": -4
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/spear/stabT1_2_0.png",
+            "origin": {
+              "x": 97,
+              "y": 41
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/spear/stabT1_2_1.png",
+            "origin": {
+              "x": 135,
+              "y": 41
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "proneStab": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -113,
+          "y": -17
+        },
+        "rb": {
+          "x": -23,
+          "y": 11
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/spear/proneStab_1_0.png",
+            "origin": {
+              "x": 85,
+              "y": 26
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/spear/proneStab_1_1.png",
+            "origin": {
+              "x": 115,
+              "y": 26
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      }
+    },
+    "poleArm": {
+      "swingT2": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -120,
+          "y": -125
+        },
+        "rb": {
+          "x": -52,
+          "y": 20
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/poleArm/swingT2_2_0.png",
+            "origin": {
+              "x": 130,
+              "y": 135
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "swingP1": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -133,
+          "y": -120
+        },
+        "rb": {
+          "x": -51,
+          "y": 24
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/poleArm/swingP1_2_0.png",
+            "origin": {
+              "x": 144,
+              "y": 129
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "stabT1": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -130,
+          "y": -33
+        },
+        "rb": {
+          "x": -36,
+          "y": -4
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/poleArm/stabT1_2_0.png",
+            "origin": {
+              "x": 97,
+              "y": 41
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/poleArm/stabT1_2_1.png",
+            "origin": {
+              "x": 135,
+              "y": 41
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "proneStab": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -113,
+          "y": -17
+        },
+        "rb": {
+          "x": -23,
+          "y": 11
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/poleArm/proneStab_1_0.png",
+            "origin": {
+              "x": 85,
+              "y": 26
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/poleArm/proneStab_1_1.png",
+            "origin": {
+              "x": 115,
+              "y": 26
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      }
+    },
+    "crossBow": {
+      "swingT1": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -30,
+          "y": -81
+        },
+        "rb": {
+          "x": 0,
+          "y": 5
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/crossBow/swingT1_2_0.png",
+            "origin": {
+              "x": 92,
+              "y": 87
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "stabT1": {
+        "strikeFrame": 2,
+        "lt": {
+          "x": -30,
+          "y": -26
+        },
+        "rb": {
+          "x": 0,
+          "y": -10
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/crossBow/stabT1_2_0.png",
+            "origin": {
+              "x": 60,
+              "y": 31
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/crossBow/stabT1_2_1.png",
+            "origin": {
+              "x": 84,
+              "y": 31
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "shoot2": {
+        "strikeFrame": 4,
+        "frames": [
+          {
+            "file": "character/afterimages/crossBow/shoot2_4_0.png",
+            "origin": {
+              "x": 77,
+              "y": 30
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      },
+      "proneStab": {
+        "strikeFrame": 1,
+        "lt": {
+          "x": -85,
+          "y": -12
+        },
+        "rb": {
+          "x": -20,
+          "y": 3
+        },
+        "frames": [
+          {
+            "file": "character/afterimages/crossBow/proneStab_1_0.png",
+            "origin": {
+              "x": 58,
+              "y": 18
+            },
+            "delay": 30,
+            "a0": 255,
+            "a1": 0
+          },
+          {
+            "file": "character/afterimages/crossBow/proneStab_1_1.png",
+            "origin": {
+              "x": 85,
+              "y": 18
+            },
+            "delay": 200,
+            "a0": 255,
+            "a1": 0
+          }
+        ]
+      }
+    }
+  }
+}

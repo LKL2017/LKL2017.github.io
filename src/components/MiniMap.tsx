@@ -8,6 +8,8 @@ const FALLBACK_MAPS = [
   { id: 104000000, zhName: '明珠港', name: 'Lith Harbor' },
   { id: 200000000, zhName: '天空之城', name: 'Orbis' },
   { id: 220000000, zhName: '玩具城', name: 'Ludibrium' },
+  { id: 104040000, zhName: '射手村训练场 I', name: 'Henesys Hunting Ground I' },
+  { id: 104010001, zhName: '猪的海岸', name: 'The Pig Beach' },
 ];
 
 export function MiniMap() {
@@ -15,6 +17,7 @@ export function MiniMap() {
   const currentMapId = useGameStore((s) => s.currentMapId);
   const currentMapBounds = useGameStore((s) => s.currentMapBounds);
   const setCurrentMapId = useGameStore((s) => s.setCurrentMapId);
+  const setActiveModal = useGameStore((s) => s.setActiveModal);
   const playerWorldPos = useGameStore((s) => s.playerWorldPos);
   const botsEnabled = useGameStore((s) => s.botsEnabled);
   const setBotsEnabled = useGameStore((s) => s.setBotsEnabled);
@@ -50,7 +53,18 @@ export function MiniMap() {
       <div className="ms-minimap-box">
         <div className="ms-minimap-header">
           <span>📍 {activeMap?.zhName || activeMap?.name || '射手村'}</span>
-          <span style={{ opacity: 0.8, fontSize: 10 }}>079 怀旧服</span>
+          <button
+            type="button"
+            className="ms-btn"
+            style={{ padding: '1px 6px', fontSize: 10 }}
+            onClick={() => {
+              audioManager.playSfx('bt_click');
+              setActiveModal('worldmap');
+            }}
+            title="打开原版世界地图 (M)"
+          >
+            🗺️ 世界地图
+          </button>
         </div>
         <div className="ms-minimap-canvas">
           {minimapPath ? (

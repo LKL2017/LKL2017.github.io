@@ -1,15 +1,52 @@
-import { ColorMatrixFilter, Container, Graphics, Sprite, Text, TextStyle, Texture } from 'pixi.js';
+import { ColorMatrixFilter, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { assetLoader, resolveRelativeToJson } from './AssetLoader';
+import { buildPixelChatBalloon, buildPixelNameTag, prewarmUiAtlas } from './PixelUiFactory';
+import {
+  canShowShield,
+  getStrikeFrameIndex,
+  isAttackPose,
+  resolveWeaponProfile,
+  type ResolvedWeaponProfile,
+} from './WeaponFramework';
 import type {
   ActionFrame,
+  AfterimageAction,
   ChairMetaData,
   ItemMetaData,
   SkinData,
   SpritePartFrame,
   Vec2,
 } from '../types/assets';
-import type { AvatarAppearance, CharacterPose, FaceExpression, HairColorKey } from '../types/game';
+import type {
+  AttackPose,
+  AvatarAppearance,
+  CharacterPose,
+  FaceExpression,
+  HairColorKey,
+} from '../types/game';
 import { HAIR_COLORS } from '../types/game';
+
+export interface AttackStrikeEvent {
+  pose: AttackPose;
+  profile: ResolvedWeaponProfile;
+}
+
+interface ActiveAttackState {
+  pose: AttackPose;
+  speedScale: number;
+  strikeFrame: number;
+  strikeFired: boolean;
+  onStrike?: (ev: AttackStrikeEvent) => void;
+}
+
+interface ActiveAfterimageState {
+  action: AfterimageAction;
+  speedScale: number;
+  frameIdx: number;
+  elapsedMs: number;
+  textures: (Texture | null)[];
+  sprite: Sprite | null;
+}
 
 const HAIR_DYE_TINTS: Record<HairColorKey, [number, number, number] | null> = {
   black: null,
@@ -96,8 +133,12 @@ function getItemFrames(meta: ItemMetaData, pose: string): ActionFrame[] {
 
 /**
  * Resolves the active item frame for a body frame index.
- * In GMS v83, some gloves and claws only define swingO1 keys 0 and 2 (omitting frame 1),
- * which are stored as a 2-element array [frame0, frame2].
+ * In GMS v83, some gloves and claws omit a specific body frame in 3-frame swings,
+ * leaving a 2-element array:
+ * - swingO1: keys [0, 2] (frame 1 omitted)
+ * - swingO3: keys [0, 1] (frame 2 omitted)
+ * - swingT2: keys [1, 2] (frame 0 omitted — body frame 0 has no separate arm)
+ * - swingT3: keys [0, 1] (frame 2 omitted)
  */
 function selectItemFrame(
   frames: ActionFrame[],
@@ -106,9 +147,19 @@ function selectItemFrame(
   bodyFrameCount: number,
 ): ActionFrame | null {
   if (frames.length === 0) return null;
-  if (pose === 'swingO1' && bodyFrameCount === 3 && frames.length === 2) {
-    if (frameIdx === 1) return null;
-    return frameIdx === 0 ? frames[0] : frames[1];
+  if (bodyFrameCount === 3 && frames.length === 2) {
+    if (pose === 'swingO1') {
+      if (frameIdx === 1) return null;
+      return frameIdx === 0 ? frames[0] : frames[1];
+    }
+    if (pose === 'swingO3' || pose === 'swingT3') {
+      if (frameIdx === 2) return null;
+      return frames[frameIdx] ?? null;
+    }
+    if (pose === 'swingT2') {
+      if (frameIdx === 0) return null;
+      return frames[frameIdx - 1] ?? null;
+    }
   }
   return frames[frameIdx % frames.length] ?? frames[0] ?? null;
 }
@@ -120,6 +171,7 @@ function selectItemFrame(
 export class PaperDollRenderer {
   readonly root = new Container();
   private readonly avatarLayer = new Container();
+  private readonly afterimageLayer = new Container();
   private readonly chairBehindLayer = new Container();
   private readonly chairFrontLayer = new Container();
   private readonly nameTagContainer = new Container();
@@ -134,6 +186,13 @@ export class PaperDollRenderer {
   private skinBundle: { data: SkinData; basePath: string } | null = null;
   private itemBundles = new Map<string, { data: ItemMetaData; basePath: string }>();
   private chairBundle: { data: ChairMetaData; basePath: string } | null = null;
+  private weaponProfile: ResolvedWeaponProfile = resolveWeaponProfile(null);
+  private attackCycleIdx = 0;
+  private activeAttack: ActiveAttackState | null = null;
+  private activeAfterimage: ActiveAfterimageState | null = null;
+  private afterimageToken = 0;
+  private previewAttackCycle = false;
+  private previewAttackPauseMs = 0;
   private resolvedHairId = 30000;
   private useHairDyeFilter = false;
   private activeDyeFilter: ColorMatrixFilter | null = null;
@@ -153,6 +212,7 @@ export class PaperDollRenderer {
   private isLoaded = false;
 
   constructor(initialAppearance: AvatarAppearance, displayName?: string) {
+    prewarmUiAtlas();
     this.appearance = {
       ...initialAppearance,
       equips: { ...initialAppearance.equips },
@@ -161,6 +221,7 @@ export class PaperDollRenderer {
     this.root.addChild(
       this.chairBehindLayer,
       this.avatarLayer,
+      this.afterimageLayer,
       this.chairFrontLayer,
       this.nameTagContainer,
       this.chatBubbleContainer,
@@ -183,72 +244,27 @@ export class PaperDollRenderer {
   }
 
   setDisplayName(name: string, isBot = false): void {
-    this.nameTagContainer.removeChildren();
-    const label = new Text({
-      text: name,
-      style: new TextStyle({
-        fontFamily: 'system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif',
-        fontSize: 12,
-        fontWeight: '600',
-        fill: isBot ? '#f3f7ff' : '#fff8d6',
-      }),
-    });
-    label.anchor.set(0.5, 0);
-
-    const padX = 7;
-    const padY = 2;
-    const bg = new Graphics();
-    bg.roundRect(
-      -label.width / 2 - padX,
-      0,
-      label.width + padX * 2,
-      label.height + padY * 2,
-      4,
-    ).fill({ color: isBot ? 0x101828 : 0x0b2239, alpha: 0.72 });
-    if (!isBot) {
-      bg.stroke({ color: 0xfacc15, width: 1.2, alpha: 0.85 });
-    }
-
-    label.y = padY;
-    this.nameTagContainer.addChild(bg, label);
+    this.clearUiContainer(this.nameTagContainer);
+    this.nameTagContainer.addChild(buildPixelNameTag(name, isBot));
     this.nameTagContainer.y = 6;
   }
 
   showChatBubble(text: string, durationMs = 4500): void {
-    this.chatBubbleContainer.removeChildren();
+    this.clearUiContainer(this.chatBubbleContainer);
     this.chatBubbleRemainingMs = durationMs;
-
-    const label = new Text({
-      text,
-      style: new TextStyle({
-        fontFamily: 'system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif',
-        fontSize: 12,
-        fill: '#1e2430',
-        wordWrap: true,
-        wordWrapWidth: 168,
-        align: 'center',
-      }),
-    });
-    label.anchor.set(0.5, 1);
-
-    const w = Math.max(48, label.width + 18);
-    const h = label.height + 12;
-
-    const bg = new Graphics();
-    bg.roundRect(-w / 2, -h - 7, w, h, 7)
-      .fill({ color: 0xffffff, alpha: 0.94 })
-      .stroke({ color: 0x3b4859, width: 1.5 });
-    // Little pointer triangle
-    bg.moveTo(-5, -7).lineTo(0, -1).lineTo(5, -7).fill({ color: 0xffffff, alpha: 0.94 });
-
-    label.y = -13;
-    this.chatBubbleContainer.addChild(bg, label);
+    this.chatBubbleContainer.addChild(buildPixelChatBalloon(text, 172));
     this.chatBubbleContainer.y = -84;
   }
 
   clearChatBubble(): void {
-    this.chatBubbleContainer.removeChildren();
+    this.clearUiContainer(this.chatBubbleContainer);
     this.chatBubbleRemainingMs = 0;
+  }
+
+  private clearUiContainer(container: Container): void {
+    for (const child of container.removeChildren()) {
+      child.destroy({ children: true, texture: false, textureSource: false });
+    }
   }
 
   setFacing(facing: -1 | 1): void {
@@ -257,6 +273,7 @@ export class PaperDollRenderer {
     // Classic Maple sprites face LEFT by default (scale.x = 1 => left, -1 => right)
     const sx = facing === -1 ? 1 : -1;
     this.avatarLayer.scale.x = sx;
+    this.afterimageLayer.scale.x = sx;
     this.chairBehindLayer.scale.x = sx;
     this.chairFrontLayer.scale.x = sx;
     if (this.pose === 'sit') {
@@ -265,11 +282,90 @@ export class PaperDollRenderer {
   }
 
   setPose(pose: CharacterPose): void {
+    if (this.activeAttack && !isAttackPose(pose)) {
+      this.activeAttack = null;
+    }
     if (this.pose === pose) return;
     this.pose = pose;
     this.poseElapsedMs = 0;
     this.poseFrameIdx = 0;
     this.dirtyRender = true;
+  }
+
+  getWeaponProfile(): ResolvedWeaponProfile {
+    return this.weaponProfile;
+  }
+
+  getStandPose(): 'stand1' | 'stand2' {
+    return this.weaponProfile.standPose;
+  }
+
+  getWalkPose(): 'walk1' | 'walk2' {
+    return this.weaponProfile.walkPose;
+  }
+
+  isAttackPlaying(): boolean {
+    return this.activeAttack !== null;
+  }
+
+  cancelAttack(): void {
+    this.activeAttack = null;
+    this.clearAfterimage();
+  }
+
+  /**
+   * Starts a complete, non-looping weapon attack animation driven by the equipped
+   * weapon's framework profile (cycle of poses, attack-speed timing, strike callback,
+   * and authentic GMS v83 afterimage slash arc).
+   */
+  playAttack(options?: {
+    pose?: AttackPose;
+    speedMultiplier?: number;
+    onStrike?: (ev: AttackStrikeEvent) => void;
+  }): AttackPose {
+    const poses = this.weaponProfile.attackPoses;
+    let chosenPose: AttackPose;
+    if (options?.pose === 'proneStab' && this.skinBundle?.data.body.proneStab?.length) {
+      chosenPose = 'proneStab';
+    } else {
+      chosenPose =
+        options?.pose && poses.includes(options.pose)
+          ? options.pose
+          : poses[this.attackCycleIdx % Math.max(1, poses.length)] ?? 'swingO1';
+      this.attackCycleIdx = (this.attackCycleIdx + 1) % Math.max(1, poses.length);
+    }
+
+    const bodyFrames = this.skinBundle?.data.body[chosenPose] ?? this.skinBundle?.data.body.swingO1 ?? [];
+    const strikeFrame = getStrikeFrameIndex(chosenPose, Math.max(1, bodyFrames.length));
+
+    this.activeAttack = {
+      pose: chosenPose,
+      speedScale: this.weaponProfile.speedScale * (options?.speedMultiplier ?? 1),
+      strikeFrame,
+      strikeFired: false,
+      onStrike: options?.onStrike,
+    };
+    this.pose = chosenPose;
+    this.poseFrameIdx = 0;
+    this.poseElapsedMs = 0;
+    this.dirtyRender = true;
+
+    if (strikeFrame === 0) {
+      this.triggerActiveAttackStrike();
+    }
+    return chosenPose;
+  }
+
+  setPreviewAttackCycle(enabled: boolean): void {
+    if (this.previewAttackCycle === enabled) return;
+    this.previewAttackCycle = enabled;
+    this.previewAttackPauseMs = 0;
+    if (enabled) {
+      this.attackCycleIdx = 0;
+      this.playAttack();
+    } else {
+      this.cancelAttack();
+    }
   }
 
   setExpression(expr: FaceExpression): void {
@@ -341,6 +437,31 @@ export class PaperDollRenderer {
       if (res) this.itemBundles.set(slot, res);
     });
 
+    const prevWeaponId = this.weaponProfile.weaponType;
+    const prevArchetype = this.weaponProfile.archetype;
+    this.weaponProfile = resolveWeaponProfile(
+      this.itemBundles.get('weapon')?.data,
+      this.skinBundle?.data,
+    );
+    if (
+      prevWeaponId !== this.weaponProfile.weaponType ||
+      prevArchetype !== this.weaponProfile.archetype
+    ) {
+      this.attackCycleIdx = 0;
+    }
+
+    if (this.previewAttackCycle) {
+      this.attackCycleIdx = 0;
+      this.previewAttackPauseMs = 0;
+      this.playAttack();
+    } else if (
+      this.activeAttack &&
+      this.activeAttack.pose !== 'proneStab' &&
+      !this.weaponProfile.attackPoses.includes(this.activeAttack.pose)
+    ) {
+      this.cancelAttack();
+    }
+
     this.isLoaded = true;
     this.dirtyRender = true;
     this.prewarmCorePoseTextures();
@@ -348,7 +469,20 @@ export class PaperDollRenderer {
 
   private prewarmCorePoseTextures(): void {
     const urls = new Set<string>();
-    const warmPoses: CharacterPose[] = ['stand1', 'walk1', 'jump', 'ladder', 'rope'];
+    const warmPoses = Array.from(
+      new Set<CharacterPose>([
+        this.weaponProfile.standPose,
+        this.weaponProfile.walkPose,
+        'stand1',
+        'walk1',
+        'jump',
+        'ladder',
+        'rope',
+        'prone',
+        'proneStab',
+        ...this.weaponProfile.attackPoses,
+      ]),
+    );
 
     if (this.skinBundle) {
       const { data, basePath } = this.skinBundle;
@@ -389,9 +523,106 @@ export class PaperDollRenderer {
       }
     }
 
+    // Prewarm weapon slash afterimage textures so the very first attack shows immediately
+    if (this.weaponProfile.afterImageType) {
+      for (const pose of [...this.weaponProfile.attackPoses, 'proneStab' as const]) {
+        const ai = assetLoader.getAfterimageAction(this.weaponProfile.afterImageType, pose);
+        for (const f of ai?.frames ?? []) {
+          if (f.file) urls.add(f.file);
+        }
+      }
+    }
+
     for (const url of urls) {
       if (url) void assetLoader.loadTexture(url);
     }
+  }
+
+  private clearAfterimage(): void {
+    this.afterimageToken++;
+    if (this.activeAfterimage?.sprite) {
+      this.activeAfterimage.sprite.destroy({ texture: false, textureSource: false });
+    }
+    this.activeAfterimage = null;
+    this.clearLayerSprites(this.afterimageLayer);
+  }
+
+  private spawnAfterimageForAttack(pose: AttackPose, speedScale: number): void {
+    const aiAction = assetLoader.getAfterimageAction(this.weaponProfile.afterImageType, pose);
+    if (!aiAction || aiAction.frames.length === 0) return;
+
+    this.clearAfterimage();
+    const token = this.afterimageToken;
+
+    void Promise.all(aiAction.frames.map((f) => assetLoader.loadTexture(f.file))).then((textures) => {
+      if (token !== this.afterimageToken) return;
+      const firstTex = textures[0];
+      if (!firstTex) return;
+
+      const firstFrame = aiAction.frames[0];
+      const sp = new Sprite(firstTex);
+      sp.x = -Math.round(firstFrame.origin.x);
+      sp.y = -Math.round(firstFrame.origin.y);
+      sp.alpha = (firstFrame.a0 ?? 255) / 255;
+      this.clearLayerSprites(this.afterimageLayer);
+      this.afterimageLayer.addChild(sp);
+
+      this.activeAfterimage = {
+        action: aiAction,
+        speedScale: Math.max(0.65, speedScale),
+        frameIdx: 0,
+        elapsedMs: 0,
+        textures,
+        sprite: sp,
+      };
+    });
+  }
+
+  private updateAfterimage(deltaMs: number): void {
+    const ai = this.activeAfterimage;
+    if (!ai || !ai.sprite) return;
+
+    const frame = ai.action.frames[ai.frameIdx];
+    if (!frame) {
+      this.clearAfterimage();
+      return;
+    }
+
+    const duration = Math.max(30, Math.round(frame.delay * ai.speedScale));
+    ai.elapsedMs += deltaMs;
+
+    if (ai.elapsedMs >= duration) {
+      ai.elapsedMs -= duration;
+      ai.frameIdx++;
+      if (ai.frameIdx >= ai.action.frames.length) {
+        this.clearAfterimage();
+        return;
+      }
+      const nextFrame = ai.action.frames[ai.frameIdx];
+      const nextTex = ai.textures[ai.frameIdx];
+      if (!nextTex) {
+        this.clearAfterimage();
+        return;
+      }
+      ai.sprite.texture = nextTex;
+      ai.sprite.x = -Math.round(nextFrame.origin.x);
+      ai.sprite.y = -Math.round(nextFrame.origin.y);
+    }
+
+    const curFrame = ai.action.frames[ai.frameIdx];
+    const curDur = Math.max(30, Math.round(curFrame.delay * ai.speedScale));
+    const t = Math.min(1, ai.elapsedMs / curDur);
+    const a0 = (curFrame.a0 ?? 255) / 255;
+    const a1 = (curFrame.a1 ?? 0) / 255;
+    ai.sprite.alpha = Math.max(0, Math.min(1, a0 + (a1 - a0) * t));
+  }
+
+  private triggerActiveAttackStrike(): void {
+    if (!this.activeAttack || this.activeAttack.strikeFired) return;
+    this.activeAttack.strikeFired = true;
+    const { pose, speedScale, onStrike } = this.activeAttack;
+    this.spawnAfterimageForAttack(pose, speedScale);
+    onStrike?.({ pose, profile: this.weaponProfile });
   }
 
   update(deltaMs: number, advancePose = true): void {
@@ -419,9 +650,51 @@ export class PaperDollRenderer {
       }
     }
 
-    // Advance body pose animation
+    // Advance body pose animation (one-shot attack clip vs looping locomotion/idle)
     const bodyFrames = this.getActiveBodyFrames();
-    if (advancePose && bodyFrames.length > 1) {
+    if (this.activeAttack) {
+      if (bodyFrames.length > 0) {
+        const clampedIdx = Math.min(this.poseFrameIdx, bodyFrames.length - 1);
+        const currentFrame = bodyFrames[clampedIdx];
+        const rawDelay = Math.max(60, Math.abs(currentFrame?.delay ?? 200));
+        const scaledDelay = Math.max(45, Math.round(rawDelay * this.activeAttack.speedScale));
+        this.poseElapsedMs += deltaMs;
+
+        while (this.activeAttack && this.poseElapsedMs >= scaledDelay) {
+          this.poseElapsedMs -= scaledDelay;
+          if (this.poseFrameIdx + 1 < bodyFrames.length) {
+            this.poseFrameIdx++;
+            this.dirtyRender = true;
+            if (this.poseFrameIdx >= this.activeAttack.strikeFrame) {
+              this.triggerActiveAttackStrike();
+            }
+          } else {
+            // Completed the full attack animation (100% of frames played!)
+            if (!this.activeAttack.strikeFired) {
+              this.triggerActiveAttackStrike();
+            }
+            this.activeAttack = null;
+            if (this.previewAttackCycle) {
+              this.previewAttackPauseMs = 260;
+              this.pose = this.weaponProfile.standPose;
+              this.poseFrameIdx = 0;
+              this.poseElapsedMs = 0;
+              this.dirtyRender = true;
+            }
+            break;
+          }
+          // Re-check next frame's scaled delay cleanly on the next tick
+          break;
+        }
+      } else {
+        this.activeAttack = null;
+      }
+    } else if (this.previewAttackCycle) {
+      this.previewAttackPauseMs -= deltaMs;
+      if (this.previewAttackPauseMs <= 0) {
+        this.playAttack();
+      }
+    } else if (advancePose && bodyFrames.length > 1) {
       const currentFrame = bodyFrames[this.poseFrameIdx % bodyFrames.length];
       const delay = Math.max(60, Math.abs(currentFrame?.delay ?? 200));
       this.poseElapsedMs += deltaMs;
@@ -431,6 +704,8 @@ export class PaperDollRenderer {
         this.dirtyRender = true;
       }
     }
+
+    this.updateAfterimage(deltaMs);
 
     // Advance chair animation when sitting
     if (this.pose === 'sit' && this.chairBundle && this.chairBundle.data.frames.length > 1) {
@@ -559,7 +834,7 @@ export class PaperDollRenderer {
     const vslotStr = Array.isArray(rawVslots) ? rawVslots.join('') : String(rawVslots ?? '');
     const isSolidCap = Boolean(capBundle) && capBundle?.data.id !== 1002186;
     const hideHairOverHead =
-      isSolidCap && (vslotStr.includes('H1') || vslotStr.includes('H2') || vslotStr.includes('Cp'));
+      isSolidCap && (vslotStr.includes('H1') || vslotStr.includes('H2'));
     const hideFrontHair = isSolidCap && (vslotStr.includes('Hf') || vslotStr.includes('H3'));
     const hideBackHair =
       isSolidCap && (vslotStr.includes('H1') || vslotStr.includes('H5') || vslotStr.includes('Hb'));
@@ -624,6 +899,9 @@ export class PaperDollRenderer {
           x = handMoveWorld.x - pMap.handMove.x - origin.x;
           y = handMoveWorld.y - pMap.handMove.y - origin.y;
         }
+      } else if (!pMap.navel && pMap.hand) {
+        x = handWorld.x - pMap.hand.x - origin.x;
+        y = handWorld.y - pMap.hand.y - origin.y;
       } else if (!pMap.navel && pMap.handMove) {
         x = handMoveWorld.x - pMap.handMove.x - origin.x;
         y = handMoveWorld.y - pMap.handMove.y - origin.y;
@@ -758,12 +1036,22 @@ export class PaperDollRenderer {
       shoes: 'navel',
       glove: 'navel',
       weapon: 'hand',
+      shield: 'navel',
     };
 
     for (const [slot, bundle] of this.itemBundles.entries()) {
       if (slot === 'hair' || slot === 'face') continue;
       if (isBackPose && (slot === 'eyeAcc' || slot === 'faceAcc')) continue;
       if (slot === 'weapon') {
+        if (isBackPose && !hasExplicitPoseFrames(bundle.data, ['ladder', 'rope', 'backDefault'])) {
+          continue;
+        }
+        if (this.pose === 'sit' && !hasExplicitPoseFrames(bundle.data, ['sit'])) {
+          continue;
+        }
+      }
+      if (slot === 'shield') {
+        if (!canShowShield(this.weaponProfile)) continue;
         if (isBackPose && !hasExplicitPoseFrames(bundle.data, ['ladder', 'rope', 'backDefault'])) {
           continue;
         }
@@ -871,6 +1159,7 @@ export class PaperDollRenderer {
   destroy(): void {
     this.loadVersion++;
     this.renderVersion++;
+    this.clearAfterimage();
     this.root.destroy({ children: true, texture: false, textureSource: false });
   }
 }
