@@ -7,7 +7,8 @@ export default defineConfig({
     port: 5173,
     open: false,
   },
+  base: '/',
   build: {
-    target: 'es2022',
+    target: ['es2020', 'safari14', 'chrome87'],
   },
 });
